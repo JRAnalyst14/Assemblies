@@ -8,6 +8,8 @@ export interface Part {
   label: string;
   kit: string;
   info: string;
+  icon?: 'droplet' | 'leaf' | 'milk';
+  color?: string;
 }
 
 export interface Slot extends Point {
@@ -18,12 +20,13 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 3;
+  schemaVersion: 4;
   id: string;
   title: string;
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
+  silhouette?: string;
   parts: Part[];
   slots: Slot[];
 }

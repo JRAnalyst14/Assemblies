@@ -25,10 +25,11 @@ async function start() {
   host.style.setProperty('--accent', assembly.accent);
   await document.fonts.load('1rem Manrope');
   const scene = await createScene(host, assembly);
-  const { canvas, parts, size } = scene;
+  const { canvas, parts, size, slotSize } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
   let selected: string | undefined;
+  let placementInfo = '';
   let settling = false;
   let gesture: {
     pointerId: number;
@@ -41,15 +42,15 @@ async function start() {
     moved: boolean;
   } | undefined;
 
-  function addTarget(label: string, { x, y }: Point, action: () => void) {
+  function addTarget(label: string, { x, y }: Point, targetSize: number, action: () => void) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'scene-target';
     button.setAttribute('aria-label', label);
     button.style.left = `${100 * x / width}%`;
     button.style.top = `${100 * y / height}%`;
-    button.style.width = `${100 * size / width}%`;
-    button.style.height = `${100 * size / height}%`;
+    button.style.width = `${100 * targetSize / width}%`;
+    button.style.height = `${100 * targetSize / height}%`;
     button.addEventListener('click', action);
     host.append(button);
     return button;
@@ -57,11 +58,12 @@ async function start() {
 
   const partButtons = new Map(assembly.parts.map((part) => [
     part.id,
-    addTarget(part.label, parts.get(part.id)!.home, () => select(part.id)),
+    addTarget(part.label, parts.get(part.id)!.home, size, () => select(part.id)),
   ]));
   const slotButtons = assembly.slots.map((slot) => addTarget(
     `Step ${slot.order} slot for ${assembly.parts.find(({ id }) => id === slot.accepts)!.label}`,
     slot,
+    slotSize,
     () => placeSelection(slot, true),
   ));
 
@@ -78,8 +80,9 @@ async function start() {
 
   function updateProgress() {
     const step = engine.currentStep(state);
+    const info = placementInfo ? ` ${placementInfo}` : '';
     if (step === null) {
-      progress.textContent = 'Assembly complete.';
+      progress.textContent = `Assembly complete.${info}`;
       reset.hidden = false;
       for (const button of partButtons.values()) button.hidden = true;
       for (const button of slotButtons) button.hidden = true;
@@ -88,7 +91,7 @@ async function start() {
     const instructions = assembly.slots
       .filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id))
       .map((slot) => slot.whyHere);
-    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}`;
+    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}${info}`;
   }
 
   function attempt(partId: string, slot?: Slot, focusNext = false) {
@@ -102,8 +105,11 @@ async function start() {
       settling = false;
       if (!result.ok) return;
 
+      scene.place(partId, slot!.id);
+      placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
       partButtons.get(partId)!.hidden = true;
       updateProgress();
+      if (engine.isComplete(state)) scene.complete();
       if (focusNext) {
         if (engine.isComplete(state)) reset.focus();
         else {
@@ -126,7 +132,7 @@ async function start() {
     let closest: Slot | undefined;
     let minDistance = Infinity;
     for (const slot of assembly.slots) {
-      if (!scene.contains(slot, point)) continue;
+      if (!scene.contains(slot, point, slotSize)) continue;
       const distance = Math.hypot(slot.x - point.x, slot.y - point.y);
       if (distance < minDistance) {
         closest = slot;
@@ -207,13 +213,12 @@ async function start() {
 
   reset.addEventListener('click', () => {
     state = resetState();
+    placementInfo = '';
     setSelected();
     reason.textContent = '';
     reset.hidden = true;
-    for (const [id, { view, home }] of parts) {
-      view.position.set(home.x, home.y);
-      partButtons.get(id)!.hidden = false;
-    }
+    scene.reset();
+    for (const button of partButtons.values()) button.hidden = false;
     for (const button of slotButtons) button.hidden = false;
     updateProgress();
     partButtons.values().next().value?.focus();

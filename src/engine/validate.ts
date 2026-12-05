@@ -1,4 +1,5 @@
 import Ajv from 'ajv';
+import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
 import type { Assembly } from './snap.ts';
 
@@ -7,6 +8,17 @@ const validate = ajv.compile<Assembly>(schema);
 
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  if (value.silhouette) {
+    try {
+      const commands = parsePath(value.silhouette);
+      if (!commands.some(([command]) => !/[mz]/i.test(command)) ||
+          commands.some(([, ...args]) => !args.every(Number.isFinite))) {
+        throw new Error('Missing drawing commands or non-finite coordinates.');
+      }
+    } catch (cause) {
+      throw new Error('The silhouette must be a valid closed SVG path.', { cause });
+    }
+  }
 
   const { id, parts, slots, canvas } = value;
   const partIds = new Set(parts.map((part) => part.id));

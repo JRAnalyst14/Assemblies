@@ -8,8 +8,26 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly } from './validate';
 
-it('accepts the version 3 chai assembly', () => {
+it('accepts the version 4 chai assembly and its visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it('accepts an assembly without optional visual metadata', () => {
+  const { silhouette: _silhouette, ...assembly } = chai;
+  const parts = assembly.parts.map(({ icon: _icon, color: _color, ...part }) => part);
+  expect(() => validateAssembly({ ...assembly, parts })).not.toThrow();
+});
+
+it.each(['<svg></svg>', 'M 0 0 L 10 10', 'M 0 L 10 10 Z', 'M 0 0 Z'])(
+  'rejects an invalid silhouette: %s',
+  (silhouette) => {
+  expect(() => validateAssembly({ ...chai, silhouette })).toThrow(/silhouette/);
+  },
+);
+
+it('rejects icons outside the supported Lucide set and invalid colors', () => {
+  const parts = [{ ...chai.parts[0], icon: 'missing', color: 'red' }, ...chai.parts.slice(1)];
+  expect(() => validateAssembly({ ...chai, parts })).toThrow(/icon.*color/);
 });
 
 it.each([

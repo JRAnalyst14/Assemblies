@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 3
+      "const": 4
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -26,8 +26,11 @@
       "$ref": "#/definitions/text"
     },
     "accent": {
+      "$ref": "#/definitions/hexColor"
+    },
+    "silhouette": {
       "type": "string",
-      "pattern": "^#[0-9a-fA-F]{6}$"
+      "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*[Zz]\\s*$"
     },
     "canvas": {
       "type": "object",
@@ -69,6 +72,12 @@
           },
           "info": {
             "$ref": "#/definitions/text"
+          },
+          "icon": {
+            "enum": ["droplet", "leaf", "milk"]
+          },
+          "color": {
+            "$ref": "#/definitions/hexColor"
           }
         }
       }
@@ -112,6 +121,10 @@
     }
   },
   "definitions": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
     "text": {
       "type": "string",
       "pattern": "\\S"

@@ -1,18 +1,19 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "masala-chai",
   "title": "Masala Chai",
   "category": "Food and drink",
-  "accent": "#FF6B5B",
+  "accent": "#AD4938",
   "canvas": { "width": 1000, "height": 600 },
+  "silhouette": "M 315 100 H 685 L 645 366 Q 637 414 584 414 H 416 Q 363 414 355 366 Z",
   "parts": [
-    { "id": "water", "label": "Water", "kit": "Ingredients", "info": "Water goes into the pot first." },
-    { "id": "tea", "label": "Tea leaves", "kit": "Ingredients", "info": "Tea leaves steep in the water." },
-    { "id": "milk", "label": "Milk", "kit": "Ingredients", "info": "Milk goes in after the tea leaves." }
+    { "id": "water", "label": "Water", "kit": "Ingredients", "icon": "droplet", "color": "#AEC9CD", "info": "Water is the base for the chai." },
+    { "id": "tea", "label": "Tea leaves", "kit": "Ingredients", "icon": "leaf", "color": "#BC7953", "info": "Tea leaves give chai its flavor." },
+    { "id": "milk", "label": "Milk", "kit": "Ingredients", "icon": "milk", "color": "#E2B58D", "info": "Milk makes the chai creamy." }
   ],
   "slots": [
-    { "id": "pot-water", "accepts": "water", "x": 210, "y": 210, "order": 1, "whyHere": "Add water to the pot." },
-    { "id": "pot-tea", "accepts": "tea", "x": 500, "y": 210, "order": 2, "whyHere": "Add the tea leaves after the water." },
-    { "id": "pot-milk", "accepts": "milk", "x": 790, "y": 210, "order": 3, "whyHere": "Add the milk after the tea leaves." }
+    { "id": "pot-water", "accepts": "water", "x": 500, "y": 354, "order": 1, "whyHere": "Add water to the cup." },
+    { "id": "pot-tea", "accepts": "tea", "x": 500, "y": 252, "order": 2, "whyHere": "Add the tea leaves after the water." },
+    { "id": "pot-milk", "accepts": "milk", "x": 500, "y": 150, "order": 3, "whyHere": "Add the milk after the tea leaves." }
   ]
 }

@@ -1,7 +1,13 @@
 import { Application, Container, Graphics, Point as PixiPoint, Text } from 'pixi.js';
 import { gsap } from 'gsap';
+import droplet from 'lucide-static/icons/droplet.svg?raw';
+import leaf from 'lucide-static/icons/leaf.svg?raw';
+import milk from 'lucide-static/icons/milk.svg?raw';
 import type { Assembly, Point } from '../engine/snap';
 import { colors, motion, radius, strokeWidth } from '../ui/tokens';
+import { createSilhouette } from './silhouette';
+
+const icons = { droplet, leaf, milk };
 
 export async function createScene(host: HTMLElement, assembly: Assembly) {
   const { width, height } = assembly.canvas;
@@ -17,28 +23,46 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   const tile = () => new Graphics().roundRect(-half, -half, size, size, radius);
   const textStyle = { fontFamily: 'Manrope', fontSize: Math.min(32, size / 4), fill: colors.ink };
 
+  const silhouette = assembly.silhouette ? createSilhouette(assembly, assembly.silhouette) : undefined;
+  const slotSize = silhouette ? Math.min(size, 96) : size;
+  if (silhouette) app.stage.addChild(silhouette.view);
+
+  const markers = new Map<string, Container>();
   for (const slot of assembly.slots) {
-    const silhouette = new Container();
-    const shape = tile().stroke({ color: colors.line, width: strokeWidth, alpha: 0.55 });
+    const marker = new Container();
+    const shape = silhouette ? new Graphics().circle(0, 0, slotSize * 0.28) : tile();
+    shape.stroke({ color: colors.line, width: silhouette ? 4 : strokeWidth, alpha: 0.65 });
     const number = new Text({ text: String(slot.order), style: { ...textStyle, fill: colors.mutedInk } });
     number.anchor.set(0.5);
-    silhouette.position.set(slot.x, slot.y);
-    silhouette.addChild(shape, number);
-    app.stage.addChild(silhouette);
+    marker.position.set(slot.x, slot.y);
+    marker.addChild(shape, number);
+    markers.set(slot.id, marker);
+    app.stage.addChild(marker);
   }
 
   const parts = new Map<string, { view: Container; home: Point }>();
   assembly.parts.forEach((part, index) => {
     const home = { x: benchSpacing * (index + 0.5), y: benchY };
     const view = new Container();
-    const shape = tile().fill(assembly.accent).stroke({ color: colors.ink, width: strokeWidth });
+    const shape = tile().fill(colors.paper).stroke({ color: assembly.accent, width: 4 });
     const label = new Text({
       text: part.label,
-      style: { ...textStyle, align: 'center', wordWrap: true, breakWords: true, wordWrapWidth: size * 0.9 },
+      style: {
+        ...textStyle, fill: assembly.accent, align: 'center',
+        wordWrap: true, breakWords: true, wordWrapWidth: size * 0.9,
+      },
     });
     label.anchor.set(0.5);
     view.position.set(home.x, home.y);
     view.addChild(shape, label);
+    if (part.icon) {
+      const icon = new Graphics().svg(icons[part.icon].replace('currentColor', assembly.accent));
+      const iconSize = size * 0.4;
+      icon.scale.set(iconSize / 24);
+      icon.position.set(-iconSize / 2, -size * 0.37);
+      label.y = size * 0.21;
+      view.addChild(icon);
+    }
     parts.set(part.id, { view, home });
     app.stage.addChild(view);
   });
@@ -50,15 +74,34 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     canvas: app.canvas,
     parts,
     size,
+    slotSize,
     raise(view: Container) {
       app.stage.setChildIndex(view, app.stage.children.length - 1);
     },
-    contains(center: Point, point: Point) {
-      return Math.abs(center.x - point.x) <= half && Math.abs(center.y - point.y) <= half;
+    contains(center: Point, point: Point, targetSize = size) {
+      return Math.abs(center.x - point.x) <= targetSize / 2 && Math.abs(center.y - point.y) <= targetSize / 2;
     },
     toScenePoint(event: PointerEvent): Point {
       app.renderer.events.mapPositionToPoint(scenePoint, event.clientX, event.clientY);
       return scenePoint;
+    },
+    place(partId: string, slotId: string) {
+      markers.get(slotId)!.visible = false;
+      if (silhouette) {
+        parts.get(partId)!.view.visible = false;
+        silhouette.fill(slotId);
+      }
+    },
+    complete() {
+      silhouette?.complete(reducedMotion.matches);
+    },
+    reset() {
+      silhouette?.reset();
+      for (const { view, home } of parts.values()) {
+        view.position.set(home.x, home.y);
+        view.visible = true;
+      }
+      for (const marker of markers.values()) marker.visible = true;
     },
     settle(view: Container, target: Point, snapped: boolean, done: () => void) {
       const reduce = reducedMotion.matches;
