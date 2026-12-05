@@ -1,5 +1,11 @@
 {
-  "schemaVersion": 1,
-  "part": { "id": "part", "x": 80, "y": 96 },
-  "slot": { "id": "slot", "accepts": "part", "x": 240, "y": 96, "snapRadius": 32 }
+  "schemaVersion": 2,
+  "width": 480,
+  "height": 224,
+  "part": { "id": "part", "x": 96, "y": 112, "size": 64 },
+  "slots": [
+    { "id": "upper", "accepts": "other", "x": 352, "y": 56, "whyHere": "Try the lower slot for this part." },
+    { "id": "lower", "accepts": "part", "x": 352, "y": 168, "whyHere": "Move the part closer to the lower slot." }
+  ],
+  "snapRadius": 36
 }

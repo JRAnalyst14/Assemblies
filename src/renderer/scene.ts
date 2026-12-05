@@ -1,51 +1,54 @@
-import { Application, Graphics } from 'pixi.js';
+import { Application, Graphics, Point as PixiPoint } from 'pixi.js';
 import { gsap } from 'gsap';
 import type { Assembly, Point } from '../engine/snap';
+import { colors, motion, radius, strokeWidth } from '../ui/tokens';
 
 export async function createScene(host: HTMLElement, assembly: Assembly) {
-  const width = 320;
-  const height = 192;
+  const { width, height, part: layout } = assembly;
   const app = new Application();
-  await app.init({ width, height, background: '#e7edf3', antialias: true });
-  host.append(app.canvas);
+  await app.init({ width, height, background: colors.paper, antialias: true });
+  app.canvas.setAttribute('aria-hidden', 'true');
+  host.prepend(app.canvas);
 
-  const slot = new Graphics()
-    .roundRect(-29, -29, 58, 58, 8)
-    .stroke({ color: '#536b81', width: 2 });
-  slot.position.set(assembly.slot.x, assembly.slot.y);
+  const half = layout.size / 2;
+  const tile = () => new Graphics().roundRect(-half, -half, layout.size, layout.size, radius);
+  for (const { x, y } of assembly.slots) {
+    const slot = tile().stroke({ color: colors.ink, width: strokeWidth });
+    slot.position.set(x, y);
+    app.stage.addChild(slot);
+  }
 
-  const part = new Graphics().roundRect(-24, -24, 48, 48, 8).fill('#2457a6');
-  part.position.set(assembly.part.x, assembly.part.y);
+  const part = tile().fill(colors.accent).stroke({ color: colors.ink, width: strokeWidth });
+  part.position.set(layout.x, layout.y);
   part.eventMode = 'static';
   part.cursor = 'grab';
-  app.stage.addChild(slot, part);
+  app.stage.addChild(part);
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const scenePoint = new PixiPoint();
 
   return {
     canvas: app.canvas,
     part,
     toScenePoint(event: PointerEvent): Point {
-      const bounds = app.canvas.getBoundingClientRect();
-      return {
-        x: (event.clientX - bounds.left) * width / bounds.width,
-        y: (event.clientY - bounds.top) * height / bounds.height,
-      };
+      app.renderer.events.mapPositionToPoint(scenePoint, event.clientX, event.clientY);
+      return scenePoint;
     },
     settle(target: Point, snapped: boolean, done: () => void) {
-      if (reducedMotion.matches) {
-        part.position.set(target.x, target.y);
-        done();
-        return;
-      }
-
-      gsap.to(part.position, {
+      const reduce = reducedMotion.matches;
+      const duration = reduce ? motion.reduced : snapped ? motion.snap : motion.return;
+      const timeline = gsap.timeline({ onComplete: done }).to(part.position, {
         x: target.x,
         y: target.y,
-        duration: snapped ? 0.22 : 0.35,
-        ease: snapped ? 'power2.out' : 'bounce.out',
-        onComplete: done,
+        duration,
+        ease: 'power2.out',
       });
+
+      if (snapped && !reduce) {
+        const phase = duration / 2;
+        timeline.to(part.scale, { x: 1.06, y: 0.94, duration: phase, ease: 'power2.inOut' }, 0)
+          .to(part.scale, { x: 1, y: 1, duration: phase, ease: 'power2.out' }, phase);
+      }
     },
   };
 }

@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { trySnap, type SnapState } from './snap';
+import { nearestSlot, trySnap, type SnapState } from './snap';
 
 function makeState(): SnapState {
   return {
     assembly: {
-      schemaVersion: 1,
-      part: { id: 'part', x: 32, y: 96 },
-      slot: { id: 'slot', accepts: 'part', x: 200, y: 96, snapRadius: 32 },
+      schemaVersion: 2,
+      width: 320,
+      height: 192,
+      part: { id: 'part', x: 32, y: 96, size: 32 },
+      slots: [
+        { id: 'slot', accepts: 'part', x: 200, y: 96, whyHere: 'Move closer.' },
+        { id: 'wrong', accepts: 'other', x: 270, y: 96, whyHere: 'Try the other slot.' },
+      ],
+      snapRadius: 32,
     },
     position: { x: 232, y: 96 },
     placed: false,
@@ -32,10 +38,18 @@ describe('trySnap', () => {
 
   it('rejects an incompatible part without changing state', () => {
     const state = makeState();
-    state.assembly.slot.accepts = 'other';
+    state.position = { x: 270, y: 96 };
     const before = structuredClone(state);
-    expect(trySnap(state, 'part', 'slot')).toEqual({ ok: false, reason: 'incompatible' });
+    expect(trySnap(state, 'part', 'wrong')).toEqual({ ok: false, reason: 'incompatible' });
     expect(state).toEqual(before);
+  });
+
+  it('chooses the nearest slot by distance even if it rejects the part', () => {
+    const state = makeState();
+    state.position = { x: 270, y: 112 };
+    expect(nearestSlot(state).id).toBe('wrong');
+    state.position = { x: 200, y: 112 };
+    expect(nearestSlot(state).id).toBe('slot');
   });
 
   it('rejects a diagonal drop outside the radius without changing state', () => {

@@ -2,34 +2,93 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "part", "slot"],
+  "required": [
+    "schemaVersion",
+    "width",
+    "height",
+    "part",
+    "slots",
+    "snapRadius"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": {
+      "const": 2
+    },
+    "width": {
+      "$ref": "#/definitions/positiveInteger"
+    },
+    "height": {
+      "$ref": "#/definitions/positiveInteger"
+    },
+    "snapRadius": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "part": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "x", "y"],
+      "required": [
+        "id",
+        "x",
+        "y",
+        "size"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "x": { "$ref": "#/definitions/x" },
-        "y": { "$ref": "#/definitions/y" }
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "size": {
+          "$ref": "#/definitions/positiveInteger"
+        }
       }
     },
-    "slot": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "accepts", "x", "y", "snapRadius"],
-      "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "accepts": { "type": "string", "minLength": 1 },
-        "x": { "$ref": "#/definitions/x" },
-        "y": { "$ref": "#/definitions/y" },
-        "snapRadius": { "type": "number", "exclusiveMinimum": 0 }
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "accepts",
+          "whyHere",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/text"
+          },
+          "accepts": {
+            "$ref": "#/definitions/text"
+          },
+          "whyHere": {
+            "$ref": "#/definitions/text"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        }
       }
     }
   },
   "definitions": {
-    "x": { "type": "number", "minimum": 32, "maximum": 288 },
-    "y": { "type": "number", "minimum": 32, "maximum": 160 }
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "positiveInteger": {
+      "type": "integer",
+      "minimum": 1
+    }
   }
 }
