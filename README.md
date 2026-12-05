@@ -2,7 +2,9 @@
 
 Use Node.js 24 and run `npm ci`, then `npm run dev`.
 
-Drag the part to a slot, or use **Place part in slot**. With a keyboard, press Tab to focus the part and Enter to select it, then Tab to a slot and Enter to place it.
+Masala Chai opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. Reset appears after completion.
+
+Assembly JSON lives in `content/assemblies/`. To open a file other than the default, add `?assembly=<filename-without-extension>` to the URL.
 
 ## Checks
 

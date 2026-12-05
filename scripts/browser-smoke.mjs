@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
-import assembly from '../content/assemblies/placeholder.json' with { type: 'json' };
+import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -11,111 +11,107 @@ try {
     channel: process.env.ASSEMBLIES_BROWSER_CHANNEL || undefined,
     args: ['--enable-unsafe-swiftshader'],
   });
-
   try {
-    const page = await browser.newPage();
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    const status = page.getByRole('status');
-    const canvas = page.locator('canvas');
-    const [wrong, right] = assembly.slots;
+    const browserErrors = [];
 
-    async function open(target = page) {
-      await target.goto(url);
-      await target.getByRole('button', { name: 'Place part in slot' }).waitFor();
-      await target.waitForFunction(() => !document.querySelector('#place').disabled);
-      const bounds = await target.locator('canvas').boundingBox();
+    async function open(options) {
+      const page = await browser.newPage(options);
+      page.on('pageerror', (error) => browserErrors.push(error.message));
+      await page.goto(url);
+      await checkProgress(page, 1);
+      return page;
+    }
+
+    async function checkProgress(page, order) {
+      const prefix = order ? `Step ${order} of 3` : 'Assembly complete.';
+      await page.locator('#progress').filter({ hasText: prefix }).waitFor({ timeout: 5000 });
+    }
+
+    async function center(locator) {
+      const bounds = await locator.boundingBox();
       assert.ok(bounds);
-      return ({ x, y }) => ({
-        x: bounds.x + x * bounds.width / assembly.width,
-        y: bounds.y + y * bounds.height / assembly.height,
-      });
+      return { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
     }
 
-    async function checkStatus(target, message) {
-      await target.getByRole('status').getByText(message, { exact: true }).waitFor();
+    function partButton(page, label) {
+      return page.getByRole('button', { name: label, exact: true });
     }
 
-    async function checkTileAt(point) {
-      const screenshot = await canvas.screenshot();
-      const accent = await page.evaluate(async ({ png, point, width, height }) => {
-        const bytes = Uint8Array.from(atob(png), (char) => char.charCodeAt(0));
-        const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
-        const probe = document.createElement('canvas');
-        probe.width = image.width;
-        probe.height = image.height;
-        const context = probe.getContext('2d');
-        context.drawImage(image, 0, 0);
-        return [...context.getImageData(
-          Math.floor(point.x * image.width / width),
-          Math.floor(point.y * image.height / height),
-          1,
-          1,
-        ).data];
-      }, { png: screenshot.toString('base64'), point, width: assembly.width, height: assembly.height });
-      assert.deepEqual(accent, [255, 107, 91, 255]);
+    async function slotCenter(page, slot) {
+      const bounds = await page.locator('canvas').boundingBox();
+      assert.ok(bounds);
+      assert.ok(Math.abs(bounds.height - bounds.width * 0.6) < 1);
+      return {
+        x: bounds.x + slot.x * bounds.width / assembly.canvas.width,
+        y: bounds.y + slot.y * bounds.height / assembly.canvas.height,
+      };
     }
 
-    const position = await open();
-    const home = position(assembly.part);
-    async function dragTo(target) {
-      await page.mouse.move(home.x, home.y);
-      await page.mouse.down();
-      await page.mouse.move(target.x, target.y, { steps: 12 });
-      await page.mouse.up();
+    // Complete the assembly by dragging every part from the bench.
+    const desktop = await open();
+    const reset = desktop.getByRole('button', { name: 'Reset', exact: true });
+    assert.equal(await reset.isVisible(), false);
+    for (const slot of assembly.slots) {
+      const { label } = assembly.parts.find(({ id }) => id === slot.accepts);
+      const from = await center(partButton(desktop, label));
+      const to = await slotCenter(desktop, slot);
+      await desktop.mouse.move(from.x, from.y);
+      await desktop.mouse.down();
+      await desktop.mouse.move(to.x, to.y, { steps: 10 });
+      await desktop.mouse.up();
+      await checkProgress(desktop, slot.order < 3 ? slot.order + 1 : null);
+      assert.equal(await partButton(desktop, label).isVisible(), false);
     }
+    await reset.click();
+    await checkProgress(desktop, 1);
+    assert.equal(await reset.isVisible(), false);
+    assert.equal(await partButton(desktop, 'Water').isVisible(), true);
+    console.log('Desktop drag completed all three steps and Reset restored the bench.');
 
-    await dragTo(position(wrong));
-    await checkStatus(page, wrong.whyHere);
-    // Let the return animation finish before trying to grab the part again.
-    await page.waitForTimeout(350);
-    await checkTileAt(assembly.part);
-    await dragTo(position({ x: right.x - 16, y: right.y }));
-    await checkStatus(page, 'The part is in place.');
-    await page.waitForTimeout(350);
-    await checkTileAt(right);
-    console.log('Mouse drag: incompatible return and near-slot snap verified on canvas.');
-
-    await open();
-    await page.keyboard.press('Tab');
-    assert.equal(await page.getByRole('button', { name: 'Part', exact: true }).evaluate(
-      (button) => button === document.activeElement,
-    ), true);
-    await page.keyboard.press('Enter');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Enter');
-    await checkStatus(page, wrong.whyHere);
-    await page.waitForTimeout(350);
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Enter');
-    await checkStatus(page, 'The part is in place.');
-    console.log('Keyboard: selection, rejected slot, and valid placement verified.');
-
-    await open();
-    await page.getByRole('button', { name: 'Place part in slot' }).click();
-    await checkStatus(page, 'The part is in place.');
-    assert.equal(await status.textContent(), 'The part is in place.');
-    console.log('Placement button verified.');
-
-    const touchPage = await browser.newPage({
+    // Try milk first at phone width, then place water with two taps.
+    const mobile = await open({
       viewport: { width: 360, height: 640 },
       hasTouch: true,
       isMobile: true,
       reducedMotion: 'reduce',
     });
-    touchPage.on('pageerror', (error) => errors.push(error.message));
-    const touchPosition = await open(touchPage);
-    const session = await touchPage.context().newCDPSession(touchPage);
+    const milk = assembly.slots[2];
+    const session = await mobile.context().newCDPSession(mobile);
     await session.send('Input.dispatchTouchEvent', {
-      type: 'touchStart', touchPoints: [touchPosition(assembly.part)],
+      type: 'touchStart', touchPoints: [await center(partButton(mobile, 'Milk'))],
     });
     await session.send('Input.dispatchTouchEvent', {
-      type: 'touchMove', touchPoints: [touchPosition(right)],
+      type: 'touchMove', touchPoints: [await slotCenter(mobile, milk)],
     });
     await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await checkStatus(touchPage, 'The part is in place.');
-    assert.deepEqual(errors, []);
-    console.log('Touch drag verified at mobile width with reduced motion requested.');
+    await mobile.locator('#reason[aria-live="polite"]')
+      .getByText(milk.whyHere, { exact: true }).waitFor({ timeout: 5000 });
+    await checkProgress(mobile, 1);
+    assert.equal(await partButton(mobile, 'Milk').isVisible(), true);
+    assert.equal(await mobile.getByRole('button', { name: 'Reset' }).isVisible(), false);
+
+    // Wait for the reduced-motion return, then confirm the controller accepts new input.
+    await mobile.waitForTimeout(200);
+    const water = await center(partButton(mobile, 'Water'));
+    await mobile.touchscreen.tap(water.x, water.y);
+    assert.equal(await partButton(mobile, 'Water').getAttribute('aria-pressed'), 'true');
+    const waterSlot = await slotCenter(mobile, assembly.slots[0]);
+    await mobile.touchscreen.tap(waterSlot.x, waterSlot.y);
+    await checkProgress(mobile, 2);
+    console.log('Mobile touch rejected the out-of-order drop and accepted tap placement.');
+
+    const keyboard = await open();
+    await keyboard.keyboard.press('Tab');
+    assert.equal(await partButton(keyboard, 'Water').evaluate((button) => button === document.activeElement), true);
+    await keyboard.keyboard.press('Enter');
+    for (let index = 0; index < 3; index++) await keyboard.keyboard.press('Tab');
+    await keyboard.keyboard.press('Enter');
+    await checkProgress(keyboard, 2);
+    assert.equal(await partButton(keyboard, 'Tea leaves').evaluate(
+      (button) => button === document.activeElement,
+    ), true);
+    console.log('Tab and Enter placed water and moved focus to the next part.');
+    assert.deepEqual(browserErrors, []);
   } finally {
     await browser.close();
   }

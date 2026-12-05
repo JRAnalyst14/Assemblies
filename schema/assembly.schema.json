@@ -4,47 +4,72 @@
   "additionalProperties": false,
   "required": [
     "schemaVersion",
-    "width",
-    "height",
-    "part",
-    "slots",
-    "snapRadius"
+    "id",
+    "title",
+    "category",
+    "accent",
+    "canvas",
+    "parts",
+    "slots"
   ],
   "properties": {
     "schemaVersion": {
-      "const": 2
+      "const": 3
     },
-    "width": {
-      "$ref": "#/definitions/positiveInteger"
+    "id": {
+      "$ref": "#/definitions/text"
     },
-    "height": {
-      "$ref": "#/definitions/positiveInteger"
+    "title": {
+      "$ref": "#/definitions/text"
     },
-    "snapRadius": {
-      "type": "number",
-      "exclusiveMinimum": 0
+    "category": {
+      "$ref": "#/definitions/text"
     },
-    "part": {
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "canvas": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id",
-        "x",
-        "y",
-        "size"
+        "width",
+        "height"
       ],
       "properties": {
-        "id": {
-          "$ref": "#/definitions/text"
+        "width": {
+          "const": 1000
         },
-        "x": {
-          "type": "number"
-        },
-        "y": {
-          "type": "number"
-        },
-        "size": {
-          "$ref": "#/definitions/positiveInteger"
+        "height": {
+          "const": 600
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "kit",
+          "info"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/text"
+          },
+          "label": {
+            "$ref": "#/definitions/text"
+          },
+          "kit": {
+            "$ref": "#/definitions/text"
+          },
+          "info": {
+            "$ref": "#/definitions/text"
+          }
         }
       }
     },
@@ -57,9 +82,10 @@
         "required": [
           "id",
           "accepts",
-          "whyHere",
           "x",
-          "y"
+          "y",
+          "order",
+          "whyHere"
         ],
         "properties": {
           "id": {
@@ -68,14 +94,18 @@
           "accepts": {
             "$ref": "#/definitions/text"
           },
-          "whyHere": {
-            "$ref": "#/definitions/text"
-          },
           "x": {
             "type": "number"
           },
           "y": {
             "type": "number"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "whyHere": {
+            "$ref": "#/definitions/text"
           }
         }
       }
@@ -85,10 +115,6 @@
     "text": {
       "type": "string",
       "pattern": "\\S"
-    },
-    "positiveInteger": {
-      "type": "integer",
-      "minimum": 1
     }
   }
 }

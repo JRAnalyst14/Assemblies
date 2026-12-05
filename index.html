@@ -7,10 +7,11 @@
   </head>
   <body>
     <main>
-      <h1>Assemblies</h1>
-      <p id="status" role="status">Drag the part, select it with Enter, or use the button.</p>
+      <h1 id="title">Assemblies</h1>
+      <p id="progress" aria-live="polite">Loading assembly…</p>
       <div id="scene"></div>
-      <button id="place" type="button" disabled>Place part in slot</button>
+      <p id="reason" aria-live="polite"></p>
+      <button id="reset" type="button" hidden>Reset</button>
     </main>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>

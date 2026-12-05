@@ -9,7 +9,7 @@
     "build": "tsc --noEmit && vite build --base=./",
     "test": "vitest run",
     "test:browser": "node scripts/browser-smoke.mjs",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.ts"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.2.0",

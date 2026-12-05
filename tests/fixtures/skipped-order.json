@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 3,
+  "id": "fixture",
+  "title": "Fixture",
+  "category": "Test",
+  "accent": "#FF6B5B",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    { "id": "a", "label": "Part A", "kit": "Test", "info": "First part." },
+    { "id": "b", "label": "Part B", "kit": "Test", "info": "Second part." }
+  ],
+  "slots": [
+    { "id": "first", "accepts": "a", "x": 250, "y": 200, "order": 1, "whyHere": "Place the first part." },
+    { "id": "second", "accepts": "b", "x": 750, "y": 200, "order": 3, "whyHere": "Place the second part." }
+  ]
+}

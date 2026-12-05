@@ -1,70 +1,82 @@
 import { describe, expect, it } from 'vitest';
-import { nearestSlot, trySnap, type SnapState } from './snap';
+import chai from '../../content/assemblies/masala-chai.json';
+import { createEngine, resetState } from './snap';
+import { validateAssembly } from './validate';
 
-function makeState(): SnapState {
-  return {
-    assembly: {
-      schemaVersion: 2,
-      width: 320,
-      height: 192,
-      part: { id: 'part', x: 32, y: 96, size: 32 },
-      slots: [
-        { id: 'slot', accepts: 'part', x: 200, y: 96, whyHere: 'Move closer.' },
-        { id: 'wrong', accepts: 'other', x: 270, y: 96, whyHere: 'Try the other slot.' },
-      ],
-      snapRadius: 32,
-    },
-    position: { x: 232, y: 96 },
-    placed: false,
-  };
-}
+const assembly = validateAssembly(chai);
 
-describe('trySnap', () => {
-  it('places a part at the slot center from the edge of the snap radius', () => {
-    const state = makeState();
-    expect(trySnap(state, 'part', 'slot')).toEqual({ ok: true });
-    expect(state.position).toEqual({ x: 200, y: 96 });
-    expect(state.placed).toBe(true);
+describe('assembly engine', () => {
+  const engine = createEngine(assembly);
+
+  it('places the right parts in order and advances the step', () => {
+    const state = resetState();
+    expect(engine.currentStep(state)).toBe(1);
+    expect(engine.trySnap(state, 'water', 'pot-water')).toEqual({ ok: true });
+    expect(engine.currentStep(state)).toBe(2);
+    expect(engine.trySnap(state, 'tea', 'pot-tea')).toEqual({ ok: true });
+    expect(engine.currentStep(state)).toBe(3);
+    expect(state.placed).toEqual({ 'pot-water': 'water', 'pot-tea': 'tea' });
   });
 
-  it.each([
-    ['missing', 'slot', 'unknown-part'],
-    ['part', 'missing', 'unknown-slot'],
-  ])('rejects invalid IDs without changing state', (partId, slotId, reason) => {
-    const state = makeState();
-    expect(trySnap(state, partId, slotId)).toEqual({ ok: false, reason });
-    expect(state).toEqual(makeState());
+  it('rejects an out-of-order drop with the slot instruction', () => {
+    const state = resetState();
+    expect(engine.trySnap(state, 'milk', 'pot-milk')).toEqual({
+      ok: false, reason: chai.slots[2].whyHere,
+    });
+    expect(state.placed).toEqual({});
   });
 
-  it('rejects an incompatible part without changing state', () => {
-    const state = makeState();
-    state.position = { x: 270, y: 96 };
-    const before = structuredClone(state);
-    expect(trySnap(state, 'part', 'wrong')).toEqual({ ok: false, reason: 'incompatible' });
-    expect(state).toEqual(before);
+  it('rejects a wrong part with a generic reason', () => {
+    const state = resetState();
+    expect(engine.trySnap(state, 'tea', 'pot-water')).toEqual({
+      ok: false, reason: 'Choose a different part for this slot.',
+    });
+    expect(state.placed).toEqual({});
   });
 
-  it('chooses the nearest slot by distance even if it rejects the part', () => {
-    const state = makeState();
-    state.position = { x: 270, y: 112 };
-    expect(nearestSlot(state).id).toBe('wrong');
-    state.position = { x: 200, y: 112 };
-    expect(nearestSlot(state).id).toBe('slot');
+  it('rejects a second drop into an occupied slot', () => {
+    const state = resetState();
+    engine.trySnap(state, 'water', 'pot-water');
+    expect(engine.trySnap(state, 'water', 'pot-water')).toEqual({
+      ok: false, reason: 'This slot is already filled.',
+    });
+    expect(state.placed).toEqual({ 'pot-water': 'water' });
   });
 
-  it('rejects a diagonal drop outside the radius without changing state', () => {
-    const state = makeState();
-    state.position.y += 1;
-    const before = structuredClone(state);
-    expect(trySnap(state, 'part', 'slot')).toEqual({ ok: false, reason: 'out-of-range' });
-    expect(state).toEqual(before);
+  it('allows parallel slots in either order and waits for both before advancing', () => {
+    const parallel = createEngine({
+      ...assembly,
+      slots: assembly.slots.map((slot) => ({ ...slot, order: slot.id === 'pot-milk' ? 2 : 1 })),
+    });
+
+    for (const [first, second] of [['water', 'tea'], ['tea', 'water']]) {
+      const state = resetState();
+      expect(parallel.trySnap(state, first, `pot-${first}`)).toEqual({ ok: true });
+      expect(parallel.currentStep(state)).toBe(1);
+      expect(parallel.trySnap(state, 'milk', 'pot-milk').ok).toBe(false);
+      expect(parallel.trySnap(state, second, `pot-${second}`)).toEqual({ ok: true });
+      expect(parallel.currentStep(state)).toBe(2);
+    }
   });
 
-  it('rejects a second placement without changing state', () => {
-    const state = makeState();
-    trySnap(state, 'part', 'slot');
-    const before = structuredClone(state);
-    expect(trySnap(state, 'part', 'slot')).toEqual({ ok: false, reason: 'occupied' });
-    expect(state).toEqual(before);
+  it('reports completion only after all slots are filled', () => {
+    const state = resetState();
+    for (const slot of assembly.slots) {
+      expect(engine.isComplete(state)).toBe(false);
+      expect(engine.trySnap(state, slot.accepts, slot.id)).toEqual({ ok: true });
+    }
+    expect(engine.currentStep(state)).toBeNull();
+    expect(engine.isComplete(state)).toBe(true);
+  });
+
+  it('resets to an empty, independent state at step one', () => {
+    const oldState = resetState();
+    engine.trySnap(oldState, 'water', 'pot-water');
+    const state = resetState();
+
+    expect(state).toEqual({ placed: {} });
+    expect(engine.currentStep(state)).toBe(1);
+    expect(engine.isComplete(state)).toBe(false);
+    expect(oldState.placed).toEqual({ 'pot-water': 'water' });
   });
 });

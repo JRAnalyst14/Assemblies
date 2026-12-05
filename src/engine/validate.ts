@@ -8,18 +8,24 @@ const validate = ajv.compile<Assembly>(schema);
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
 
-  const { part, slots, width, height } = value;
-  if (new Set(slots.map(({ id }) => id)).size !== slots.length) {
-    throw new Error('Slot IDs must be unique.');
+  const { id, parts, slots, canvas } = value;
+  const partIds = new Set(parts.map((part) => part.id));
+  const ids = [id, ...parts.map((part) => part.id), ...slots.map((slot) => slot.id)];
+  if (new Set(ids).size !== ids.length) throw new Error('Assembly, part, and slot IDs must be unique.');
+
+  const accepted = new Set<string>();
+  const orders = new Set<number>();
+  for (const slot of slots) {
+    if (!partIds.has(slot.accepts)) throw new Error(`Slot "${slot.id}" accepts an unknown part.`);
+    if (accepted.has(slot.accepts)) throw new Error(`Part "${slot.accepts}" is used by more than one slot.`);
+    if (slot.x < 0 || slot.x > canvas.width || slot.y < 0 || slot.y > canvas.height) {
+      throw new Error(`Slot "${slot.id}" is outside the canvas.`);
+    }
+    accepted.add(slot.accepts);
+    orders.add(slot.order);
   }
-  if (slots.filter(({ accepts }) => accepts === part.id).length !== 1) {
-    throw new Error('Exactly one slot must accept the part.');
-  }
-  const half = part.size / 2;
-  if ([part, ...slots].some(({ x, y }) =>
-    x < half || y < half || x > width - half || y > height - half,
-  )) {
-    throw new Error('The part and slots must fit within the canvas.');
+  if ([...orders].some((order) => order > orders.size)) {
+    throw new Error('Slot orders must be contiguous from 1.');
   }
   return value;
 }

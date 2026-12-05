@@ -25,7 +25,10 @@ p {
 #scene {
   position: relative;
   width: 100%;
-  max-width: var(--scene-width);
+}
+
+#reason:empty {
+  margin: 0;
 }
 
 canvas {
@@ -37,7 +40,7 @@ canvas {
   touch-action: none;
 }
 
-#place {
+#reset {
   margin-top: var(--space-16);
   padding: var(--space-8) var(--space-16);
   border: var(--stroke-width) solid var(--ink);
@@ -46,11 +49,6 @@ canvas {
   color: var(--ink);
   font: inherit;
   font-weight: 700;
-}
-
-#place:is(:disabled, [aria-disabled="true"]) {
-  color: var(--mutedInk);
-  border-color: var(--line);
 }
 
 .scene-target {

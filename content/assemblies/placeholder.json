@@ -1,11 +1,14 @@
 {
-  "schemaVersion": 2,
-  "width": 480,
-  "height": 224,
-  "part": { "id": "part", "x": 96, "y": 112, "size": 64 },
-  "slots": [
-    { "id": "upper", "accepts": "other", "x": 352, "y": 56, "whyHere": "Try the lower slot for this part." },
-    { "id": "lower", "accepts": "part", "x": 352, "y": 168, "whyHere": "Move the part closer to the lower slot." }
+  "schemaVersion": 3,
+  "id": "placeholder",
+  "title": "Placeholder",
+  "category": "Demo",
+  "accent": "#FF6B5B",
+  "canvas": { "width": 1000, "height": 600 },
+  "parts": [
+    { "id": "part", "label": "Part", "kit": "Demo", "info": "Place the part in the slot." }
   ],
-  "snapRadius": 36
+  "slots": [
+    { "id": "slot", "accepts": "part", "x": 500, "y": 210, "order": 1, "whyHere": "Place the part in the slot." }
+  ]
 }

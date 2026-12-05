@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 3,
+  "id": "masala-chai",
+  "title": "Masala Chai",
+  "category": "Food and drink",
+  "accent": "#FF6B5B",
+  "canvas": { "width": 1000, "height": 600 },
+  "parts": [
+    { "id": "water", "label": "Water", "kit": "Ingredients", "info": "Water goes into the pot first." },
+    { "id": "tea", "label": "Tea leaves", "kit": "Ingredients", "info": "Tea leaves steep in the water." },
+    { "id": "milk", "label": "Milk", "kit": "Ingredients", "info": "Milk goes in after the tea leaves." }
+  ],
+  "slots": [
+    { "id": "pot-water", "accepts": "water", "x": 210, "y": 210, "order": 1, "whyHere": "Add water to the pot." },
+    { "id": "pot-tea", "accepts": "tea", "x": 500, "y": 210, "order": 2, "whyHere": "Add the tea leaves after the water." },
+    { "id": "pot-milk", "accepts": "milk", "x": 790, "y": 210, "order": 3, "whyHere": "Add the milk after the tea leaves." }
+  ]
+}

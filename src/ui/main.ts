@@ -1,14 +1,16 @@
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
-import { nearestSlot, trySnap, type Point, type Slot, type SnapState } from '../engine/snap';
+import { createEngine, resetState, type Point, type Slot } from '../engine/snap';
 import { validateAssembly } from '../engine/validate';
 import { createScene } from '../renderer/scene';
 import { applyTokens } from './tokens';
 import './style.css';
 
 const host = document.querySelector<HTMLDivElement>('#scene')!;
-const status = document.querySelector<HTMLParagraphElement>('#status')!;
-const place = document.querySelector<HTMLButtonElement>('#place')!;
+const title = document.querySelector<HTMLHeadingElement>('#title')!;
+const progress = document.querySelector<HTMLParagraphElement>('#progress')!;
+const reason = document.querySelector<HTMLParagraphElement>('#reason')!;
+const reset = document.querySelector<HTMLButtonElement>('#reset')!;
 applyTokens(document.documentElement.style);
 
 async function start() {
@@ -16,131 +18,212 @@ async function start() {
     eager: true,
     import: 'default',
   });
-  const name = new URLSearchParams(location.search).get('assembly') ?? 'placeholder';
+  const name = new URLSearchParams(location.search).get('assembly') ?? 'masala-chai';
   const assembly = validateAssembly(assemblies[`../../content/assemblies/${name}.json`]);
-  const { part: home, slots, width, height } = assembly;
-  const buttonSlot = slots.find(({ accepts }) => accepts === home.id)!;
-
-  const state: SnapState = { assembly, position: { x: home.x, y: home.y }, placed: false };
-  host.style.setProperty('--scene-width', `${width}px`);
+  const { width, height } = assembly.canvas;
+  title.textContent = assembly.title;
+  host.style.setProperty('--accent', assembly.accent);
+  await document.fonts.load('1rem Manrope');
   const scene = await createScene(host, assembly);
-  const { canvas, part } = scene;
-  let pointerId: number | null = null;
-  let offsetX = 0;
-  let offsetY = 0;
+  const { canvas, parts, size } = scene;
+  const engine = createEngine(assembly);
+  let state = resetState();
+  let selected: string | undefined;
   let settling = false;
-  let selected = false;
+  let gesture: {
+    pointerId: number;
+    startX: number;
+    startY: number;
+    offsetX: number;
+    offsetY: number;
+    partId?: string;
+    slot?: Slot;
+    moved: boolean;
+  } | undefined;
 
-  function addTarget(label: string, point: Point) {
+  function addTarget(label: string, { x, y }: Point, action: () => void) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'scene-target';
     button.setAttribute('aria-label', label);
-    positionTarget(button, point);
-    button.style.width = `${100 * home.size / width}%`;
-    button.style.height = `${100 * home.size / height}%`;
+    button.style.left = `${100 * x / width}%`;
+    button.style.top = `${100 * y / height}%`;
+    button.style.width = `${100 * size / width}%`;
+    button.style.height = `${100 * size / height}%`;
+    button.addEventListener('click', action);
     host.append(button);
     return button;
   }
 
-  function positionTarget(button: HTMLButtonElement, { x, y }: Point) {
-    button.style.left = `${100 * x / width}%`;
-    button.style.top = `${100 * y / height}%`;
+  const partButtons = new Map(assembly.parts.map((part) => [
+    part.id,
+    addTarget(part.label, parts.get(part.id)!.home, () => select(part.id)),
+  ]));
+  const slotButtons = assembly.slots.map((slot) => addTarget(
+    `Step ${slot.order} slot for ${assembly.parts.find(({ id }) => id === slot.accepts)!.label}`,
+    slot,
+    () => placeSelection(slot, true),
+  ));
+
+  function setSelected(partId?: string) {
+    selected = partId;
+    for (const [id, button] of partButtons) button.setAttribute('aria-pressed', String(id === selected));
   }
 
-  function setSelected(value: boolean) {
-    selected = value;
-    partButton.setAttribute('aria-pressed', String(value));
+  function select(partId: string) {
+    if (settling || gesture || partButtons.get(partId)!.hidden) return;
+    setSelected(selected === partId ? undefined : partId);
+    reason.textContent = '';
   }
 
-  const partButton = addTarget('Part', home);
-  setSelected(false);
-  partButton.addEventListener('click', () => {
-    if (!canPlace()) return;
-    setSelected(!selected);
-    status.textContent = selected
-      ? 'Press Tab to focus a slot, then Enter to place the part.'
-      : 'Select the part to try a slot.';
-  });
-
-  const slotButtons = slots.map((slot, index) => {
-    const button = addTarget(`Slot ${index + 1}`, slot);
-    button.addEventListener('click', () => {
-      if (!canPlace()) return;
-      if (selected) placeInSlot(slot);
-      else status.textContent = 'Select the part first.';
-    });
-    return button;
-  });
-
-  function canPlace() {
-    return pointerId === null && !settling && !state.placed;
+  function updateProgress() {
+    const step = engine.currentStep(state);
+    if (step === null) {
+      progress.textContent = 'Assembly complete.';
+      reset.hidden = false;
+      for (const button of partButtons.values()) button.hidden = true;
+      for (const button of slotButtons) button.hidden = true;
+      return;
+    }
+    const instructions = assembly.slots
+      .filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id))
+      .map((slot) => slot.whyHere);
+    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}`;
   }
 
-  function settle(slot?: Slot) {
-    const snapped = slot !== undefined && trySnap(state, home.id, slot.id).ok;
-    if (!snapped) state.position = { x: home.x, y: home.y };
-    status.textContent = snapped
-      ? 'The part is in place.'
-      : slot?.whyHere ?? 'Drag the part again or use the button.';
+  function attempt(partId: string, slot?: Slot, focusNext = false) {
+    const part = parts.get(partId)!;
+    const result = engine.trySnap(state, partId, slot?.id ?? '');
+    reason.textContent = result.ok ? '' : result.reason;
     settling = true;
-    if (snapped) {
-      setSelected(false);
-      part.eventMode = 'none';
-      positionTarget(partButton, state.position);
-      for (const control of [partButton, ...slotButtons, place]) {
-        control.setAttribute('aria-disabled', 'true');
-        control.tabIndex = -1;
+    scene.raise(part.view);
+    if (result.ok) setSelected();
+    scene.settle(part.view, result.ok ? slot! : part.home, result.ok, () => {
+      settling = false;
+      if (!result.ok) return;
+
+      partButtons.get(partId)!.hidden = true;
+      updateProgress();
+      if (focusNext) {
+        if (engine.isComplete(state)) reset.focus();
+        else {
+          const next = assembly.slots.find((item) =>
+            item.order === engine.currentStep(state) && !Object.hasOwn(state.placed, item.id),
+          );
+          if (next) partButtons.get(next.accepts)?.focus();
+        }
+      }
+    });
+  }
+
+  function placeSelection(slot: Slot, focusNext = false) {
+    if (settling || gesture || engine.isComplete(state)) return;
+    if (selected) attempt(selected, slot, focusNext);
+    else reason.textContent = 'Select a part from the bench first.';
+  }
+
+  function slotAt(point: Point) {
+    let closest: Slot | undefined;
+    let minDistance = Infinity;
+    for (const slot of assembly.slots) {
+      if (!scene.contains(slot, point)) continue;
+      const distance = Math.hypot(slot.x - point.x, slot.y - point.y);
+      if (distance < minDistance) {
+        closest = slot;
+        minDistance = distance;
       }
     }
-    scene.settle(state.position, snapped, () => {
-      settling = false;
-    });
+    return closest;
   }
 
-  function placeInSlot(slot: Slot) {
-    state.position = { x: slot.x, y: slot.y };
-    settle(slot);
-  }
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || gesture || settling || engine.isComplete(state)) return;
+    const point = scene.toScenePoint(event);
+    const part = assembly.parts.find(({ id }) =>
+      !partButtons.get(id)!.hidden && scene.contains(parts.get(id)!.home, point),
+    );
+    const slot = part ? undefined : slotAt(point);
+    if (!part && !slot) return;
 
-  part.on('pointerdown', (event) => {
-    if (event.button !== 0 || !canPlace()) return;
+    const home = part ? parts.get(part.id)!.home : point;
+    gesture = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: home.x - point.x,
+      offsetY: home.y - point.y,
+      partId: part?.id,
+      slot,
+      moved: false,
+    };
     canvas.setPointerCapture(event.pointerId);
-    pointerId = event.pointerId;
-    offsetX = part.x - event.global.x;
-    offsetY = part.y - event.global.y;
   });
 
   function move(event: PointerEvent) {
-    if (event.pointerId !== pointerId) return;
+    if (!gesture || event.pointerId !== gesture.pointerId) return;
+    if (!gesture.moved) {
+      if (Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < 4) return;
+      gesture.moved = true;
+      if (gesture.partId) {
+        setSelected();
+        reason.textContent = '';
+        scene.raise(parts.get(gesture.partId)!.view);
+      }
+    }
+    if (!gesture.partId) return;
+
+    const part = parts.get(gesture.partId)!;
     const point = scene.toScenePoint(event);
-    part.position.set(point.x + offsetX, point.y + offsetY);
+    part.view.position.set(point.x + gesture.offsetX, point.y + gesture.offsetY);
   }
 
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerup', (event) => {
-    if (event.pointerId !== pointerId) return;
+    if (!gesture || event.pointerId !== gesture.pointerId) return;
     move(event);
-    pointerId = null;
-    state.position = { x: part.x, y: part.y };
-    settle(nearestSlot(state));
+    const { partId, slot, moved } = gesture;
+    gesture = undefined;
+    if (partId) {
+      if (moved) attempt(partId, slotAt(parts.get(partId)!.view.position));
+      else select(partId);
+    } else if (!moved && slot && slotAt(scene.toScenePoint(event)) === slot) {
+      placeSelection(slot);
+    }
   });
 
-  function cancelDrag(event: PointerEvent) {
-    if (event.pointerId !== pointerId) return;
-    pointerId = null;
-    settle();
+  function cancel(event: PointerEvent) {
+    if (!gesture || event.pointerId !== gesture.pointerId) return;
+    const { partId, moved } = gesture;
+    gesture = undefined;
+    if (partId && moved) {
+      const part = parts.get(partId)!;
+      settling = true;
+      scene.settle(part.view, part.home, false, () => { settling = false; });
+    }
   }
 
-  canvas.addEventListener('pointercancel', cancelDrag);
-  canvas.addEventListener('lostpointercapture', cancelDrag);
-  place.addEventListener('click', () => {
-    if (canPlace()) placeInSlot(buttonSlot);
+  canvas.addEventListener('pointercancel', cancel);
+  canvas.addEventListener('lostpointercapture', cancel);
+
+  reset.addEventListener('click', () => {
+    state = resetState();
+    setSelected();
+    reason.textContent = '';
+    reset.hidden = true;
+    for (const [id, { view, home }] of parts) {
+      view.position.set(home.x, home.y);
+      partButtons.get(id)!.hidden = false;
+    }
+    for (const button of slotButtons) button.hidden = false;
+    updateProgress();
+    partButtons.values().next().value?.focus();
   });
-  place.disabled = false;
+
+  setSelected();
+  updateProgress();
 }
 
 start().catch((error: unknown) => {
   console.error(error);
-  status.textContent = 'Reload the page to try opening the assembly again.';
+  progress.textContent = 'Reload the page to try opening the assembly again.';
 });

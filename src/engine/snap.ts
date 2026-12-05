@@ -3,53 +3,67 @@ export interface Point {
   y: number;
 }
 
+export interface Part {
+  id: string;
+  label: string;
+  kit: string;
+  info: string;
+}
+
 export interface Slot extends Point {
   id: string;
   accepts: string;
+  order: number;
   whyHere: string;
 }
 
 export interface Assembly {
-  schemaVersion: 2;
-  width: number;
-  height: number;
-  part: Point & { id: string; size: number };
+  schemaVersion: 3;
+  id: string;
+  title: string;
+  category: string;
+  accent: string;
+  canvas: { width: 1000; height: 600 };
+  parts: Part[];
   slots: Slot[];
-  snapRadius: number;
 }
 
 export interface SnapState {
-  assembly: Assembly;
-  position: Point;
-  placed: boolean;
+  placed: Partial<Record<string, string>>;
 }
 
-export type SnapResult =
-  | { ok: true }
-  | { ok: false; reason: 'unknown-part' | 'unknown-slot' | 'incompatible' | 'occupied' | 'out-of-range' };
+export type SnapResult = { ok: true } | { ok: false; reason: string };
 
-export function nearestSlot({ assembly, position }: SnapState): Slot {
-  return assembly.slots.reduce((nearest, slot) =>
-    distance(position, slot) < distance(position, nearest) ? slot : nearest,
-  );
+export function resetState(): SnapState {
+  return { placed: {} };
 }
 
-function distance(a: Point, b: Point): number {
-  return Math.hypot(a.x - b.x, a.y - b.y);
-}
+export function createEngine(assembly: Assembly) {
+  const slotsById = new Map(assembly.slots.map((slot) => [slot.id, slot]));
+  const totalSteps = Math.max(...assembly.slots.map(({ order }) => order));
 
-/** On success, place the part at the slot center. Failure leaves state intact. */
-export function trySnap(state: SnapState, partId: string, slotId: string): SnapResult {
-  if (state.assembly.part.id !== partId) return { ok: false, reason: 'unknown-part' };
-  const slot = state.assembly.slots.find(({ id }) => id === slotId);
-  if (!slot) return { ok: false, reason: 'unknown-slot' };
-  if (slot.accepts !== partId) return { ok: false, reason: 'incompatible' };
-  if (state.placed) return { ok: false, reason: 'occupied' };
-  if (!(distance(state.position, slot) <= state.assembly.snapRadius)) {
-    return { ok: false, reason: 'out-of-range' };
+  function currentStep(state: SnapState): number | null {
+    let firstOpen = totalSteps + 1;
+    for (const slot of assembly.slots) {
+      if (!Object.hasOwn(state.placed, slot.id)) firstOpen = Math.min(firstOpen, slot.order);
+    }
+    return firstOpen <= totalSteps ? firstOpen : null;
   }
 
-  state.position = { x: slot.x, y: slot.y };
-  state.placed = true;
-  return { ok: true };
+  function isComplete(state: SnapState): boolean {
+    return currentStep(state) === null;
+  }
+
+  function trySnap(state: SnapState, partId: string, slotId: string): SnapResult {
+    const slot = slotsById.get(slotId);
+    if (!slot) return { ok: false, reason: 'Choose an outlined slot.' };
+    if (slot.accepts !== partId) return { ok: false, reason: 'Choose a different part for this slot.' };
+    if (Object.hasOwn(state.placed, slotId)) return { ok: false, reason: 'This slot is already filled.' };
+    if (slot.order !== currentStep(state)) return { ok: false, reason: slot.whyHere };
+
+    state.placed = { ...state.placed, [slotId]: partId };
+    return { ok: true };
+  }
+
+  return { trySnap, isComplete, currentStep, totalSteps };
 }
