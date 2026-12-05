@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "part": { "id": "part", "x": 80, "y": 96 },
+  "slot": { "id": "slot", "accepts": "part", "x": 240, "y": 96, "snapRadius": 32 }
+}

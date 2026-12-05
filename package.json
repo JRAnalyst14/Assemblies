@@ -1,0 +1,23 @@
+{
+  "name": "assemblies",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}
