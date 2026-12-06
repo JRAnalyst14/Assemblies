@@ -18,7 +18,7 @@ try {
     const externalRequests = [];
     const screenshotDirectory = process.env.ASSEMBLIES_SCREENSHOT_DIR;
 
-    async function open(options, hash = '') {
+    async function open(options, hash = '#masala-chai') {
       const page = await browser.newPage(options);
       page.on('pageerror', (error) => browserErrors.push(error.message));
       page.on('request', (request) => {
@@ -28,7 +28,7 @@ try {
         }
       });
       await page.goto(url + hash);
-      await checkProgress(page, 1);
+      if (hash === '#masala-chai' || hash === '#web-page-loads') await checkProgress(page, 1);
       return page;
     }
 
@@ -96,6 +96,82 @@ try {
       await page.waitForFunction(() => getComputedStyle(document.querySelector('.finale-image')).opacity === '1');
       assert.equal(await frame.locator('figcaption').count(), 0);
     }
+
+    async function checkRoute(page, name, documentTitle) {
+      const heading = page.getByRole('heading', { name, exact: true, level: 1 });
+      await heading.waitFor();
+      await page.waitForFunction(({ name, documentTitle }) =>
+        document.activeElement?.textContent === name &&
+        document.title === documentTitle &&
+        document.querySelector('#route-announcement')?.textContent === name,
+      { name, documentTitle });
+    }
+
+    async function exerciseGallery(viewport, touch) {
+      const page = await open({
+        viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'no-preference',
+      }, '');
+      const hero = 'Learn by assembling.';
+      await checkRoute(page, hero, 'Assemblies');
+      const grid = page.locator('#gallery-grid');
+      const tile = grid.getByRole('link', { name: /^Masala Chai/ });
+      assert.equal(await grid.getByRole('link').count(), 2);
+      assert.equal(await grid.locator('svg').count(), 2);
+      assert.equal(await page.locator('canvas').count(), 0);
+      assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
+      const columns = () => grid.evaluate((element) =>
+        getComputedStyle(element).gridTemplateColumns.split(' ').length);
+      assert.equal(await columns(), touch ? 1 : 3);
+      await capture(page, `assemblies-gallery-${touch ? '390' : 'desktop'}.png`);
+
+      if (touch) {
+        await tile.tap();
+        await page.waitForFunction(() => document.querySelector('#gallery-grid svg')?.getAnimations({ subtree: true }).length > 0);
+        await page.waitForURL('**/#masala-chai');
+      } else {
+        await page.setViewportSize({ width: 820, height: 800 });
+        assert.equal(await columns(), 2);
+        await page.setViewportSize(viewport);
+        await tile.hover();
+        const frame = await tile.locator('svg').evaluate((svg) => {
+          const animations = svg.getAnimations({ subtree: true });
+          for (const animation of animations) {
+            animation.pause();
+            animation.currentTime = 520;
+          }
+          return Array.from(svg.querySelectorAll('g rect')).map((layer) => Number(getComputedStyle(layer).opacity));
+        });
+        assert.ok(frame.some((opacity) => opacity === 1) && frame.some((opacity) => opacity < 0.1));
+        if (screenshotDirectory) await tile.screenshot({ path: join(screenshotDirectory, 'assemblies-tile-preview.png') });
+        await page.keyboard.press('Tab');
+        assert.equal(await tile.evaluate((element) => element === document.activeElement), true);
+        assert.equal(await tile.evaluate((element) => getComputedStyle(element).outlineStyle), 'solid');
+        await page.keyboard.press('Enter');
+        await page.waitForURL('**/#masala-chai');
+      }
+      await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
+      await checkProgress(page, 1);
+      await page.getByRole('link', { name: '← All assemblies' }).click();
+      await checkRoute(page, hero, 'Assemblies');
+      assert.equal(await page.locator('canvas').count(), 0);
+      await page.goto(url + '#unknown-assembly');
+      await checkRoute(page, hero, 'Assemblies');
+      await page.reload();
+      await checkRoute(page, hero, 'Assemblies');
+      await page.goto(url + '#masala-chai');
+      await page.reload();
+      await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
+      await checkProgress(page, 1);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.getByRole('link', { name: '← All assemblies' }).click();
+      await checkRoute(page, hero, 'Assemblies');
+      await tile.focus();
+      assert.equal(await tile.locator('svg').evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
+      console.log(`${viewport.width}px verified gallery routing, direct and unknown hashes, focus, and previews.`);
+    }
+
+    await exerciseGallery({ width: 1280, height: 800 }, false);
+    await exerciseGallery({ width: 390, height: 844 }, true);
 
     // Complete the assembly by dragging every part from the bench.
     const desktop = await open({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
@@ -230,9 +306,8 @@ try {
     assert.equal(await spicesTimer.textContent(), '2:00');
     console.log('390×844 touch verified the visible canvas, reduced-motion completion, and timer expiry and reset.');
 
-    const keyboard = await open(undefined, '#unknown-assembly');
+    const keyboard = await open();
     await keyboard.getByRole('heading', { name: 'Masala Chai' }).waitFor();
-    assert.equal(await keyboard.getByRole('navigation', { name: 'Assemblies' }).getByRole('link').count(), 2);
     const feedback = keyboard.getByRole('button', { name: 'Sound and haptics' });
     assert.equal(await feedback.getAttribute('aria-pressed'), 'true');
     await feedback.click();
@@ -391,14 +466,21 @@ try {
       console.log(`${touch ? '390×844 touch' : 'Desktop'} verified web ordering, connector visibility, and the packet finale.`);
     }
 
-    await desktop.getByRole('link', { name: web.title }).click();
+    await desktop.getByRole('link', { name: '← All assemblies' }).click();
+    await checkRoute(desktop, 'Learn by assembling.', 'Assemblies');
+    await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).waitFor();
+    await desktop.reload();
+    await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).waitFor();
+    await desktop.getByRole('link', { name: web.title, exact: false }).click();
     await desktop.waitForURL('**/#web-page-loads');
     await exerciseWeb(desktop, false);
     const webMobile = await open({
       viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
     }, '#web-page-loads');
     await exerciseWeb(webMobile, true);
-    await desktop.getByRole('link', { name: 'Masala Chai' }).click();
+    await desktop.getByRole('link', { name: '← All assemblies' }).click();
+    await desktop.getByRole('link', { name: /How a Web Page Loads.*Completed/ }).waitFor();
+    await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).click();
     await desktop.getByRole('heading', { name: 'Masala Chai' }).waitFor();
     await checkProgress(desktop, 1);
     assert.equal(await desktop.locator('canvas').count(), 1);

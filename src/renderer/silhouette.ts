@@ -2,6 +2,7 @@ import { Container, Graphics, GraphicsPath } from 'pixi.js';
 import { gsap } from 'gsap';
 import type { Assembly } from '../engine/snap';
 import { colors, motion } from '../ui/tokens';
+import { layerRegions } from './layers';
 
 export function createSilhouette(assembly: Assembly, pathData: string) {
   const path = new GraphicsPath(pathData);
@@ -18,23 +19,15 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
   const outline = new Graphics().path(path).stroke({ color: colors.ink, width: 5, alpha: 0.4 });
   view.addChild(fills, mask, outline);
 
-  const rows = [...new Set(assembly.slots.map((slot) => slot.y))].sort((a, b) => a - b);
   const regions = new Map<string, Graphics>();
-  rows.forEach((row, index) => {
-    const top = index === 0 ? y : (rows[index - 1] + row) / 2;
-    const bottom = index === rows.length - 1 ? y + height : (row + rows[index + 1]) / 2;
-    const slots = assembly.slots.filter((slot) => slot.y === row).sort((a, b) => a.x - b.x);
-    slots.forEach((slot, column) => {
-      const left = column === 0 ? x : (slots[column - 1].x + slot.x) / 2;
-      const right = column === slots.length - 1 ? x + width : (slot.x + slots[column + 1].x) / 2;
-      const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
-      const region = new Graphics().rect(left, top, right - left, bottom - top)
-        .fill(part.color ?? assembly.accent);
-      region.visible = false;
-      fills.addChild(region);
-      regions.set(slot.id, region);
-    });
-  });
+  for (const bounds of layerRegions(assembly.slots, { x, y, width, height })) {
+    const part = assembly.parts.find(({ id }) => id === bounds.slot.accepts)!;
+    const region = new Graphics().rect(bounds.x, bounds.y, bounds.width, bounds.height)
+      .fill(part.color ?? assembly.accent);
+    region.visible = false;
+    fills.addChild(region);
+    regions.set(bounds.slot.id, region);
+  }
 
   const steam = new Graphics();
   for (const offset of [-58, 0, 58]) {

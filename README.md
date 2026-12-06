@@ -2,9 +2,9 @@
 
 Use Node.js 24 and run `npm ci`, then `npm run dev`.
 
-The first assembly by filename opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
+The gallery opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
 
-Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in the switcher. Each assembly opens at the hash for its JSON ID, such as `#web-page-loads`.
+Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in the gallery. Each assembly opens at the hash for its JSON ID, such as `#web-page-loads`.
 
 ## Checks
 
@@ -20,3 +20,5 @@ GitHub Pages is available on GitHub Free for public repositories. [GitHub Pages 
 1. In the GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Push to `main` or run **Deploy to GitHub Pages** from the repository’s **Actions** tab.
 3. Open the site URL shown in the deployment job after it succeeds. The production build uses relative asset paths for repository subpaths.
+
+`public/og-image.png` is a 1200 × 630 placeholder for link previews. The Pages workflow sets absolute sharing URLs from the configured Pages site. For other hosts, set `VITE_SHARE_PAGE_URL` and `VITE_SHARE_IMAGE_URL` before building.

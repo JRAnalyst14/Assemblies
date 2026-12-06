@@ -1,0 +1,162 @@
+import type { Assembly } from '../engine/snap';
+import { layerRegions } from '../renderer/layers';
+
+const namespace = 'http://www.w3.org/2000/svg';
+const previewDuration = 1200;
+
+function svgElement<Tag extends keyof SVGElementTagNameMap>(
+  tag: Tag, attributes: Record<string, string | number>,
+): SVGElementTagNameMap[Tag] {
+  const element = document.createElementNS(namespace, tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
+  return element;
+}
+
+function createPreview(assembly: Assembly, index: number) {
+  const { width, height } = assembly.canvas;
+  const stageHeight = height * 0.7;
+  const svg = svgElement('svg', {
+    viewBox: `0 0 ${width} ${stageHeight}`,
+    'aria-hidden': 'true',
+    focusable: 'false',
+    class: 'gallery-preview',
+  });
+  const parts = new Map(assembly.parts.map((part) => [part.id, part]));
+  const slots = new Map(assembly.slots.map((slot) => [slot.id, slot]));
+  const items: { shape: SVGElement; order: number }[] = [];
+  const add = (parent: SVGElement, shape: SVGElement, order: number) => {
+    parent.append(shape);
+    items.push({ shape, order });
+  };
+
+  if (assembly.silhouette) {
+    const clipId = `gallery-outline-${index}`;
+    const defs = svgElement('defs', {});
+    const clip = svgElement('clipPath', { id: clipId });
+    const outline = svgElement('path', { d: assembly.silhouette });
+    clip.append(outline);
+    defs.append(clip);
+    const fills = svgElement('g', { 'clip-path': `url(#${clipId})` });
+    for (const region of layerRegions(assembly.slots, { x: 0, y: 0, width, height: stageHeight })) {
+      const { slot, ...bounds } = region;
+      const fill = parts.get(slot.accepts)?.color ?? assembly.accent;
+      add(fills, svgElement('rect', { ...bounds, fill }), slot.order);
+    }
+    svg.append(defs, fills, svgElement('path', {
+      d: assembly.silhouette,
+      fill: 'none',
+      stroke: 'var(--ink)',
+      'stroke-width': 6,
+      'stroke-opacity': 0.72,
+    }));
+  } else {
+    for (const { from, to } of assembly.links ?? []) {
+      const a = slots.get(from)!;
+      const b = slots.get(to)!;
+      add(svg, svgElement('line', {
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        stroke: assembly.accent, 'stroke-width': 7, 'stroke-linecap': 'round',
+      }), Math.max(a.order, b.order));
+    }
+    const size = 118;
+    for (const slot of assembly.slots) {
+      const group = svgElement('g', {});
+      group.append(svgElement('rect', {
+        x: slot.x - size / 2, y: slot.y - size / 2, width: size, height: size, rx: 18,
+        fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 6,
+      }));
+      const name = parts.get(slot.accepts)?.label ?? '';
+      const label = svgElement('text', {
+        x: slot.x, y: slot.y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        fill: 'var(--ink)', 'font-size': Math.min(30, (size - 16) / (0.55 * Math.max(name.length, 1))),
+        'font-weight': 700,
+      });
+      label.textContent = name;
+      group.append(label);
+      add(svg, group, slot.order);
+    }
+  }
+
+  const orders = [...new Set(items.map(({ order }) => order))].sort((a, b) => a - b);
+  const interval = previewDuration / Math.max(orders.length, 1);
+  let animations: Animation[] = [];
+  function stop() {
+    for (const animation of animations) animation.cancel();
+    animations = [];
+  }
+
+  return {
+    svg,
+    stop,
+    replay() {
+      stop();
+      animations = items.map(({ shape, order }) => shape.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { delay: orders.indexOf(order) * interval, duration: interval, easing: 'ease-out', fill: 'backwards' },
+      ));
+    },
+  };
+}
+
+export function mountGallery(
+  grid: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
+) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let navigationTimer: number | undefined;
+  const previews = assemblies.map((assembly, index) => {
+    const link = document.createElement('a');
+    link.className = 'gallery-tile';
+    link.href = `#${encodeURIComponent(assembly.id)}`;
+    link.style.setProperty('--tile-accent', assembly.accent);
+    const preview = createPreview(assembly, index);
+    const details = document.createElement('div');
+    details.className = 'gallery-tile-details';
+    const title = document.createElement('h2');
+    title.textContent = assembly.title;
+    const category = document.createElement('span');
+    category.className = 'gallery-category';
+    category.textContent = assembly.category;
+    details.append(title, category);
+    if (completed.has(assembly.id)) {
+      const check = document.createElement('span');
+      check.className = 'gallery-completed';
+      check.innerHTML = '<span aria-hidden="true">✓</span><span class="sr-only">Completed</span>';
+      details.append(check);
+    }
+    link.append(preview.svg, details);
+    grid.append(link);
+
+    function replay() {
+      if (!motion.matches) preview.replay();
+    }
+
+    let touch = false;
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') replay();
+    });
+    link.addEventListener('focus', replay);
+    link.addEventListener('pointerdown', (event) => { touch = event.pointerType === 'touch'; });
+    link.addEventListener('pointercancel', () => { touch = false; });
+    link.addEventListener('click', (event) => {
+      const tapped = touch && event.detail > 0;
+      touch = false;
+      if (!tapped || motion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      replay();
+      clearTimeout(navigationTimer);
+      navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
+    });
+    return preview;
+  });
+
+  function stop() {
+    for (const preview of previews) preview.stop();
+  }
+  motion.addEventListener('change', stop);
+  return () => {
+    clearTimeout(navigationTimer);
+    motion.removeEventListener('change', stop);
+    stop();
+    grid.replaceChildren();
+  };
+}

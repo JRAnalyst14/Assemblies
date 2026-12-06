@@ -2,9 +2,10 @@ import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
 import { validateAssembly } from '../engine/validate';
-import { createScene, stageRatio } from '../renderer/scene';
+import { readCompleted, rememberCompletion } from './completion';
 import { createFinale } from './finale';
 import { connectFeedback } from './feedback';
+import { mountGallery } from './gallery';
 import { createRecipePanel } from './recipe';
 import { applyTokens } from './tokens';
 import './style.css';
@@ -55,9 +56,9 @@ function addSources(sources: NonNullable<Assembly['sources']>) {
   sourcesHost.append(button, dialog);
 }
 
-async function start(assembly: Assembly) {
+async function start(assembly: Assembly, complete: () => void) {
+  const { createScene, stageRatio } = await import('../renderer/scene');
   const { width, height } = assembly.canvas;
-  title.textContent = assembly.title;
   document.documentElement.style.setProperty('--accent', assembly.accent);
   host.style.setProperty('--bench-height', `${100 * (1 - stageRatio) * height / width}%`);
   await document.fonts.load('1rem Manrope');
@@ -156,6 +157,7 @@ async function start(assembly: Assembly) {
       partButtons.get(partId)!.hidden = true;
       updateProgress();
       if (engine.isComplete(state)) {
+        complete();
         feedback.complete();
         host.classList.add('scene-complete');
         scene.complete((reduce) => {
@@ -315,31 +317,54 @@ function mountRouter() {
   });
   const assemblies = Object.keys(modules).sort().map((file) => validateAssembly(modules[file]));
   if (!assemblies.length) throw new Error('No assemblies found.');
-  const links = new Map<string, HTMLAnchorElement>();
-  for (const assembly of assemblies) {
-    const link = document.createElement('a');
-    link.href = `#${encodeURIComponent(assembly.id)}`;
-    link.textContent = assembly.title;
-    document.querySelector('#assembly-switcher')!.append(link);
-    links.set(link.hash, link);
+  let storage: Storage | undefined;
+  try {
+    storage = window.localStorage;
+  } catch {
+    // Completion memory still works for the current visit.
+  }
+  const completed = readCompleted(storage);
+  const main = document.querySelector('main')!;
+  const gallery = document.querySelector<HTMLElement>('#gallery')!;
+  const galleryTitle = document.querySelector<HTMLHeadingElement>('#gallery-title')!;
+  const grid = document.querySelector<HTMLElement>('#gallery-grid')!;
+  const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
+  const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
+  const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
+
+  function focusHeading(heading: HTMLHeadingElement) {
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+    announcement.textContent = heading.textContent;
   }
 
-  let current: Assembly | undefined;
+  let current: Assembly | null | undefined;
   let dispose: (() => void) | undefined;
   let pending = Promise.resolve();
   function navigate() {
     pending = pending.then(async () => {
-      const assembly = assemblies.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash) ?? assemblies[0];
+      const assembly = assemblies.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash) ?? null;
       if (assembly === current) return;
       dispose?.();
       dispose = undefined;
       current = undefined;
-      progress.textContent = 'Loading assembly…';
-      for (const [hash, link] of links) {
-        if (hash === `#${encodeURIComponent(assembly.id)}`) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+      document.title = assembly ? `${assembly.title} · Assemblies` : 'Assemblies';
+      main.dataset.route = assembly ? 'assembly' : 'gallery';
+      gallery.hidden = assembly !== null;
+      assemblyPage.hidden = assembly === null;
+      back.hidden = assembly === null;
+      if (assembly) {
+        progress.textContent = 'Loading assembly…';
+        title.textContent = assembly.title;
+        focusHeading(title);
+        dispose = await start(assembly, () => {
+          completed.add(assembly.id);
+          rememberCompletion(storage, assembly.id);
+        });
+      } else {
+        focusHeading(galleryTitle);
+        dispose = mountGallery(grid, assemblies, completed);
       }
-      dispose = await start(assembly);
       current = assembly;
     }).catch(showLoadError);
   }
