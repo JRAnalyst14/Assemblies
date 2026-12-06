@@ -1,4 +1,4 @@
-import { Application, Assets, Container, Graphics, Point as PixiPoint, Sprite, Text, type Texture } from 'pixi.js';
+import { Application, Assets, Container, Graphics, Point as PixiPoint, RenderLayer, Sprite, Text, type Texture } from 'pixi.js';
 import { gsap } from 'gsap';
 import droplet from '../assets/icons/droplet.svg?raw';
 import leaf from '../assets/icons/leaf.svg?raw';
@@ -16,6 +16,19 @@ import { createConnections, dashedNode, nodeSize } from './connections';
 
 const icons = { droplet, leaf, spices, laptop, notebook, gear, 'card-file-box': cardFileBox };
 export const stageRatio = 0.7;
+
+function fitText(text: Text, preferred: number, width: number, height: number) {
+  text.scale.set(1);
+  text.style.wordWrap = false;
+  text.style.fontSize = preferred;
+  text.style.fontSize = Math.max(16, Math.min(preferred, preferred * width / text.width));
+  if (text.width > width) {
+    text.style.wordWrap = true;
+    text.style.breakWords = true;
+    text.style.wordWrapWidth = width;
+  }
+  text.scale.set(Math.min(1, width / text.width, height / text.height));
+}
 
 export async function createScene(host: HTMLElement, assembly: Assembly) {
   const { width, height } = assembly.canvas;
@@ -40,12 +53,16 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   const textStyle = { fontFamily: 'Manrope', fontSize: Math.min(32, size / 4), fill: colors.ink };
 
   const silhouette = assembly.silhouette ? createSilhouette(assembly, assembly.silhouette) : undefined;
-  const connectors = assembly.links?.length ? createConnections(assembly, app.stage) : undefined;
+  const packetLayer = new Container();
+  const foregroundLayer = new RenderLayer();
+  const connectors = assembly.links?.length ? createConnections(assembly, app.stage, packetLayer) : undefined;
   const slotSize = silhouette ? Math.min(size, 76) : size;
   const slotTarget = connectors ? nodeSize : { width: slotSize, height: slotSize };
   if (silhouette) app.stage.addChild(silhouette.view);
 
   const markers = new Map<string, Container>();
+  const highlights = new Map<string, Graphics>();
+  const highlightLayer = new Container();
   for (const slot of assembly.slots) {
     const marker = new Container();
     const shape = connectors ? dashedNode() :
@@ -55,13 +72,23 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     number.anchor.set(0.5);
     marker.position.set(slot.x, slot.y);
     marker.addChild(shape, number);
+    const highlight = silhouette
+      ? new Graphics().circle(0, 0, slotSize * 0.28)
+      : tile(new Graphics(), slotTarget.width, slotTarget.height);
+    highlight.stroke({ color: assembly.accent, width: 8 });
+    highlight.visible = false;
+    highlight.position.set(slot.x, slot.y);
     markers.set(slot.id, marker);
+    highlights.set(slot.id, highlight);
     app.stage.addChild(marker);
+    highlightLayer.addChild(highlight);
   }
 
   const parts = new Map<string, {
-    view: Container; home: Point; shape: Graphics; icon?: Container; finalIcon?: Graphics;
+    view: Container; front: Container; home: Point; shape: Graphics; shadow: Graphics;
+    icon?: Container; finalIcon?: Graphics;
   }>();
+  const textLayouts: ((padding: number) => void)[] = [];
   const partBySlot = new Map(assembly.slots.map(({ id, accepts }) => [id, accepts]));
   const normalTile = (shape: Graphics) => tile(shape).fill('#FFFFFF').stroke({ color: colors.ink, width: 4 });
   function svgIcon(source: string, scale: number) {
@@ -73,6 +100,13 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   assembly.parts.forEach((part, index) => {
     const home = { x: benchSpacing * (index + 0.5), y: benchY };
     const view = new Container();
+    const shadow = new Graphics()
+      .roundRect(-size / 2 - 5, -size / 2 + 5, size + 10, size + 10, radius + 5)
+      .fill({ color: colors.ink, alpha: 0.09 })
+      .roundRect(-size / 2 - 2, -size / 2 + 7, size + 4, size + 3, radius + 2)
+      .fill({ color: colors.ink, alpha: 0.13 });
+    shadow.visible = false;
+    const front = new Container();
     const shape = normalTile(new Graphics());
     const label = new Text({
       text: part.label,
@@ -81,36 +115,60 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       },
     });
     label.anchor.set(0.5);
-    label.scale.set(Math.min(1, size * 0.9 / label.width));
-    label.y = part.icon ? size * 0.12 : 0;
     view.position.set(home.x, home.y);
-    view.addChild(shape, label);
+    view.addChild(shadow, shape, front);
+    front.addChild(label);
     let partIcon: Container | undefined;
     if (part.icon === 'milk') {
       const icon = new Sprite(milk!);
       icon.width = icon.height = size * 0.44;
       icon.anchor.set(0.5);
       icon.position.y = -size * 0.16;
-      view.addChild(icon);
+      front.addChild(icon);
       partIcon = icon;
     } else if (part.icon) {
       const icon = svgIcon(icons[part.icon], size * 0.4);
-      view.addChild(icon);
+      front.addChild(icon);
       partIcon = icon;
     }
-    if (part.quantity) {
-      const quantity = new Text({
+    const quantity = part.quantity ? new Text({
         text: part.quantity,
         style: { ...textStyle, fontSize: size * 0.125, fill: colors.mutedInk },
-      });
+    }) : undefined;
+    if (quantity) {
       quantity.anchor.set(0.5);
-      quantity.scale.set(Math.min(1, size * 0.9 / quantity.width));
-      quantity.y = size * 0.32;
-      view.addChild(quantity);
+      front.addChild(quantity);
     }
-    parts.set(part.id, { view, home, shape, icon: partIcon });
+    textLayouts.push((padding) => {
+      const textWidth = Math.max(1, size - 2 * padding);
+      const bottom = Math.max(0, size / 2 - padding);
+      if (quantity) {
+        fitText(quantity, size * 0.125, textWidth, Math.max(1, bottom * 0.49));
+        quantity.y = bottom - quantity.height / 2;
+      }
+      const labelBottom = quantity ? quantity.y - quantity.height / 2 - 3 : bottom;
+      const labelTop = part.icon ? size * 0.04 : -bottom;
+      const available = Math.max(1, labelBottom - labelTop);
+      fitText(label, size * (connectors ? 0.21 : 0.16), textWidth, available);
+      label.y = labelBottom - available / 2;
+    });
+    parts.set(part.id, { view, front, home, shape, shadow, icon: partIcon });
     app.stage.addChild(view);
+    if (connectors) foregroundLayer.attach(front);
   });
+  if (connectors) app.stage.addChild(packetLayer, foregroundLayer);
+  app.stage.addChild(highlightLayer);
+
+  let canvasWidth = 0;
+  function layoutLabels() {
+    canvasWidth = app.canvas.getBoundingClientRect().width;
+    if (!canvasWidth) return;
+    const padding = 6 / 0.94 * width / canvasWidth + 2;
+    for (const layout of textLayouts) layout(padding);
+  }
+  const observer = new ResizeObserver(layoutLabels);
+  observer.observe(app.canvas);
+  layoutLabels();
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const scenePoint = new PixiPoint();
@@ -121,15 +179,19 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     connectors?.reset();
     if (silhouette) gsap.killTweensOf(silhouette.view, 'alpha');
     silhouette?.reset();
-    for (const { view, home, shape, icon, finalIcon } of parts.values()) {
+    for (const { view, home, shape, shadow, icon, finalIcon } of parts.values()) {
+      gsap.killTweensOf(view);
       view.position.set(home.x, home.y);
       view.scale.set(1);
       view.visible = true;
+      view.alpha = 1;
+      shadow.visible = false;
       normalTile(shape);
       if (icon) icon.visible = true;
       if (finalIcon) finalIcon.visible = false;
     }
     for (const marker of markers.values()) marker.visible = true;
+    for (const highlight of highlights.values()) highlight.visible = false;
   }
 
   return {
@@ -138,7 +200,26 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     size,
     slotTarget,
     raise(view: Container) {
-      app.stage.setChildIndex(view, app.stage.children.length - 1);
+      const index = app.stage.getChildIndex(connectors ? packetLayer : highlightLayer) - 1;
+      app.stage.setChildIndex(view, index);
+    },
+    pickUp(partId: string) {
+      const { view, shadow } = parts.get(partId)!;
+      if (reducedMotion.matches) gsap.to(view, { alpha: 0.82, duration: motion.reduced / 2 });
+      else {
+        view.scale.set(1.06);
+        shadow.visible = true;
+      }
+    },
+    cssToScene(pixels: number) {
+      return pixels * width / canvasWidth;
+    },
+    highlight(point?: Point) {
+      for (const slot of assembly.slots) {
+        highlights.get(slot.id)!.visible = point !== undefined &&
+          Math.abs(slot.x - point.x) <= slotTarget.width / 2 &&
+          Math.abs(slot.y - point.y) <= slotTarget.height / 2;
+      }
     },
     contains(center: Point, point: Point, targetWidth = size, targetHeight = targetWidth) {
       return Math.abs(center.x - point.x) <= targetWidth / 2 && Math.abs(center.y - point.y) <= targetHeight / 2;
@@ -168,7 +249,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
           if (part.icon) part.icon.visible = false;
           if (!part.finalIcon) {
             part.finalIcon = svgIcon(webPage, size * 0.4);
-            part.view.addChild(part.finalIcon);
+            part.front.addChild(part.finalIcon);
           }
           part.finalIcon.visible = true;
         }, () => done(reduce));
@@ -182,23 +263,44 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     },
     reset: resetVisuals,
     destroy() {
+      observer.disconnect();
       resetVisuals();
       app.destroy(true, { children: true });
     },
-    settle(view: Container, target: Point, snapped: boolean, done: () => void) {
+    settle(partId: string, target: Point, snapped: boolean, done: () => void, canceled = false) {
+      const { view, shadow } = parts.get(partId)!;
+      shadow.visible = false;
+      gsap.killTweensOf(view);
       const reduce = reducedMotion.matches;
-      const duration = reduce ? motion.reduced : snapped ? motion.snap : motion.return;
-      settling = gsap.timeline({ onComplete: done }).to(view.position, {
+      settling = gsap.timeline({ onComplete: done });
+      if (reduce) {
+        view.scale.set(1);
+        settling.to(view, { alpha: 0, duration: motion.reduced / 2, ease: 'none' })
+          .set(view.position, { x: target.x, y: target.y })
+          .to(view, { alpha: 1, duration: motion.reduced / 2, ease: 'none' });
+        return;
+      }
+      const duration = snapped ? motion.snap : motion.return;
+      const shake = !snapped && !canceled;
+      settling.to(view.position, {
         x: target.x,
         y: target.y,
-        duration,
-        ease: snapped || reduce ? 'power2.out' : 'bounce.out',
+        duration: shake ? duration - motion.shake : duration,
+        ease: 'power2.out',
       });
 
-      if (snapped && !reduce) {
+      if (snapped) {
         const phase = duration / 2;
         settling.to(view.scale, { x: 1.06, y: 0.94, duration: phase, ease: 'power2.inOut' }, 0)
           .to(view.scale, { x: 1, y: 1, duration: phase, ease: 'power2.out' }, phase);
+      } else {
+        settling.to(view.scale, { x: 1, y: 1, duration: duration - motion.shake }, 0);
+        if (shake) {
+          const phase = motion.shake / 3;
+          settling.to(view.position, { x: target.x - 14, duration: phase })
+            .to(view.position, { x: target.x + 10, duration: phase })
+            .to(view.position, { x: target.x, duration: phase });
+        }
       }
     },
   };

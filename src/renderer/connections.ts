@@ -64,7 +64,7 @@ function createArrow(from: Slot, to: Slot) {
   };
 }
 
-export function createConnections(assembly: Assembly, stage: Container) {
+export function createConnections(assembly: Assembly, stage: Container, packetLayer: Container) {
   const slots = new Map(assembly.slots.map((slot) => [slot.id, slot]));
   const placed = new Map<string, Container>();
   const arrows = (assembly.links ?? []).map(({ from, to }) => {
@@ -75,7 +75,7 @@ export function createConnections(assembly: Assembly, stage: Container) {
   const packet = new Graphics().circle(0, 0, 11).fill(assembly.accent)
     .stroke({ color: '#FFFFFF', width: 3 });
   packet.visible = false;
-  stage.addChild(packet);
+  packetLayer.addChild(packet);
   let travel: gsap.core.Timeline | undefined;
 
   return {
@@ -98,7 +98,6 @@ export function createConnections(assembly: Assembly, stage: Container) {
       const start = slots.get(path[0])!;
       packet.position.set(start.x, start.y);
       packet.visible = true;
-      stage.setChildIndex(packet, stage.children.length - 1);
       const pulse = Math.min(motion.packetPulse, motion.packet / (2 * path.length));
       const leg = (motion.packet - pulse) / (path.length - 1);
       travel = gsap.timeline({ onComplete: finish });

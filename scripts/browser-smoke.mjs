@@ -132,7 +132,6 @@ try {
         const spicesTimer = desktop.getByRole('timer', { name: 'Spices time remaining' });
         await desktop.getByRole('button', { name: 'Start Spices timer' }).click();
         await spicesTimer.getByText('1:59', { exact: true }).waitFor();
-        await capture(desktop, 'masala-chai-polish-timer.png');
         await desktop.getByRole('button', { name: 'Pause Spices timer' }).click();
         await desktop.getByRole('button', { name: 'Resume Spices timer' }).click();
         await desktop.getByRole('button', { name: 'Pause Spices timer' }).waitFor();
@@ -147,7 +146,6 @@ try {
     const finished = await desktop.locator('#scene').boundingBox();
     assert.ok(Math.abs(finished.height - stage.height * 0.7) < 1);
     assert.equal(await desktop.getByRole('timer').count(), 3);
-    await capture(desktop, 'masala-chai-polish-completed-desktop.png');
     const sources = desktop.getByRole('button', { name: 'Sources', exact: true });
     const dialog = desktop.getByRole('dialog', { name: 'Recipe sources' });
     assert.equal(await dialog.isVisible(), false);
@@ -218,13 +216,11 @@ try {
         await mobile.getByRole('button', { name: /Start Spices timer/ }).tap();
         await mobile.getByRole('button', { name: /Pause Spices timer/ }).waitFor();
       }
-      if (slot.order === 2) await capture(mobile, 'masala-chai-polish-mid-build.png');
     }
     await checkFinale(mobile);
     const staticFinale = await mobile.locator('.finale-image').screenshot();
     await mobile.waitForTimeout(250);
     assert.deepEqual(await mobile.locator('.finale-image').screenshot(), staticFinale);
-    await capture(mobile, 'masala-chai-polish-completed-mobile.png');
     await mobile.clock.fastForward(121_000);
     const spicesTimer = mobile.getByRole('timer', { name: 'Spices time remaining' });
     assert.equal(await spicesTimer.textContent(), 'Done');
@@ -234,10 +230,19 @@ try {
     assert.equal(await spicesTimer.textContent(), '2:00');
     console.log('390×844 touch verified the visible canvas, reduced-motion completion, and timer expiry and reset.');
 
-    const keyboard = await open();
-    for (const _link of await keyboard.getByRole('navigation', { name: 'Assemblies' }).getByRole('link').all()) {
-      await keyboard.keyboard.press('Tab');
-    }
+    const keyboard = await open(undefined, '#unknown-assembly');
+    await keyboard.getByRole('heading', { name: 'Masala Chai' }).waitFor();
+    assert.equal(await keyboard.getByRole('navigation', { name: 'Assemblies' }).getByRole('link').count(), 2);
+    const feedback = keyboard.getByRole('button', { name: 'Sound and haptics' });
+    assert.equal(await feedback.getAttribute('aria-pressed'), 'true');
+    await feedback.click();
+    await keyboard.reload();
+    assert.equal(await feedback.getAttribute('aria-pressed'), 'false');
+    await feedback.click();
+    await keyboard.reload();
+    assert.equal(await feedback.getAttribute('aria-pressed'), 'true');
+    await checkProgress(keyboard, 1);
+    await feedback.focus();
     await keyboard.keyboard.press('Tab');
     assert.equal(await partButton(keyboard, 'Water').evaluate((button) => button === document.activeElement), true);
     await keyboard.keyboard.press('Enter');
@@ -249,12 +254,12 @@ try {
     ), true);
     console.log('Tab and Enter placed water and moved focus to the next part.');
 
-    async function checkInk(page, point, expected) {
+    async function checkInk(page, point, expected, accent = false) {
       const bounds = await page.locator('canvas').boundingBox();
       const x = bounds.x + point.x * bounds.width / web.canvas.width;
       const y = bounds.y + point.y * bounds.height / web.canvas.height;
       const png = await page.screenshot({ clip: { x: Math.floor(x) - 2, y: Math.floor(y) - 2, width: 5, height: 5 } });
-      const hasInk = await page.evaluate(async (encoded) => {
+      const hasInk = await page.evaluate(async ({ encoded, accent }) => {
         const bytes = Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0));
         const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
         const bitmap = document.createElement('canvas');
@@ -262,9 +267,14 @@ try {
         const context = bitmap.getContext('2d');
         context.drawImage(image, 0, 0);
         const pixels = context.getImageData(0, 0, 5, 5).data;
-        return pixels.some((channel, index) => index % 4 === 0 && channel < 100 &&
-          pixels[index + 1] < 100 && pixels[index + 2] < 100);
-      }, png.toString('base64'));
+        return pixels.some((red, index) => {
+          if (index % 4 !== 0) return false;
+          const green = pixels[index + 1];
+          const blue = pixels[index + 2];
+          return accent ? green - red > 50 && blue > 64 && blue < 160 :
+            red < 100 && green < 100 && blue < 100;
+        });
+      }, { encoded: png.toString('base64'), accent });
       assert.equal(hasInk, expected, `Connector ink at ${point.x}, ${point.y}`);
     }
 
@@ -273,6 +283,38 @@ try {
       assert.equal(await page.locator('canvas').count(), 1);
       await page.getByRole('heading', { name: web.title }).waitFor();
       assert.equal(await page.getByRole('timer').count(), 0);
+      if (touch) {
+        for (const { label } of web.parts) {
+          const tile = await partButton(page, label).boundingBox();
+          const png = await page.screenshot({ clip: {
+            x: Math.ceil(tile.x) + 3,
+            y: Math.ceil(tile.y + tile.height * 0.58),
+            width: Math.floor(tile.width) - 6,
+            height: Math.floor(tile.height * 0.31),
+          } });
+          const margins = await page.evaluate(async (encoded) => {
+            const image = await createImageBitmap(new Blob([
+              Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0)),
+            ], { type: 'image/png' }));
+            const sample = document.createElement('canvas');
+            sample.width = image.width;
+            sample.height = image.height;
+            const context = sample.getContext('2d');
+            context.drawImage(image, 0, 0);
+            const pixels = context.getImageData(0, 0, image.width, image.height).data;
+            let left = Infinity;
+            let right = -1;
+            for (let index = 0; index < pixels.length; index += 4) {
+              if (Math.max(pixels[index], pixels[index + 1], pixels[index + 2]) > 135) continue;
+              const x = (index / 4) % image.width;
+              left = Math.min(left, x);
+              right = Math.max(right, x);
+            }
+            return { left, right: image.width - 1 - right, found: right >= 0 };
+          }, png.toString('base64'));
+          assert.ok(margins.found && margins.left >= 3 && margins.right >= 3, `${label} needs 6px label padding`);
+        }
+      }
       for (const slot of web.slots) {
         const bounds = await page.getByRole('button', { name: new RegExp(`^Step ${slot.order} slot`) }).boundingBox();
         assert.ok(bounds.width >= 58);
@@ -305,7 +347,21 @@ try {
       const serverToDatabase = { x: 747, y: 213.5 };
       await checkInk(page, browserToDns, false);
       const serverSlot = web.slots[2];
-      await movePart(serverSlot, true);
+      if (!touch) {
+        const outline = { x: serverSlot.x + 20, y: serverSlot.y - 76 };
+        await checkInk(page, outline, false, true);
+        const from = await center(partButton(page, 'Server'));
+        const to = await slotCenter(page, serverSlot);
+        await page.mouse.move(from.x, from.y);
+        await page.mouse.down();
+        await page.mouse.move(to.x, to.y, { steps: 10 });
+        await page.waitForTimeout(60);
+        await checkInk(page, outline, true, true);
+        await capture(page, 'web-page-drag-highlight.png');
+        await page.mouse.up();
+      } else {
+        await movePart(serverSlot, true);
+      }
       await page.locator('#reason').getByText(serverSlot.whyHere, { exact: true }).waitFor();
       await checkProgress(page, 1);
       await page.waitForTimeout(320);
@@ -320,19 +376,18 @@ try {
           await checkInk(page, browserToDns, true);
           await checkInk(page, browserToServer, true);
           await checkInk(page, serverToDatabase, false);
-          await capture(page, `web-page-mid-build-${touch ? 'mobile' : 'desktop'}.png`);
+          if (touch) await capture(page, 'web-page-interaction-390.png');
         }
       }
 
       if (!touch) {
         const active = await page.locator('#scene').screenshot();
         await page.waitForTimeout(650);
-        await capture(page, 'web-page-packet-desktop.png');
+        await capture(page, 'web-page-interaction-packet.png');
         await page.waitForTimeout(1450);
         assert.notDeepEqual(await page.locator('#scene').screenshot(), active);
       }
       await checkInk(page, serverToDatabase, true);
-      await capture(page, `web-page-finale-${touch ? 'mobile' : 'desktop'}.png`);
       console.log(`${touch ? '390×844 touch' : 'Desktop'} verified web ordering, connector visibility, and the packet finale.`);
     }
 

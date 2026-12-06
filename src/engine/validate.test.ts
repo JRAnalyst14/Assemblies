@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import chai from '../../content/assemblies/masala-chai.json';
 import web from '../../content/assemblies/web-page-loads.json';
+import placeholder from '../../tests/fixtures/placeholder.json';
 import duplicateLink from '../../tests/fixtures/duplicate-link.json';
 import selfLink from '../../tests/fixtures/self-link.json';
 import unknownLinkSlot from '../../tests/fixtures/unknown-link-slot.json';
@@ -32,11 +33,8 @@ it.each([
   expect(() => validateAssembly(fixture)).toThrow(reason);
 });
 
-it('accepts an assembly without optional visual metadata', () => {
-  const { silhouette: _silhouette, sources: _sources, finaleImage: _image, ...assembly } = chai;
-  const parts = assembly.parts.map(({ icon: _icon, color: _color, quantity: _quantity, ...part }) => part);
-  const slots = assembly.slots.map(({ recipe: _recipe, ...slot }) => slot);
-  expect(() => validateAssembly({ ...assembly, parts, slots })).not.toThrow();
+it('accepts the test fixture without optional visual or recipe metadata', () => {
+  expect(validateAssembly(placeholder)).toBe(placeholder);
 });
 
 it.each([

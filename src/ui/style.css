@@ -17,11 +17,34 @@ h1 {
   line-height: 1.2;
 }
 
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+#feedback {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-32);
+  height: var(--space-32);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--mutedInk);
+}
+
+#feedback .feedback-cross,
+#feedback.feedback-muted .feedback-waves { display: none; }
+#feedback.feedback-muted .feedback-cross { display: inline; }
+
 #assembly-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-16);
-  margin-bottom: var(--space-16);
   font-size: 0.875rem;
 }
 

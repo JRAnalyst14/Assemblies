@@ -4,6 +4,7 @@ import { createEngine, resetState, type Assembly, type Point, type Slot } from '
 import { validateAssembly } from '../engine/validate';
 import { createScene, stageRatio } from '../renderer/scene';
 import { createFinale } from './finale';
+import { connectFeedback } from './feedback';
 import { createRecipePanel } from './recipe';
 import { applyTokens } from './tokens';
 import './style.css';
@@ -16,6 +17,7 @@ const reset = document.querySelector<HTMLButtonElement>('#reset')!;
 const sourcesHost = document.querySelector('#assembly-sources')!;
 const method = document.querySelector<HTMLElement>('#recipe')!;
 applyTokens(document.documentElement.style);
+const feedback = connectFeedback(document.querySelector<HTMLButtonElement>('#feedback')!);
 
 function addSources(sources: NonNullable<Assembly['sources']>) {
   const button = document.createElement('button');
@@ -70,12 +72,14 @@ async function start(assembly: Assembly) {
   let placementInfo = '';
   let lastSlot: Slot | undefined;
   let settling = false;
+  const dragPoint = { x: 0, y: 0 };
   let gesture: {
     pointerId: number;
     startX: number;
     startY: number;
     offsetX: number;
     offsetY: number;
+    lift: number;
     partId?: string;
     slot?: Slot;
     moved: boolean;
@@ -137,19 +141,22 @@ async function start(assembly: Assembly) {
     const part = parts.get(partId)!;
     const result = engine.trySnap(state, partId, slot?.id ?? '');
     reason.textContent = result.ok ? '' : result.reason;
+    if (!result.ok) feedback.placement(false);
     settling = true;
     scene.raise(part.view);
     if (result.ok) setSelected();
-    scene.settle(part.view, result.ok ? slot! : part.home, result.ok, () => {
+    scene.settle(partId, result.ok ? slot! : part.home, result.ok, () => {
       settling = false;
       if (!result.ok) return;
 
       scene.place(partId, slot!.id);
+      feedback.placement(true);
       lastSlot = slot;
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
       partButtons.get(partId)!.hidden = true;
       updateProgress();
       if (engine.isComplete(state)) {
+        feedback.complete();
         host.classList.add('scene-complete');
         scene.complete((reduce) => {
           if (!finale) return;
@@ -205,6 +212,7 @@ async function start(assembly: Assembly) {
       startY: event.clientY,
       offsetX: home.x - point.x,
       offsetY: home.y - point.y,
+      lift: event.pointerType === 'touch' ? scene.cssToScene(24) : 0,
       partId: part?.id,
       slot,
       moved: false,
@@ -221,13 +229,17 @@ async function start(assembly: Assembly) {
         setSelected();
         reason.textContent = '';
         scene.raise(parts.get(gesture.partId)!.view);
+        scene.pickUp(gesture.partId);
       }
     }
     if (!gesture.partId) return;
 
     const part = parts.get(gesture.partId)!;
     const point = scene.toScenePoint(event);
-    part.view.position.set(point.x + gesture.offsetX, point.y + gesture.offsetY);
+    dragPoint.x = point.x + gesture.offsetX;
+    dragPoint.y = point.y + gesture.offsetY;
+    part.view.position.set(dragPoint.x, dragPoint.y - gesture.lift);
+    scene.highlight(dragPoint);
   }
 
   canvas.addEventListener('pointermove', move);
@@ -236,8 +248,9 @@ async function start(assembly: Assembly) {
     move(event);
     const { partId, slot, moved } = gesture;
     gesture = undefined;
+    scene.highlight();
     if (partId) {
-      if (moved) attempt(partId, slotAt(parts.get(partId)!.view.position));
+      if (moved) attempt(partId, slotAt(dragPoint));
       else select(partId);
     } else if (!moved && slot && slotAt(scene.toScenePoint(event)) === slot) {
       placeSelection(slot);
@@ -248,10 +261,11 @@ async function start(assembly: Assembly) {
     if (!gesture || event.pointerId !== gesture.pointerId) return;
     const { partId, moved } = gesture;
     gesture = undefined;
+    scene.highlight();
     if (partId && moved) {
       const part = parts.get(partId)!;
       settling = true;
-      scene.settle(part.view, part.home, false, () => { settling = false; });
+      scene.settle(partId, part.home, false, () => { settling = false; }, true);
     }
   }
 

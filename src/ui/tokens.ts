@@ -10,7 +10,7 @@ export const spacing = [4, 8, 16, 24, 32] as const;
 export const radius = 8;
 export const strokeWidth = 2;
 export const motion = {
-  snap: 0.3, return: 0.28, reduced: 0.12, settle: 0.38,
+  snap: 0.3, return: 0.32, shake: 0.18, reduced: 0.12, settle: 0.38,
   steamIn: 0.2, steamRise: 0.94, steamOut: 0.74, crossfade: 0.26,
   connector: 0.35, packet: 2, packetPulse: 0.18,
 } as const;
