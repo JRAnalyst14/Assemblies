@@ -1,6 +1,6 @@
 import type { Assembly, SnapState } from '../engine/snap';
 
-function createTimer(minutes: number, label: string) {
+function createTimer(minutes: number, label: string, order: number) {
   const initial = Math.ceil(minutes * 60_000);
   let remaining = initial;
   let deadline = 0;
@@ -17,7 +17,7 @@ function createTimer(minutes: number, label: string) {
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.textContent = 'Reset';
-  reset.setAttribute('aria-label', `Reset ${label} timer`);
+  reset.setAttribute('aria-label', `Reset timer for step ${order}`);
   const status = document.createElement('span');
   status.className = 'sr-only';
   status.setAttribute('aria-live', 'polite');
@@ -107,7 +107,7 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       }
       if (recipe.minutes !== undefined) {
         const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
-        const timer = createTimer(recipe.minutes, part.label);
+        const timer = createTimer(recipe.minutes, part.label, order);
         timers.push(timer);
         details.append(timer.chip);
       }

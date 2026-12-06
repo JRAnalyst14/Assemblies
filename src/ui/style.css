@@ -17,6 +17,23 @@ h1 {
   line-height: 1.2;
 }
 
+#assembly-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  margin-bottom: var(--space-16);
+  font-size: 0.875rem;
+}
+
+#assembly-switcher a {
+  color: var(--mutedInk);
+}
+
+#assembly-switcher [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 p {
   margin: var(--space-8) 0 var(--space-16);
   color: var(--mutedInk);

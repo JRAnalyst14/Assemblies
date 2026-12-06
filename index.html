@@ -7,6 +7,7 @@
   </head>
   <body>
     <main>
+      <nav id="assembly-switcher" aria-label="Assemblies"></nav>
       <h1 id="title">Assemblies</h1>
       <p id="progress" aria-live="polite">Loading assembly…</p>
       <div id="scene"></div>
@@ -15,7 +16,8 @@
         <h2 id="method-title">Method</h2>
         <ol role="list"></ol>
       </section>
-      <button id="reset" type="button" hidden>Reset</button>
+      <button id="reset" type="button" hidden>Start over</button>
+      <div id="assembly-sources"></div>
     </main>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>

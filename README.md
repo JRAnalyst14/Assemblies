@@ -2,9 +2,9 @@
 
 Use Node.js 24 and run `npm ci`, then `npm run dev`.
 
-Masala Chai opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. Reset appears after completion.
+The first assembly by filename opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
 
-Assembly JSON lives in `content/assemblies/`. To open a file other than the default, add `?assembly=<filename-without-extension>` to the URL.
+Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in the switcher. Each assembly opens at the hash for its JSON ID, such as `#web-page-loads`.
 
 ## Checks
 

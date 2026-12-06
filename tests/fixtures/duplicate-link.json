@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 6,
+  "id": "test-network",
+  "title": "How a Web Page Loads",
+  "category": "technology",
+  "accent": "#087B72",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    { "id": "part-browser", "label": "Browser", "kit": "Web", "info": "You type a website address into your browser." },
+    { "id": "part-dns", "label": "DNS", "kit": "Web", "info": "The browser asks DNS, the internet's address book, for the number address of the website's computer." },
+    { "id": "part-server", "label": "Server", "kit": "Web", "info": "The browser sends a request straight to that address, and a web server receives it." }
+  ],
+  "slots": [
+    { "id": "browser", "accepts": "part-browser", "x": 129, "y": 135, "order": 1, "whyHere": "Start by entering the website address in the browser." },
+    { "id": "dns", "accepts": "part-dns", "x": 377, "y": 292, "order": 2, "whyHere": "Enter the website address before asking DNS to look it up." },
+    { "id": "server", "accepts": "part-server", "x": 623, "y": 135, "order": 3, "whyHere": "The browser needs the address before it can ask the server." }
+  ],
+  "links": [
+    { "from": "browser", "to": "dns" },
+    { "from": "browser", "to": "server" },
+    { "from": "dns", "to": "browser" }
+  ],
+  "finale": {
+    "type": "packet",
+    "path": [
+      "browser",
+      "dns",
+      "browser",
+      "server"
+    ]
+  }
+}

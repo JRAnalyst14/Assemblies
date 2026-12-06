@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 5
+      "const": 6
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -52,6 +52,31 @@
         "src": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+\\.(svg|png|jpe?g|webp|avif)$" },
         "credit": { "$ref": "#/definitions/text" },
         "placeholder": { "type": "boolean" }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "$ref": "#/definitions/text" },
+          "to": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "finale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "path"],
+      "properties": {
+        "type": { "const": "packet" },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/definitions/text" }
+        }
       }
     },
     "canvas": {
@@ -96,7 +121,7 @@
             "$ref": "#/definitions/text"
           },
           "icon": {
-            "enum": ["droplet", "spices", "leaf", "milk"]
+            "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

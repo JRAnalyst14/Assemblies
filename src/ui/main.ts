@@ -13,6 +13,8 @@ const title = document.querySelector<HTMLHeadingElement>('#title')!;
 const progress = document.querySelector<HTMLParagraphElement>('#progress')!;
 const reason = document.querySelector<HTMLParagraphElement>('#reason')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+const sourcesHost = document.querySelector('#assembly-sources')!;
+const method = document.querySelector<HTMLElement>('#recipe')!;
 applyTokens(document.documentElement.style);
 
 function addSources(sources: NonNullable<Assembly['sources']>) {
@@ -48,16 +50,10 @@ function addSources(sources: NonNullable<Assembly['sources']>) {
   });
   dialog.addEventListener('close', () => button.focus());
   dialog.append(heading, list, close);
-  document.querySelector('main')!.append(button, dialog);
+  sourcesHost.append(button, dialog);
 }
 
-async function start() {
-  const assemblies = import.meta.glob<unknown>('../../content/assemblies/*.json', {
-    eager: true,
-    import: 'default',
-  });
-  const name = new URLSearchParams(location.search).get('assembly') ?? 'masala-chai';
-  const assembly = validateAssembly(assemblies[`../../content/assemblies/${name}.json`]);
+async function start(assembly: Assembly) {
   const { width, height } = assembly.canvas;
   title.textContent = assembly.title;
   document.documentElement.style.setProperty('--accent', assembly.accent);
@@ -65,9 +61,9 @@ async function start() {
   await document.fonts.load('1rem Manrope');
   const scene = await createScene(host, assembly);
   const finale = await createFinale(host, assembly);
-  const recipePanel = createRecipePanel(document.querySelector('#recipe')!, assembly);
+  const recipePanel = createRecipePanel(method, assembly);
   if (assembly.sources?.length) addSources(assembly.sources);
-  const { canvas, parts, size, slotSize } = scene;
+  const { canvas, parts, size, slotTarget } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
   let selected: string | undefined;
@@ -85,15 +81,15 @@ async function start() {
     moved: boolean;
   } | undefined;
 
-  function addTarget(label: string, { x, y }: Point, targetSize: number, action: () => void) {
+  function addTarget(label: string, { x, y }: Point, target: { width: number; height: number }, action: () => void) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'scene-target';
     button.setAttribute('aria-label', label);
     button.style.left = `${100 * x / width}%`;
     button.style.top = `${100 * y / height}%`;
-    button.style.width = `${100 * targetSize / width}%`;
-    button.style.height = `${100 * targetSize / height}%`;
+    button.style.width = `${100 * target.width / width}%`;
+    button.style.height = `${100 * target.height / height}%`;
     button.addEventListener('click', action);
     host.append(button);
     return button;
@@ -101,12 +97,12 @@ async function start() {
 
   const partButtons = new Map(assembly.parts.map((part) => [
     part.id,
-    addTarget(part.label, parts.get(part.id)!.home, size, () => select(part.id)),
+    addTarget(part.label, parts.get(part.id)!.home, { width: size, height: size }, () => select(part.id)),
   ]));
   const slotButtons = assembly.slots.map((slot) => addTarget(
     `Step ${slot.order} slot for ${assembly.parts.find(({ id }) => id === slot.accepts)!.label}`,
     slot,
-    slotSize,
+    slotTarget,
     () => placeSelection(slot, true),
   ));
 
@@ -183,7 +179,7 @@ async function start() {
     let closest: Slot | undefined;
     let minDistance = Infinity;
     for (const slot of assembly.slots) {
-      if (!scene.contains(slot, point, slotSize)) continue;
+      if (!scene.contains(slot, point, slotTarget.width, slotTarget.height)) continue;
       const distance = Math.hypot(slot.x - point.x, slot.y - point.y);
       if (distance < minDistance) {
         closest = slot;
@@ -262,7 +258,7 @@ async function start() {
   canvas.addEventListener('pointercancel', cancel);
   canvas.addEventListener('lostpointercapture', cancel);
 
-  reset.addEventListener('click', () => {
+  function restart() {
     state = resetState();
     placementInfo = '';
     lastSlot = undefined;
@@ -277,13 +273,73 @@ async function start() {
     for (const button of slotButtons) button.hidden = false;
     updateProgress();
     partButtons.values().next().value?.focus();
-  });
+  }
 
+  reset.addEventListener('click', restart);
   setSelected();
   updateProgress();
+
+  return () => {
+    reset.removeEventListener('click', restart);
+    recipePanel.reset();
+    finale?.reset();
+    scene.destroy();
+    host.replaceChildren();
+    host.classList.remove('scene-complete');
+    method.querySelector('ol')!.replaceChildren();
+    method.hidden = true;
+    sourcesHost.replaceChildren();
+    reset.hidden = true;
+    reason.textContent = '';
+  };
 }
 
-start().catch((error: unknown) => {
+function mountRouter() {
+  const modules = import.meta.glob<unknown>('../../content/assemblies/*.json', {
+    eager: true,
+    import: 'default',
+  });
+  const assemblies = Object.keys(modules).sort().map((file) => validateAssembly(modules[file]));
+  if (!assemblies.length) throw new Error('No assemblies found.');
+  const links = new Map<string, HTMLAnchorElement>();
+  for (const assembly of assemblies) {
+    const link = document.createElement('a');
+    link.href = `#${encodeURIComponent(assembly.id)}`;
+    link.textContent = assembly.title;
+    document.querySelector('#assembly-switcher')!.append(link);
+    links.set(link.hash, link);
+  }
+
+  let current: Assembly | undefined;
+  let dispose: (() => void) | undefined;
+  let pending = Promise.resolve();
+  function navigate() {
+    pending = pending.then(async () => {
+      const assembly = assemblies.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash) ?? assemblies[0];
+      if (assembly === current) return;
+      dispose?.();
+      dispose = undefined;
+      current = undefined;
+      progress.textContent = 'Loading assembly…';
+      for (const [hash, link] of links) {
+        if (hash === `#${encodeURIComponent(assembly.id)}`) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      dispose = await start(assembly);
+      current = assembly;
+    }).catch(showLoadError);
+  }
+  window.addEventListener('hashchange', navigate);
+  navigate();
+}
+
+function showLoadError(error: unknown) {
   console.error(error);
   progress.textContent = 'Reload the page to try opening the assembly again.';
-});
+}
+
+try {
+  mountRouter();
+} catch (error) {
+  showLoadError(error);
+}

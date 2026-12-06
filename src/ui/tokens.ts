@@ -12,6 +12,7 @@ export const strokeWidth = 2;
 export const motion = {
   snap: 0.3, return: 0.28, reduced: 0.12, settle: 0.38,
   steamIn: 0.2, steamRise: 0.94, steamOut: 0.74, crossfade: 0.26,
+  connector: 0.35, packet: 2, packetPulse: 0.18,
 } as const;
 
 export function applyTokens(style: CSSStyleDeclaration) {

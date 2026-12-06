@@ -8,7 +8,7 @@ export interface Part {
   label: string;
   kit: string;
   info: string;
-  icon?: 'droplet' | 'spices' | 'leaf' | 'milk';
+  icon?: 'droplet' | 'spices' | 'leaf' | 'milk' | 'laptop' | 'notebook' | 'gear' | 'card-file-box';
   color?: string;
   quantity?: string;
 }
@@ -22,7 +22,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 5;
+  schemaVersion: 6;
   id: string;
   title: string;
   category: string;
@@ -31,6 +31,8 @@ export interface Assembly {
   silhouette?: string;
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };
+  links?: { from: string; to: string }[];
+  finale?: { type: 'packet'; path: string[] };
   parts: Part[];
   slots: Slot[];
 }

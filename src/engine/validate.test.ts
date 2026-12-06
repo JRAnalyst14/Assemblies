@@ -1,5 +1,11 @@
 import { expect, it } from 'vitest';
 import chai from '../../content/assemblies/masala-chai.json';
+import web from '../../content/assemblies/web-page-loads.json';
+import duplicateLink from '../../tests/fixtures/duplicate-link.json';
+import selfLink from '../../tests/fixtures/self-link.json';
+import unknownLinkSlot from '../../tests/fixtures/unknown-link-slot.json';
+import unknownPacketSlot from '../../tests/fixtures/unknown-packet-slot.json';
+import unlinkedPacketPair from '../../tests/fixtures/unlinked-packet-pair.json';
 import duplicateIds from '../../tests/fixtures/duplicate-ids.json';
 import emptyLabel from '../../tests/fixtures/empty-label.json';
 import outsideCanvas from '../../tests/fixtures/outside-canvas.json';
@@ -8,8 +14,22 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly } from './validate';
 
-it('accepts the version 5 chai assembly and its recipe and visual metadata', () => {
+it('accepts the version 6 chai assembly and its recipe and visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it('accepts packet routes that revisit nodes and travel against arrow direction', () => {
+  expect(validateAssembly(web)).toBe(web);
+});
+
+it.each([
+  ['unknown link endpoint', unknownLinkSlot, /link references an unknown slot/],
+  ['self-link', selfLink, /cannot link to itself/],
+  ['duplicate link in reverse', duplicateLink, /Duplicate link/],
+  ['unknown packet stop', unknownPacketSlot, /packet path references unknown slot/],
+  ['missing link in either direction', unlinkedPacketPair, /No link connects "dns" and "server"/],
+])('rejects a %s', (_name, fixture, reason) => {
+  expect(() => validateAssembly(fixture)).toThrow(reason);
 });
 
 it('accepts an assembly without optional visual metadata', () => {

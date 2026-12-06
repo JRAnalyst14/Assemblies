@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
+import web from '../content/assemblies/web-page-loads.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -17,7 +18,7 @@ try {
     const externalRequests = [];
     const screenshotDirectory = process.env.ASSEMBLIES_SCREENSHOT_DIR;
 
-    async function open(options) {
+    async function open(options, hash = '') {
       const page = await browser.newPage(options);
       page.on('pageerror', (error) => browserErrors.push(error.message));
       page.on('request', (request) => {
@@ -26,7 +27,7 @@ try {
           externalRequests.push(request.url());
         }
       });
-      await page.goto(url);
+      await page.goto(url + hash);
       await checkProgress(page, 1);
       return page;
     }
@@ -107,7 +108,7 @@ try {
       assert.ok(tile.y >= stage.y + stage.height * 0.7);
       assert.ok(tile.y + tile.height <= stage.y + stage.height);
     }
-    const reset = desktop.getByRole('button', { name: 'Reset', exact: true });
+    const reset = desktop.getByRole('button', { name: 'Start over', exact: true });
     assert.equal(await reset.isVisible(), false);
     let activeFinale;
     for (const slot of assembly.slots) {
@@ -135,7 +136,7 @@ try {
         await desktop.getByRole('button', { name: 'Pause Spices timer' }).click();
         await desktop.getByRole('button', { name: 'Resume Spices timer' }).click();
         await desktop.getByRole('button', { name: 'Pause Spices timer' }).waitFor();
-        await desktop.getByRole('button', { name: 'Reset Spices timer' }).click();
+        await desktop.getByRole('button', { name: 'Reset timer for step 2' }).click();
         assert.equal(await spicesTimer.textContent(), '2:00');
         assert.equal(await desktop.getByRole('timer', { name: 'Tea leaves time remaining' }).textContent(), '3:00');
       }
@@ -162,11 +163,15 @@ try {
     await desktop.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     await desktop.waitForFunction(() => document.activeElement.matches('.sources-button'));
+    await desktop.getByRole('button', { name: 'Start Milk timer' }).click();
+    await desktop.getByRole('button', { name: 'Pause Milk timer' }).waitFor();
     await reset.click();
     await checkProgress(desktop, 1);
     assert.equal(await reset.isVisible(), false);
     assert.equal(await desktop.locator('.finale-image').isVisible(), false);
     assert.equal(await partButton(desktop, 'Water').isVisible(), true);
+    await desktop.getByRole('button', { name: 'Start Milk timer' }).waitFor();
+    assert.equal(await desktop.getByRole('timer', { name: 'Milk time remaining' }).textContent(), '3:00');
     await checkLayerColor(desktop, { x: 545, y: assembly.slots[0].y }, '#F7F3EA');
     console.log('Desktop verified four layers, recipe and safety text, timer controls, finale crossfade, and Reset.');
 
@@ -193,7 +198,7 @@ try {
       .getByText(milk.whyHere, { exact: true }).waitFor({ timeout: 5000 });
     await checkProgress(mobile, 1);
     assert.equal(await partButton(mobile, 'Milk').isVisible(), true);
-    assert.equal(await mobile.getByRole('button', { name: 'Reset', exact: true }).isVisible(), false);
+    assert.equal(await mobile.getByRole('button', { name: 'Start over' }).isVisible(), false);
 
     // Wait for the reduced-motion return, then confirm the controller accepts new input.
     await mobile.waitForTimeout(200);
@@ -225,11 +230,14 @@ try {
     assert.equal(await spicesTimer.textContent(), 'Done');
     const spicesRow = mobile.locator('.recipe-step').filter({ has: spicesTimer });
     assert.equal(await spicesRow.locator('[aria-live="polite"]').textContent(), 'Spices timer finished.');
-    await mobile.getByRole('button', { name: 'Reset Spices timer' }).tap();
+    await mobile.getByRole('button', { name: 'Reset timer for step 2' }).tap();
     assert.equal(await spicesTimer.textContent(), '2:00');
     console.log('390×844 touch verified the visible canvas, reduced-motion completion, and timer expiry and reset.');
 
     const keyboard = await open();
+    for (const _link of await keyboard.getByRole('navigation', { name: 'Assemblies' }).getByRole('link').all()) {
+      await keyboard.keyboard.press('Tab');
+    }
     await keyboard.keyboard.press('Tab');
     assert.equal(await partButton(keyboard, 'Water').evaluate((button) => button === document.activeElement), true);
     await keyboard.keyboard.press('Enter');
@@ -240,6 +248,105 @@ try {
       (button) => button === document.activeElement,
     ), true);
     console.log('Tab and Enter placed water and moved focus to the next part.');
+
+    async function checkInk(page, point, expected) {
+      const bounds = await page.locator('canvas').boundingBox();
+      const x = bounds.x + point.x * bounds.width / web.canvas.width;
+      const y = bounds.y + point.y * bounds.height / web.canvas.height;
+      const png = await page.screenshot({ clip: { x: Math.floor(x) - 2, y: Math.floor(y) - 2, width: 5, height: 5 } });
+      const hasInk = await page.evaluate(async (encoded) => {
+        const bytes = Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0));
+        const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+        const bitmap = document.createElement('canvas');
+        bitmap.width = bitmap.height = 5;
+        const context = bitmap.getContext('2d');
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, 5, 5).data;
+        return pixels.some((channel, index) => index % 4 === 0 && channel < 100 &&
+          pixels[index + 1] < 100 && pixels[index + 2] < 100);
+      }, png.toString('base64'));
+      assert.equal(hasInk, expected, `Connector ink at ${point.x}, ${point.y}`);
+    }
+
+    async function exerciseWeb(page, touch) {
+      await checkProgress(page, 1);
+      assert.equal(await page.locator('canvas').count(), 1);
+      await page.getByRole('heading', { name: web.title }).waitFor();
+      assert.equal(await page.getByRole('timer').count(), 0);
+      for (const slot of web.slots) {
+        const bounds = await page.getByRole('button', { name: new RegExp(`^Step ${slot.order} slot`) }).boundingBox();
+        assert.ok(bounds.width >= 58);
+      }
+
+      async function movePart(slot, wrong = false) {
+        await page.locator('#scene').scrollIntoViewIfNeeded();
+        const { label } = web.parts.find(({ id }) => id === slot.accepts);
+        const from = await center(partButton(page, label));
+        const to = await slotCenter(page, slot);
+        if (touch && !wrong) {
+          await page.touchscreen.tap(from.x, from.y);
+          await page.touchscreen.tap(to.x, to.y);
+        } else if (touch) {
+          const input = await page.context().newCDPSession(page);
+          await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+          await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+          await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await input.detach();
+        } else {
+          await page.mouse.move(from.x, from.y);
+          await page.mouse.down();
+          await page.mouse.move(to.x, to.y, { steps: 10 });
+          await page.mouse.up();
+        }
+      }
+
+      const browserToDns = { x: 253, y: 213.5 };
+      const browserToServer = { x: 376, y: 135 };
+      const serverToDatabase = { x: 747, y: 213.5 };
+      await checkInk(page, browserToDns, false);
+      const serverSlot = web.slots[2];
+      await movePart(serverSlot, true);
+      await page.locator('#reason').getByText(serverSlot.whyHere, { exact: true }).waitFor();
+      await checkProgress(page, 1);
+      await page.waitForTimeout(320);
+
+      for (const slot of web.slots) {
+        await movePart(slot);
+        const next = web.slots[slot.order];
+        await checkProgress(page, next?.order, next ? undefined : web.parts.at(-1).info);
+        if (slot.order === 1) await checkInk(page, browserToDns, false);
+        if (slot.order === 3) {
+          if (!touch) await page.waitForTimeout(380);
+          await checkInk(page, browserToDns, true);
+          await checkInk(page, browserToServer, true);
+          await checkInk(page, serverToDatabase, false);
+          await capture(page, `web-page-mid-build-${touch ? 'mobile' : 'desktop'}.png`);
+        }
+      }
+
+      if (!touch) {
+        const active = await page.locator('#scene').screenshot();
+        await page.waitForTimeout(650);
+        await capture(page, 'web-page-packet-desktop.png');
+        await page.waitForTimeout(1450);
+        assert.notDeepEqual(await page.locator('#scene').screenshot(), active);
+      }
+      await checkInk(page, serverToDatabase, true);
+      await capture(page, `web-page-finale-${touch ? 'mobile' : 'desktop'}.png`);
+      console.log(`${touch ? '390×844 touch' : 'Desktop'} verified web ordering, connector visibility, and the packet finale.`);
+    }
+
+    await desktop.getByRole('link', { name: web.title }).click();
+    await desktop.waitForURL('**/#web-page-loads');
+    await exerciseWeb(desktop, false);
+    const webMobile = await open({
+      viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
+    }, '#web-page-loads');
+    await exerciseWeb(webMobile, true);
+    await desktop.getByRole('link', { name: 'Masala Chai' }).click();
+    await desktop.getByRole('heading', { name: 'Masala Chai' }).waitFor();
+    await checkProgress(desktop, 1);
+    assert.equal(await desktop.locator('canvas').count(), 1);
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);
   } finally {

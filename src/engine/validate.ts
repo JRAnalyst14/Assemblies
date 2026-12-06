@@ -6,6 +6,31 @@ import type { Assembly } from './snap.ts';
 const ajv = new Ajv({ allErrors: true });
 const validate = ajv.compile<Assembly>(schema);
 
+function connectionKey(from: string, to: string) {
+  return JSON.stringify([from, to].sort());
+}
+
+function validateConnections({ slots, links = [], finale }: Assembly) {
+  const slotIds = new Set(slots.map(({ id }) => id));
+  const connections = new Set<string>();
+  for (const { from, to } of links) {
+    if (!slotIds.has(from) || !slotIds.has(to)) throw new Error('A link references an unknown slot ID.');
+    if (from === to) throw new Error(`Slot "${from}" cannot link to itself.`);
+    const key = connectionKey(from, to);
+    if (connections.has(key)) throw new Error(`Duplicate link between "${from}" and "${to}".`);
+    connections.add(key);
+  }
+  if (!finale) return;
+
+  for (const [index, slot] of finale.path.entries()) {
+    if (!slotIds.has(slot)) throw new Error(`The packet path references unknown slot "${slot}".`);
+    const previous = finale.path[index - 1];
+    if (index > 0 && !connections.has(connectionKey(previous, slot))) {
+      throw new Error(`No link connects "${previous}" and "${slot}" in the packet path.`);
+    }
+  }
+}
+
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
   for (const source of value.sources ?? []) {
@@ -42,5 +67,6 @@ export function validateAssembly(value: unknown): Assembly {
   if ([...orders].some((order) => order > orders.size)) {
     throw new Error('Slot orders must be contiguous from 1.');
   }
+  validateConnections(value);
   return value;
 }
