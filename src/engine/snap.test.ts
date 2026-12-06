@@ -13,15 +13,17 @@ describe('assembly engine', () => {
     expect(engine.currentStep(state)).toBe(1);
     expect(engine.trySnap(state, 'water', 'pot-water')).toEqual({ ok: true });
     expect(engine.currentStep(state)).toBe(2);
-    expect(engine.trySnap(state, 'tea', 'pot-tea')).toEqual({ ok: true });
+    expect(engine.trySnap(state, 'spices', 'pot-spices')).toEqual({ ok: true });
     expect(engine.currentStep(state)).toBe(3);
-    expect(state.placed).toEqual({ 'pot-water': 'water', 'pot-tea': 'tea' });
+    expect(engine.trySnap(state, 'tea', 'pot-tea')).toEqual({ ok: true });
+    expect(engine.currentStep(state)).toBe(4);
+    expect(state.placed).toEqual({ 'pot-water': 'water', 'pot-spices': 'spices', 'pot-tea': 'tea' });
   });
 
   it('rejects an out-of-order drop with the slot instruction', () => {
     const state = resetState();
     expect(engine.trySnap(state, 'milk', 'pot-milk')).toEqual({
-      ok: false, reason: chai.slots[2].whyHere,
+      ok: false, reason: chai.slots[3].whyHere,
     });
     expect(state.placed).toEqual({});
   });
@@ -46,10 +48,10 @@ describe('assembly engine', () => {
   it('allows parallel slots in either order and waits for both before advancing', () => {
     const parallel = createEngine({
       ...assembly,
-      slots: assembly.slots.map((slot) => ({ ...slot, order: slot.id === 'pot-milk' ? 2 : 1 })),
+      slots: assembly.slots.map((slot) => ({ ...slot, order: Math.max(1, slot.order - 1) })),
     });
 
-    for (const [first, second] of [['water', 'tea'], ['tea', 'water']]) {
+    for (const [first, second] of [['water', 'spices'], ['spices', 'water']]) {
       const state = resetState();
       expect(parallel.trySnap(state, first, `pot-${first}`)).toEqual({ ok: true });
       expect(parallel.currentStep(state)).toBe(1);

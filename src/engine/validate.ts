@@ -8,6 +8,9 @@ const validate = ajv.compile<Assembly>(schema);
 
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  for (const source of value.sources ?? []) {
+    if (!URL.canParse(source.url)) throw new Error(`Invalid recipe source URL for "${source.name}".`);
+  }
   if (value.silhouette) {
     try {
       const commands = parsePath(value.silhouette);

@@ -1,19 +1,125 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "id": "masala-chai",
   "title": "Masala Chai",
   "category": "Food and drink",
   "accent": "#AD4938",
-  "canvas": { "width": 1000, "height": 600 },
-  "silhouette": "M 315 100 H 685 L 645 366 Q 637 414 584 414 H 416 Q 363 414 355 366 Z",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "silhouette": "M 315 96 H 685 L 645 358 Q 637 406 584 406 H 416 Q 363 406 355 358 Z",
   "parts": [
-    { "id": "water", "label": "Water", "kit": "Ingredients", "icon": "droplet", "color": "#AEC9CD", "info": "Water is the base for the chai." },
-    { "id": "tea", "label": "Tea leaves", "kit": "Ingredients", "icon": "leaf", "color": "#BC7953", "info": "Tea leaves give chai its flavor." },
-    { "id": "milk", "label": "Milk", "kit": "Ingredients", "icon": "milk", "color": "#E2B58D", "info": "Milk makes the chai creamy." }
+    {
+      "id": "water",
+      "label": "Water",
+      "kit": "Ingredients",
+      "icon": "droplet",
+      "quantity": "½ cup (120 ml)",
+      "color": "#AEC9CD",
+      "info": "Water is the base for the chai."
+    },
+    {
+      "id": "spices",
+      "label": "Spices",
+      "kit": "Ingredients",
+      "icon": "spices",
+      "quantity": "Cardamom + ginger",
+      "color": "#DB9963",
+      "info": "Cardamom and ginger flavor the water."
+    },
+    {
+      "id": "tea",
+      "label": "Tea leaves",
+      "kit": "Ingredients",
+      "icon": "leaf",
+      "quantity": "1 tsp black tea",
+      "color": "#946048",
+      "info": "The tea darkens as it simmers."
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "kit": "Ingredients",
+      "icon": "milk",
+      "quantity": "½ cup (120 ml)",
+      "color": "#F0CBA7",
+      "info": "Strain into a cup to serve about 240 ml."
+    }
   ],
   "slots": [
-    { "id": "pot-water", "accepts": "water", "x": 500, "y": 354, "order": 1, "whyHere": "Add water to the cup." },
-    { "id": "pot-tea", "accepts": "tea", "x": 500, "y": 252, "order": 2, "whyHere": "Add the tea leaves after the water." },
-    { "id": "pot-milk", "accepts": "milk", "x": 500, "y": 150, "order": 3, "whyHere": "Add the milk after the tea leaves." }
-  ]
+    {
+      "id": "pot-water",
+      "accepts": "water",
+      "x": 500,
+      "y": 362,
+      "order": 1,
+      "whyHere": "Start with the water.",
+      "recipe": {
+        "instruction": "Bring the water to a boil in a small pan over medium heat.",
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "pot-spices",
+      "accepts": "spices",
+      "x": 500,
+      "y": 286,
+      "order": 2,
+      "whyHere": "Add the spices after the water.",
+      "recipe": {
+        "instruction": "Add 2 crushed green cardamom pods and a thumb-sized piece of crushed ginger. Boil for 2 minutes.",
+        "minutes": 2,
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "pot-tea",
+      "accepts": "tea",
+      "x": 500,
+      "y": 210,
+      "order": 3,
+      "whyHere": "Add the tea leaves after the spices.",
+      "recipe": {
+        "instruction": "Add the black tea and simmer for 3 minutes, until the liquid darkens.",
+        "minutes": 3,
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "pot-milk",
+      "accepts": "milk",
+      "x": 500,
+      "y": 134,
+      "order": 4,
+      "whyHere": "Add the milk after the tea leaves.",
+      "recipe": {
+        "instruction": "Add the milk and 1 tsp sugar. Simmer gently for 3 minutes, stirring occasionally. Watch the pan to prevent boil-over.",
+        "minutes": 3,
+        "safety": "Ask an adult to help with the stove."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vegetarian Recipes of India",
+      "url": "https://www.vegrecipesofindia.com/masala-chai-recipe-masala-tea"
+    },
+    {
+      "name": "Delicious magazine",
+      "url": "https://www.deliciousmagazine.co.uk/recipes/classic-masala-chai/"
+    },
+    {
+      "name": "Gimme Some Oven",
+      "url": "https://www.gimmesomeoven.com/masala-chai/"
+    },
+    {
+      "name": "Food Network Kitchen (Nidhi Jalan)",
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/masala-chai-13702128"
+    }
+  ],
+  "finaleImage": {
+    "src": "masala-chai-placeholder.svg",
+    "placeholder": true
+  }
 }

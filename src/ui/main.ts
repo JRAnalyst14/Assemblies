@@ -2,7 +2,9 @@ import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
 import { createEngine, resetState, type Point, type Slot } from '../engine/snap';
 import { validateAssembly } from '../engine/validate';
-import { createScene } from '../renderer/scene';
+import { createScene, stageRatio } from '../renderer/scene';
+import { createFinale } from './finale';
+import { createRecipePanel } from './recipe';
 import { applyTokens } from './tokens';
 import './style.css';
 
@@ -23,13 +25,27 @@ async function start() {
   const { width, height } = assembly.canvas;
   title.textContent = assembly.title;
   host.style.setProperty('--accent', assembly.accent);
+  host.style.setProperty('--stage-height', `${100 * stageRatio}%`);
   await document.fonts.load('1rem Manrope');
   const scene = await createScene(host, assembly);
+  const finale = await createFinale(host, assembly);
+  const recipePanel = createRecipePanel(document.querySelector('#recipe')!, assembly);
+  const sources = document.querySelector<HTMLUListElement>('#sources')!;
+  for (const source of assembly.sources ?? []) {
+    const entry = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.textContent = source.name;
+    entry.append(link);
+    sources.append(entry);
+  }
+  sources.hidden = sources.childElementCount === 0;
   const { canvas, parts, size, slotSize } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
   let selected: string | undefined;
   let placementInfo = '';
+  let lastSlot: Slot | undefined;
   let settling = false;
   let gesture: {
     pointerId: number;
@@ -81,6 +97,8 @@ async function start() {
   function updateProgress() {
     const step = engine.currentStep(state);
     const info = placementInfo ? ` ${placementInfo}` : '';
+    const current = assembly.slots.filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id));
+    recipePanel.show(current, lastSlot);
     if (step === null) {
       progress.textContent = `Assembly complete.${info}`;
       reset.hidden = false;
@@ -88,10 +106,8 @@ async function start() {
       for (const button of slotButtons) button.hidden = true;
       return;
     }
-    const instructions = assembly.slots
-      .filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id))
-      .map((slot) => slot.whyHere);
-    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}${info}`;
+    const instructions = current.map((slot) => slot.whyHere);
+    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}${lastSlot?.recipe ? '' : info}`;
   }
 
   function attempt(partId: string, slot?: Slot, focusNext = false) {
@@ -106,10 +122,17 @@ async function start() {
       if (!result.ok) return;
 
       scene.place(partId, slot!.id);
+      lastSlot = slot;
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
       partButtons.get(partId)!.hidden = true;
       updateProgress();
-      if (engine.isComplete(state)) scene.complete();
+      if (engine.isComplete(state)) {
+        scene.complete((reduce) => {
+          if (!finale) return;
+          finale.show(reduce);
+          scene.fadeSilhouette(reduce);
+        });
+      }
       if (focusNext) {
         if (engine.isComplete(state)) reset.focus();
         else {
@@ -214,10 +237,13 @@ async function start() {
   reset.addEventListener('click', () => {
     state = resetState();
     placementInfo = '';
+    lastSlot = undefined;
     setSelected();
     reason.textContent = '';
     reset.hidden = true;
     scene.reset();
+    finale?.reset();
+    recipePanel.reset();
     for (const button of partButtons.values()) button.hidden = false;
     for (const button of slotButtons) button.hidden = false;
     updateProgress();

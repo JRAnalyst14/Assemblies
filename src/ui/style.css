@@ -27,6 +27,83 @@ p {
   width: 100%;
 }
 
+.recipe-step {
+  margin-bottom: var(--space-16);
+}
+
+.recipe-step p {
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+}
+
+.recipe-step .recipe-safety {
+  color: var(--mutedInk);
+  font-size: 0.875rem;
+}
+
+.recipe-timer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.recipe-timer button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-8);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.finale-image {
+  position: absolute;
+  inset: var(--space-8) var(--space-8) auto;
+  height: calc(var(--stage-height) - var(--space-16));
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.finale-image:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.finale-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.finale-image figcaption {
+  padding: var(--space-4) var(--space-8);
+  color: var(--mutedInk);
+  font-size: 0.75rem;
+}
+
+#sources {
+  margin: var(--space-16) 0 0;
+  padding-left: var(--space-24);
+  font-size: 0.875rem;
+}
+
+#sources a {
+  color: var(--ink);
+}
+
 #reason:empty {
   margin: 0;
 }

@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 4
+      "const": 5
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -31,6 +31,28 @@
     "silhouette": {
       "type": "string",
       "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*[Zz]\\s*$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url"],
+        "properties": {
+          "name": { "$ref": "#/definitions/text" },
+          "url": { "type": "string", "pattern": "^https?://[^\\s]+$" }
+        }
+      }
+    },
+    "finaleImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src"],
+      "properties": {
+        "src": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+\\.(svg|png|jpe?g|webp|avif)$" },
+        "credit": { "$ref": "#/definitions/text" },
+        "placeholder": { "type": "boolean" }
+      }
     },
     "canvas": {
       "type": "object",
@@ -74,10 +96,13 @@
             "$ref": "#/definitions/text"
           },
           "icon": {
-            "enum": ["droplet", "leaf", "milk"]
+            "enum": ["droplet", "spices", "leaf", "milk"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"
+          },
+          "quantity": {
+            "$ref": "#/definitions/text"
           }
         }
       }
@@ -115,6 +140,16 @@
           },
           "whyHere": {
             "$ref": "#/definitions/text"
+          },
+          "recipe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["instruction"],
+            "properties": {
+              "instruction": { "$ref": "#/definitions/text" },
+              "minutes": { "type": "number", "exclusiveMinimum": 0, "maximum": 1440 },
+              "safety": { "$ref": "#/definitions/text" }
+            }
           }
         }
       }

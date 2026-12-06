@@ -1,13 +1,15 @@
 import { Application, Container, Graphics, Point as PixiPoint, Text } from 'pixi.js';
 import { gsap } from 'gsap';
-import droplet from 'lucide-static/icons/droplet.svg?raw';
-import leaf from 'lucide-static/icons/leaf.svg?raw';
-import milk from 'lucide-static/icons/milk.svg?raw';
+import droplet from '../assets/icons/droplet.svg?raw';
+import leaf from '../assets/icons/leaf.svg?raw';
+import milk from '../assets/icons/milk.svg?raw';
+import spices from '../assets/icons/spices.svg?raw';
 import type { Assembly, Point } from '../engine/snap';
 import { colors, motion, radius, strokeWidth } from '../ui/tokens';
 import { createSilhouette } from './silhouette';
 
-const icons = { droplet, leaf, milk };
+const icons = { droplet, leaf, milk, spices };
+export const stageRatio = 0.7;
 
 export async function createScene(host: HTMLElement, assembly: Assembly) {
   const { width, height } = assembly.canvas;
@@ -17,14 +19,19 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   host.prepend(app.canvas);
 
   const benchSpacing = width / assembly.parts.length;
-  const size = Math.min(152, benchSpacing * 0.8);
+  const size = Math.min(144, benchSpacing * 0.8);
   const half = size / 2;
-  const benchY = height * 0.82;
+  const stageHeight = height * stageRatio;
+  const benchY = (stageHeight + height) / 2;
+  const bench = new Graphics()
+    .rect(0, stageHeight, width, height - stageHeight).fill('#F1E8DB')
+    .moveTo(0, stageHeight).lineTo(width, stageHeight).stroke({ color: colors.line, width: 2, alpha: 0.45 });
+  app.stage.addChild(bench);
   const tile = () => new Graphics().roundRect(-half, -half, size, size, radius);
   const textStyle = { fontFamily: 'Manrope', fontSize: Math.min(32, size / 4), fill: colors.ink };
 
   const silhouette = assembly.silhouette ? createSilhouette(assembly, assembly.silhouette) : undefined;
-  const slotSize = silhouette ? Math.min(size, 96) : size;
+  const slotSize = silhouette ? Math.min(size, 76) : size;
   if (silhouette) app.stage.addChild(silhouette.view);
 
   const markers = new Map<string, Container>();
@@ -44,24 +51,34 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   assembly.parts.forEach((part, index) => {
     const home = { x: benchSpacing * (index + 0.5), y: benchY };
     const view = new Container();
-    const shape = tile().fill(colors.paper).stroke({ color: assembly.accent, width: 4 });
+    const shape = tile().fill(colors.paper).stroke({ color: colors.line, width: 3 });
     const label = new Text({
       text: part.label,
       style: {
-        ...textStyle, fill: assembly.accent, align: 'center',
-        wordWrap: true, breakWords: true, wordWrapWidth: size * 0.9,
+        ...textStyle, fontSize: size * 0.16, align: 'center',
       },
     });
     label.anchor.set(0.5);
+    label.scale.set(Math.min(1, size * 0.9 / label.width));
+    label.y = part.icon ? size * 0.12 : 0;
     view.position.set(home.x, home.y);
     view.addChild(shape, label);
     if (part.icon) {
-      const icon = new Graphics().svg(icons[part.icon].replace('currentColor', assembly.accent));
+      const icon = new Graphics().svg(icons[part.icon]);
       const iconSize = size * 0.4;
-      icon.scale.set(iconSize / 24);
-      icon.position.set(-iconSize / 2, -size * 0.37);
-      label.y = size * 0.21;
+      icon.scale.set(iconSize / 32);
+      icon.position.set(-iconSize / 2, -size * 0.36);
       view.addChild(icon);
+    }
+    if (part.quantity) {
+      const quantity = new Text({
+        text: part.quantity,
+        style: { ...textStyle, fontSize: size * 0.125, fill: colors.mutedInk },
+      });
+      quantity.anchor.set(0.5);
+      quantity.scale.set(Math.min(1, size * 0.9 / quantity.width));
+      quantity.y = size * 0.32;
+      view.addChild(quantity);
     }
     parts.set(part.id, { view, home });
     app.stage.addChild(view);
@@ -92,10 +109,18 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
         silhouette.fill(slotId);
       }
     },
-    complete() {
-      silhouette?.complete(reducedMotion.matches);
+    complete(done: (reduce: boolean) => void) {
+      const reduce = reducedMotion.matches;
+      if (silhouette) silhouette.complete(reduce, () => done(reduce));
+      else done(reduce);
+    },
+    fadeSilhouette(reduce: boolean) {
+      if (!silhouette) return;
+      if (reduce) silhouette.view.alpha = 0;
+      else gsap.to(silhouette.view, { alpha: 0, duration: motion.crossfade, ease: 'power1.inOut' });
     },
     reset() {
+      if (silhouette) gsap.killTweensOf(silhouette.view, 'alpha');
       silhouette?.reset();
       for (const { view, home } of parts.values()) {
         view.position.set(home.x, home.y);

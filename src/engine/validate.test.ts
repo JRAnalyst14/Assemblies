@@ -8,14 +8,25 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly } from './validate';
 
-it('accepts the version 4 chai assembly and its visual metadata', () => {
+it('accepts the version 5 chai assembly and its recipe and visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
 });
 
 it('accepts an assembly without optional visual metadata', () => {
-  const { silhouette: _silhouette, ...assembly } = chai;
-  const parts = assembly.parts.map(({ icon: _icon, color: _color, ...part }) => part);
-  expect(() => validateAssembly({ ...assembly, parts })).not.toThrow();
+  const { silhouette: _silhouette, sources: _sources, finaleImage: _image, ...assembly } = chai;
+  const parts = assembly.parts.map(({ icon: _icon, color: _color, quantity: _quantity, ...part }) => part);
+  const slots = assembly.slots.map(({ recipe: _recipe, ...slot }) => slot);
+  expect(() => validateAssembly({ ...assembly, parts, slots })).not.toThrow();
+});
+
+it.each([
+  [{ ...chai, parts: [{ ...chai.parts[0], quantity: '' }, ...chai.parts.slice(1)] }, /quantity/],
+  [{ ...chai, slots: [{ ...chai.slots[0], recipe: { minutes: 2 } }, ...chai.slots.slice(1)] }, /instruction/],
+  [{ ...chai, slots: [{ ...chai.slots[0], recipe: { instruction: 'Boil.', minutes: 0 } }, ...chai.slots.slice(1)] }, /minutes/],
+  [{ ...chai, sources: [{ name: 'Recipe site', url: 'https://[bad' }] }, /source URL/],
+  [{ ...chai, finaleImage: { src: 'https://example.com/chai.png' } }, /finaleImage/],
+])('rejects invalid recipe metadata', (assembly, reason) => {
+  expect(() => validateAssembly(assembly)).toThrow(reason);
 });
 
 it.each(['<svg></svg>', 'M 0 0 L 10 10', 'M 0 L 10 10 Z', 'M 0 0 Z'])(

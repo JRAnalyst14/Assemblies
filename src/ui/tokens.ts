@@ -11,7 +11,7 @@ export const radius = 8;
 export const strokeWidth = 2;
 export const motion = {
   snap: 0.3, return: 0.28, reduced: 0.12, settle: 0.38,
-  steamIn: 0.2, steamRise: 0.94, steamOut: 0.74,
+  steamIn: 0.2, steamRise: 0.94, steamOut: 0.74, crossfade: 0.26,
 } as const;
 
 export function applyTokens(style: CSSStyleDeclaration) {

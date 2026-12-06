@@ -14,18 +14,25 @@ try {
   });
   try {
     const browserErrors = [];
+    const externalRequests = [];
     const screenshotDirectory = process.env.ASSEMBLIES_SCREENSHOT_DIR;
 
     async function open(options) {
       const page = await browser.newPage(options);
       page.on('pageerror', (error) => browserErrors.push(error.message));
+      page.on('request', (request) => {
+        const target = new URL(request.url());
+        if (/^https?:$/.test(target.protocol) && target.origin !== new URL(url).origin) {
+          externalRequests.push(request.url());
+        }
+      });
       await page.goto(url);
       await checkProgress(page, 1);
       return page;
     }
 
     async function checkProgress(page, order, info) {
-      const prefix = order ? `Step ${order} of 3` : 'Assembly complete.';
+      const prefix = order ? `Step ${order} of ${assembly.slots.length}` : 'Assembly complete.';
       const line = page.locator('#progress[aria-live="polite"]').filter({ hasText: prefix });
       await line.waitFor({ timeout: 5000 });
       if (info) assert.ok((await line.textContent()).includes(info));
@@ -76,8 +83,29 @@ try {
       await page.locator('main').screenshot({ path: join(screenshotDirectory, name) });
     }
 
+    async function checkRecipe(page, slot) {
+      const row = page.locator('.recipe-step:visible').filter({ hasText: slot.recipe.instruction });
+      await row.waitFor();
+      assert.ok((await row.textContent()).includes(slot.recipe.safety));
+    }
+
+    async function checkFinale(page) {
+      const frame = page.locator('.finale-image');
+      await frame.getByRole('img', { name: 'Finished Masala Chai' }).waitFor();
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.finale-image')).opacity === '1');
+      assert.equal(await frame.locator('figcaption').count(), 0);
+    }
+
     // Complete the assembly by dragging every part from the bench.
     const desktop = await open({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+    await checkRecipe(desktop, assembly.slots[0]);
+    const stage = await desktop.locator('canvas').boundingBox();
+    for (const part of assembly.parts) {
+      const tile = await partButton(desktop, part.label).boundingBox();
+      assert.ok(tile.y >= stage.y + stage.height * 0.7);
+      assert.ok(tile.y + tile.height <= stage.y + stage.height);
+    }
+    await capture(desktop, 'masala-chai-recipe-bench.png');
     const reset = desktop.getByRole('button', { name: 'Reset', exact: true });
     assert.equal(await reset.isVisible(), false);
     let activeFinale;
@@ -89,21 +117,34 @@ try {
       await desktop.mouse.down();
       await desktop.mouse.move(to.x, to.y, { steps: 10 });
       await desktop.mouse.up();
-      await checkProgress(desktop, slot.order < 3 ? slot.order + 1 : null, info);
+      const next = assembly.slots[slot.order];
+      await checkProgress(desktop, next?.order, next ? undefined : info);
+      await checkRecipe(desktop, slot);
+      if (next) await checkRecipe(desktop, next);
       assert.equal(await partButton(desktop, label).isVisible(), false);
-      if (slot.order === 3) activeFinale = await desktop.locator('canvas').screenshot();
+      if (!next) activeFinale = await desktop.locator('canvas').screenshot();
       await checkLayerColor(desktop, slot, color);
+      if (slot.order === 1) {
+        await desktop.getByRole('button', { name: /Start Spices timer, 2:00/ }).click();
+        await desktop.getByRole('button', { name: /Pause Spices timer, 1:59/ }).waitFor();
+        await desktop.getByRole('button', { name: /Pause Spices timer/ }).click();
+        await desktop.getByRole('button', { name: /Start Spices timer, 1:5/ }).waitFor();
+        await desktop.getByRole('button', { name: 'Reset Spices timer' }).click();
+        await desktop.getByRole('button', { name: /Start Spices timer, 2:00/ }).waitFor();
+      }
     }
-    // Capture after the animated steam returns to its static end pose.
-    await desktop.waitForTimeout(1250);
+    assert.equal(await desktop.locator('.finale-image').isVisible(), false);
+    await checkFinale(desktop);
     assert.notDeepEqual(await desktop.locator('canvas').screenshot(), activeFinale);
-    await capture(desktop, 'masala-chai-desktop.png');
+    assert.equal(await desktop.locator('#sources a').count(), assembly.sources.length);
+    await capture(desktop, 'masala-chai-recipe-desktop.png');
     await reset.click();
     await checkProgress(desktop, 1);
     assert.equal(await reset.isVisible(), false);
+    assert.equal(await desktop.locator('.finale-image').isVisible(), false);
     assert.equal(await partButton(desktop, 'Water').isVisible(), true);
     await checkLayerColor(desktop, { x: 545, y: assembly.slots[0].y }, '#F7F3EA');
-    console.log('Desktop drag verified layer colors, placement messages, the animated finale, and Reset.');
+    console.log('Desktop verified four layers, recipe and safety text, timer controls, finale crossfade, and Reset.');
 
     // Try milk first at phone width, then place water with two taps.
     const mobile = await open({
@@ -112,7 +153,7 @@ try {
       isMobile: true,
       reducedMotion: 'reduce',
     });
-    const milk = assembly.slots[2];
+    const milk = assembly.slots.at(-1);
     const session = await mobile.context().newCDPSession(mobile);
     await session.send('Input.dispatchTouchEvent', {
       type: 'touchStart', touchPoints: [await center(partButton(mobile, 'Milk'))],
@@ -131,33 +172,40 @@ try {
     await mobile.waitForTimeout(200);
     for (const slot of assembly.slots) {
       const { label, info } = assembly.parts.find(({ id }) => id === slot.accepts);
+      await mobile.locator('canvas').scrollIntoViewIfNeeded();
       const button = partButton(mobile, label);
       const from = await center(button);
       await mobile.touchscreen.tap(from.x, from.y);
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
       const to = await slotCenter(mobile, slot);
       await mobile.touchscreen.tap(to.x, to.y);
-      await checkProgress(mobile, slot.order < 3 ? slot.order + 1 : null, info);
+      const next = assembly.slots[slot.order];
+      await checkProgress(mobile, next?.order, next ? undefined : info);
+      if (slot.order === 1) {
+        await mobile.getByRole('button', { name: /Start Spices timer/ }).tap();
+        await mobile.getByRole('button', { name: /Pause Spices timer/ }).waitFor();
+      }
     }
-    await checkLayerColor(mobile, milk, assembly.parts[2].color);
-    const staticFinale = await mobile.locator('canvas').screenshot();
+    await checkFinale(mobile);
+    const staticFinale = await mobile.locator('.finale-image').screenshot();
     await mobile.waitForTimeout(250);
-    assert.deepEqual(await mobile.locator('canvas').screenshot(), staticFinale);
-    await capture(mobile, 'masala-chai-mobile.png');
+    assert.deepEqual(await mobile.locator('.finale-image').screenshot(), staticFinale);
+    await capture(mobile, 'masala-chai-recipe-mobile.png');
     console.log('Mobile touch rejected the out-of-order drop and completed the cup by tapping with reduced motion.');
 
     const keyboard = await open();
     await keyboard.keyboard.press('Tab');
     assert.equal(await partButton(keyboard, 'Water').evaluate((button) => button === document.activeElement), true);
     await keyboard.keyboard.press('Enter');
-    for (let index = 0; index < 3; index++) await keyboard.keyboard.press('Tab');
+    for (let index = 0; index < assembly.parts.length; index++) await keyboard.keyboard.press('Tab');
     await keyboard.keyboard.press('Enter');
     await checkProgress(keyboard, 2);
-    assert.equal(await partButton(keyboard, 'Tea leaves').evaluate(
+    assert.equal(await partButton(keyboard, 'Spices').evaluate(
       (button) => button === document.activeElement,
     ), true);
     console.log('Tab and Enter placed water and moved focus to the next part.');
     assert.deepEqual(browserErrors, []);
+    assert.deepEqual(externalRequests, []);
   } finally {
     await browser.close();
   }

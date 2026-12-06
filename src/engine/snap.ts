@@ -8,8 +8,9 @@ export interface Part {
   label: string;
   kit: string;
   info: string;
-  icon?: 'droplet' | 'leaf' | 'milk';
+  icon?: 'droplet' | 'spices' | 'leaf' | 'milk';
   color?: string;
+  quantity?: string;
 }
 
 export interface Slot extends Point {
@@ -17,16 +18,19 @@ export interface Slot extends Point {
   accepts: string;
   order: number;
   whyHere: string;
+  recipe?: { instruction: string; minutes?: number; safety?: string };
 }
 
 export interface Assembly {
-  schemaVersion: 4;
+  schemaVersion: 5;
   id: string;
   title: string;
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
   silhouette?: string;
+  sources?: { name: string; url: string }[];
+  finaleImage?: { src: string; credit?: string; placeholder?: boolean };
   parts: Part[];
   slots: Slot[];
 }

@@ -55,13 +55,14 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
     fill(slotId: string) {
       regions.get(slotId)!.visible = true;
     },
-    complete(reducedMotion: boolean) {
+    complete(reducedMotion: boolean, done: () => void) {
       if (reducedMotion) {
         steam.alpha = restingSteam;
+        done();
         return;
       }
       // Fade the rising strokes before restoring the quiet steam in the final pose.
-      finale = gsap.timeline()
+      finale = gsap.timeline({ onComplete: done })
         .fromTo(view.scale, { x: 1.025, y: 1.025 }, { x: 1, y: 1, duration: motion.settle, ease: 'power2.out' }, 0)
         .fromTo(view, { y: centerY - 7 }, { y: centerY, duration: motion.settle, ease: 'power2.out' }, 0)
         .to(steam, { alpha: 0.52, duration: motion.steamIn }, 0)
@@ -75,6 +76,7 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
       finale = undefined;
       view.position.set(centerX, centerY);
       view.scale.set(1);
+      view.alpha = 1;
       steam.y = 0;
       steam.alpha = 0;
       for (const region of regions.values()) region.visible = false;
