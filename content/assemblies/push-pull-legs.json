@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 7,
+  "id": "push-pull-legs",
+  "title": "Push, Pull, Legs",
+  "category": "Fitness",
+  "accent": "#185A85",
+  "layout": "timeline",
+  "methodTitle": "Weekly plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "push",
+      "label": "Push",
+      "kit": "Weekly training",
+      "copies": 2,
+      "icon": "weightlifter",
+      "tagline": "Chest & arms",
+      "info": "Push works chest, shoulders and triceps."
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "kit": "Weekly training",
+      "copies": 2,
+      "icon": "biceps",
+      "tagline": "Back & biceps",
+      "info": "Pull works back and biceps."
+    },
+    {
+      "id": "legs",
+      "label": "Legs",
+      "kit": "Weekly training",
+      "copies": 2,
+      "icon": "leg",
+      "tagline": "Lower body",
+      "info": "Legs works quads, hamstrings and calves."
+    },
+    {
+      "id": "rest",
+      "label": "Rest",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "sleeping",
+      "tagline": "Recovery",
+      "info": "Your week is planned: three focus areas, each trained twice, plus a rest day."
+    }
+  ],
+  "slots": [
+    {
+      "id": "mon",
+      "label": "Mon",
+      "accepts": "push",
+      "x": 71,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Start the week with Push to train chest, shoulders and triceps.",
+      "recipe": {
+        "instruction": "Train chest, shoulders and triceps with bench press, overhead press, incline dumbbell press, lateral raises and triceps pushdowns. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "tue",
+      "label": "Tue",
+      "accepts": "pull",
+      "x": 214,
+      "y": 225,
+      "order": 2,
+      "whyHere": "Pull shifts the work to your back and biceps after Push.",
+      "recipe": {
+        "instruction": "Train back and biceps with pull-ups or lat pulldowns, rows, face pulls and biceps curls. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "wed",
+      "label": "Wed",
+      "accepts": "legs",
+      "x": 357,
+      "y": 225,
+      "order": 3,
+      "whyHere": "Legs gives your upper body a break after two upper-body days.",
+      "recipe": {
+        "instruction": "Train quads, hamstrings and calves with squats, Romanian deadlifts, leg presses, leg curls and calf raises. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "thu",
+      "label": "Thu",
+      "accepts": "push",
+      "x": 500,
+      "y": 225,
+      "order": 4,
+      "whyHere": "Return to Push after two days away from that focus.",
+      "recipe": {
+        "instruction": "Train chest, shoulders and triceps with bench press, overhead press, incline dumbbell press, lateral raises and triceps pushdowns. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "fri",
+      "label": "Fri",
+      "accepts": "pull",
+      "x": 643,
+      "y": 225,
+      "order": 5,
+      "whyHere": "Return to Pull after the second Push day.",
+      "recipe": {
+        "instruction": "Train back and biceps with pull-ups or lat pulldowns, rows, face pulls and biceps curls. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "sat",
+      "label": "Sat",
+      "accepts": "legs",
+      "x": 786,
+      "y": 225,
+      "order": 6,
+      "whyHere": "Finish the training days with your second Legs session.",
+      "recipe": {
+        "instruction": "Train quads, hamstrings and calves with squats, Romanian deadlifts, leg presses, leg curls and calf raises. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "sun",
+      "label": "Sun",
+      "accepts": "rest",
+      "x": 929,
+      "y": 225,
+      "order": 7,
+      "whyHere": "Rest after the last training day before starting a new week.",
+      "recipe": {
+        "instruction": "Take a recovery day. Light walking or stretching is fine."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "NHS physical activity guidelines for adults",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/"
+    },
+    {
+      "name": "ACSM Exercise is Medicine · Being Active for a Better Life",
+      "url": "https://www.acsm.org/wp-content/uploads/EIM_Being-Active-for-a-Better-Life_Flyer_English.pdf"
+    }
+  ]
+}

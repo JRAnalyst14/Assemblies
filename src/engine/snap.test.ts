@@ -1,9 +1,46 @@
 import { describe, expect, it } from 'vitest';
 import chai from '../../content/assemblies/masala-chai.json';
+import week from '../../content/assemblies/push-pull-legs.json';
 import { createEngine, resetState } from './snap';
 import { validateAssembly } from './validate';
 
 const assembly = validateAssembly(chai);
+
+describe('part copies', () => {
+  const weekly = validateAssembly(week);
+  const engine = createEngine(weekly);
+
+  it('uses one copy per placed slot, even when the same part appears on two different steps', () => {
+    const state = resetState();
+    expect(engine.remainingCopies(state, 'push')).toBe(2);
+    expect(engine.trySnap(state, 'push', 'mon')).toEqual({ ok: true });
+    expect(engine.remainingCopies(state, 'push')).toBe(1);
+    expect(engine.trySnap(state, 'push', 'thu')).toEqual({ ok: false, reason: weekly.slots[3].whyHere });
+    expect(engine.remainingCopies(state, 'push')).toBe(1);
+    for (const slot of weekly.slots.slice(1)) {
+      expect(engine.trySnap(state, slot.accepts, slot.id)).toEqual({ ok: true });
+    }
+    expect(engine.remainingCopies(state, 'push')).toBe(0);
+    expect(engine.isComplete(state)).toBe(true);
+    expect(engine.remainingCopies(resetState(), 'push')).toBe(2);
+  });
+
+  it('enforces the default of one copy and refuses to exceed declared copies', () => {
+    const state = resetState();
+    const defensiveEngine = createEngine({
+      ...weekly,
+      parts: weekly.parts.map((part) => part.id === 'push' ? { ...part, copies: undefined } : part),
+    });
+    expect(defensiveEngine.remainingCopies(state, 'push')).toBe(1);
+    for (const slot of weekly.slots.slice(0, 3)) {
+      expect(defensiveEngine.trySnap(state, slot.accepts, slot.id)).toEqual({ ok: true });
+    }
+    expect(defensiveEngine.trySnap(state, 'push', 'thu')).toEqual({
+      ok: false, reason: 'All copies of this part are placed.',
+    });
+    expect(state.placed.thu).toBeUndefined();
+  });
+});
 
 describe('assembly engine', () => {
   const engine = createEngine(assembly);

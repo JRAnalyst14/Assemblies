@@ -20,7 +20,7 @@ const method = document.querySelector<HTMLElement>('#recipe')!;
 applyTokens(document.documentElement.style);
 const feedback = connectFeedback(document.querySelector<HTMLButtonElement>('#feedback')!);
 
-function addSources(sources: NonNullable<Assembly['sources']>) {
+function addSources(sources: NonNullable<Assembly['sources']>, title = 'Recipe sources') {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'sources-button';
@@ -31,7 +31,7 @@ function addSources(sources: NonNullable<Assembly['sources']>) {
   dialog.setAttribute('aria-labelledby', 'sources-title');
   const heading = document.createElement('h2');
   heading.id = 'sources-title';
-  heading.textContent = 'Recipe sources';
+  heading.textContent = title;
   const list = document.createElement('ul');
   for (const source of sources) {
     const entry = document.createElement('li');
@@ -65,8 +65,8 @@ async function start(assembly: Assembly, complete: () => void) {
   const scene = await createScene(host, assembly);
   const finale = await createFinale(host, assembly);
   const recipePanel = createRecipePanel(method, assembly);
-  if (assembly.sources?.length) addSources(assembly.sources);
-  const { canvas, parts, size, slotTarget } = scene;
+  if (assembly.sources?.length) addSources(assembly.sources, assembly.layout === 'timeline' ? 'Training sources' : undefined);
+  const { canvas, parts, size } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
   let selected: string | undefined;
@@ -86,15 +86,19 @@ async function start(assembly: Assembly, complete: () => void) {
     moved: boolean;
   } | undefined;
 
-  function addTarget(label: string, { x, y }: Point, target: { width: number; height: number }, action: () => void) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'scene-target';
-    button.setAttribute('aria-label', label);
+  function positionTarget(button: HTMLButtonElement, { x, y }: Point, target: { width: number; height: number }) {
     button.style.left = `${100 * x / width}%`;
     button.style.top = `${100 * y / height}%`;
     button.style.width = `${100 * target.width / width}%`;
     button.style.height = `${100 * target.height / height}%`;
+  }
+
+  function addTarget(label: string, point: Point, target: { width: number; height: number }, action: () => void) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'scene-target';
+    button.setAttribute('aria-label', label);
+    positionTarget(button, point, target);
     button.addEventListener('click', action);
     host.append(button);
     return button;
@@ -104,12 +108,33 @@ async function start(assembly: Assembly, complete: () => void) {
     part.id,
     addTarget(part.label, parts.get(part.id)!.home, { width: size, height: size }, () => select(part.id)),
   ]));
-  const slotButtons = assembly.slots.map((slot) => addTarget(
-    `Step ${slot.order} slot for ${assembly.parts.find(({ id }) => id === slot.accepts)!.label}`,
-    slot,
-    slotTarget,
-    () => placeSelection(slot, true),
-  ));
+  const slotButtons = new Map(assembly.slots.map((slot) => {
+    const location = scene.slotLocation(slot.id);
+    const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
+    const day = slot.label ? `, ${slot.label}` : '';
+    return [slot.id, addTarget(
+      `Step ${slot.order} slot for ${part.label}${day}`,
+      location,
+      location,
+      () => placeSelection(slot, true),
+    )];
+  }));
+  scene.onLayout(() => {
+    for (const [id, button] of slotButtons) {
+      const location = scene.slotLocation(id);
+      positionTarget(button, location, location);
+    }
+  });
+
+  function updateBench() {
+    for (const [partId, button] of partButtons) {
+      const remaining = engine.remainingCopies(state, partId);
+      button.hidden = remaining === 0;
+      if (assembly.layout === 'timeline' || (assembly.parts.find(({ id }) => id === partId)?.copies ?? 1) > 1) {
+        button.setAttribute('aria-description', `${remaining} ${remaining === 1 ? 'copy' : 'copies'} remaining`);
+      }
+    }
+  }
 
   function setSelected(partId?: string) {
     selected = partId;
@@ -131,7 +156,7 @@ async function start(assembly: Assembly, complete: () => void) {
       progress.textContent = lastSlot?.recipe && placementInfo ? placementInfo : `Assembly complete.${info}`;
       reset.hidden = false;
       for (const button of partButtons.values()) button.hidden = true;
-      for (const button of slotButtons) button.hidden = true;
+      for (const button of slotButtons.values()) button.hidden = true;
       return;
     }
     const instructions = current.map((slot) => slot.whyHere);
@@ -146,15 +171,15 @@ async function start(assembly: Assembly, complete: () => void) {
     settling = true;
     scene.raise(part.view);
     if (result.ok) setSelected();
-    scene.settle(partId, result.ok ? slot! : part.home, result.ok, () => {
+    scene.settle(partId, result.ok ? scene.slotLocation(slot!.id) : part.home, result.ok, () => {
       settling = false;
       if (!result.ok) return;
 
-      scene.place(partId, slot!.id);
+      scene.place(partId, slot!.id, engine.remainingCopies(state, partId));
       feedback.placement(true);
       lastSlot = slot;
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
-      partButtons.get(partId)!.hidden = true;
+      updateBench();
       updateProgress();
       if (engine.isComplete(state)) {
         complete();
@@ -188,8 +213,9 @@ async function start(assembly: Assembly, complete: () => void) {
     let closest: Slot | undefined;
     let minDistance = Infinity;
     for (const slot of assembly.slots) {
-      if (!scene.contains(slot, point, slotTarget.width, slotTarget.height)) continue;
-      const distance = Math.hypot(slot.x - point.x, slot.y - point.y);
+      const location = scene.slotLocation(slot.id);
+      if (!scene.contains(location, point, location.width, location.height)) continue;
+      const distance = Math.hypot(location.x - point.x, location.y - point.y);
       if (distance < minDistance) {
         closest = slot;
         minDistance = distance;
@@ -285,14 +311,15 @@ async function start(assembly: Assembly, complete: () => void) {
     scene.reset();
     finale?.reset();
     recipePanel.reset();
-    for (const button of partButtons.values()) button.hidden = false;
-    for (const button of slotButtons) button.hidden = false;
+    updateBench();
+    for (const button of slotButtons.values()) button.hidden = false;
     updateProgress();
     partButtons.values().next().value?.focus();
   }
 
   reset.addEventListener('click', restart);
   setSelected();
+  updateBench();
   updateProgress();
 
   return () => {
@@ -350,6 +377,7 @@ function mountRouter() {
       current = undefined;
       document.title = assembly ? `${assembly.title} · Assemblies` : 'Assemblies';
       main.dataset.route = assembly ? 'assembly' : 'gallery';
+      main.dataset.layout = assembly?.layout ?? '';
       gallery.hidden = assembly !== null;
       assemblyPage.hidden = assembly === null;
       back.hidden = assembly === null;

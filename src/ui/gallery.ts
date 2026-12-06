@@ -24,6 +24,7 @@ function createPreview(assembly: Assembly, index: number) {
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const slots = new Map(assembly.slots.map((slot) => [slot.id, slot]));
   const items: { shape: SVGElement; order: number }[] = [];
+  const labels: { text: SVGTextElement; maxWidth: number }[] = [];
   const add = (parent: SVGElement, shape: SVGElement, order: number) => {
     parent.append(shape);
     items.push({ shape, order });
@@ -59,6 +60,7 @@ function createPreview(assembly: Assembly, index: number) {
       }), Math.max(a.order, b.order));
     }
     const size = 118;
+    const timeline = assembly.layout === 'timeline';
     for (const slot of assembly.slots) {
       const group = svgElement('g', {});
       group.append(svgElement('rect', {
@@ -68,11 +70,21 @@ function createPreview(assembly: Assembly, index: number) {
       const name = parts.get(slot.accepts)?.label ?? '';
       const label = svgElement('text', {
         x: slot.x, y: slot.y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
-        fill: 'var(--ink)', 'font-size': Math.min(30, (size - 16) / (0.55 * Math.max(name.length, 1))),
+        fill: 'var(--ink)', 'font-size': Math.min(30, (size - 28) / Math.max(name.length, 1)),
         'font-weight': 700,
       });
       label.textContent = name;
       group.append(label);
+      labels.push({ text: label, maxWidth: size - 28 });
+      if (timeline && slot.label) {
+        const day = svgElement('text', {
+          x: slot.x, y: slot.y - size / 2 - 22, 'text-anchor': 'middle',
+          fill: 'var(--ink)', 'font-size': 24,
+        });
+        day.textContent = slot.label;
+        group.append(day);
+        labels.push({ text: day, maxWidth: size - 20 });
+      }
       add(svg, group, slot.order);
     }
   }
@@ -88,6 +100,13 @@ function createPreview(assembly: Assembly, index: number) {
   return {
     svg,
     stop,
+    fitLabels() {
+      for (const { text, maxWidth } of labels) {
+        text.setAttribute('font-size', '30');
+        const measured = text.getComputedTextLength();
+        if (measured > maxWidth) text.setAttribute('font-size', String(30 * maxWidth / measured));
+      }
+    },
     replay() {
       stop();
       animations = items.map(({ shape, order }) => shape.animate(
@@ -125,6 +144,10 @@ export function mountGallery(
     }
     link.append(preview.svg, details);
     grid.append(link);
+    preview.fitLabels();
+    void document.fonts.ready.then(() => {
+      if (link.isConnected) preview.fitLabels();
+    });
 
     function replay() {
       if (!motion.matches) preview.replay();

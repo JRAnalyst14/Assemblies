@@ -53,16 +53,22 @@ export function validateAssembly(value: unknown): Assembly {
   const ids = [id, ...parts.map((part) => part.id), ...slots.map((slot) => slot.id)];
   if (new Set(ids).size !== ids.length) throw new Error('Assembly, part, and slot IDs must be unique.');
 
-  const accepted = new Set<string>();
+  const accepted = new Map<string, number>();
   const orders = new Set<number>();
   for (const slot of slots) {
     if (!partIds.has(slot.accepts)) throw new Error(`Slot "${slot.id}" accepts an unknown part.`);
-    if (accepted.has(slot.accepts)) throw new Error(`Part "${slot.accepts}" is used by more than one slot.`);
     if (slot.x < 0 || slot.x > canvas.width || slot.y < 0 || slot.y > canvas.height) {
       throw new Error(`Slot "${slot.id}" is outside the canvas.`);
     }
-    accepted.add(slot.accepts);
+    accepted.set(slot.accepts, (accepted.get(slot.accepts) ?? 0) + 1);
     orders.add(slot.order);
+  }
+  for (const part of parts) {
+    const count = accepted.get(part.id) ?? 0;
+    const copies = part.copies ?? 1;
+    if (count !== copies) {
+      throw new Error(`Part "${part.id}" declares ${copies} ${copies === 1 ? 'copy' : 'copies'} but has ${count} accepting ${count === 1 ? 'slot' : 'slots'}.`);
+    }
   }
   if ([...orders].some((order) => order > orders.size)) {
     throw new Error('Slot orders must be contiguous from 1.');

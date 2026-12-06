@@ -76,6 +76,7 @@ function createTimer(minutes: number, label: string, order: number) {
 }
 
 export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
+  container.querySelector('h2')!.textContent = assembly.methodTitle ?? 'Method';
   const list = container.querySelector('ol')!;
   const orders = [...new Set(assembly.slots.map(({ order }) => order))].sort((a, b) => a - b);
   const timers: ReturnType<typeof createTimer>[] = [];
@@ -96,6 +97,12 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
     row.append(badge, stateLabel, details);
     for (const slot of recipes) {
       const recipe = slot.recipe!;
+      const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
+      if (slot.label) {
+        const label = document.createElement('strong');
+        label.textContent = `${slot.label} · ${part.label}`;
+        details.append(label);
+      }
       const text = document.createElement('p');
       text.textContent = recipe.instruction;
       details.append(text);
@@ -106,7 +113,6 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
         details.append(safety);
       }
       if (recipe.minutes !== undefined) {
-        const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
         const timer = createTimer(recipe.minutes, part.label, order);
         timers.push(timer);
         details.append(timer.chip);

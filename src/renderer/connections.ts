@@ -5,10 +5,10 @@ import { colors, motion, radius } from '../ui/tokens';
 
 export const nodeSize = { width: 176, height: 152 };
 
-export function dashedNode() {
-  const shape = new Graphics();
-  const w = nodeSize.width / 2;
-  const h = nodeSize.height / 2;
+export function dashedNode(width = nodeSize.width, height = nodeSize.height, shape = new Graphics()) {
+  shape.clear();
+  const w = width / 2;
+  const h = height / 2;
   const dash = 12;
   for (let x = -w + radius; x < w - radius; x += 2 * dash) {
     const end = Math.min(x + dash, w - radius);

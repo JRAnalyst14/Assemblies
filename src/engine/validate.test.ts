@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import chai from '../../content/assemblies/masala-chai.json';
 import web from '../../content/assemblies/web-page-loads.json';
+import week from '../../content/assemblies/push-pull-legs.json';
 import placeholder from '../../tests/fixtures/placeholder.json';
 import duplicateLink from '../../tests/fixtures/duplicate-link.json';
 import selfLink from '../../tests/fixtures/self-link.json';
@@ -15,8 +16,27 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly } from './validate';
 
-it('accepts the version 6 chai assembly and its recipe and visual metadata', () => {
+it('accepts the version 7 chai assembly and its recipe and visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it('accepts the weekly timeline and matches each declared copy to a slot', () => {
+  expect(validateAssembly(week)).toBe(week);
+});
+
+it.each([0, -1, 1.5])('rejects a nonpositive or fractional copy count: %s', (copies) => {
+  const parts = [{ ...week.parts[0], copies }, ...week.parts.slice(1)];
+  expect(() => validateAssembly({ ...week, parts })).toThrow(/copies/);
+});
+
+it('rejects fewer slots than declared copies', () => {
+  const parts = [{ ...week.parts[0], copies: 3 }, ...week.parts.slice(1)];
+  expect(() => validateAssembly({ ...week, parts })).toThrow(/3 copies but has 2 accepting slots/);
+});
+
+it('rejects a part with no accepting slot', () => {
+  const parts = [...week.parts, { ...week.parts[0], id: 'unassigned', copies: 1 }];
+  expect(() => validateAssembly({ ...week, parts })).toThrow(/1 copy but has 0 accepting slots/);
 });
 
 it('accepts packet routes that revisit nodes and travel against arrow direction', () => {
@@ -62,7 +82,7 @@ it('rejects icons outside the supported Lucide set and invalid colors', () => {
 it.each([
   ['duplicate IDs', duplicateIds, /unique/],
   ['unknown accepted part', unknownPart, /unknown part/],
-  ['reused part', reusedPart, /more than one slot/],
+  ['extra accepting slot for a default single copy', reusedPart, /1 copy but has 2 accepting slots/],
   ['skipped order', skippedOrder, /contiguous from 1/],
   ['coordinate outside the canvas', outsideCanvas, /outside the canvas/],
   ['empty label', emptyLabel, /label/],

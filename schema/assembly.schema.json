@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 6
+      "const": 7
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -25,6 +25,8 @@
     "category": {
       "$ref": "#/definitions/text"
     },
+    "layout": { "const": "timeline" },
+    "methodTitle": { "$ref": "#/definitions/text" },
     "accent": {
       "$ref": "#/definitions/hexColor"
     },
@@ -121,14 +123,17 @@
             "$ref": "#/definitions/text"
           },
           "icon": {
-            "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box"]
+            "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box",
+              "weightlifter", "biceps", "leg", "sleeping"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"
           },
           "quantity": {
             "$ref": "#/definitions/text"
-          }
+          },
+          "copies": { "type": "integer", "minimum": 1 },
+          "tagline": { "$ref": "#/definitions/text" }
         }
       }
     },
@@ -166,6 +171,7 @@
           "whyHere": {
             "$ref": "#/definitions/text"
           },
+          "label": { "$ref": "#/definitions/text" },
           "recipe": {
             "type": "object",
             "additionalProperties": false,

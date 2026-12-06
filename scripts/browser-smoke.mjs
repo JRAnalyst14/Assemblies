@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
 import web from '../content/assemblies/web-page-loads.json' with { type: 'json' };
+import week from '../content/assemblies/push-pull-legs.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -115,13 +116,21 @@ try {
       await checkRoute(page, hero, 'Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 2);
-      assert.equal(await grid.locator('svg').count(), 2);
+      assert.equal(await grid.getByRole('link').count(), 3);
+      assert.equal(await grid.locator('svg').count(), 3);
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
       const columns = () => grid.evaluate((element) =>
         getComputedStyle(element).gridTemplateColumns.split(' ').length);
       assert.equal(await columns(), touch ? 1 : 3);
+      await page.evaluate(() => document.fonts.ready);
+      const labelMargins = await grid.getByRole('link', { name: /^How a Web Page Loads/ }).locator('svg').evaluate((svg) =>
+        [...svg.querySelectorAll('g text')].map((label) => {
+          const glyphs = label.getBBox();
+          const tile = label.parentElement.querySelector('rect').getBBox();
+          return Math.min(glyphs.x - tile.x, tile.x + tile.width - glyphs.x - glyphs.width);
+        }));
+      assert.ok(labelMargins.length === 4 && labelMargins.every((margin) => margin >= 10));
       await capture(page, `assemblies-gallery-${touch ? '390' : 'desktop'}.png`);
 
       if (touch) {
@@ -484,6 +493,87 @@ try {
     await desktop.getByRole('heading', { name: 'Masala Chai' }).waitFor();
     await checkProgress(desktop, 1);
     assert.equal(await desktop.locator('canvas').count(), 1);
+
+    async function exerciseWeek(touch) {
+      const dimensions = touch ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+      const sizeName = touch ? '390' : 'desktop';
+      const page = await open({
+        viewport: dimensions, hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
+      }, '#push-pull-legs');
+      const stepLine = page.locator('#progress');
+      await stepLine.getByText(/Step 1 of 7/).waitFor();
+      await page.getByRole('heading', { name: 'Weekly plan' }).waitFor();
+      const push = partButton(page, 'Push');
+      const pull = partButton(page, 'Pull');
+      const legs = partButton(page, 'Legs');
+      const rest = partButton(page, 'Rest');
+      const bench = [push, pull, legs, rest];
+      assert.deepEqual(await Promise.all(bench.map((part) => part.getAttribute('aria-description'))),
+        ['2 copies remaining', '2 copies remaining', '2 copies remaining', '1 copy remaining']);
+      const targets = week.slots.map((slot) => page.getByRole('button', {
+        name: new RegExp(`^Step ${slot.order} slot.*${slot.label}$`),
+      }));
+      const bounds = await Promise.all(targets.map((target) => target.boundingBox()));
+      const rows = new Map();
+      for (const { x, y, width, height } of bounds) {
+        assert.ok(x >= 0 && x + width <= dimensions.width && height >= width);
+        rows.set(Math.round(y), (rows.get(Math.round(y)) ?? 0) + 1);
+      }
+      assert.deepEqual([...rows.values()], touch ? [4, 3] : [7]);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), dimensions.width);
+
+      async function place(index, reject = false) {
+        await page.locator('#scene').scrollIntoViewIfNeeded();
+        const slot = week.slots[index];
+        const { label } = week.parts.find(({ id }) => id === slot.accepts);
+        const from = await center(partButton(page, label));
+        const to = await center(targets[index]);
+        if (!touch) {
+          await page.mouse.move(from.x, from.y);
+          await page.mouse.down();
+          await page.mouse.move(to.x, to.y, { steps: 10 });
+          await page.mouse.up();
+        } else if (reject) {
+          const input = await page.context().newCDPSession(page);
+          await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+          await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+          await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await input.detach();
+        } else {
+          await page.touchscreen.tap(from.x, from.y);
+          await page.touchscreen.tap(to.x, to.y);
+        }
+      }
+
+      await place(1, true);
+      await page.locator('#reason').getByText(week.slots[1].whyHere, { exact: true }).waitFor();
+      assert.equal(await pull.getAttribute('aria-description'), '2 copies remaining');
+      await page.waitForTimeout(350);
+
+      for (const index of week.slots.keys()) {
+        await place(index);
+        const next = week.slots[index + 1];
+        await stepLine.getByText(next ? new RegExp(`Step ${next.order} of 7`) : week.parts[3].info).waitFor();
+        if (index === 0) assert.equal(await push.getAttribute('aria-description'), '1 copy remaining');
+        if (index === 2) {
+          assert.deepEqual(await Promise.all(bench.map((part) => part.getAttribute('aria-description'))),
+            Array(4).fill('1 copy remaining'));
+          await capture(page, `push-pull-legs-mid-${sizeName}.png`);
+        }
+        if (index === 3) assert.equal(await push.isVisible(), false);
+      }
+      assert.equal(await page.locator('.recipe-step[data-state="complete"]').count(), 7);
+      assert.equal(await page.locator('.recipe-safety').count(), 6);
+      if (!touch) await page.waitForTimeout(300);
+      await capture(page, `push-pull-legs-complete-${sizeName}.png`);
+      await page.getByRole('button', { name: 'Start over', exact: true }).click();
+      await stepLine.getByText(/Step 1 of 7/).waitFor();
+      assert.equal(await push.getAttribute('aria-description'), '2 copies remaining');
+      console.log(`${dimensions.width}px verified full week, out-of-order rejection, badge counts, and reset.`);
+    }
+
+    await exerciseWeek(false);
+    await exerciseWeek(true);
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);
   } finally {

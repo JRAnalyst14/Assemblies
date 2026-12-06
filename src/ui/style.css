@@ -55,6 +55,10 @@ main[data-route="gallery"] {
   max-width: 70rem;
 }
 
+main[data-layout="timeline"] {
+  max-width: 52rem;
+}
+
 #gallery-title {
   font-size: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
   letter-spacing: -0.035em;

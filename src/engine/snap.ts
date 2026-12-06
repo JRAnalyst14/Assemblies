@@ -8,9 +8,12 @@ export interface Part {
   label: string;
   kit: string;
   info: string;
-  icon?: 'droplet' | 'spices' | 'leaf' | 'milk' | 'laptop' | 'notebook' | 'gear' | 'card-file-box';
+  icon?: 'droplet' | 'spices' | 'leaf' | 'milk' | 'laptop' | 'notebook' | 'gear' | 'card-file-box'
+    | 'weightlifter' | 'biceps' | 'leg' | 'sleeping';
   color?: string;
   quantity?: string;
+  copies?: number;
+  tagline?: string;
 }
 
 export interface Slot extends Point {
@@ -18,16 +21,19 @@ export interface Slot extends Point {
   accepts: string;
   order: number;
   whyHere: string;
+  label?: string;
   recipe?: { instruction: string; minutes?: number; safety?: string };
 }
 
 export interface Assembly {
-  schemaVersion: 6;
+  schemaVersion: 7;
   id: string;
   title: string;
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
+  layout?: 'timeline';
+  methodTitle?: string;
   silhouette?: string;
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };
@@ -49,6 +55,7 @@ export function resetState(): SnapState {
 
 export function createEngine(assembly: Assembly) {
   const slotsById = new Map(assembly.slots.map((slot) => [slot.id, slot]));
+  const copiesByPart = new Map(assembly.parts.map((part) => [part.id, part.copies ?? 1]));
   const totalSteps = Math.max(...assembly.slots.map(({ order }) => order));
 
   function currentStep(state: SnapState): number | null {
@@ -63,16 +70,25 @@ export function createEngine(assembly: Assembly) {
     return currentStep(state) === null;
   }
 
+  function remainingCopies(state: SnapState, partId: string): number {
+    let remaining = copiesByPart.get(partId) ?? 0;
+    for (const placed of Object.values(state.placed)) {
+      if (placed === partId) remaining--;
+    }
+    return Math.max(0, remaining);
+  }
+
   function trySnap(state: SnapState, partId: string, slotId: string): SnapResult {
     const slot = slotsById.get(slotId);
     if (!slot) return { ok: false, reason: 'Choose an outlined slot.' };
     if (slot.accepts !== partId) return { ok: false, reason: 'Choose a different part for this slot.' };
     if (Object.hasOwn(state.placed, slotId)) return { ok: false, reason: 'This slot is already filled.' };
+    if (remainingCopies(state, partId) === 0) return { ok: false, reason: 'All copies of this part are placed.' };
     if (slot.order !== currentStep(state)) return { ok: false, reason: slot.whyHere };
 
     state.placed = { ...state.placed, [slotId]: partId };
     return { ok: true };
   }
 
-  return { trySnap, isComplete, currentStep, totalSteps };
+  return { trySnap, isComplete, currentStep, totalSteps, remainingCopies };
 }
