@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 7,
+  "category": "Fitness",
+  "layout": "timeline",
+  "methodTitle": "Weekly plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "sources": [
+    {
+      "name": "NHS physical activity guidelines for adults",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/"
+    },
+    {
+      "name": "ACSM Exercise is Medicine · Being Active for a Better Life",
+      "url": "https://www.acsm.org/wp-content/uploads/EIM_Being-Active-for-a-Better-Life_Flyer_English.pdf"
+    }
+  ],
+  "id": "full-body-alternate-days",
+  "title": "Full Body, Alternate Days",
+  "accent": "#176447",
+  "parts": [
+    {
+      "id": "full-body",
+      "label": "Full Body",
+      "kit": "Weekly training",
+      "copies": 3,
+      "icon": "weightlifter",
+      "tagline": "Whole-body strength",
+      "info": "Your full-body session is planned."
+    },
+    {
+      "id": "rest",
+      "label": "Rest",
+      "kit": "Weekly training",
+      "copies": 4,
+      "icon": "sleeping",
+      "tagline": "Recovery",
+      "info": "Three full-body sessions with a rest day between each."
+    }
+  ],
+  "slots": [
+    {
+      "id": "mon",
+      "label": "Mon",
+      "accepts": "full-body",
+      "x": 71,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Start the week with a full-body session.",
+      "recipe": {
+        "instruction": "Squat, bench press, row and overhead press. Do about 3 sets of 8 to 12 reps per lift, then finish with a plank.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "tue",
+      "label": "Tue",
+      "accepts": "rest",
+      "x": 214,
+      "y": 225,
+      "order": 2,
+      "whyHere": "Rest after Monday before training the whole body again.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    },
+    {
+      "id": "wed",
+      "label": "Wed",
+      "accepts": "full-body",
+      "x": 357,
+      "y": 225,
+      "order": 3,
+      "whyHere": "Train the whole body again after Tuesday’s rest day.",
+      "recipe": {
+        "instruction": "Do Romanian deadlifts, incline dumbbell presses, lat pulldowns and lunges. Aim for 3 sets of 8 to 12 reps per lift, then finish with a side plank.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "thu",
+      "label": "Thu",
+      "accepts": "rest",
+      "x": 500,
+      "y": 225,
+      "order": 4,
+      "whyHere": "Leave a rest day between full-body sessions so muscles can recover.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    },
+    {
+      "id": "fri",
+      "label": "Fri",
+      "accepts": "full-body",
+      "x": 643,
+      "y": 225,
+      "order": 5,
+      "whyHere": "Do the last full-body session after Thursday’s rest.",
+      "recipe": {
+        "instruction": "Do leg presses, push-ups, pull-ups or assisted pull-ups, and shoulder presses. Aim for 3 sets of 8 to 12 reps each, then finish with a core exercise.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "sat",
+      "label": "Sat",
+      "accepts": "rest",
+      "x": 786,
+      "y": 225,
+      "order": 6,
+      "whyHere": "Take an easy day after the last full-body session.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    },
+    {
+      "id": "sun",
+      "label": "Sun",
+      "accepts": "rest",
+      "x": 929,
+      "y": 225,
+      "order": 7,
+      "whyHere": "Keep Sunday easy before starting the next week.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    }
+  ]
+}

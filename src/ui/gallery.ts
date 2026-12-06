@@ -118,7 +118,8 @@ function createPreview(assembly: Assembly, index: number) {
 }
 
 export function mountGallery(
-  grid: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
+  grid: HTMLElement, filters: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
+  filterState: { category: string | null },
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let navigationTimer: number | undefined;
@@ -169,17 +170,42 @@ export function mountGallery(
       clearTimeout(navigationTimer);
       navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
     });
-    return preview;
+    return { link, preview, category: assembly.category.trim().toLowerCase() };
   });
 
+  if (assemblies.length >= 4) {
+    const categories = [...new Set(previews.map(({ category }) => category))].sort();
+    const chips = [null, ...categories].map((category) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = category ? category[0].toUpperCase() + category.slice(1) : 'All';
+      button.addEventListener('click', () => applyFilter(category));
+      filters.append(button);
+      return { button, category };
+    });
+    function applyFilter(category: string | null) {
+      filterState.category = category;
+      clearTimeout(navigationTimer);
+      for (const chip of chips) chip.button.setAttribute('aria-pressed', String(chip.category === category));
+      for (const item of previews) {
+        item.link.hidden = category !== null && item.category !== category;
+        if (item.link.hidden) item.preview.stop();
+      }
+    }
+    filters.hidden = false;
+    applyFilter(categories.includes(filterState.category ?? '') ? filterState.category : null);
+  }
+
   function stop() {
-    for (const preview of previews) preview.stop();
+    for (const { preview } of previews) preview.stop();
   }
   motion.addEventListener('change', stop);
   return () => {
     clearTimeout(navigationTimer);
     motion.removeEventListener('change', stop);
     stop();
+    filters.hidden = true;
+    filters.replaceChildren();
     grid.replaceChildren();
   };
 }

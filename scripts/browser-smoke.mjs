@@ -5,6 +5,8 @@ import { createServer } from 'vite';
 import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
 import web from '../content/assemblies/web-page-loads.json' with { type: 'json' };
 import week from '../content/assemblies/push-pull-legs.json' with { type: 'json' };
+import fullBody from '../content/assemblies/full-body-alternate-days.json' with { type: 'json' };
+import broSplit from '../content/assemblies/bro-split.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -116,8 +118,8 @@ try {
       await checkRoute(page, hero, 'Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 3);
-      assert.equal(await grid.locator('svg').count(), 3);
+      assert.equal(await grid.getByRole('link').count(), 5);
+      assert.equal(await grid.locator('svg').count(), 5);
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
       const columns = () => grid.evaluate((element) =>
@@ -131,11 +133,34 @@ try {
           return Math.min(glyphs.x - tile.x, tile.x + tile.width - glyphs.x - glyphs.width);
         }));
       assert.ok(labelMargins.length === 4 && labelMargins.every((margin) => margin >= 10));
-      await capture(page, `assemblies-gallery-${touch ? '390' : 'desktop'}.png`);
+      const previewMargins = await grid.locator('svg').evaluateAll((previews) => previews.flatMap((svg) => {
+        const frame = svg.getBoundingClientRect();
+        return [...svg.querySelectorAll('g > rect:not([clip-path])')].flatMap((tile) => {
+          if (tile.parentElement.hasAttribute('clip-path')) return [];
+          const shape = tile.getBoundingClientRect();
+          return [shape.left - frame.left, frame.right - shape.right];
+        });
+      }));
+      assert.ok(previewMargins.length && previewMargins.every((margin) => margin >= 12));
+      const filters = page.getByRole('group', { name: 'Filter assemblies by category' });
+      assert.equal(await filters.getByRole('button', { pressed: true }).textContent(), 'All');
+      await capture(page, `gallery-filters-${touch ? '390' : 'desktop'}.png`);
+      const beforeFilter = page.url();
+      const fitness = filters.getByRole('button', { name: 'Fitness', exact: true });
+      await fitness.click();
+      await filters.getByRole('button', { name: 'Fitness', pressed: true }).waitFor();
+      assert.equal(await filters.getByRole('button', { pressed: true }).count(), 1);
+      assert.equal(await grid.getByRole('link').count(), 3);
+      assert.equal(await tile.isVisible(), false);
+      assert.equal(page.url(), beforeFilter);
+      const food = filters.getByRole('button', { name: 'Food and drink', exact: true });
+      await food.click();
+      assert.equal(await grid.getByRole('link').count(), 1);
 
       if (touch) {
         await tile.tap();
-        await page.waitForFunction(() => document.querySelector('#gallery-grid svg')?.getAnimations({ subtree: true }).length > 0);
+        await page.waitForFunction(() => document.querySelector('#gallery-grid a:not([hidden]) svg')
+          ?.getAnimations({ subtree: true }).length > 0);
         await page.waitForURL('**/#masala-chai');
       } else {
         await page.setViewportSize({ width: 820, height: 800 });
@@ -152,6 +177,11 @@ try {
         });
         assert.ok(frame.some((opacity) => opacity === 1) && frame.some((opacity) => opacity < 0.1));
         if (screenshotDirectory) await tile.screenshot({ path: join(screenshotDirectory, 'assemblies-tile-preview.png') });
+        await food.focus();
+        await page.keyboard.press('Tab');
+        assert.equal(await filters.getByRole('button', { name: 'Technology' }).evaluate(
+          (element) => element === document.activeElement,
+        ), true);
         await page.keyboard.press('Tab');
         assert.equal(await tile.evaluate((element) => element === document.activeElement), true);
         assert.equal(await tile.evaluate((element) => getComputedStyle(element).outlineStyle), 'solid');
@@ -163,10 +193,14 @@ try {
       await page.getByRole('link', { name: '← All assemblies' }).click();
       await checkRoute(page, hero, 'Assemblies');
       assert.equal(await page.locator('canvas').count(), 0);
+      assert.equal(await food.getAttribute('aria-pressed'), 'true');
+      assert.equal(await grid.getByRole('link').count(), 1);
       await page.goto(url + '#unknown-assembly');
       await checkRoute(page, hero, 'Assemblies');
       await page.reload();
       await checkRoute(page, hero, 'Assemblies');
+      assert.equal(await filters.getByRole('button', { name: 'All' }).getAttribute('aria-pressed'), 'true');
+      assert.equal(await grid.getByRole('link').count(), 5);
       await page.goto(url + '#masala-chai');
       await page.reload();
       await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
@@ -176,7 +210,7 @@ try {
       await checkRoute(page, hero, 'Assemblies');
       await tile.focus();
       assert.equal(await tile.locator('svg').evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
-      console.log(`${viewport.width}px verified gallery routing, direct and unknown hashes, focus, and previews.`);
+      console.log(`${viewport.width}px verified category filtering, focus order, gallery routes, and preview padding.`);
     }
 
     await exerciseGallery({ width: 1280, height: 800 }, false);
@@ -494,23 +528,27 @@ try {
     await checkProgress(desktop, 1);
     assert.equal(await desktop.locator('canvas').count(), 1);
 
-    async function exerciseWeek(touch) {
+    async function exerciseWeek(plan, touch) {
       const dimensions = touch ? { width: 390, height: 844 } : { width: 1280, height: 800 };
       const sizeName = touch ? '390' : 'desktop';
       const page = await open({
         viewport: dimensions, hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
-      }, '#push-pull-legs');
+      }, `#${plan.id}`);
       const stepLine = page.locator('#progress');
       await stepLine.getByText(/Step 1 of 7/).waitFor();
       await page.getByRole('heading', { name: 'Weekly plan' }).waitFor();
-      const push = partButton(page, 'Push');
-      const pull = partButton(page, 'Pull');
-      const legs = partButton(page, 'Legs');
-      const rest = partButton(page, 'Rest');
-      const bench = [push, pull, legs, rest];
-      assert.deepEqual(await Promise.all(bench.map((part) => part.getAttribute('aria-description'))),
-        ['2 copies remaining', '2 copies remaining', '2 copies remaining', '1 copy remaining']);
-      const targets = week.slots.map((slot) => page.getByRole('button', {
+      const bench = new Map(plan.parts.map((part) => [part.id, partButton(page, part.label)]));
+      const remaining = new Map(plan.parts.map((part) => [part.id, part.copies ?? 1]));
+      const countText = (count) => `${count} ${count === 1 ? 'copy' : 'copies'} remaining`;
+      async function checkBench() {
+        for (const [id, count] of remaining) {
+          const button = bench.get(id);
+          assert.equal(await button.isVisible(), count > 0);
+          if (count) assert.equal(await button.getAttribute('aria-description'), countText(count));
+        }
+      }
+      await checkBench();
+      const targets = plan.slots.map((slot) => page.getByRole('button', {
         name: new RegExp(`^Step ${slot.order} slot.*${slot.label}$`),
       }));
       const bounds = await Promise.all(targets.map((target) => target.boundingBox()));
@@ -524,9 +562,8 @@ try {
 
       async function place(index, reject = false) {
         await page.locator('#scene').scrollIntoViewIfNeeded();
-        const slot = week.slots[index];
-        const { label } = week.parts.find(({ id }) => id === slot.accepts);
-        const from = await center(partButton(page, label));
+        const slot = plan.slots[index];
+        const from = await center(bench.get(slot.accepts));
         const to = await center(targets[index]);
         if (!touch) {
           await page.mouse.move(from.x, from.y);
@@ -546,34 +583,34 @@ try {
       }
 
       await place(1, true);
-      await page.locator('#reason').getByText(week.slots[1].whyHere, { exact: true }).waitFor();
-      assert.equal(await pull.getAttribute('aria-description'), '2 copies remaining');
+      await page.locator('#reason').getByText(plan.slots[1].whyHere, { exact: true }).waitFor();
+      await checkBench();
       await page.waitForTimeout(350);
 
-      for (const index of week.slots.keys()) {
+      for (const [index, slot] of plan.slots.entries()) {
         await place(index);
-        const next = week.slots[index + 1];
-        await stepLine.getByText(next ? new RegExp(`Step ${next.order} of 7`) : week.parts[3].info).waitFor();
-        if (index === 0) assert.equal(await push.getAttribute('aria-description'), '1 copy remaining');
-        if (index === 2) {
-          assert.deepEqual(await Promise.all(bench.map((part) => part.getAttribute('aria-description'))),
-            Array(4).fill('1 copy remaining'));
-          await capture(page, `push-pull-legs-mid-${sizeName}.png`);
+        const next = plan.slots[index + 1];
+        const final = plan.parts.find(({ id }) => id === slot.accepts).info;
+        await stepLine.getByText(next ? new RegExp(`Step ${next.order} of 7`) : final).waitFor();
+        remaining.set(slot.accepts, remaining.get(slot.accepts) - 1);
+        await checkBench();
+        if (index === 2 && touch && plan !== week) {
+          await capture(page, `${plan.id}-mid-${sizeName}.png`);
         }
-        if (index === 3) assert.equal(await push.isVisible(), false);
       }
       assert.equal(await page.locator('.recipe-step[data-state="complete"]').count(), 7);
-      assert.equal(await page.locator('.recipe-safety').count(), 6);
-      if (!touch) await page.waitForTimeout(300);
-      await capture(page, `push-pull-legs-complete-${sizeName}.png`);
+      assert.equal(await page.locator('.recipe-safety').count(), plan.slots.filter((slot) => slot.accepts !== 'rest').length);
       await page.getByRole('button', { name: 'Start over', exact: true }).click();
       await stepLine.getByText(/Step 1 of 7/).waitFor();
-      assert.equal(await push.getAttribute('aria-description'), '2 copies remaining');
-      console.log(`${dimensions.width}px verified full week, out-of-order rejection, badge counts, and reset.`);
+      for (const part of plan.parts) remaining.set(part.id, part.copies ?? 1);
+      await checkBench();
+      console.log(`${dimensions.width}px verified ${plan.title}, out-of-order rejection, badge counts, and reset.`);
     }
 
-    await exerciseWeek(false);
-    await exerciseWeek(true);
+    for (const plan of [week, fullBody, broSplit]) {
+      await exerciseWeek(plan, false);
+      await exerciseWeek(plan, true);
+    }
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);
   } finally {

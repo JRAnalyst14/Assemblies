@@ -355,6 +355,8 @@ function mountRouter() {
   const gallery = document.querySelector<HTMLElement>('#gallery')!;
   const galleryTitle = document.querySelector<HTMLHeadingElement>('#gallery-title')!;
   const grid = document.querySelector<HTMLElement>('#gallery-grid')!;
+  const filters = document.querySelector<HTMLElement>('#gallery-filters')!;
+  const filterState: { category: string | null } = { category: null };
   const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
   const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
   const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
@@ -391,7 +393,7 @@ function mountRouter() {
         });
       } else {
         focusHeading(galleryTitle);
-        dispose = mountGallery(grid, assemblies, completed);
+        dispose = mountGallery(grid, filters, assemblies, completed, filterState);
       }
       current = assembly;
     }).catch(showLoadError);

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 7,
+  "category": "Fitness",
+  "layout": "timeline",
+  "methodTitle": "Weekly plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "sources": [
+    {
+      "name": "NHS physical activity guidelines for adults",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/"
+    },
+    {
+      "name": "ACSM Exercise is Medicine · Being Active for a Better Life",
+      "url": "https://www.acsm.org/wp-content/uploads/EIM_Being-Active-for-a-Better-Life_Flyer_English.pdf"
+    }
+  ],
+  "id": "bro-split",
+  "title": "Bro Split",
+  "accent": "#763E73",
+  "parts": [
+    {
+      "id": "chest",
+      "label": "Chest",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "weightlifter",
+      "tagline": "Pressing",
+      "info": "Monday is chest day."
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "notebook",
+      "tagline": "Rows & pulls",
+      "info": "Tuesday is back day."
+    },
+    {
+      "id": "shoulders",
+      "label": "Shoulders",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "gear",
+      "tagline": "Presses & raises",
+      "info": "Wednesday is shoulders day."
+    },
+    {
+      "id": "arms",
+      "label": "Arms",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "biceps",
+      "tagline": "Biceps & triceps",
+      "info": "Thursday is arms day."
+    },
+    {
+      "id": "legs",
+      "label": "Legs",
+      "kit": "Weekly training",
+      "copies": 1,
+      "icon": "leg",
+      "tagline": "Lower body",
+      "info": "Friday is legs day."
+    },
+    {
+      "id": "rest",
+      "label": "Rest",
+      "kit": "Weekly training",
+      "copies": 2,
+      "icon": "sleeping",
+      "tagline": "Recovery",
+      "info": "Each muscle group gets its own day, once a week."
+    }
+  ],
+  "slots": [
+    {
+      "id": "mon",
+      "label": "Mon",
+      "accepts": "chest",
+      "x": 71,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Start the week with chest exercises.",
+      "recipe": {
+        "instruction": "Bench press, incline dumbbell press, chest fly and push-ups. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "tue",
+      "label": "Tue",
+      "accepts": "back",
+      "x": 214,
+      "y": 225,
+      "order": 2,
+      "whyHere": "Move from chest presses to back exercises on Tuesday.",
+      "recipe": {
+        "instruction": "Do pull-ups or lat pulldowns, barbell or cable rows, and seated rows. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "wed",
+      "label": "Wed",
+      "accepts": "shoulders",
+      "x": 357,
+      "y": 225,
+      "order": 3,
+      "whyHere": "Give shoulders their own day after back.",
+      "recipe": {
+        "instruction": "Do overhead presses, lateral raises and rear-delt flies. Aim for 3 sets of 10 to 15 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "thu",
+      "label": "Thu",
+      "accepts": "arms",
+      "x": 500,
+      "y": 225,
+      "order": 4,
+      "whyHere": "Focus on biceps and triceps after shoulder day.",
+      "recipe": {
+        "instruction": "Do biceps curls, hammer curls, triceps pushdowns and overhead triceps extensions. Aim for 3 sets of 10 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "fri",
+      "label": "Fri",
+      "accepts": "legs",
+      "x": 643,
+      "y": 225,
+      "order": 5,
+      "whyHere": "Finish the training days by moving from upper to lower body.",
+      "recipe": {
+        "instruction": "Do squats, Romanian deadlifts, leg curls and calf raises. Aim for 3 sets of 8 to 12 reps each.",
+        "safety": "General information, not medical advice. Warm up first, use weights you can control, and stop if something hurts."
+      }
+    },
+    {
+      "id": "sat",
+      "label": "Sat",
+      "accepts": "rest",
+      "x": 786,
+      "y": 225,
+      "order": 6,
+      "whyHere": "Take a recovery day after five training days.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    },
+    {
+      "id": "sun",
+      "label": "Sun",
+      "accepts": "rest",
+      "x": 929,
+      "y": 225,
+      "order": 7,
+      "whyHere": "Keep Sunday easy before the next week starts.",
+      "recipe": {
+        "instruction": "Rest or do an easy activity, such as walking or gentle stretching."
+      }
+    }
+  ]
+}

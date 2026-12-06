@@ -146,7 +146,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     const caption = placed ? part.tagline ?? part.quantity : part.quantity;
     const quantity = caption ? new Text({
         text: caption,
-        style: { ...textStyle, fontSize: size * 0.125, fill: colors.mutedInk },
+        style: { ...textStyle, fontSize: size * 0.125, fill: placed && part.tagline ? colors.ink : colors.mutedInk },
     }) : undefined;
     if (quantity) {
       quantity.anchor.set(0.5);
