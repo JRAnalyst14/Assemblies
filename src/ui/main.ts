@@ -1,6 +1,6 @@
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
-import { createEngine, resetState, type Point, type Slot } from '../engine/snap';
+import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
 import { validateAssembly } from '../engine/validate';
 import { createScene, stageRatio } from '../renderer/scene';
 import { createFinale } from './finale';
@@ -15,6 +15,42 @@ const reason = document.querySelector<HTMLParagraphElement>('#reason')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
 applyTokens(document.documentElement.style);
 
+function addSources(sources: NonNullable<Assembly['sources']>) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'sources-button';
+  button.textContent = 'Sources';
+  button.setAttribute('aria-haspopup', 'dialog');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'sources-dialog';
+  dialog.setAttribute('aria-labelledby', 'sources-title');
+  const heading = document.createElement('h2');
+  heading.id = 'sources-title';
+  heading.textContent = 'Recipe sources';
+  const list = document.createElement('ul');
+  for (const source of sources) {
+    const entry = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = source.name;
+    entry.append(link);
+    list.append(entry);
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close';
+  close.addEventListener('click', () => dialog.close());
+  button.addEventListener('click', () => {
+    dialog.showModal();
+    list.querySelector('a')?.focus();
+  });
+  dialog.addEventListener('close', () => button.focus());
+  dialog.append(heading, list, close);
+  document.querySelector('main')!.append(button, dialog);
+}
+
 async function start() {
   const assemblies = import.meta.glob<unknown>('../../content/assemblies/*.json', {
     eager: true,
@@ -24,22 +60,13 @@ async function start() {
   const assembly = validateAssembly(assemblies[`../../content/assemblies/${name}.json`]);
   const { width, height } = assembly.canvas;
   title.textContent = assembly.title;
-  host.style.setProperty('--accent', assembly.accent);
-  host.style.setProperty('--stage-height', `${100 * stageRatio}%`);
+  document.documentElement.style.setProperty('--accent', assembly.accent);
+  host.style.setProperty('--bench-height', `${100 * (1 - stageRatio) * height / width}%`);
   await document.fonts.load('1rem Manrope');
   const scene = await createScene(host, assembly);
   const finale = await createFinale(host, assembly);
   const recipePanel = createRecipePanel(document.querySelector('#recipe')!, assembly);
-  const sources = document.querySelector<HTMLUListElement>('#sources')!;
-  for (const source of assembly.sources ?? []) {
-    const entry = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.url;
-    link.textContent = source.name;
-    entry.append(link);
-    sources.append(entry);
-  }
-  sources.hidden = sources.childElementCount === 0;
+  if (assembly.sources?.length) addSources(assembly.sources);
   const { canvas, parts, size, slotSize } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
@@ -98,9 +125,9 @@ async function start() {
     const step = engine.currentStep(state);
     const info = placementInfo ? ` ${placementInfo}` : '';
     const current = assembly.slots.filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id));
-    recipePanel.show(current, lastSlot);
+    recipePanel.show(state, step);
     if (step === null) {
-      progress.textContent = `Assembly complete.${info}`;
+      progress.textContent = lastSlot?.recipe && placementInfo ? placementInfo : `Assembly complete.${info}`;
       reset.hidden = false;
       for (const button of partButtons.values()) button.hidden = true;
       for (const button of slotButtons) button.hidden = true;
@@ -127,6 +154,7 @@ async function start() {
       partButtons.get(partId)!.hidden = true;
       updateProgress();
       if (engine.isComplete(state)) {
+        host.classList.add('scene-complete');
         scene.complete((reduce) => {
           if (!finale) return;
           finale.show(reduce);
@@ -241,6 +269,7 @@ async function start() {
     setSelected();
     reason.textContent = '';
     reset.hidden = true;
+    host.classList.remove('scene-complete');
     scene.reset();
     finale?.reset();
     recipePanel.reset();

@@ -1,39 +1,40 @@
-import type { Assembly, Slot } from '../engine/snap';
+import type { Assembly, SnapState } from '../engine/snap';
 
 function createTimer(minutes: number, label: string) {
   const initial = Math.ceil(minutes * 60_000);
   let remaining = initial;
   let deadline = 0;
+  let started = false;
   let interval: number | undefined;
-  const chip = document.createElement('span');
+  const chip = document.createElement('div');
   chip.className = 'recipe-timer';
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  const actionText = document.createElement('span');
   const display = document.createElement('span');
+  display.className = 'timer-value';
   display.setAttribute('role', 'timer');
   display.setAttribute('aria-label', `${label} time remaining`);
-  toggle.append(actionText, display);
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
   const reset = document.createElement('button');
   reset.type = 'button';
-  reset.textContent = 'Reset timer';
+  reset.textContent = 'Reset';
   reset.setAttribute('aria-label', `Reset ${label} timer`);
   const status = document.createElement('span');
   status.className = 'sr-only';
   status.setAttribute('aria-live', 'polite');
-  chip.append(toggle, reset, status);
+  chip.append(display, toggle, reset, status);
 
   function render() {
-    const action = interval !== undefined ? 'Pause' : remaining === 0 ? 'Restart' : 'Start';
+    const done = remaining === 0;
+    const action = interval !== undefined ? 'Pause' : started ? 'Resume' : 'Start';
     const seconds = Math.ceil(remaining / 1000);
-    const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-    if (display.textContent !== time) display.textContent = time;
-    const caption = `${label} · ${action} `;
-    if (actionText.textContent !== caption) actionText.textContent = caption;
-    const accessibleName = `${action} ${label} timer, ${time} remaining`;
-    if (toggle.getAttribute('aria-label') !== accessibleName) {
-      toggle.setAttribute('aria-label', accessibleName);
+    const value = done ? 'Done' : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    if (display.textContent !== value) display.textContent = value;
+    if (toggle.textContent !== action) {
+      toggle.textContent = action;
+      toggle.setAttribute('aria-label', `${action} ${label} timer`);
     }
+    if (done && document.activeElement === toggle) reset.focus();
+    toggle.hidden = done;
   }
 
   function stop() {
@@ -50,63 +51,86 @@ function createTimer(minutes: number, label: string) {
     render();
   }
 
-  function resetTimer(announce = false) {
+  function resetTimer() {
     stop();
+    started = false;
     remaining = initial;
-    status.textContent = announce ? `${label} timer reset.` : '';
+    status.textContent = '';
     render();
   }
 
   toggle.addEventListener('click', () => {
     if (interval === undefined) {
-      if (remaining === 0) remaining = initial;
+      started = true;
       deadline = performance.now() + remaining;
       interval = window.setInterval(tick, 200);
-      status.textContent = `${label} timer started.`;
     } else {
-      tick();
-      if (remaining > 0) status.textContent = `${label} timer paused.`;
       stop();
+      tick();
     }
     render();
   });
-  reset.addEventListener('click', () => resetTimer(true));
+  reset.addEventListener('click', resetTimer);
   render();
-  return { chip, reset: resetTimer, inUse: () => interval !== undefined || remaining !== initial };
+  return { chip, reset: resetTimer };
 }
 
 export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
-  const entries = assembly.slots.flatMap((slot) => {
-    if (!slot.recipe) return [];
-    const row = document.createElement('div');
+  const list = container.querySelector('ol')!;
+  const orders = [...new Set(assembly.slots.map(({ order }) => order))].sort((a, b) => a - b);
+  const timers: ReturnType<typeof createTimer>[] = [];
+  const entries = orders.flatMap((order) => {
+    const slots = assembly.slots.filter((slot) => slot.order === order);
+    const recipes = slots.filter((slot) => slot.recipe);
+    if (!recipes.length) return [];
+
+    const row = document.createElement('li');
+    row.value = order;
     row.className = 'recipe-step';
+    const badge = document.createElement('span');
+    badge.className = 'method-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    const stateLabel = document.createElement('span');
+    stateLabel.className = 'sr-only';
     const details = document.createElement('div');
-    const text = document.createElement('p');
-    text.textContent = slot.recipe.instruction;
-    details.append(text);
-    if (slot.recipe.safety) {
-      const safety = document.createElement('p');
-      safety.textContent = slot.recipe.safety;
-      safety.className = 'recipe-safety';
-      details.append(safety);
+    row.append(badge, stateLabel, details);
+    for (const slot of recipes) {
+      const recipe = slot.recipe!;
+      const text = document.createElement('p');
+      text.textContent = recipe.instruction;
+      details.append(text);
+      if (recipe.safety) {
+        const safety = document.createElement('p');
+        safety.textContent = recipe.safety;
+        safety.className = 'recipe-safety';
+        details.append(safety);
+      }
+      if (recipe.minutes !== undefined) {
+        const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
+        const timer = createTimer(recipe.minutes, part.label);
+        timers.push(timer);
+        details.append(timer.chip);
+      }
     }
-    row.append(details);
-    const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
-    const timer = slot.recipe.minutes === undefined ? undefined : createTimer(slot.recipe.minutes, part.label);
-    if (timer) row.append(timer.chip);
-    container.append(row);
-    return [{ slot, row, details, timer }];
+    list.append(row);
+    return [{ order, slots, row, badge, stateLabel }];
   });
+  container.hidden = entries.length === 0;
 
   return {
-    show(current: Slot[], last?: Slot) {
-      for (const { slot, row, details, timer } of entries) {
-        details.hidden = slot !== last && !current.includes(slot);
-        row.hidden = details.hidden && !timer?.inUse();
+    show(state: SnapState, current: number | null) {
+      for (const { order, slots, row, badge, stateLabel } of entries) {
+        const complete = slots.every((slot) => Object.hasOwn(state.placed, slot.id));
+        const active = order === current;
+        row.dataset.state = complete ? 'complete' : active ? 'current' : 'upcoming';
+        if (active) row.setAttribute('aria-current', 'step');
+        else row.removeAttribute('aria-current');
+        badge.textContent = complete ? '✓' : String(order);
+        stateLabel.textContent = complete ? `Step ${order}, completed.` : `Step ${order}.`;
       }
     },
     reset() {
-      for (const { timer } of entries) timer?.reset();
+      for (const timer of timers) timer.reset();
     },
   };
 }

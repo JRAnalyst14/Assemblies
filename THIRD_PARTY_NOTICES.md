@@ -2,7 +2,7 @@
 
 ## Microsoft Fluent Emoji
 
-Droplet, Ginger Root, Herb, and Glass of Milk in src/assets/icons/ are the Flat variants from the [Microsoft Fluent Emoji project](https://github.com/microsoft/fluentui-emoji).
+Droplet, Ginger Root, and Herb in src/assets/icons/ are the Flat variants from the [Microsoft Fluent Emoji project](https://github.com/microsoft/fluentui-emoji). Glass of Milk uses the 3D variant.
 
     MIT License
 

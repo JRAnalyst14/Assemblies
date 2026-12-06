@@ -1,19 +1,22 @@
-import { Application, Container, Graphics, Point as PixiPoint, Text } from 'pixi.js';
+import { Application, Assets, Container, Graphics, Point as PixiPoint, Sprite, Text, type Texture } from 'pixi.js';
 import { gsap } from 'gsap';
 import droplet from '../assets/icons/droplet.svg?raw';
 import leaf from '../assets/icons/leaf.svg?raw';
-import milk from '../assets/icons/milk.svg?raw';
+import milkImage from '../assets/icons/milk-3d.png';
 import spices from '../assets/icons/spices.svg?raw';
 import type { Assembly, Point } from '../engine/snap';
 import { colors, motion, radius, strokeWidth } from '../ui/tokens';
 import { createSilhouette } from './silhouette';
 
-const icons = { droplet, leaf, milk, spices };
+const icons = { droplet, leaf, spices };
 export const stageRatio = 0.7;
 
 export async function createScene(host: HTMLElement, assembly: Assembly) {
   const { width, height } = assembly.canvas;
   const app = new Application();
+  const milk = assembly.parts.some(({ icon }) => icon === 'milk')
+    ? await Assets.load<Texture>(milkImage)
+    : undefined;
   await app.init({ width, height, background: colors.paper, antialias: true });
   app.canvas.setAttribute('aria-hidden', 'true');
   host.prepend(app.canvas);
@@ -51,7 +54,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   assembly.parts.forEach((part, index) => {
     const home = { x: benchSpacing * (index + 0.5), y: benchY };
     const view = new Container();
-    const shape = tile().fill(colors.paper).stroke({ color: colors.line, width: 3 });
+    const shape = tile().fill('#FFFFFF').stroke({ color: colors.ink, width: 4 });
     const label = new Text({
       text: part.label,
       style: {
@@ -63,7 +66,13 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     label.y = part.icon ? size * 0.12 : 0;
     view.position.set(home.x, home.y);
     view.addChild(shape, label);
-    if (part.icon) {
+    if (part.icon === 'milk') {
+      const icon = new Sprite(milk!);
+      icon.width = icon.height = size * 0.44;
+      icon.anchor.set(0.5);
+      icon.position.y = -size * 0.16;
+      view.addChild(icon);
+    } else if (part.icon) {
       const icon = new Graphics().svg(icons[part.icon]);
       const iconSize = size * 0.4;
       icon.scale.set(iconSize / 32);

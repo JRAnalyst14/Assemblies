@@ -9,11 +9,13 @@
     <main>
       <h1 id="title">Assemblies</h1>
       <p id="progress" aria-live="polite">Loading assembly…</p>
-      <div id="recipe" aria-label="Recipe instructions"></div>
       <div id="scene"></div>
       <p id="reason" aria-live="polite"></p>
+      <section id="recipe" aria-labelledby="method-title" hidden>
+        <h2 id="method-title">Method</h2>
+        <ol role="list"></ol>
+      </section>
       <button id="reset" type="button" hidden>Reset</button>
-      <ul id="sources" aria-label="Recipe sources" hidden></ul>
     </main>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>

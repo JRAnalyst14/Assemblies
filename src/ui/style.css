@@ -23,12 +23,76 @@ p {
 }
 
 #scene {
+  display: flow-root;
   position: relative;
   width: 100%;
+  overflow: clip;
+  border-radius: var(--radius);
+  outline: 1px solid var(--line);
+}
+
+.scene-complete canvas {
+  margin-bottom: calc(-1 * var(--bench-height));
+  transition: margin-bottom 260ms ease-in-out;
+}
+
+#recipe {
+  margin-top: var(--space-24);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+}
+
+#recipe h2,
+.sources-dialog h2 {
+  margin: 0 0 var(--space-8);
+  font-size: 1.125rem;
+}
+
+#recipe ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .recipe-step {
-  margin-bottom: var(--space-16);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.recipe-step[data-state="current"] {
+  border-color: var(--accent);
+  background: #FFF8EE;
+}
+
+.method-badge {
+  box-sizing: border-box;
+  width: var(--space-24);
+  height: var(--space-24);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--mutedInk);
+  font-size: 0.875rem;
+}
+
+.recipe-step[data-state="current"] .method-badge {
+  color: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.recipe-step[data-state="complete"] .method-badge {
+  color: var(--ink);
+}
+
+.recipe-step[data-state="upcoming"] p {
+  color: var(--mutedInk);
 }
 
 .recipe-step p {
@@ -44,10 +108,13 @@ p {
 .recipe-timer {
   display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
-.recipe-timer button {
+.recipe-timer button,
+.sources-dialog button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--space-4) var(--space-8);
@@ -55,6 +122,12 @@ p {
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
+}
+
+.timer-value {
+  padding-inline: var(--space-4);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
@@ -67,8 +140,7 @@ p {
 
 .finale-image {
   position: absolute;
-  inset: var(--space-8) var(--space-8) auto;
-  height: calc(var(--stage-height) - var(--space-16));
+  inset: var(--space-8);
   margin: 0;
   box-sizing: border-box;
   overflow: hidden;
@@ -85,7 +157,7 @@ p {
 .finale-image img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .finale-image figcaption {
@@ -94,13 +166,38 @@ p {
   font-size: 0.75rem;
 }
 
-#sources {
-  margin: var(--space-16) 0 0;
-  padding-left: var(--space-24);
+.sources-button {
+  display: block;
+  margin: var(--space-16) 0 0 auto;
+  padding: var(--space-4) var(--space-8);
+  border: 0;
+  background: transparent;
+  color: var(--mutedInk);
+  font: inherit;
   font-size: 0.875rem;
+  text-decoration: underline;
 }
 
-#sources a {
+.sources-dialog {
+  box-sizing: border-box;
+  width: min(22rem, calc(100% - var(--space-32)));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sources-dialog::backdrop {
+  background: rgb(31 30 36 / 25%);
+}
+
+.sources-dialog ul {
+  margin: 0 0 var(--space-16);
+  padding-left: var(--space-24);
+}
+
+.sources-dialog a {
   color: var(--ink);
 }
 
@@ -112,9 +209,13 @@ canvas {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
-  outline: 1px solid var(--line);
   touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-complete canvas {
+    transition: none;
+  }
 }
 
 #reset {
