@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { completionKey, readCompleted, rememberCompletion } from './completion';
+import { completionKey, readCompleted, rememberCompletion, shouldShowFinale } from './completion';
 
 function storage(initial?: string) {
   const entries = new Map(initial === undefined ? [] : [[completionKey, initial]]);
@@ -40,4 +40,16 @@ describe('completion memory', () => {
     expect(readCompleted(store).size).toBe(0);
     expect(() => rememberCompletion(store, 'masala-chai')).not.toThrow();
   });
+});
+
+it.each([
+  ['', undefined, false],
+  ['Ready to serve.', undefined, true],
+  ['Ready to serve!', 'READY TO SERVE.', false],
+  ['The cup is ready to serve.', 'Your cup is ready to serve.', false],
+  ['one two three four five', 'one two three six seven', true],
+  ['rest rest rest rest rest', 'rest for at least a day', true],
+  ['You have four variables and four types.', 'A variable is a name for a value, and Python works out the type from the value.', true],
+])('checks overlap for %j and %j', (finale, idea, visible) => {
+  expect(shouldShowFinale(finale, idea)).toBe(visible);
 });

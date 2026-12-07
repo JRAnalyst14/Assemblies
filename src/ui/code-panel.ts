@@ -20,6 +20,9 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
   code.className = 'code-lines';
   code.setAttribute('role', 'region');
   code.setAttribute('aria-label', 'Python code');
+  const placeholder = document.createElement('p');
+  placeholder.className = 'code-placeholder';
+  placeholder.textContent = 'Your code appears here as you build.';
   const status = document.createElement('div');
   status.className = 'sr-only';
   status.setAttribute('aria-live', 'polite');
@@ -60,7 +63,7 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
       source = lines.map(({ text }) => text).join('\n');
       copy.disabled = !lines.length;
       output.hidden = !complete;
-      code.replaceChildren(...lines.map(({ text, slotId }, index) => {
+      code.replaceChildren(...(lines.length ? lines.map(({ text, slotId }, index) => {
         const row = document.createElement('div');
         row.className = 'code-line';
         if (newest === slotId) row.classList.add('code-new');
@@ -77,7 +80,7 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
         }));
         row.append(number, content);
         return row;
-      }));
+      }) : [placeholder]));
       const revealed = lines.filter(({ slotId }) => slotId === newest);
       status.textContent = revealed.length
         ? `Added ${revealed.length === 1 ? 'line' : 'lines'}: ${revealed.map(({ text }) => text).join('. ')}`

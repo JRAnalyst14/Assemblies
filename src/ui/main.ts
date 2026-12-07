@@ -8,7 +8,7 @@ import { findSection } from '../engine/sections';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
-import { readCompleted, rememberCompletion } from './completion';
+import { readCompleted, rememberCompletion, shouldShowFinale } from './completion';
 import { createFinale } from './finale';
 import { connectFeedback } from './feedback';
 import { mountGallery } from './gallery';
@@ -48,7 +48,8 @@ function populateHeader(assembly: Assembly, series?: LessonSeries) {
   summary.textContent = assembly.summary ?? '';
   summary.hidden = !assembly.summary;
   const steps = new Set(assembly.slots.map(({ order }) => order)).size;
-  const labels = [assembly.level, assembly.minutes ? `${assembly.minutes} min` : '', `${steps} ${steps === 1 ? 'step' : 'steps'}`];
+  const parts = assembly.slots.length;
+  const labels = [assembly.level, assembly.minutes ? `${assembly.minutes} min` : '', `${parts} ${parts === 1 ? 'part' : 'parts'}`];
   document.querySelector('#tutorial-chips')!.replaceChildren(...labels.filter(Boolean).map((label) => {
     const chip = document.createElement('span');
     chip.textContent = label!;
@@ -230,28 +231,32 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   function updateProgress() {
     const step = engine.currentStep(state);
     const info = placementInfo ? ` ${placementInfo}` : '';
-    const current = assembly.slots.filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id));
     recipePanel.show(state, step);
     setProgress(step === null ? engine.totalSteps : step - 1);
     progress.hidden = step === null;
     completionPanel.hidden = step !== null;
     if (step === null) {
       completionMessage.textContent = placementInfo;
-      completionMessage.hidden = !placementInfo;
+      completionMessage.hidden = !shouldShowFinale(placementInfo, assembly.keyIdea);
       for (const button of partButtons.values()) button.hidden = true;
       for (const button of slotButtons.values()) button.hidden = true;
       return;
     }
-    const instructions = current.map((slot) => slot.whyHere);
-    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instructions.join(' ')}${lastSlot?.recipe ? '' : info}`;
+    const current = assembly.slots.filter((slot) => slot.order === step);
+    const instruction = current.length > 1
+      ? assembly.groups?.[step]?.instruction ?? 'Place the parts in any order.'
+      : current[0].whyHere + (lastSlot?.recipe ? '' : info);
+    progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instruction}`;
   }
 
   function attempt(partId: string, slot?: Slot, focusNext = false) {
     const part = parts.get(partId)!;
     const result = engine.trySnap(state, partId, slot?.id ?? '');
-    const hint = assembly.language && slot && slot.accepts !== partId
-      ? assembly.slots.find((candidate) => candidate.accepts === partId)?.whyHere
+    const matching = slot && slot.accepts !== partId
+      ? assembly.slots.find((candidate) => candidate.accepts === partId && candidate.order === slot.order)
+        ?? (assembly.language ? assembly.slots.find((candidate) => candidate.accepts === partId) : undefined)
       : undefined;
+    const hint = matching?.whyHere;
     reason.textContent = result.ok ? '' : hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;

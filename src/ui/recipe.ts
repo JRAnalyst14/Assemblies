@@ -82,11 +82,12 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
   const timers: ReturnType<typeof createTimer>[] = [];
   const entries = orders.flatMap((order) => {
     const slots = assembly.slots.filter((slot) => slot.order === order);
-    const recipes = slots.filter((slot) => slot.recipe);
+    const parallel = slots.length > 1;
+    const recipes = parallel ? slots : slots.filter((slot) => slot.recipe);
     if (!recipes.length) return [];
 
     let rows = list;
-    if (slots.length > 1) {
+    if (parallel) {
       const group = document.createElement('li');
       group.value = order;
       const caption = document.createElement('p');
@@ -108,7 +109,7 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       stateLabel.className = 'sr-only';
       const details = document.createElement('div');
       row.append(badge, stateLabel, details);
-      const recipe = slot.recipe!;
+      const recipe = slot.recipe;
       const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
       if (slot.label) {
         const label = document.createElement('strong');
@@ -116,15 +117,21 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
         details.append(label);
       }
       const text = document.createElement('p');
-      text.textContent = recipe.instruction;
+      text.textContent = recipe?.instruction ?? slot.whyHere;
       details.append(text);
-      if (recipe.safety) {
+      if (parallel && recipe && recipe.instruction !== slot.whyHere) {
+        const hint = document.createElement('p');
+        hint.className = 'recipe-hint';
+        hint.textContent = slot.whyHere;
+        details.append(hint);
+      }
+      if (recipe?.safety) {
         const safety = document.createElement('p');
         safety.textContent = recipe.safety;
         safety.className = 'recipe-safety';
         details.append(safety);
       }
-      if (recipe.minutes !== undefined) {
+      if (recipe?.minutes !== undefined) {
         const timer = createTimer(recipe.minutes, part.label, order);
         timers.push(timer);
         details.append(timer.chip);

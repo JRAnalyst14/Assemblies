@@ -83,6 +83,11 @@ export function validateAssembly(value: unknown): Assembly {
   if ([...orders].some((order) => order > orders.size)) {
     throw new Error('Slot orders must be contiguous from 1.');
   }
+  for (const order of Object.keys(value.groups ?? {})) {
+    if (slots.filter((slot) => String(slot.order) === order).length < 2) {
+      throw new Error(`Group "${order}" must reference a parallel step.`);
+    }
+  }
   validateConnections(value);
   return value;
 }

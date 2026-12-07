@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import { writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
@@ -22,8 +23,9 @@ try {
     const externalRequests = [];
     const screenshotDirectory = process.env.ASSEMBLIES_SCREENSHOT_DIR;
 
-    async function open(options, hash = '#masala-chai') {
+    async function open(options, hash = '#masala-chai', init) {
       const page = await browser.newPage(options);
+      if (init) await page.addInitScript(init);
       page.on('pageerror', (error) => browserErrors.push(error.message));
       page.on('request', (request) => {
         const target = new URL(request.url());
@@ -697,7 +699,13 @@ try {
       const suffix = touch ? '390' : 'desktop';
       const page = await open({
         viewport, hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
-      }, '');
+      }, '', () => {
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function (...args) {
+          if (this.matches('.weave-mark path')) this.setAttribute('data-weave-played', 'true');
+          return animate.apply(this, args);
+        };
+      });
       const seriesTitle = 'Python Fundamentals';
       const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 1 lesson' });
       await seriesTile.waitFor();
@@ -706,18 +714,52 @@ try {
       assert.equal(await tileMark.getAttribute('aria-hidden'), 'true');
       assert.equal(await tileMark.locator('circle').count(), 20);
       if (!touch) {
+        const clearance = await tileMark.evaluate((svg) => {
+          const path = svg.querySelector('path');
+          const dots = [...svg.querySelectorAll('circle')];
+          let minimum = Infinity;
+          const length = path.getTotalLength();
+          for (let offset = 0; offset <= length; offset++) {
+            const point = path.getPointAtLength(offset);
+            for (const dot of dots) {
+              minimum = Math.min(minimum, Math.hypot(point.x - dot.cx.baseVal.value, point.y - dot.cy.baseVal.value));
+            }
+          }
+          return minimum;
+        });
+        assert.ok(clearance >= 6, `Weave line must clear each dot, got ${clearance}`);
+        if (screenshotDirectory) {
+          for (const width of [160, 240, 360]) {
+            const standalone = await tileMark.evaluate((svg, width) => {
+              const clone = svg.cloneNode(true);
+              clone.removeAttribute('class');
+              clone.setAttribute('width', width);
+              clone.setAttribute('height', width * 170 / 320);
+              const dots = [...svg.querySelectorAll('circle')];
+              clone.querySelectorAll('circle').forEach((dot, index) => {
+                dot.setAttribute('fill', getComputedStyle(dots[index]).fill);
+              });
+              return new XMLSerializer().serializeToString(clone);
+            }, width);
+            await writeFile(join(screenshotDirectory, `weave-mark-${width}.svg`), standalone);
+          }
+        }
         await tileMark.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => document.querySelector('#gallery .weave-mark path').getAnimations().length > 0);
+        await tileMark.locator('path[data-weave-played]').waitFor();
         await page.evaluate(async () => {
           await Promise.all(document.querySelector('#gallery .weave-mark path').getAnimations().map(({ finished }) => finished));
         });
         await capture(page, 'python-series-gallery.png');
+        if (screenshotDirectory) await seriesTile.screenshot({
+          path: join(screenshotDirectory, 'python-gallery-tile.png'),
+        });
         await seriesTile.focus();
         assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 1);
         await seriesTile.hover();
         assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 1);
       } else {
         assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 0);
+        assert.equal(await tileMark.locator('path[data-weave-played]').count(), 0);
         assert.equal(await tileMark.locator('path').evaluate((path) => getComputedStyle(path).strokeDasharray), 'none');
       }
       await (touch ? seriesTile.tap() : seriesTile.click());
@@ -738,13 +780,16 @@ try {
       } else {
         assert.ok(markBounds.x >= introBounds.x + introBounds.width);
         assert.ok(detailsBounds.x >= previewBounds.x + previewBounds.width);
-        await page.waitForFunction(() => document.querySelector('#roadmap-mark path').getAnimations().length > 0);
+        await page.locator('#roadmap-mark path[data-weave-played]').waitFor();
         await page.evaluate(async () => {
           await Promise.all(document.querySelector('#roadmap-mark path').getAnimations().map(({ finished }) => finished));
         });
       }
       assert.equal(await page.locator('#roadmap-mark path').evaluate((path) => getComputedStyle(path).strokeDasharray), 'none');
       await capture(page, `python-series-roadmap-${suffix}.png`);
+      if (!touch && screenshotDirectory) await page.locator('.roadmap-header').screenshot({
+        path: join(screenshotDirectory, 'python-series-header.png'),
+      });
       await lessons.getByRole('link', { name: new RegExp(variables.title) }).click();
       await checkRoute(page, variables.title, `${variables.title} · Assemblies`);
       const panel = page.getByRole('region', { name: 'Python', exact: true });
@@ -763,6 +808,13 @@ try {
       }
       assert.equal(await output.isVisible(), false);
       assert.equal(await code.count(), 0);
+      await region.getByText('Your code appears here as you build.', { exact: true }).waitFor();
+      await page.locator('#tutorial-chips').getByText('5 parts', { exact: true }).waitFor();
+      const groupLine = `Step 1 of 2 · ${variables.groups['1'].instruction}`;
+      await page.locator('#progress').getByText(groupLine, { exact: true }).waitFor();
+      for (const slot of variables.slots.filter(({ order }) => order === 1)) {
+        await page.locator('#recipe').getByText(slot.whyHere, { exact: true }).waitFor();
+      }
       const order = [0, 1, 2, 3];
       for (let index = order.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
@@ -793,6 +845,9 @@ try {
         assert.deepEqual(await region.locator('.code-number').allTextContents(),
           expectedLines.map((_, i) => String(i + 1)));
         if (placed.size === 2) {
+          assert.equal(await page.locator('#progress').textContent(), groupLine);
+          assert.equal(await region.getByText('Your code appears here as you build.').count(), 0);
+          if (!touch) await capture(page, 'python-tutorial-mid-build.png');
           assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '0');
           assert.equal(await page.locator('#recipe .recipe-step[data-state="complete"] .method-badge').count(), 2);
           assert.equal(await page.locator('#recipe .recipe-step[data-state="current"] .method-badge').count(), 2);
@@ -807,12 +862,16 @@ try {
       assert.equal(await page.getByRole('link', { name: /^Next lesson/ }).count(), 0);
       assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '2');
       await verifyCompletion(page, variables);
+      if (!touch && screenshotDirectory) await page.locator('#completion-panel').screenshot({
+        path: join(screenshotDirectory, 'python-completion-panel.png'),
+      });
       await capture(page, `tutorial-python-complete-${suffix}.png`);
       const restart = page.getByRole('button', { name: 'Start over', exact: true });
       await restart.click();
       await page.locator('#progress').getByText(/Step 1 of 2/).waitFor();
       assert.equal(await output.isVisible(), false);
       assert.equal(await code.count(), 0);
+      await region.getByText('Your code appears here as you build.', { exact: true }).waitFor();
       assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '0');
       await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: seriesTitle }).click();
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);

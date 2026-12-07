@@ -62,6 +62,23 @@ it('accepts optional series description and the built-in weave mark', () => {
   expect(validateAssembly(lesson).series).toMatchObject({ mark: 'weave', description: expect.any(String) });
 });
 
+it('accepts a group instruction on a parallel order and allows the field to be omitted', () => {
+  expect(validateAssembly(lesson).groups?.[1]?.instruction).toBe(lesson.groups['1'].instruction);
+  const { groups: _groups, ...withoutGroups } = lesson;
+  expect(validateAssembly(withoutGroups).groups).toBeUndefined();
+});
+
+it.each([
+  { '0': { instruction: 'Place the parts.' } },
+  { '01': { instruction: 'Place the parts.' } },
+  { '1': { instruction: '' } },
+  { '1': {} },
+  { '2': { instruction: 'Place the part.' } },
+  { '3': { instruction: 'Place the parts.' } },
+])('rejects invalid group definitions %o', (groups) => {
+  expect(() => validateAssembly({ ...lesson, groups })).toThrow(/group/i);
+});
+
 it.each([{ mark: 'unknown' }, { description: 42 }])('rejects invalid series metadata %o', (fields) => {
   expect(() => validateAssembly({ ...lesson, series: { ...lesson.series, ...fields } }))
     .toThrow(new RegExp(Object.keys(fields)[0]));

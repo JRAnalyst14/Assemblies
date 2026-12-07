@@ -143,7 +143,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       quantity.anchor.set(0.5);
       front.addChild(quantity);
     }
-    const badge = timeline && !placed ? new Text({
+    const badge = timeline && !placed && (part.copies ?? 1) > 1 ? new Text({
       text: `x${part.copies ?? 1}`,
       style: { ...textStyle, fontSize: 26, fontWeight: '700', fill: assembly.accent },
     }) : undefined;
@@ -273,6 +273,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   let settling: gsap.core.Timeline | undefined;
 
   function resetVisuals() {
+    bench.visible = true;
     settling?.kill();
     connectors?.reset();
     if (silhouette) gsap.killTweensOf(silhouette.view, 'alpha');
@@ -284,7 +285,10 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       view.visible = true;
       view.alpha = 1;
       shadow.visible = false;
-      if (badge) badge.text = `x${copies}`;
+      if (badge) {
+        badge.text = `x${copies}`;
+        badge.visible = copies > 1;
+      }
     }
     for (const { view, icon, finalIcon } of placedTiles.values()) {
       view.scale.set(1);
@@ -336,7 +340,10 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       const part = parts.get(partId)!;
       part.view.position.set(part.home.x, part.home.y);
       part.view.visible = remaining > 0;
-      if (part.badge) part.badge.text = `x${remaining}`;
+      if (part.badge) {
+        part.badge.text = `x${remaining}`;
+        part.badge.visible = remaining > 1;
+      }
       silhouette?.fill(slotId);
       const placed = placedTiles.get(slotId);
       if (placed) {
@@ -345,6 +352,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       }
     },
     complete(done: (reduce: boolean) => void) {
+      bench.visible = false;
       const reduce = reducedMotion.matches;
       if (connectors) {
         connectors.complete(reduce, (slotId) => {

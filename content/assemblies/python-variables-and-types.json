@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 12,
   "id": "python-variables-and-types",
   "title": "Variables and Types",
   "order": 6,
@@ -19,6 +19,9 @@
   "layout": "timeline",
   "accent": "#403586",
   "methodTitle": "Steps",
+  "groups": {
+    "1": { "instruction": "Fill the four jars with the matching values, in any order." }
+  },
   "language": "python",
   "codeNote": "The code follows the order shown here, even if you fill the four jars in a different order.",
   "expectedOutput": "Asha 25 1.62 True\n<class 'int'>\n",
@@ -70,7 +73,7 @@
       "icon": "printer",
       "kit": "Python",
       "copies": 1,
-      "info": "Four variables, four types: Python works out the type from the value."
+      "info": "You have four variables and four types."
     }
   ],
   "slots": [

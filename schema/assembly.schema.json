@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 11
+      "const": 12
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -49,6 +49,18 @@
     },
     "layout": { "const": "timeline" },
     "methodTitle": { "$ref": "#/definitions/text" },
+    "groups": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[1-9][0-9]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["instruction"],
+        "additionalProperties": false,
+        "properties": {
+          "instruction": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
     "accent": {
       "$ref": "#/definitions/hexColor"
     },

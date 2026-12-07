@@ -28,7 +28,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 11;
+  schemaVersion: 12;
   id: string;
   title: string;
   section: string;
@@ -46,6 +46,7 @@ export interface Assembly {
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline';
   methodTitle?: string;
+  groups?: Partial<Record<number, { instruction: string }>>;
   silhouette?: string;
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };

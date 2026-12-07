@@ -1,15 +1,15 @@
 const namespace = 'http://www.w3.org/2000/svg';
 
-// One closed line, folded into alternating loops between the rows of dots.
-const pathData = `M 28 24
-  C 42 8 54 10 66 25 S 90 45 104 25 S 128 7 142 25 S 166 45 180 25
-  S 208 11 218 28 C 231 50 209 62 190 56
-  C 173 50 162 43 149 57 S 126 78 112 59 S 89 41 75 59 S 51 78 38 60
-  C 20 37 5 64 22 81 C 36 94 51 76 66 91
-  S 90 112 104 93 S 128 75 142 93 S 166 112 180 93
-  C 196 71 225 76 221 102 C 218 122 202 134 184 120
-  S 160 103 146 121 S 122 141 108 121 S 84 102 70 121 S 43 139 28 123
-  C 6 99 6 48 28 24 Z`;
+// Alternate above and below each dot, with the return curve outside the row turns.
+const pathData = `M 88 30
+  C 102 30 110 50 124 50 S 146 30 160 30 S 182 50 196 50 S 218 30 232 30
+  C 247 30 270 34 270 51 C 270 69 248 80 232 80
+  C 218 80 210 60 196 60 S 174 80 160 80 S 138 60 124 60 S 102 80 88 80
+  C 76 80 64 80 64 90 C 64 100 76 110 88 110
+  C 102 110 110 90 124 90 S 146 110 160 110 S 182 90 196 90 S 218 110 232 110
+  C 246 110 258 108 258 121 C 258 134 247 140 232 140
+  C 218 140 210 120 196 120 S 174 140 160 140 S 138 120 124 120 S 102 140 88 140
+  C 58 140 50 121 50 85 C 50 52 62 30 88 30 Z`;
 
 export function bindWeave(svg: SVGSVGElement, line: SVGPathElement, link?: HTMLAnchorElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,12 +61,12 @@ export function bindWeave(svg: SVGSVGElement, line: SVGPathElement, link?: HTMLA
 
 export function createWeave(accent: string, link?: HTMLAnchorElement) {
   const svg = document.createElementNS(namespace, 'svg');
-  svg.setAttribute('viewBox', '0 0 236 148');
+  svg.setAttribute('viewBox', '0 0 320 170');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   svg.classList.add('weave-mark');
-  for (const y of [30, 58, 86, 114]) {
-    for (const x of [42, 80, 118, 156, 194]) {
+  for (const y of [40, 70, 100, 130]) {
+    for (const x of [88, 124, 160, 196, 232]) {
       const dot = document.createElementNS(namespace, 'circle');
       dot.setAttribute('cx', String(x));
       dot.setAttribute('cy', String(y));
@@ -79,7 +79,7 @@ export function createWeave(accent: string, link?: HTMLAnchorElement) {
   line.setAttribute('d', pathData);
   line.setAttribute('fill', 'none');
   line.setAttribute('stroke', accent);
-  line.setAttribute('stroke-width', '4');
+  line.setAttribute('stroke-width', '3');
   line.setAttribute('stroke-linecap', 'round');
   svg.append(line);
   return { svg, ...bindWeave(svg, line, link) };

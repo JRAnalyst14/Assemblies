@@ -360,6 +360,11 @@ h1[tabindex="-1"]:focus {
 }
 
 .code-lines { min-height: 1.6em; }
+.code-placeholder {
+  margin: 0;
+  color: var(--mutedInk);
+  font: 400 var(--type-caption) / 1.5 Manrope, sans-serif;
+}
 .code-line { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: var(--space-8); }
 .code-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .code-number, .code-note, .code-output h3 { color: var(--mutedInk); }
@@ -505,7 +510,7 @@ p {
   color: var(--ink);
 }
 
-.recipe-step .recipe-safety {
+.recipe-step :is(.recipe-safety, .recipe-hint) {
   color: var(--mutedInk);
   font-size: 0.875rem;
 }
