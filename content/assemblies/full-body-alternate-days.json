@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "category": "Fitness",
   "layout": "timeline",
   "methodTitle": "Weekly plan",
@@ -19,6 +19,7 @@
   ],
   "id": "full-body-alternate-days",
   "title": "Full Body, Alternate Days",
+  "order": 4,
   "accent": "#176447",
   "parts": [
     {

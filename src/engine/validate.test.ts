@@ -16,8 +16,16 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly } from './validate';
 
-it('accepts the version 7 chai assembly and its recipe and visual metadata', () => {
+it('accepts the version 8 chai assembly and its recipe and visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it.each([-1, 0, 2])('accepts an optional integer assembly order: %s', (order) => {
+  expect(validateAssembly({ ...placeholder, order }).order).toBe(order);
+});
+
+it.each([1.5, '1', null])('rejects a noninteger assembly order: %s', (order) => {
+  expect(() => validateAssembly({ ...placeholder, order })).toThrow(/order/);
 });
 
 it('accepts the weekly timeline and matches each declared copy to a slot', () => {

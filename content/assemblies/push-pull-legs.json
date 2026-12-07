@@ -1,7 +1,8 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "id": "push-pull-legs",
   "title": "Push, Pull, Legs",
+  "order": 3,
   "category": "Fitness",
   "accent": "#185A85",
   "layout": "timeline",

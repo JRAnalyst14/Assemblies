@@ -26,9 +26,10 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 7;
+  schemaVersion: 8;
   id: string;
   title: string;
+  order?: number;
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };

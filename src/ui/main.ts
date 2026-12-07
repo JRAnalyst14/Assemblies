@@ -342,7 +342,9 @@ function mountRouter() {
     eager: true,
     import: 'default',
   });
-  const assemblies = Object.keys(modules).sort().map((file) => validateAssembly(modules[file]));
+  const assemblies = Object.values(modules).map(validateAssembly).sort((a, b) =>
+    (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title),
+  );
   if (!assemblies.length) throw new Error('No assemblies found.');
   let storage: Storage | undefined;
   try {

@@ -1,7 +1,8 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "id": "web-page-loads",
   "title": "How a Web Page Loads",
+  "order": 2,
   "category": "technology",
   "accent": "#087B72",
   "canvas": {

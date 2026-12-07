@@ -1,7 +1,8 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "id": "masala-chai",
   "title": "Masala Chai",
+  "order": 1,
   "category": "Food and drink",
   "accent": "#AD4938",
   "canvas": {

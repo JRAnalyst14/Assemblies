@@ -119,6 +119,9 @@ try {
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
       assert.equal(await grid.getByRole('link').count(), 5);
+      assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
+        '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split',
+      ]);
       assert.equal(await grid.locator('svg').count(), 5);
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
@@ -126,6 +129,35 @@ try {
         getComputedStyle(element).gridTemplateColumns.split(' ').length);
       assert.equal(await columns(), touch ? 1 : 3);
       await page.evaluate(() => document.fonts.ready);
+      const fitnessPreviews = await grid.locator('a').evaluateAll((cards) => cards
+        .filter((card) => card.querySelector('.gallery-category')?.textContent === 'Fitness')
+        .map((card) => {
+          const svg = card.querySelector('svg');
+          const matrix = svg.getScreenCTM();
+          const scale = Math.hypot(matrix.c, matrix.d);
+          return [...svg.querySelectorAll('g')].map((group) => {
+            const [label, day] = group.querySelectorAll('text');
+            return {
+              size: Number(label.getAttribute('font-size')) * scale,
+              labelVisible: getComputedStyle(label).visibility === 'visible',
+              iconVisible: getComputedStyle(group.querySelector('image')).visibility === 'visible',
+              day: day.textContent,
+              dayVisible: getComputedStyle(day).visibility === 'visible',
+            };
+          });
+        }));
+      assert.equal(fitnessPreviews.length, 3);
+      let smallLabels = 0;
+      for (const preview of fitnessPreviews) {
+        assert.deepEqual(preview.map(({ day }) => day), ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+        for (const tile of preview) {
+          assert.equal(tile.labelVisible, tile.size >= 9);
+          assert.equal(tile.iconVisible, tile.size < 9);
+          assert.equal(tile.dayVisible, true);
+          if (tile.iconVisible) smallLabels++;
+        }
+      }
+      assert.ok(smallLabels > 0);
       const labelMargins = await grid.getByRole('link', { name: /^How a Web Page Loads/ }).locator('svg').evaluate((svg) =>
         [...svg.querySelectorAll('g text')].map((label) => {
           const glyphs = label.getBBox();
@@ -144,7 +176,7 @@ try {
       assert.ok(previewMargins.length && previewMargins.every((margin) => margin >= 12));
       const filters = page.getByRole('group', { name: 'Filter assemblies by category' });
       assert.equal(await filters.getByRole('button', { pressed: true }).textContent(), 'All');
-      await capture(page, `gallery-filters-${touch ? '390' : 'desktop'}.png`);
+      await capture(page, `gallery-ordered-${touch ? '390' : 'desktop'}.png`);
       const beforeFilter = page.url();
       const fitness = filters.getByRole('button', { name: 'Fitness', exact: true });
       await fitness.click();

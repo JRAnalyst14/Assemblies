@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 7
+      "const": 8
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -22,6 +22,7 @@
     "title": {
       "$ref": "#/definitions/text"
     },
+    "order": { "type": "integer" },
     "category": {
       "$ref": "#/definitions/text"
     },

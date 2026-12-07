@@ -3,6 +3,10 @@ import { layerRegions } from '../renderer/layers';
 
 const namespace = 'http://www.w3.org/2000/svg';
 const previewDuration = 1200;
+const minimumLabelPixels = 9;
+const icons = import.meta.glob<string>('../assets/icons/*.{svg,png}', {
+  eager: true, query: '?inline', import: 'default',
+});
 
 function svgElement<Tag extends keyof SVGElementTagNameMap>(
   tag: Tag, attributes: Record<string, string | number>,
@@ -24,7 +28,7 @@ function createPreview(assembly: Assembly, index: number) {
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const slots = new Map(assembly.slots.map((slot) => [slot.id, slot]));
   const items: { shape: SVGElement; order: number }[] = [];
-  const labels: { text: SVGTextElement; maxWidth: number }[] = [];
+  const labels: { text: SVGTextElement; maxWidth: number; icon?: SVGImageElement }[] = [];
   const add = (parent: SVGElement, shape: SVGElement, order: number) => {
     parent.append(shape);
     items.push({ shape, order });
@@ -67,7 +71,8 @@ function createPreview(assembly: Assembly, index: number) {
         x: slot.x - size / 2, y: slot.y - size / 2, width: size, height: size, rx: 18,
         fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 6,
       }));
-      const name = parts.get(slot.accepts)?.label ?? '';
+      const part = parts.get(slot.accepts);
+      const name = part?.label ?? '';
       const label = svgElement('text', {
         x: slot.x, y: slot.y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
         fill: 'var(--ink)', 'font-size': Math.min(30, (size - 28) / Math.max(name.length, 1)),
@@ -75,7 +80,19 @@ function createPreview(assembly: Assembly, index: number) {
       });
       label.textContent = name;
       group.append(label);
-      labels.push({ text: label, maxWidth: size - 28 });
+      const iconName = part?.icon === 'milk' ? 'milk-3d.png' : `${part?.icon}.svg`;
+      const image = icons[`../assets/icons/${iconName}`];
+      const iconSize = size * 0.68;
+      const icon = image ? svgElement('image', {
+        href: image,
+        x: slot.x - iconSize / 2,
+        y: slot.y - iconSize / 2,
+        width: iconSize,
+        height: iconSize,
+        visibility: 'hidden',
+      }) : undefined;
+      if (icon) group.append(icon);
+      labels.push({ text: label, maxWidth: size - 28, icon });
       if (timeline && slot.label) {
         const day = svgElement('text', {
           x: slot.x, y: slot.y - size / 2 - 22, 'text-anchor': 'middle',
@@ -101,10 +118,20 @@ function createPreview(assembly: Assembly, index: number) {
     svg,
     stop,
     fitLabels() {
-      for (const { text, maxWidth } of labels) {
+      if (!svg.getClientRects().length) return;
+      const transform = svg.getScreenCTM();
+      const scale = transform ? Math.hypot(transform.c, transform.d) : 0;
+      if (!scale) return;
+      for (const { text, maxWidth, icon } of labels) {
         text.setAttribute('font-size', '30');
         const measured = text.getComputedTextLength();
-        if (measured > maxWidth) text.setAttribute('font-size', String(30 * maxWidth / measured));
+        const fontSize = measured > maxWidth ? 30 * maxWidth / measured : 30;
+        text.setAttribute('font-size', String(fontSize));
+        if (icon) {
+          const useIcon = fontSize * scale < minimumLabelPixels;
+          text.setAttribute('visibility', useIcon ? 'hidden' : 'visible');
+          icon.setAttribute('visibility', useIcon ? 'visible' : 'hidden');
+        }
       }
     },
     replay() {
@@ -123,6 +150,10 @@ export function mountGallery(
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let navigationTimer: number | undefined;
+  const labelLayouts = new Map<Element, () => void>();
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) labelLayouts.get(target)?.();
+  });
   const previews = assemblies.map((assembly, index) => {
     const link = document.createElement('a');
     link.className = 'gallery-tile';
@@ -145,6 +176,8 @@ export function mountGallery(
     }
     link.append(preview.svg, details);
     grid.append(link);
+    labelLayouts.set(preview.svg, preview.fitLabels);
+    observer.observe(preview.svg);
     preview.fitLabels();
     void document.fonts.ready.then(() => {
       if (link.isConnected) preview.fitLabels();
@@ -202,6 +235,7 @@ export function mountGallery(
   motion.addEventListener('change', stop);
   return () => {
     clearTimeout(navigationTimer);
+    observer.disconnect();
     motion.removeEventListener('change', stop);
     stop();
     filters.hidden = true;

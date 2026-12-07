@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "category": "Fitness",
   "layout": "timeline",
   "methodTitle": "Weekly plan",
@@ -19,6 +19,7 @@
   ],
   "id": "bro-split",
   "title": "Bro Split",
+  "order": 5,
   "accent": "#763E73",
   "parts": [
     {
