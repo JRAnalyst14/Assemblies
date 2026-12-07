@@ -4,6 +4,9 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
 import { validateAssembly, validateSeries } from '../engine/validate';
 import { mountCodePanel } from './code-panel';
+import { findSection } from '../engine/sections';
+import { mountProgressBar } from './progress';
+import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
 import { readCompleted, rememberCompletion } from './completion';
 import { createFinale } from './finale';
@@ -18,10 +21,41 @@ const title = document.querySelector<HTMLHeadingElement>('#title')!;
 const progress = document.querySelector<HTMLParagraphElement>('#progress')!;
 const reason = document.querySelector<HTMLParagraphElement>('#reason')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+const breadcrumb = document.querySelector<HTMLElement>('#tutorial-breadcrumb')!;
+const completionPanel = document.querySelector<HTMLElement>('#completion-panel')!;
 const sourcesHost = document.querySelector('#assembly-sources')!;
 const method = document.querySelector<HTMLElement>('#recipe')!;
 applyTokens(document.documentElement.style);
 const feedback = connectFeedback(document.querySelector<HTMLButtonElement>('#feedback')!);
+
+function tutorialLink(id: string, label: string) {
+  const link = document.createElement('a');
+  link.href = `#${encodeURIComponent(id)}`;
+  link.textContent = label;
+  return link;
+}
+
+function populateHeader(assembly: Assembly, series?: LessonSeries) {
+  const section = findSection(assembly.section)!;
+  breadcrumb.replaceChildren(tutorialLink(section.id, section.title));
+  if (series) {
+    const separator = document.createElement('span');
+    separator.textContent = ' › ';
+    separator.setAttribute('aria-hidden', 'true');
+    breadcrumb.append(separator, tutorialLink(series.id, series.title));
+  }
+  const summary = document.querySelector<HTMLElement>('#tutorial-summary')!;
+  summary.textContent = assembly.summary ?? '';
+  summary.hidden = !assembly.summary;
+  const steps = new Set(assembly.slots.map(({ order }) => order)).size;
+  const labels = [assembly.level, assembly.minutes ? `${assembly.minutes} min` : '', `${steps} ${steps === 1 ? 'step' : 'steps'}`];
+  document.querySelector('#tutorial-chips')!.replaceChildren(...labels.filter(Boolean).map((label) => {
+    const chip = document.createElement('span');
+    chip.textContent = label!;
+    return chip;
+  }));
+  return mountProgressBar(document.querySelector('#tutorial-progress')!, document.querySelector('#tutorial-progress-text')!, steps);
+}
 
 function addSources(sources: NonNullable<Assembly['sources']>, title = 'Recipe sources') {
   const button = document.createElement('button');
@@ -60,6 +94,8 @@ function addSources(sources: NonNullable<Assembly['sources']>, title = 'Recipe s
 }
 
 async function start(assembly: Assembly, complete: () => void, series?: LessonSeries) {
+  const setProgress = populateHeader(assembly, series);
+  setProgress(0);
   const { createScene, stageRatio } = await import('../renderer/scene');
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
@@ -70,24 +106,44 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
   const codePanel = mountCodePanel(codeHost, assembly);
-  const lessonNavigation = document.querySelector<HTMLElement>('#lesson-navigation')!;
-  let nextLink: HTMLAnchorElement | undefined;
-  if (series) {
-    const index = series.lessons.findIndex(({ id }) => id === assembly.id);
-    const next = series.lessons[index + 1];
-    if (next) {
-      nextLink = document.createElement('a');
-      nextLink.href = `#${encodeURIComponent(next.id)}`;
-      nextLink.textContent = `Next lesson: ${next.title}`;
-      nextLink.hidden = true;
-      lessonNavigation.append(nextLink);
-    }
-    const roadmap = document.createElement('a');
-    roadmap.href = `#${encodeURIComponent(series.id)}`;
-    roadmap.textContent = 'Back to roadmap';
-    lessonNavigation.append(roadmap);
-    lessonNavigation.hidden = false;
+  const section = findSection(assembly.section)!;
+  const next = series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
+  const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
+  nextLink.hidden = !next;
+  if (next) {
+    nextLink.href = `#${encodeURIComponent(next.id)}`;
+    nextLink.textContent = `Next lesson: ${next.title}`;
   }
+  const backLink = document.querySelector<HTMLAnchorElement>('#completion-back')!;
+  backLink.href = `#${encodeURIComponent(series?.id ?? section.id)}`;
+  backLink.textContent = `Back to ${series?.title ?? section.title}`;
+  const idea = document.querySelector<HTMLElement>('#completion-idea')!;
+  idea.hidden = !assembly.keyIdea;
+  idea.querySelector('span')!.textContent = assembly.keyIdea ?? '';
+  const completionMessage = document.querySelector<HTMLElement>('#completion-finale')!;
+  const share = document.querySelector<HTMLButtonElement>('#share-page')!;
+  const shareStatus = document.querySelector<HTMLElement>('#share-status')!;
+  let shareTimer: number | undefined;
+  let shareRevision = 0;
+  function clearShare() {
+    shareRevision++;
+    clearTimeout(shareTimer);
+    shareStatus.textContent = '';
+  }
+  async function handleShare() {
+    clearShare();
+    const revision = shareRevision;
+    let message = '';
+    try {
+      if (await sharePage(location.href, assembly.title, navigator) === 'copied') message = 'Link copied';
+    } catch {
+      message = 'Could not copy the link.';
+    }
+    if (revision !== shareRevision || !message) return;
+    shareStatus.textContent = message;
+    shareTimer = window.setTimeout(clearShare, 2000);
+  }
+  share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(assembly.sources,
     assembly.language ? 'Learning sources' : assembly.layout === 'timeline' ? 'Training sources' : undefined);
   const { canvas, parts, size } = scene;
@@ -176,9 +232,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     const info = placementInfo ? ` ${placementInfo}` : '';
     const current = assembly.slots.filter((slot) => slot.order === step && !Object.hasOwn(state.placed, slot.id));
     recipePanel.show(state, step);
+    setProgress(step === null ? engine.totalSteps : step - 1);
+    progress.hidden = step === null;
+    completionPanel.hidden = step !== null;
     if (step === null) {
-      progress.textContent = lastSlot?.recipe && placementInfo ? placementInfo : `Assembly complete.${info}`;
-      reset.hidden = false;
+      completionMessage.textContent = placementInfo;
+      completionMessage.hidden = !placementInfo;
       for (const button of partButtons.values()) button.hidden = true;
       for (const button of slotButtons.values()) button.hidden = true;
       return;
@@ -210,7 +269,6 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       updateProgress();
       codePanel?.update(state, engine.isComplete(state), slot!.id);
       if (engine.isComplete(state)) {
-        if (nextLink) nextLink.hidden = false;
         complete();
         feedback.complete();
         host.classList.add('scene-complete');
@@ -335,13 +393,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     lastSlot = undefined;
     setSelected();
     reason.textContent = '';
-    reset.hidden = true;
+    clearShare();
     host.classList.remove('scene-complete');
     scene.reset();
     finale?.reset();
     recipePanel.reset();
     codePanel?.update(state, false);
-    if (nextLink) nextLink.hidden = true;
     updateBench();
     for (const button of slotButtons.values()) button.hidden = false;
     updateProgress();
@@ -356,6 +413,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
 
   return () => {
     reset.removeEventListener('click', restart);
+    share.removeEventListener('click', handleShare);
+    clearShare();
     recipePanel.reset();
     finale?.reset();
     scene.destroy();
@@ -365,10 +424,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     method.hidden = true;
     codeHost.replaceChildren();
     codeHost.hidden = true;
-    lessonNavigation.replaceChildren();
-    lessonNavigation.hidden = true;
     sourcesHost.replaceChildren();
-    reset.hidden = true;
+    completionPanel.hidden = true;
     reason.textContent = '';
   };
 }
@@ -430,8 +487,10 @@ function mountRouter() {
       gallery.hidden = route !== null;
       assemblyPage.hidden = assembly === null;
       roadmap.hidden = !series;
-      back.hidden = route === null;
+      back.hidden = !series;
+      breadcrumb.hidden = !assembly;
       if (assembly) {
+        progress.hidden = false;
         progress.textContent = 'Loading assembly…';
         title.textContent = assembly.title;
         focusHeading(title);

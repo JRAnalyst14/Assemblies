@@ -17,9 +17,20 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly, validateSeries } from './validate';
 
-it('accepts the version 9 chai assembly and its recipe and visual metadata', () => {
+it('accepts the version 10 chai assembly and its recipe and tutorial metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
 });
+
+it('requires a section from the catalog', () => {
+  const { section: _removed, ...missing } = chai;
+  expect(() => validateAssembly(missing)).toThrow(/section/);
+  expect(() => validateAssembly({ ...chai, section: 'missing' })).toThrow(/Unknown section/);
+});
+
+it.each([{ minutes: 0 }, { minutes: 1.5 }, { level: 'Expert' }, { summary: '' }, { keyIdea: '' }])(
+  'rejects invalid tutorial metadata %o',
+  (metadata) => expect(() => validateAssembly({ ...chai, ...metadata })).toThrow(),
+);
 
 it('requires expected output and at least one coded slot in a Python lesson', () => {
   expect(validateAssembly(lesson)).toBe(lesson);

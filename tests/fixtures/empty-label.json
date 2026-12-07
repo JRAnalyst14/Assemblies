@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "fixture",
   "title": "Fixture",
   "category": "Test",
+  "section": "cook",
   "accent": "#FF6B5B",
   "canvas": {
     "width": 1000,

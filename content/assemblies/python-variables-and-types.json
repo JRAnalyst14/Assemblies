@@ -1,9 +1,14 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "python-variables-and-types",
   "title": "Variables and Types",
   "order": 6,
   "category": "Python",
+  "section": "code",
+  "level": "Beginner",
+  "minutes": 5,
+  "summary": "Store values in variables and see how Python tells types apart.",
+  "keyIdea": "A variable is a name for a value, and Python works out the type from the value.",
   "series": {
     "id": "python-fundamentals",
     "title": "Python Fundamentals",

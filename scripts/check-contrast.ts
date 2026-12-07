@@ -1,0 +1,34 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { sections } from '../src/engine/sections.ts';
+import { validateAssembly } from '../src/engine/validate.ts';
+import { colors } from '../src/ui/tokens.ts';
+
+function luminance(hex: string) {
+  const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255)
+    .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+}
+
+const directory = new URL('../content/assemblies/', import.meta.url);
+const files = (await readdir(directory)).filter((file) => file.endsWith('.json')).sort();
+const assemblies = await Promise.all(files.map(async (file) =>
+  validateAssembly(JSON.parse(await readFile(new URL(encodeURIComponent(file), directory), 'utf8')))));
+const colorsToCheck = [
+  ...sections.map(({ id, accent }) => ({ item: `section:${id}`, accent })),
+  ...assemblies.map(({ id, accent }) => ({ item: `assembly:${id}`, accent })),
+];
+const paper = luminance(colors.paper);
+console.table(colorsToCheck.map(({ item, accent }) => {
+  if (!/^#[\da-f]{6}$/i.test(accent)) {
+    process.exitCode = 1;
+    return { item, accent, contrast: 'Invalid hex', text: 'FAIL', outlinesAndFills: 'FAIL' };
+  }
+  const foreground = luminance(accent);
+  const ratio = (Math.max(paper, foreground) + 0.05) / (Math.min(paper, foreground) + 0.05);
+  if (ratio < 4.5) process.exitCode = 1;
+  return {
+    item, accent, contrast: `${ratio.toFixed(2)}:1`,
+    text: ratio >= 4.5 ? 'Pass' : 'FAIL',
+    outlinesAndFills: ratio >= 3 ? 'Pass' : 'FAIL',
+  };
+}));

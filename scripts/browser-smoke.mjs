@@ -38,7 +38,7 @@ try {
 
     async function checkProgress(page, order, info) {
       const prefix = order ? `Step ${order} of ${assembly.slots.length}` : info;
-      const line = page.locator('#progress[aria-live="polite"]').filter({ hasText: prefix });
+      const line = page.locator(order ? '#progress[aria-live="polite"]' : '#completion-finale').filter({ hasText: prefix });
       await line.waitFor({ timeout: 5000 });
       if (!order) assert.equal(await line.textContent(), info);
     }
@@ -88,6 +88,36 @@ try {
       await page.locator('main').screenshot({ path: join(screenshotDirectory, name) });
     }
 
+    async function verifyCompletion(page, expected) {
+      const card = page.getByRole('region', { name: 'Assembly complete' });
+      await card.waitFor();
+      assert.equal(await card.locator('#completion-finale').textContent(), expected.parts.at(-1).info);
+      assert.ok((await card.locator('#completion-idea').textContent()).includes(expected.keyIdea));
+      assert.equal(await page.getByRole('button', { name: 'Start over', exact: true }).count(), 1);
+      assert.equal(await card.getByRole('link', { name: /^Next lesson/ }).count(), 0);
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+        Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: { writeText: async (url) => { window.testCopiedUrl = url; } },
+        });
+      });
+      const share = card.getByRole('button', { name: 'Share', exact: true });
+      await share.click();
+      await card.getByText('Link copied', { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => window.testCopiedUrl), page.url());
+      await card.getByText('Link copied', { exact: true }).waitFor({ state: 'hidden', timeout: 5000 });
+      await share.focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await card.getByRole('button', { name: 'Start over' }).evaluate((button) =>
+        document.activeElement === button && getComputedStyle(button).outlineStyle === 'solid'), true);
+      const headings = await page.getByRole('heading').evaluateAll((items) =>
+        items.map((item) => Number(item.tagName.slice(1))));
+      assert.equal(headings[0], 1);
+      assert.ok(headings.slice(1).every((level, index) => level <= headings[index] + 1));
+      await page.getByRole('heading', { level: 1 }).focus();
+    }
+
     async function checkRecipe(page, slot) {
       const row = page.locator('.recipe-step:visible').filter({ hasText: slot.recipe.instruction });
       await row.waitFor();
@@ -134,7 +164,7 @@ try {
       assert.equal(await columns(), touch ? 1 : 3);
       await page.evaluate(() => document.fonts.ready);
       const fitnessPreviews = await grid.locator('a').evaluateAll((cards) => cards
-        .filter((card) => card.querySelector('.gallery-category')?.textContent === 'Fitness')
+        .filter((card) => ['#push-pull-legs', '#full-body-alternate-days', '#bro-split'].includes(card.hash))
         .map((card) => {
           const svg = card.querySelector('svg');
           const matrix = svg.getScreenCTM();
@@ -178,18 +208,18 @@ try {
         });
       }));
       assert.ok(previewMargins.length && previewMargins.every((margin) => margin >= 12));
-      const filters = page.getByRole('group', { name: 'Filter assemblies by category' });
+      const filters = page.getByRole('group', { name: 'Filter assemblies by section' });
       assert.equal(await filters.getByRole('button', { pressed: true }).textContent(), 'All');
       await capture(page, `gallery-ordered-${touch ? '390' : 'desktop'}.png`);
       const beforeFilter = page.url();
-      const fitness = filters.getByRole('button', { name: 'Fitness', exact: true });
+      const fitness = filters.getByRole('button', { name: 'Move', exact: true });
       await fitness.click();
-      await filters.getByRole('button', { name: 'Fitness', pressed: true }).waitFor();
+      await filters.getByRole('button', { name: 'Move', pressed: true }).waitFor();
       assert.equal(await filters.getByRole('button', { pressed: true }).count(), 1);
       assert.equal(await grid.getByRole('link').count(), 3);
       assert.equal(await tile.isVisible(), false);
       assert.equal(page.url(), beforeFilter);
-      const food = filters.getByRole('button', { name: 'Food and drink', exact: true });
+      const food = filters.getByRole('button', { name: 'Cook', exact: true });
       await food.click();
       assert.equal(await grid.getByRole('link').count(), 1);
 
@@ -215,11 +245,12 @@ try {
         if (screenshotDirectory) await tile.screenshot({ path: join(screenshotDirectory, 'assemblies-tile-preview.png') });
         await food.focus();
         await page.keyboard.press('Tab');
-        assert.equal(await filters.getByRole('button', { name: 'Python' }).evaluate(
-          (element) => element === document.activeElement,
-        ), true);
-        await page.keyboard.press('Tab');
-        assert.equal(await filters.getByRole('button', { name: 'Technology' }).evaluate(
+        for (const chip of ['Move', 'Code']) {
+          assert.equal(await filters.getByRole('button', { name: chip, exact: true }).evaluate((element) =>
+            element === document.activeElement && getComputedStyle(element).outlineStyle === 'solid'), true);
+          await page.keyboard.press('Tab');
+        }
+        assert.equal(await filters.getByRole('button', { name: 'Systems' }).evaluate(
           (element) => element === document.activeElement,
         ), true);
         await page.keyboard.press('Tab');
@@ -230,7 +261,7 @@ try {
       }
       await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
       await checkProgress(page, 1);
-      await page.getByRole('link', { name: '← All assemblies' }).click();
+      await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Cook' }).click();
       await checkRoute(page, hero, 'Assemblies');
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await food.getAttribute('aria-pressed'), 'true');
@@ -246,7 +277,7 @@ try {
       await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
       await checkProgress(page, 1);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.getByRole('link', { name: '← All assemblies' }).click();
+      await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Cook' }).click();
       await checkRoute(page, hero, 'Assemblies');
       await tile.focus();
       assert.equal(await tile.locator('svg').evaluate((svg) => svg.getAnimations({ subtree: true }).length), 0);
@@ -288,6 +319,8 @@ try {
       if (!next) activeFinale = await desktop.locator('canvas').screenshot();
       await checkLayerColor(desktop, slot, color);
       if (slot.order === 1) {
+        assert.equal(await desktop.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
+        await capture(desktop, 'tutorial-header-desktop.png');
         const spicesTimer = desktop.getByRole('timer', { name: 'Spices time remaining' });
         await desktop.getByRole('button', { name: 'Start Spices timer' }).click();
         await spicesTimer.getByText('1:59', { exact: true }).waitFor();
@@ -301,6 +334,8 @@ try {
     }
     assert.equal(await desktop.locator('.finale-image').isVisible(), false);
     await checkFinale(desktop);
+    await verifyCompletion(desktop, assembly);
+    await capture(desktop, 'tutorial-chai-complete-desktop.png');
     assert.notDeepEqual(await desktop.locator('canvas').screenshot(), activeFinale);
     const finished = await desktop.locator('#scene').boundingBox();
     assert.ok(Math.abs(finished.height - stage.height * 0.7) < 1);
@@ -371,12 +406,16 @@ try {
       const next = assembly.slots[slot.order];
       await checkProgress(mobile, next?.order, next ? undefined : info);
       if (slot.order === 1) {
+        assert.equal(await mobile.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
+        await capture(mobile, 'tutorial-header-390.png');
         await mobile.clock.install();
         await mobile.getByRole('button', { name: /Start Spices timer/ }).tap();
         await mobile.getByRole('button', { name: /Pause Spices timer/ }).waitFor();
       }
     }
     await checkFinale(mobile);
+    await verifyCompletion(mobile, assembly);
+    await capture(mobile, 'tutorial-chai-complete-390.png');
     const staticFinale = await mobile.locator('.finale-image').screenshot();
     await mobile.waitForTimeout(250);
     assert.deepEqual(await mobile.locator('.finale-image').screenshot(), staticFinale);
@@ -430,7 +469,7 @@ try {
           const green = pixels[index + 1];
           const blue = pixels[index + 2];
           return accent ? green - red > 50 && blue > 64 && blue < 160 :
-            red < 100 && green < 100 && blue < 100;
+            red < 175 && green < 175 && blue < 175;
         });
       }, { encoded: png.toString('base64'), accent });
       assert.equal(hasInk, expected, `Connector ink at ${point.x}, ${point.y}`);
@@ -549,7 +588,7 @@ try {
       console.log(`${touch ? '390×844 touch' : 'Desktop'} verified web ordering, connector visibility, and the packet finale.`);
     }
 
-    await desktop.getByRole('link', { name: '← All assemblies' }).click();
+    await desktop.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Cook' }).click();
     await checkRoute(desktop, 'Learn by assembling.', 'Assemblies');
     await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).waitFor();
     await desktop.reload();
@@ -561,7 +600,7 @@ try {
       viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
     }, '#web-page-loads');
     await exerciseWeb(webMobile, true);
-    await desktop.getByRole('link', { name: '← All assemblies' }).click();
+    await desktop.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Systems' }).click();
     await desktop.getByRole('link', { name: /How a Web Page Loads.*Completed/ }).waitFor();
     await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).click();
     await desktop.getByRole('heading', { name: 'Masala Chai' }).waitFor();
@@ -631,7 +670,8 @@ try {
         await place(index);
         const next = plan.slots[index + 1];
         const final = plan.parts.find(({ id }) => id === slot.accepts).info;
-        await stepLine.getByText(next ? new RegExp(`Step ${next.order} of 7`) : final).waitFor();
+        await (next ? stepLine.getByText(new RegExp(`Step ${next.order} of 7`)) :
+          page.locator('#completion-finale').getByText(final)).waitFor();
         remaining.set(slot.accepts, remaining.get(slot.accepts) - 1);
         await checkBench();
         if (index === 2 && touch && plan !== week) {
@@ -680,7 +720,7 @@ try {
         assert.ok(panelBounds.y >= canvas.y + canvas.height);
       } else {
         assert.ok(panelBounds.x >= canvas.x + canvas.width);
-        assert.ok(Math.abs(panelBounds.y - canvas.y) < 2);
+        assert.ok(Math.abs(panelBounds.y - (await page.locator('.stage-card').boundingBox()).y) < 2);
       }
       assert.equal(await output.isVisible(), false);
       assert.equal(await code.count(), 0);
@@ -713,16 +753,23 @@ try {
         assert.deepEqual(await code.allTextContents(), expectedLines);
         assert.deepEqual(await region.locator('.code-number').allTextContents(),
           expectedLines.map((_, i) => String(i + 1)));
-        if (placed.size === 2) await capture(page, `python-variables-mid-${suffix}.png`);
+        if (placed.size === 2) {
+          assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '0');
+        }
       }
       await output.waitFor();
       assert.equal(await output.locator('pre').textContent(), variables.expectedOutput);
       assert.equal(await page.getByRole('link', { name: /^Next lesson/ }).count(), 0);
-      if (!touch) {
-        await page.waitForTimeout(300);
-        await capture(page, 'python-variables-completed.png');
-      }
-      await page.getByRole('link', { name: 'Back to roadmap' }).click();
+      assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '2');
+      await verifyCompletion(page, variables);
+      await capture(page, `tutorial-python-complete-${suffix}.png`);
+      const restart = page.getByRole('button', { name: 'Start over', exact: true });
+      await restart.click();
+      await page.locator('#progress').getByText(/Step 1 of 2/).waitFor();
+      assert.equal(await output.isVisible(), false);
+      assert.equal(await code.count(), 0);
+      assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '0');
+      await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: seriesTitle }).click();
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       await page.locator('#roadmap-lessons [aria-label="Completed"]').waitFor();
       await page.getByRole('link', { name: '← All assemblies' }).click();

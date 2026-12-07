@@ -25,6 +25,7 @@
     <main>
       <header class="page-header">
         <a href="#" id="gallery-back" hidden>← All assemblies</a>
+        <nav id="tutorial-breadcrumb" aria-label="Breadcrumb" hidden></nav>
         <button type="button" id="feedback" aria-label="Sound and haptics" aria-pressed="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 5 6 9H3v6h3l5 4z" />
@@ -37,7 +38,7 @@
       <section id="gallery" aria-labelledby="gallery-title" hidden>
         <h1 id="gallery-title" tabindex="-1">Learn by assembling.</h1>
         <p class="gallery-intro">Step-by-step tutorials you build with your hands.</p>
-        <div id="gallery-filters" role="group" aria-label="Filter assemblies by category" hidden></div>
+        <div id="gallery-filters" role="group" aria-label="Filter assemblies by section" hidden></div>
         <div id="gallery-grid"></div>
         <footer class="gallery-footer">
           Open source (MIT) <a href="https://github.com/JRAnalyst14/Assemblies">GitHub repository</a>
@@ -49,20 +50,35 @@
       </section>
       <section id="assembly-page" aria-labelledby="title" hidden>
         <h1 id="title" tabindex="-1">Assemblies</h1>
-        <p id="progress" aria-live="polite">Loading assembly…</p>
+        <p id="tutorial-summary" hidden></p>
+        <div id="tutorial-chips" aria-label="Tutorial details"></div>
+        <div id="tutorial-progress" role="progressbar" aria-label="Tutorial progress"
+          aria-valuemin="0" aria-describedby="tutorial-progress-text"></div>
+        <span id="tutorial-progress-text" class="sr-only"></span>
         <div id="assembly-workspace">
           <div class="assembly-stage">
-            <div id="scene"></div>
+            <div class="tutorial-card stage-card"><div id="scene"></div></div>
+            <p id="progress" aria-live="polite">Loading assembly…</p>
             <p id="reason" aria-live="polite"></p>
           </div>
           <section id="code-panel" aria-labelledby="code-title" hidden></section>
         </div>
+        <section id="completion-panel" class="tutorial-card" aria-labelledby="completion-title" hidden>
+          <h2 id="completion-title">Assembly complete</h2>
+          <p id="completion-finale"></p>
+          <p id="completion-idea"><strong>Key idea</strong> <span></span></p>
+          <div class="completion-actions">
+            <button id="share-page" type="button">Share</button>
+            <button id="reset" type="button">Start over</button>
+            <a id="completion-next" class="completion-primary" hidden></a>
+            <a id="completion-back"></a>
+          </div>
+          <p id="share-status" aria-live="polite"></p>
+        </section>
         <section id="recipe" aria-labelledby="method-title" hidden>
           <h2 id="method-title">Method</h2>
           <ol role="list"></ol>
         </section>
-        <nav id="lesson-navigation" aria-label="Series lessons" hidden></nav>
-        <button id="reset" type="button" hidden>Start over</button>
         <div id="assembly-sources"></div>
       </section>
     </main>

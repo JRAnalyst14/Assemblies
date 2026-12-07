@@ -1,5 +1,6 @@
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
+import { sections } from '../engine/sections';
 import type { LessonSeries } from './series';
 
 const namespace = 'http://www.w3.org/2000/svg';
@@ -175,8 +176,17 @@ export function mountGallery(
     category.className = 'gallery-category';
     category.textContent = group
       ? `${group.lessons.length} ${group.lessons.length === 1 ? 'lesson' : 'lessons'}`
-      : assembly.category;
-    details.append(title, category);
+      : [assembly.level, assembly.minutes ? `${assembly.minutes} min` : ''].filter(Boolean).join(' - ');
+    details.append(title);
+    if (category.textContent) details.append(category);
+    if (assembly.summary) {
+      const description = document.createElement('span');
+      description.id = `gallery-summary-${index}`;
+      description.hidden = true;
+      description.textContent = assembly.summary;
+      link.setAttribute('aria-describedby', description.id);
+      details.append(description);
+    }
     if (group ? group.lessons.every(({ id }) => completed.has(id)) : completed.has(assembly.id)) {
       const check = document.createElement('span');
       check.className = 'gallery-completed';
@@ -212,15 +222,17 @@ export function mountGallery(
       clearTimeout(navigationTimer);
       navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
     });
-    return [{ link, preview, category: assembly.category.trim().toLowerCase() }];
+    return [{ link, preview, section: assembly.section }];
   });
 
   if (previews.length >= 4) {
-    const categories = [...new Set(previews.map(({ category }) => category))].sort();
-    const chips = [null, ...categories].map((category) => {
+    const available = new Set(previews.map(({ section }) => section));
+    const categories = sections.filter(({ id }) => available.has(id));
+    const chips = [null, ...categories].map((entry) => {
+      const category = entry?.id ?? null;
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = category ? category[0].toUpperCase() + category.slice(1) : 'All';
+      button.textContent = entry?.title ?? 'All';
       button.addEventListener('click', () => applyFilter(category));
       filters.append(button);
       return { button, category };
@@ -230,12 +242,12 @@ export function mountGallery(
       clearTimeout(navigationTimer);
       for (const chip of chips) chip.button.setAttribute('aria-pressed', String(chip.category === category));
       for (const item of previews) {
-        item.link.hidden = category !== null && item.category !== category;
+        item.link.hidden = category !== null && item.section !== category;
         if (item.link.hidden) item.preview.stop();
       }
     }
     filters.hidden = false;
-    applyFilter(categories.includes(filterState.category ?? '') ? filterState.category : null);
+    applyFilter(available.has(filterState.category ?? '') ? filterState.category : null);
   }
 
   function stop() {

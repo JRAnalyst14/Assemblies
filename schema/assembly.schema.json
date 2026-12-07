@@ -7,6 +7,7 @@
     "id",
     "title",
     "category",
+    "section",
     "accent",
     "canvas",
     "parts",
@@ -14,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 9
+      "const": 10
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -23,6 +24,11 @@
       "$ref": "#/definitions/text"
     },
     "order": { "type": "integer" },
+    "section": { "$ref": "#/definitions/text" },
+    "summary": { "$ref": "#/definitions/text" },
+    "level": { "enum": ["Beginner", "Intermediate", "Advanced"] },
+    "minutes": { "type": "integer", "minimum": 1 },
+    "keyIdea": { "$ref": "#/definitions/text" },
     "language": { "const": "python" },
     "codeNote": { "$ref": "#/definitions/text" },
     "expectedOutput": { "type": "string" },

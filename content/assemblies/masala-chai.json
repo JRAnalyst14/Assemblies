@@ -1,9 +1,14 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "masala-chai",
   "title": "Masala Chai",
   "order": 1,
   "category": "Food and drink",
+  "section": "cook",
+  "level": "Beginner",
+  "minutes": 10,
+  "summary": "Build a cup of masala chai step by step, with real timings.",
+  "keyIdea": "Infuse the spices and tea in water first, then add the milk.",
   "accent": "#AD4938",
   "canvas": {
     "width": 1000,

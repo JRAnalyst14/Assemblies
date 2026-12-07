@@ -1,9 +1,14 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "web-page-loads",
   "title": "How a Web Page Loads",
   "order": 2,
   "category": "technology",
+  "section": "systems",
+  "level": "Beginner",
+  "minutes": 5,
+  "summary": "Follow a web request from your browser to a database and back.",
+  "keyIdea": "Your browser finds the address first, then asks the server, which fetches what the page needs.",
   "accent": "#087B72",
   "canvas": {
     "width": 1000,

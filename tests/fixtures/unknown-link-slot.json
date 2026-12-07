@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "test-network",
   "title": "How a Web Page Loads",
   "category": "technology",
+  "section": "cook",
   "accent": "#087B72",
   "canvas": {
     "width": 1000,

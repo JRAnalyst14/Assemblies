@@ -2,6 +2,7 @@ import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
 import type { Assembly } from './snap.ts';
+import { findSection } from './sections.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const validate = ajv.compile<Assembly>(schema);
@@ -33,6 +34,7 @@ function validateConnections({ slots, links = [], finale }: Assembly) {
 
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
   if (value.language) {
     if (value.expectedOutput === undefined) throw new Error('A code lesson requires expectedOutput.');
     if (!value.slots.some(({ code }) => code?.length)) {

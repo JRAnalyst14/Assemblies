@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "placeholder",
   "title": "Placeholder",
   "category": "Demo",
+  "section": "cook",
   "accent": "#FF6B5B",
   "canvas": { "width": 1000, "height": 600 },
   "parts": [

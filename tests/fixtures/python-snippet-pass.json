@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "id": "fixture-python",
   "title": "Snippet fixture",
   "category": "Python",
+  "section": "cook",
   "accent": "#34358B",
   "canvas": {
     "width": 1000,

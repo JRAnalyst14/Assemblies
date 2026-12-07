@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cook",
+    "title": "Cook",
+    "description": "Real recipes with real timings, built step by step.",
+    "accent": "#AD4938"
+  },
+  {
+    "id": "move",
+    "title": "Move",
+    "description": "Workout plans and routines you can assemble.",
+    "accent": "#176447"
+  },
+  {
+    "id": "code",
+    "title": "Code",
+    "description": "Programming fundamentals, one concept at a time.",
+    "accent": "#403586"
+  },
+  {
+    "id": "systems",
+    "title": "Systems",
+    "description": "How the technology around you fits together.",
+    "accent": "#087B72"
+  },
+  {
+    "id": "machines",
+    "title": "Machines",
+    "description": "Engines and mechanisms, part by part.",
+    "accent": "#185A85"
+  },
+  {
+    "id": "create",
+    "title": "Create",
+    "description": "Plan games, videos and trips.",
+    "accent": "#763E73"
+  }
+]

@@ -1,6 +1,11 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "category": "Fitness",
+  "section": "move",
+  "level": "Intermediate",
+  "minutes": 5,
+  "summary": "Plan a week with one focus muscle group per day.",
+  "keyIdea": "Each muscle group gets one focused day per week.",
   "layout": "timeline",
   "methodTitle": "Weekly plan",
   "canvas": {

@@ -1,6 +1,11 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "category": "Fitness",
+  "section": "move",
+  "level": "Beginner",
+  "minutes": 5,
+  "summary": "Plan three whole-body sessions with rest days between.",
+  "keyIdea": "Rest days between whole-body sessions give muscles time to recover.",
   "layout": "timeline",
   "methodTitle": "Weekly plan",
   "canvas": {
