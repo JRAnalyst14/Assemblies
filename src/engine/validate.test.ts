@@ -15,7 +15,7 @@ import outsideCanvas from '../../tests/fixtures/outside-canvas.json';
 import reusedPart from '../../tests/fixtures/reused-part.json';
 import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
-import { validateAssembly, validateSeries } from './validate';
+import { validateAssembly, validateCatalog, validateSeries } from './validate';
 
 it('accepts the version 10 chai assembly and its recipe and tutorial metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
@@ -60,6 +60,25 @@ it('accepts optional series description and the built-in weave mark', () => {
   const { id, title, position } = lesson.series;
   expect(validateAssembly({ ...lesson, series: { id, title, position } })).toBeTruthy();
   expect(validateAssembly(lesson).series).toMatchObject({ mark: 'weave', description: expect.any(String) });
+});
+
+it('limits the catalog to one featured assembly', () => {
+  const assembly = validateAssembly(chai);
+  expect(() => validateCatalog([assembly, validateAssembly(web)])).not.toThrow();
+  expect(() => validateCatalog([assembly, { ...validateAssembly(web), featured: true }])).toThrow(/featured/);
+  expect(() => validateAssembly({ ...chai, featured: 'yes' })).toThrow(/featured/);
+});
+
+it('rejects duplicate, reserved, and non-ASCII route IDs across the catalog', () => {
+  const assembly = validateAssembly(chai);
+  const python = validateAssembly(lesson);
+  for (const id of ['cook', 'all', 'café', python.series!.id]) {
+    expect(() => validateCatalog([{ ...assembly, id }, python])).toThrow(/route ID/i);
+  }
+  expect(() => validateCatalog([assembly, assembly])).toThrow(/already in use/);
+  expect(() => validateCatalog([{ ...python, series: { ...python.series!, id: 'all' } }])).toThrow(/reserved/);
+  expect(() => validateCatalog([], ['code', 'code'])).toThrow(/already in use/);
+  expect(() => validateCatalog([], ['all'])).toThrow(/reserved/);
 });
 
 it('accepts a group instruction on a parallel order and allows the field to be omitted', () => {

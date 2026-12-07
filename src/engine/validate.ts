@@ -2,7 +2,7 @@ import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
 import type { Assembly } from './snap.ts';
-import { findSection } from './sections.ts';
+import { findSection, sections } from './sections.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const validate = ajv.compile<Assembly>(schema);
@@ -104,4 +104,23 @@ export function validateSeries(assemblies: Assembly[]): void {
     group.positions.add(series.position);
     catalog.set(series.id, group);
   }
+}
+
+export function validateCatalog(assemblies: Assembly[], sectionIds = sections.map(({ id }) => id)) {
+  const ids = new Set(['all']);
+  for (const id of [
+    ...sectionIds,
+    ...assemblies.map(({ id }) => id),
+    ...new Set(assemblies.flatMap(({ series }) => series ? [series.id] : [])),
+  ]) {
+    if (!/^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/.test(id)) {
+      throw new Error(`Invalid route ID "${id}". Use ASCII letters, digits, and hyphens.`);
+    }
+    if (ids.has(id)) throw new Error(`Route ID "${id}" is reserved or already in use.`);
+    ids.add(id);
+  }
+  if (assemblies.filter(({ featured }) => featured).length > 1) {
+    throw new Error('Only one assembly may be featured.');
+  }
+  validateSeries(assemblies);
 }

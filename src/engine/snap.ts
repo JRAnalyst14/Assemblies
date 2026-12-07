@@ -28,7 +28,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 12;
+  schemaVersion: 13;
   id: string;
   title: string;
   section: string;
@@ -37,6 +37,7 @@ export interface Assembly {
   minutes?: number;
   keyIdea?: string;
   order?: number;
+  featured?: boolean;
   language?: 'python';
   codeNote?: string;
   expectedOutput?: string;

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "id": "masala-chai",
   "title": "Masala Chai",
   "order": 1,
+  "featured": true,
   "category": "Food and drink",
   "section": "cook",
   "level": "Beginner",

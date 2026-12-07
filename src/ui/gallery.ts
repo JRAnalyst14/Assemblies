@@ -1,6 +1,5 @@
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
-import { sections } from '../engine/sections';
 import type { LessonSeries } from './series';
 import { createWeave } from './marks/weave';
 
@@ -110,7 +109,6 @@ export function createPreview(assembly: Assembly, key: string) {
   }
 
   const orders = [...new Set(items.map(({ order }) => order))].sort((a, b) => a - b);
-  const interval = previewDuration / Math.max(orders.length, 1);
   let animations: Animation[] = [];
   function stop() {
     for (const animation of animations) animation.cancel();
@@ -137,8 +135,9 @@ export function createPreview(assembly: Assembly, key: string) {
         }
       }
     },
-    replay() {
+    replay(duration = previewDuration) {
       stop();
+      const interval = duration / Math.max(orders.length, 1);
       animations = items.map(({ shape, order }) => shape.animate(
         [{ opacity: 0 }, { opacity: 1 }],
         { delay: orders.indexOf(order) * interval, duration: interval, easing: 'ease-out', fill: 'backwards' },
@@ -148,9 +147,9 @@ export function createPreview(assembly: Assembly, key: string) {
 }
 
 export function mountGallery(
-  grid: HTMLElement, filters: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
-  filterState: { category: string | null },
+  grid: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
   series: ReadonlyMap<string, LessonSeries>,
+  heading: 'h2' | 'h3' = 'h2',
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let navigationTimer: number | undefined;
@@ -174,7 +173,7 @@ export function mountGallery(
     visual.classList.add('gallery-preview');
     const details = document.createElement('div');
     details.className = 'gallery-tile-details';
-    const title = document.createElement('h2');
+    const title = document.createElement(heading);
     title.textContent = group?.title ?? assembly.title;
     const category = document.createElement('span');
     category.className = 'gallery-category';
@@ -229,33 +228,8 @@ export function mountGallery(
       clearTimeout(navigationTimer);
       navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
     });
-    return [{ link, preview: mark ?? preview!, mark, section: assembly.section }];
+    return [{ preview: mark ?? preview!, mark }];
   });
-
-  if (previews.length >= 4) {
-    const available = new Set(previews.map(({ section }) => section));
-    const categories = sections.filter(({ id }) => available.has(id));
-    const chips = [null, ...categories].map((entry) => {
-      const category = entry?.id ?? null;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = entry?.title ?? 'All';
-      button.addEventListener('click', () => applyFilter(category));
-      filters.append(button);
-      return { button, category };
-    });
-    function applyFilter(category: string | null) {
-      filterState.category = category;
-      clearTimeout(navigationTimer);
-      for (const chip of chips) chip.button.setAttribute('aria-pressed', String(chip.category === category));
-      for (const item of previews) {
-        item.link.hidden = category !== null && item.section !== category;
-        if (item.link.hidden) item.preview.stop();
-      }
-    }
-    filters.hidden = false;
-    applyFilter(available.has(filterState.category ?? '') ? filterState.category : null);
-  }
 
   function stop() {
     for (const { preview } of previews) preview.stop();
@@ -267,8 +241,6 @@ export function mountGallery(
     motion.removeEventListener('change', stop);
     for (const { mark } of previews) mark?.dispose();
     stop();
-    filters.hidden = true;
-    filters.replaceChildren();
     grid.replaceChildren();
   };
 }

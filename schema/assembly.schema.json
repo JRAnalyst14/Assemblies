@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 12
+      "const": 13
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -24,6 +24,7 @@
       "$ref": "#/definitions/text"
     },
     "order": { "type": "integer" },
+    "featured": { "type": "boolean" },
     "section": { "$ref": "#/definitions/text" },
     "summary": { "$ref": "#/definitions/text" },
     "level": { "enum": ["Beginner", "Intermediate", "Advanced"] },

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 13,
+  "id": "test-python-strings",
+  "title": "Strings and Text",
+  "summary": "Build a text value.",
+  "category": "Python",
+  "section": "code",
+  "series": { "id": "python-fundamentals", "title": "Python Fundamentals", "position": 2 },
+  "accent": "#403586",
+  "canvas": { "width": 1000, "height": 600 },
+  "parts": [
+    { "id": "text", "label": "Text", "kit": "Python", "info": "Text is a string." }
+  ],
+  "slots": [
+    { "id": "value", "accepts": "text", "x": 500, "y": 210, "order": 1, "whyHere": "Place the text in the box." }
+  ]
+}

@@ -1,0 +1,131 @@
+import type { Assembly } from '../engine/snap';
+import { sections } from '../engine/sections';
+import { selectContinuations } from './discovery';
+import { createPreview, mountGallery } from './gallery';
+import { createWeave } from './marks/weave';
+import type { LessonSeries } from './series';
+
+export function lessonCount(count: number) {
+  return `${count} ${count === 1 ? 'lesson' : 'lessons'}`;
+}
+
+function mountHero(host: HTMLElement, assembly: Assembly) {
+  const preview = createPreview(assembly, 'hero');
+  host.style.setProperty('--tile-accent', assembly.accent);
+  host.append(preview.svg);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const resize = new ResizeObserver(preview.fitLabels);
+  resize.observe(preview.svg);
+  void document.fonts.ready.then(() => {
+    if (preview.svg.isConnected) preview.fitLabels();
+  });
+  let visible = false;
+  let timer: number | undefined;
+  const build = 2000;
+  const hold = 3000;
+  function stop() {
+    clearTimeout(timer);
+    timer = undefined;
+    preview.stop();
+  }
+  function loop() {
+    preview.replay(build);
+    timer = window.setTimeout(loop, build + hold);
+  }
+  function sync() {
+    if (!visible || document.hidden || motion.matches) stop();
+    else if (timer === undefined) loop();
+  }
+  const intersection = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  intersection.observe(preview.svg);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  return () => {
+    stop();
+    intersection.disconnect();
+    resize.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    motion.removeEventListener('change', sync);
+    host.replaceChildren();
+  };
+}
+
+export function mountHome(
+  home: HTMLElement, assemblies: Assembly[], groups: ReadonlyMap<string, LessonSeries>, completed: ReadonlySet<string>,
+) {
+  const continuations = home.querySelector<HTMLElement>('#continue-strip')!;
+  const continueCards = continuations.querySelector('.continue-cards')!;
+  const sectionCards = home.querySelector('#section-cards')!;
+  const hero = home.querySelector<HTMLElement>('#hero-preview')!;
+  const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
+  const featured = assemblies.find(({ featured }) => featured);
+  const nextLessons = selectContinuations(groups.values(), completed);
+  continuations.hidden = !nextLessons.length;
+  for (const { next, seriesTitle } of nextLessons) {
+    const link = document.createElement('a');
+    link.href = `#${next.id}`;
+    const title = document.createElement('strong');
+    title.textContent = `Continue: ${next.title}`;
+    const subtitle = document.createElement('span');
+    subtitle.textContent = seriesTitle;
+    link.append(title, subtitle);
+    continueCards.append(link);
+  }
+
+  const markDisposers: (() => void)[] = [];
+  const layouts = new Map<Element, () => void>();
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) layouts.get(target)?.();
+  });
+  for (const section of sections) {
+    const lessons = assemblies.filter((assembly) => assembly.section === section.id);
+    if (!lessons.length) continue;
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    link.className = 'section-card';
+    link.style.setProperty('--tile-accent', section.accent);
+    const first = lessons[0];
+    const series = first.series && groups.get(first.series.id);
+    const asset = series?.mark === 'weave'
+      ? createWeave(series.lessons[0].accent, link)
+      : createPreview(series?.lessons[0] ?? first, `section-${section.id}`);
+    if ('dispose' in asset) markDisposers.push(asset.dispose);
+    else {
+      layouts.set(asset.svg, asset.fitLabels);
+      observer.observe(asset.svg);
+    }
+    asset.svg.classList.add('gallery-preview');
+    const title = document.createElement('h3');
+    title.textContent = section.title;
+    const description = document.createElement('p');
+    description.textContent = section.description;
+    const count = document.createElement('p');
+    count.className = 'gallery-category';
+    count.textContent = lessonCount(lessons.length);
+    const details = document.createElement('div');
+    details.className = 'section-card-details';
+    details.append(title, description, count);
+    link.append(asset.svg, details);
+    sectionCards.append(link);
+  }
+  void document.fonts.ready.then(() => {
+    for (const fit of layouts.values()) fit();
+  });
+
+  hero.hidden = featuredSection.hidden = !featured;
+  const stopHero = featured && mountHero(hero, featured);
+  const stopFeature = featured && mountGallery(featuredSection.querySelector('.featured-tile')!, [featured],
+    completed, new Map(), 'h3');
+  return () => {
+    stopHero?.();
+    stopFeature?.();
+    observer.disconnect();
+    layouts.clear();
+    for (const dispose of markDisposers) dispose();
+    continueCards.replaceChildren();
+    sectionCards.replaceChildren();
+  };
+}

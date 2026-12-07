@@ -2,9 +2,9 @@
 
 Use Node.js 24 and run `npm ci`, then `npm run dev`. The test suite and snippet checker also require Python 3. CI uses Python 3.12.10.
 
-The gallery opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
+Home opens by default. Browse a section, follow **All assemblies**, or press the slash key to search. In an assembly, drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
 
-Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in the gallery. Each assembly opens at the hash for its JSON ID, such as `#web-page-loads`.
+Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in their section and at `#all`. Sections, series, and assemblies open at the hash for their JSON ID, such as `#web-page-loads`. An assembly can set `featured` to `true` to supply the Home preview and featured tile. Only one assembly can be featured.
 
 ## Checks
 

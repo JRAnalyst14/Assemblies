@@ -2,9 +2,9 @@ import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
-import { validateAssembly, validateSeries } from '../engine/validate';
+import { validateAssembly, validateCatalog } from '../engine/validate';
 import { mountCodePanel } from './code-panel';
-import { findSection } from '../engine/sections';
+import { findSection, sections } from '../engine/sections';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
@@ -12,6 +12,8 @@ import { readCompleted, rememberCompletion, shouldShowFinale } from './completio
 import { createFinale } from './finale';
 import { connectFeedback } from './feedback';
 import { mountGallery } from './gallery';
+import { lessonCount, mountHome } from './home';
+import { mountSearch } from './search';
 import { createRecipePanel } from './recipe';
 import { applyTokens } from './tokens';
 import './style.css';
@@ -444,8 +446,14 @@ function mountRouter() {
     (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title),
   );
   if (!assemblies.length) throw new Error('No assemblies found.');
-  validateSeries(assemblies);
+  validateCatalog(assemblies);
   const groups = groupSeries(assemblies);
+  const byId = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
+  const closeSearch = mountSearch([
+    ...assemblies.map(({ id, title, summary }) => ({ id, title, summary, kind: 'Assembly' as const })),
+    ...[...groups.values()].map(({ id, title }) => ({ id, title, kind: 'Series' as const })),
+    ...sections.map(({ id, title }) => ({ id, title, kind: 'Section' as const })),
+  ]);
   let storage: Storage | undefined;
   try {
     storage = window.localStorage;
@@ -454,16 +462,24 @@ function mountRouter() {
   }
   const completed = readCompleted(storage);
   const main = document.querySelector('main')!;
+  document.querySelector('.skip-link')!.addEventListener('click', (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+  const home = document.querySelector<HTMLElement>('#home')!;
+  const homeTitle = document.querySelector<HTMLHeadingElement>('#home-title')!;
   const gallery = document.querySelector<HTMLElement>('#gallery')!;
   const galleryTitle = document.querySelector<HTMLHeadingElement>('#gallery-title')!;
+  const galleryDescription = document.querySelector<HTMLElement>('#gallery-description')!;
+  const galleryCount = document.querySelector<HTMLElement>('#gallery-count')!;
   const grid = document.querySelector<HTMLElement>('#gallery-grid')!;
-  const filters = document.querySelector<HTMLElement>('#gallery-filters')!;
-  const filterState: { category: string | null } = { category: null };
   const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
   const roadmap = document.querySelector<HTMLElement>('#roadmap')!;
   const roadmapTitle = document.querySelector<HTMLHeadingElement>('#roadmap-title')!;
   const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
   const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
+  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+  const homeDescription = description.content;
 
   function focusHeading(heading: HTMLHeadingElement) {
     window.scrollTo(0, 0);
@@ -471,27 +487,33 @@ function mountRouter() {
     announcement.textContent = heading.textContent;
   }
 
-  let current: Assembly | LessonSeries | null | undefined;
+  let current: string | undefined;
   let dispose: (() => void) | undefined;
   let pending = Promise.resolve();
   function navigate() {
     pending = pending.then(async () => {
-      const assembly = assemblies.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash) ?? null;
-      const series = assembly ? undefined :
-        [...groups.values()].find(({ id }) => `#${encodeURIComponent(id)}` === location.hash);
-      const route = assembly ?? series ?? null;
+      const id = location.hash.slice(1);
+      const assembly = byId.get(id);
+      const series = groups.get(id);
+      const section = findSection(id);
+      const all = id === 'all';
+      const route = assembly || series || section || all ? id : '';
       if (route === current) return;
+      closeSearch();
       dispose?.();
       dispose = undefined;
       current = undefined;
-      document.title = route ? `${route.title} · Assemblies` : 'Assemblies';
-      main.dataset.route = assembly ? 'assembly' : series ? 'series' : 'gallery';
+      const routeTitle = (assembly ?? series ?? section)?.title ?? (all ? 'All assemblies' : '');
+      document.title = routeTitle ? `${routeTitle} · Assemblies` : 'Assemblies';
+      description.content = assembly?.summary ?? series?.description ?? section?.description ??
+        (routeTitle ? `Explore ${routeTitle} on Assemblies.` : homeDescription);
+      main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : 'home';
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';
-      gallery.hidden = route !== null;
-      assemblyPage.hidden = assembly === null;
+      home.hidden = !!route;
+      gallery.hidden = !section && !all;
+      assemblyPage.hidden = !assembly;
       roadmap.hidden = !series;
-      back.hidden = !series;
       breadcrumb.hidden = !assembly;
       if (assembly) {
         progress.hidden = false;
@@ -503,12 +525,24 @@ function mountRouter() {
           rememberCompletion(storage, assembly.id);
         }, assembly.series ? groups.get(assembly.series.id) : undefined);
       } else if (series) {
+        const parent = findSection(series.lessons[0].section)!;
+        back.href = `#${parent.id}`;
+        back.textContent = `← ${parent.title}`;
         roadmapTitle.textContent = series.title;
         focusHeading(roadmapTitle);
         dispose = mountRoadmap(roadmap, series, completed);
-      } else {
+      } else if (section || all) {
+        const contents = section ? assemblies.filter(({ section: id }) => id === section.id) : assemblies;
+        galleryTitle.textContent = routeTitle;
+        galleryDescription.textContent = section?.description ?? '';
+        galleryDescription.hidden = !section;
+        galleryCount.textContent = lessonCount(contents.length);
+        gallery.style.setProperty('--section-accent', section?.accent ?? 'var(--ink)');
         focusHeading(galleryTitle);
-        dispose = mountGallery(grid, filters, assemblies, completed, filterState, groups);
+        dispose = mountGallery(grid, contents, completed, groups);
+      } else {
+        focusHeading(homeTitle);
+        dispose = mountHome(home, assemblies, groups, completed);
       }
       current = route;
     }).catch(showLoadError);
