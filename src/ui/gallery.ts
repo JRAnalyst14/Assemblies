@@ -2,6 +2,7 @@ import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import { sections } from '../engine/sections';
 import type { LessonSeries } from './series';
+import { createWeave } from './marks/weave';
 
 const namespace = 'http://www.w3.org/2000/svg';
 const previewDuration = 1200;
@@ -18,7 +19,7 @@ function svgElement<Tag extends keyof SVGElementTagNameMap>(
   return element;
 }
 
-function createPreview(assembly: Assembly, index: number) {
+export function createPreview(assembly: Assembly, key: string) {
   const { width, height } = assembly.canvas;
   const stageHeight = height * 0.7;
   const svg = svgElement('svg', {
@@ -37,7 +38,7 @@ function createPreview(assembly: Assembly, index: number) {
   };
 
   if (assembly.silhouette) {
-    const clipId = `gallery-outline-${index}`;
+    const clipId = `preview-outline-${key}`;
     const defs = svgElement('defs', {});
     const clip = svgElement('clipPath', { id: clipId });
     const outline = svgElement('path', { d: assembly.silhouette });
@@ -167,7 +168,10 @@ export function mountGallery(
     link.className = 'gallery-tile';
     link.href = `#${encodeURIComponent(group?.id ?? assembly.id)}`;
     link.style.setProperty('--tile-accent', assembly.accent);
-    const preview = createPreview(assembly, index);
+    const mark = group?.mark === 'weave' ? createWeave(assembly.accent, link) : undefined;
+    const preview = mark ? undefined : createPreview(assembly, `gallery-${index}`);
+    const visual = mark?.svg ?? preview!.svg;
+    visual.classList.add('gallery-preview');
     const details = document.createElement('div');
     details.className = 'gallery-tile-details';
     const title = document.createElement('h2');
@@ -179,11 +183,12 @@ export function mountGallery(
       : [assembly.level, assembly.minutes ? `${assembly.minutes} min` : ''].filter(Boolean).join(' - ');
     details.append(title);
     if (category.textContent) details.append(category);
-    if (assembly.summary) {
+    const summary = group ? group.description : assembly.summary;
+    if (summary) {
       const description = document.createElement('span');
       description.id = `gallery-summary-${index}`;
       description.hidden = true;
-      description.textContent = assembly.summary;
+      description.textContent = summary;
       link.setAttribute('aria-describedby', description.id);
       details.append(description);
     }
@@ -193,17 +198,19 @@ export function mountGallery(
       check.innerHTML = '<span aria-hidden="true">✓</span><span class="sr-only">Completed</span>';
       details.append(check);
     }
-    link.append(preview.svg, details);
+    link.append(visual, details);
     grid.append(link);
-    labelLayouts.set(preview.svg, preview.fitLabels);
-    observer.observe(preview.svg);
-    preview.fitLabels();
-    void document.fonts.ready.then(() => {
-      if (link.isConnected) preview.fitLabels();
-    });
+    if (preview) {
+      labelLayouts.set(visual, preview.fitLabels);
+      observer.observe(visual);
+      preview.fitLabels();
+      void document.fonts.ready.then(() => {
+        if (link.isConnected) preview.fitLabels();
+      });
+    }
 
     function replay() {
-      if (!motion.matches) preview.replay();
+      if (!motion.matches) preview?.replay();
     }
 
     let touch = false;
@@ -216,13 +223,13 @@ export function mountGallery(
     link.addEventListener('click', (event) => {
       const tapped = touch && event.detail > 0;
       touch = false;
-      if (!tapped || motion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!preview || !tapped || motion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       replay();
       clearTimeout(navigationTimer);
       navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
     });
-    return [{ link, preview, section: assembly.section }];
+    return [{ link, preview: mark ?? preview!, mark, section: assembly.section }];
   });
 
   if (previews.length >= 4) {
@@ -258,6 +265,7 @@ export function mountGallery(
     clearTimeout(navigationTimer);
     observer.disconnect();
     motion.removeEventListener('change', stop);
+    for (const { mark } of previews) mark?.dispose();
     stop();
     filters.hidden = true;
     filters.replaceChildren();

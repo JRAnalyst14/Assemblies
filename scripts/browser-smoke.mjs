@@ -702,11 +702,50 @@ try {
       const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 1 lesson' });
       await seriesTile.waitFor();
       assert.equal(await page.getByRole('link', { name: /Variables and Types/ }).count(), 0);
-      if (!touch) await capture(page, 'python-series-gallery.png');
+      const tileMark = seriesTile.locator('.weave-mark');
+      assert.equal(await tileMark.getAttribute('aria-hidden'), 'true');
+      assert.equal(await tileMark.locator('circle').count(), 20);
+      if (!touch) {
+        await tileMark.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('#gallery .weave-mark path').getAnimations().length > 0);
+        await page.evaluate(async () => {
+          await Promise.all(document.querySelector('#gallery .weave-mark path').getAnimations().map(({ finished }) => finished));
+        });
+        await capture(page, 'python-series-gallery.png');
+        await seriesTile.focus();
+        assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 1);
+        await seriesTile.hover();
+        assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 1);
+      } else {
+        assert.equal(await tileMark.locator('path').evaluate((path) => path.getAnimations().length), 0);
+        assert.equal(await tileMark.locator('path').evaluate((path) => getComputedStyle(path).strokeDasharray), 'none');
+      }
       await (touch ? seriesTile.tap() : seriesTile.click());
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
-      if (!touch) await capture(page, 'python-series-roadmap.png');
-      await page.getByRole('link', { name: variables.title, exact: true }).click();
+      const lessons = page.locator('#roadmap-lessons');
+      assert.equal(await lessons.getByRole('link').count(), 1);
+      assert.equal(await page.locator('#roadmap-section').textContent(), 'Code');
+      assert.equal(await page.locator('#roadmap-description').textContent(), variables.series.description);
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '0 of 1 complete');
+      await lessons.getByText('Start', { exact: true }).waitFor();
+      const markBounds = await page.locator('#roadmap-mark .weave-mark').boundingBox();
+      const introBounds = await page.locator('.roadmap-intro').boundingBox();
+      const previewBounds = await lessons.locator('.gallery-preview').boundingBox();
+      const detailsBounds = await lessons.locator('.roadmap-details').boundingBox();
+      if (touch) {
+        assert.ok(introBounds.y >= markBounds.y + markBounds.height);
+        assert.ok(detailsBounds.y >= previewBounds.y + previewBounds.height);
+      } else {
+        assert.ok(markBounds.x >= introBounds.x + introBounds.width);
+        assert.ok(detailsBounds.x >= previewBounds.x + previewBounds.width);
+        await page.waitForFunction(() => document.querySelector('#roadmap-mark path').getAnimations().length > 0);
+        await page.evaluate(async () => {
+          await Promise.all(document.querySelector('#roadmap-mark path').getAnimations().map(({ finished }) => finished));
+        });
+      }
+      assert.equal(await page.locator('#roadmap-mark path').evaluate((path) => getComputedStyle(path).strokeDasharray), 'none');
+      await capture(page, `python-series-roadmap-${suffix}.png`);
+      await lessons.getByRole('link', { name: new RegExp(variables.title) }).click();
       await checkRoute(page, variables.title, `${variables.title} · Assemblies`);
       const panel = page.getByRole('region', { name: 'Python', exact: true });
       const region = page.getByRole('region', { name: 'Python code', exact: true });
@@ -755,6 +794,12 @@ try {
           expectedLines.map((_, i) => String(i + 1)));
         if (placed.size === 2) {
           assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '0');
+          assert.equal(await page.locator('#recipe .recipe-step[data-state="complete"] .method-badge').count(), 2);
+          assert.equal(await page.locator('#recipe .recipe-step[data-state="current"] .method-badge').count(), 2);
+          await page.getByText('In any order', { exact: true }).waitFor();
+          if (!touch && screenshotDirectory) await page.locator('#recipe').screenshot({
+            path: join(screenshotDirectory, 'python-variables-parallel-steps.png'),
+          });
         }
       }
       await output.waitFor();
@@ -772,8 +817,25 @@ try {
       await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: seriesTitle }).click();
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       await page.locator('#roadmap-lessons [aria-label="Completed"]').waitFor();
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 1 complete');
+      assert.equal(await lessons.locator('.roadmap-node').textContent(), '✓');
+      assert.equal(await lessons.getByText('Continue', { exact: true }).count(), 0);
       await page.getByRole('link', { name: '← All assemblies' }).click();
       await checkRoute(page, 'Learn by assembling.', 'Assemblies');
+
+      // Mount a two-lesson roadmap with just the first lesson complete.
+      await page.evaluate(async (lesson) => {
+        const { groupSeries, mountRoadmap } = await import('/src/ui/series.ts');
+        const next = { ...lesson, id: 'test-next-lesson', title: 'Next lesson',
+          series: { ...lesson.series, position: 2 } };
+        const page = document.querySelector('#roadmap');
+        const series = groupSeries([lesson, next]).get(lesson.series.id);
+        mountRoadmap(page, series, new Set([lesson.id]));
+        page.hidden = false;
+      }, variables);
+      await lessons.getByRole('link', { name: /Next lesson.*Continue/ }).waitFor();
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 2 complete');
+      await page.close();
       console.log(`${viewport.width}px verified Python series routes, layout, canonical code for order ${order.join(',')}, output, and completion.`);
     }
 

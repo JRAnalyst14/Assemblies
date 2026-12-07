@@ -85,17 +85,29 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
     const recipes = slots.filter((slot) => slot.recipe);
     if (!recipes.length) return [];
 
-    const row = document.createElement('li');
-    row.value = order;
-    row.className = 'recipe-step';
-    const badge = document.createElement('span');
-    badge.className = 'method-badge';
-    badge.setAttribute('aria-hidden', 'true');
-    const stateLabel = document.createElement('span');
-    stateLabel.className = 'sr-only';
-    const details = document.createElement('div');
-    row.append(badge, stateLabel, details);
-    for (const slot of recipes) {
+    let rows = list;
+    if (slots.length > 1) {
+      const group = document.createElement('li');
+      group.value = order;
+      const caption = document.createElement('p');
+      caption.className = 'recipe-parallel-caption';
+      caption.textContent = 'In any order';
+      rows = document.createElement('ol');
+      rows.setAttribute('role', 'list');
+      group.append(caption, rows);
+      list.append(group);
+    }
+    return recipes.map((slot) => {
+      const row = document.createElement('li');
+      row.value = order;
+      row.className = 'recipe-step';
+      const badge = document.createElement('span');
+      badge.className = 'method-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      const stateLabel = document.createElement('span');
+      stateLabel.className = 'sr-only';
+      const details = document.createElement('div');
+      row.append(badge, stateLabel, details);
       const recipe = slot.recipe!;
       const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
       if (slot.label) {
@@ -117,17 +129,17 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
         timers.push(timer);
         details.append(timer.chip);
       }
-    }
-    list.append(row);
-    return [{ order, slots, row, badge, stateLabel }];
+      rows.append(row);
+      return { order, slot, row, badge, stateLabel };
+    });
   });
   container.hidden = entries.length === 0;
 
   return {
     show(state: SnapState, current: number | null) {
-      for (const { order, slots, row, badge, stateLabel } of entries) {
-        const complete = slots.every((slot) => Object.hasOwn(state.placed, slot.id));
-        const active = order === current;
+      for (const { order, slot, row, badge, stateLabel } of entries) {
+        const complete = Object.hasOwn(state.placed, slot.id);
+        const active = !complete && order === current;
         row.dataset.state = complete ? 'complete' : active ? 'current' : 'upcoming';
         if (active) row.setAttribute('aria-current', 'step');
         else row.removeAttribute('aria-current');

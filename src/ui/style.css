@@ -109,6 +109,7 @@ h1[tabindex="-1"]:focus {
 .gallery-tile[hidden] { display: none; }
 
 .gallery-tile:focus-visible,
+.roadmap-lesson:focus-visible,
 #gallery-back:focus-visible {
   outline: var(--stroke-width) solid var(--ink);
   outline-offset: var(--space-4);
@@ -129,14 +130,96 @@ h1[tabindex="-1"]:focus {
   background: color-mix(in srgb, var(--tile-accent) 10%, var(--paper));
 }
 
-#roadmap-lessons {
-  margin-top: var(--space-24);
-  padding: 0 0 0 var(--space-32);
-  border-left: 2px solid var(--line);
+.roadmap-header {
+  display: grid;
+  gap: var(--space-16);
+  align-items: center;
 }
 
-#roadmap-lessons li { padding: var(--space-8); }
-#roadmap-lessons a { color: var(--ink); }
+#roadmap-mark .weave-mark {
+  display: block;
+  width: min(100%, 15rem);
+}
+
+#roadmap-section, #roadmap-progress-text {
+  margin: 0 0 var(--space-4);
+  color: var(--mutedInk);
+  font-size: var(--type-caption);
+}
+
+#roadmap-progress-text { margin-top: var(--space-16); }
+
+#roadmap-lessons {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#roadmap-lessons > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-32) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+#roadmap-lessons > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-16) - 1px);
+  top: var(--space-16);
+  bottom: calc(-1 * var(--space-32));
+  border-left: var(--stroke-width) solid var(--line);
+}
+
+.roadmap-node {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--space-32);
+  height: var(--space-32);
+  border: 1px solid var(--series-accent);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--series-accent);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+.roadmap-done .roadmap-node {
+  background: var(--series-accent);
+  color: var(--paper);
+}
+
+.roadmap-lesson {
+  display: grid;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.roadmap-details { padding: var(--space-16); }
+.roadmap-details h2 { margin: 0; font-size: var(--type-heading); }
+.roadmap-details p { margin: var(--space-4) 0; }
+.roadmap-status { color: var(--series-accent); font-size: var(--type-caption); font-weight: 700; }
+
+@media (min-width: 40rem) {
+  .roadmap-header { grid-template-columns: minmax(0, 1fr) auto; }
+  .roadmap-intro { grid-area: 1 / 1; }
+  #roadmap-mark { grid-area: 1 / 2; }
+  #roadmap-mark .weave-mark { width: 15rem; }
+  #roadmap-lessons > li { gap: var(--space-16); }
+  .roadmap-lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .roadmap-lesson .gallery-preview {
+    height: 100%;
+    min-height: 9rem;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+}
 
 @media (min-width: 1100px) {
   main[data-language="python"] #assembly-workspace {
@@ -178,14 +261,14 @@ h1[tabindex="-1"]:focus {
 
 #tutorial-summary { margin-bottom: var(--space-8); }
 
-#tutorial-chips {
+.tutorial-chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
   margin-block: var(--space-8);
 }
 
-#tutorial-chips span {
+.tutorial-chips span {
   padding-inline: var(--space-8);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -193,20 +276,20 @@ h1[tabindex="-1"]:focus {
   font-size: var(--type-caption);
 }
 
-#tutorial-progress {
+.segmented-progress {
   display: flex;
   gap: var(--space-4);
   margin-bottom: var(--space-16);
 }
 
-#tutorial-progress span {
+.segmented-progress span {
   flex: 1;
   height: var(--space-4);
   border-radius: var(--radius);
   background: var(--line);
 }
 
-#tutorial-progress .filled { background: var(--accent); }
+.segmented-progress .filled { background: var(--series-accent, var(--accent)); }
 
 #completion-panel { margin-top: var(--space-16); }
 #completion-panel h2 { margin: 0; font-size: var(--type-heading); }
@@ -382,6 +465,13 @@ p {
 .recipe-step[data-state="current"] {
   border-color: var(--accent);
   background: #FFF8EE;
+}
+
+.recipe-parallel-caption {
+  margin: var(--space-4) 0;
+  padding-inline: var(--space-8);
+  color: var(--mutedInk);
+  font-size: var(--type-caption);
 }
 
 .method-badge {

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "id": "python-variables-and-types",
   "title": "Variables and Types",
   "order": 6,
@@ -12,7 +12,9 @@
   "series": {
     "id": "python-fundamentals",
     "title": "Python Fundamentals",
-    "position": 1
+    "position": 1,
+    "description": "The core ideas of Python, one concept at a time.",
+    "mark": "weave"
   },
   "layout": "timeline",
   "accent": "#403586",

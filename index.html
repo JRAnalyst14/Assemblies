@@ -45,13 +45,23 @@
         </footer>
       </section>
       <section id="roadmap" aria-labelledby="roadmap-title" hidden>
-        <h1 id="roadmap-title" tabindex="-1"></h1>
-        <ol id="roadmap-lessons"></ol>
+        <header class="roadmap-header">
+          <div id="roadmap-mark" hidden></div>
+          <div class="roadmap-intro">
+            <p id="roadmap-section"></p>
+            <h1 id="roadmap-title" tabindex="-1"></h1>
+            <p id="roadmap-description" hidden></p>
+            <p id="roadmap-progress-text"></p>
+            <div id="roadmap-progress" role="progressbar" aria-label="Series progress"
+              aria-valuemin="0" aria-describedby="roadmap-progress-text"></div>
+          </div>
+        </header>
+        <ol id="roadmap-lessons" role="list"></ol>
       </section>
       <section id="assembly-page" aria-labelledby="title" hidden>
         <h1 id="title" tabindex="-1">Assemblies</h1>
         <p id="tutorial-summary" hidden></p>
-        <div id="tutorial-chips" aria-label="Tutorial details"></div>
+        <div id="tutorial-chips" class="tutorial-chips" aria-label="Tutorial details"></div>
         <div id="tutorial-progress" role="progressbar" aria-label="Tutorial progress"
           aria-valuemin="0" aria-describedby="tutorial-progress-text"></div>
         <span id="tutorial-progress-text" class="sr-only"></span>

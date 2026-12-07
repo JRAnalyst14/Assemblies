@@ -28,7 +28,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 10;
+  schemaVersion: 11;
   id: string;
   title: string;
   section: string;
@@ -40,7 +40,7 @@ export interface Assembly {
   language?: 'python';
   codeNote?: string;
   expectedOutput?: string;
-  series?: { id: string; title: string; position: number };
+  series?: { id: string; title: string; position: number; description?: string; mark?: 'weave' };
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };

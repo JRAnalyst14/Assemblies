@@ -457,7 +457,6 @@ function mountRouter() {
   const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
   const roadmap = document.querySelector<HTMLElement>('#roadmap')!;
   const roadmapTitle = document.querySelector<HTMLHeadingElement>('#roadmap-title')!;
-  const roadmapList = document.querySelector<HTMLOListElement>('#roadmap-lessons')!;
   const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
   const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
 
@@ -501,7 +500,7 @@ function mountRouter() {
       } else if (series) {
         roadmapTitle.textContent = series.title;
         focusHeading(roadmapTitle);
-        dispose = mountRoadmap(roadmapList, series, completed);
+        dispose = mountRoadmap(roadmap, series, completed);
       } else {
         focusHeading(galleryTitle);
         dispose = mountGallery(grid, filters, assemblies, completed, filterState, groups);

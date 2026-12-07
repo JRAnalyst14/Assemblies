@@ -56,6 +56,17 @@ it('requires positive, unique positions and a consistent series title', () => {
   expect(() => validateAssembly({ ...lesson, series: { ...lesson.series, position: 0 } })).toThrow(/position/);
 });
 
+it('accepts optional series description and the built-in weave mark', () => {
+  const { id, title, position } = lesson.series;
+  expect(validateAssembly({ ...lesson, series: { id, title, position } })).toBeTruthy();
+  expect(validateAssembly(lesson).series).toMatchObject({ mark: 'weave', description: expect.any(String) });
+});
+
+it.each([{ mark: 'unknown' }, { description: 42 }])('rejects invalid series metadata %o', (fields) => {
+  expect(() => validateAssembly({ ...lesson, series: { ...lesson.series, ...fields } }))
+    .toThrow(new RegExp(Object.keys(fields)[0]));
+});
+
 it.each([-1, 0, 2])('accepts an optional integer assembly order: %s', (order) => {
   expect(validateAssembly({ ...placeholder, order }).order).toBe(order);
 });

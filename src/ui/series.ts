@@ -1,8 +1,14 @@
 import type { Assembly } from '../engine/snap';
+import { findSection } from '../engine/sections';
+import { createPreview } from './gallery';
+import { createWeave } from './marks/weave';
+import { mountProgressBar } from './progress';
 
 export interface LessonSeries {
   id: string;
   title: string;
+  description?: string;
+  mark?: 'weave';
   lessons: Assembly[];
 }
 
@@ -17,25 +23,92 @@ export function groupSeries(assemblies: Assembly[]) {
   }
   for (const group of series.values()) {
     group.lessons.sort((a, b) => a.series!.position - b.series!.position);
+    group.description = group.lessons.find(({ series }) => series?.description !== undefined)?.series?.description;
+    group.mark = group.lessons.find(({ series }) => series?.mark)?.series?.mark;
   }
   return series;
 }
 
-export function mountRoadmap(list: HTMLOListElement, series: LessonSeries, completed: ReadonlySet<string>) {
-  for (const lesson of series.lessons) {
+export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed: ReadonlySet<string>) {
+  const list = page.querySelector<HTMLOListElement>('#roadmap-lessons')!;
+  const first = series.lessons[0];
+  page.style.setProperty('--series-accent', first.accent);
+  page.querySelector('#roadmap-section')!.textContent = findSection(first.section)!.title;
+  const description = page.querySelector<HTMLElement>('#roadmap-description')!;
+  description.textContent = series.description ?? '';
+  description.hidden = !series.description;
+  const markHost = page.querySelector<HTMLElement>('#roadmap-mark')!;
+  const mark = series.mark === 'weave' ? createWeave(first.accent) : undefined;
+  markHost.hidden = !mark;
+  if (mark) markHost.append(mark.svg);
+  const count = series.lessons.filter(({ id }) => completed.has(id)).length;
+  mountProgressBar(page.querySelector('#roadmap-progress')!, page.querySelector('#roadmap-progress-text')!,
+    series.lessons.length, '')(count);
+
+  const next = series.lessons.find(({ id }) => !completed.has(id));
+  const layouts = new Map<Element, () => void>();
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) layouts.get(target)?.();
+  });
+  for (const [index, lesson] of series.lessons.entries()) {
+    const done = completed.has(lesson.id);
     const item = document.createElement('li');
     item.value = lesson.series!.position;
+    const node = document.createElement('span');
+    node.className = 'roadmap-node';
+    node.setAttribute('aria-hidden', 'true');
+    node.textContent = done ? '✓' : String(item.value);
+    item.classList.toggle('roadmap-done', done);
+
     const link = document.createElement('a');
     link.href = `#${encodeURIComponent(lesson.id)}`;
-    link.textContent = lesson.title;
-    item.append(link);
-    if (completed.has(lesson.id)) {
-      const tick = document.createElement('span');
-      tick.setAttribute('aria-label', 'Completed');
-      tick.textContent = ' ✓';
-      item.append(tick);
+    link.className = 'roadmap-lesson';
+    link.style.setProperty('--tile-accent', lesson.accent);
+    const preview = createPreview(lesson, `roadmap-${index}`);
+    const details = document.createElement('div');
+    details.className = 'roadmap-details';
+    const title = document.createElement('h2');
+    title.textContent = lesson.title;
+    details.append(title);
+    if (lesson.summary) {
+      const summary = document.createElement('p');
+      summary.textContent = lesson.summary;
+      details.append(summary);
     }
+    const chips = document.createElement('div');
+    chips.className = 'tutorial-chips';
+    for (const label of [lesson.level, lesson.minutes && `${lesson.minutes} min`]) {
+      if (!label) continue;
+      const chip = document.createElement('span');
+      chip.textContent = label;
+      chips.append(chip);
+    }
+    if (chips.childElementCount) details.append(chips);
+    if (done || lesson === next) {
+      const tick = document.createElement('span');
+      tick.className = 'roadmap-status';
+      if (done) {
+        tick.setAttribute('aria-label', 'Completed');
+        tick.textContent = '✓';
+      } else {
+        tick.textContent = count ? 'Continue' : 'Start';
+      }
+      details.append(tick);
+    }
+    link.append(preview.svg, details);
+    item.append(node, link);
     list.append(item);
+    layouts.set(preview.svg, preview.fitLabels);
+    observer.observe(preview.svg);
   }
-  return () => list.replaceChildren();
+  void document.fonts.ready.then(() => {
+    for (const fit of layouts.values()) fit();
+  });
+  return () => {
+    mark?.dispose();
+    markHost.replaceChildren();
+    observer.disconnect();
+    layouts.clear();
+    list.replaceChildren();
+  };
 }
