@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 9,
+  "id": "fixture-python",
+  "title": "Snippet fixture",
+  "category": "Python",
+  "accent": "#34358B",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "language": "python",
+  "expectedOutput": "first second\n",
+  "parts": [
+    {
+      "id": "show",
+      "label": "show",
+      "kit": "Example",
+      "info": "Fixture."
+    },
+    {
+      "id": "first",
+      "label": "first",
+      "kit": "Example",
+      "info": "Fixture."
+    },
+    {
+      "id": "second",
+      "label": "second",
+      "kit": "Example",
+      "info": "Fixture."
+    }
+  ],
+  "slots": [
+    {
+      "id": "out",
+      "accepts": "show",
+      "x": 800,
+      "y": 200,
+      "order": 2,
+      "whyHere": "Print after assigning.",
+      "code": [
+        "print(a, b)"
+      ]
+    },
+    {
+      "id": "assign-a",
+      "accepts": "first",
+      "x": 200,
+      "y": 200,
+      "order": 1,
+      "whyHere": "Assign a.",
+      "code": [
+        "a = 'first'"
+      ]
+    },
+    {
+      "id": "assign-b",
+      "accepts": "second",
+      "x": 500,
+      "y": 200,
+      "order": 1,
+      "whyHere": "Assign b.",
+      "code": [
+        "b = 'second' if a else ''"
+      ]
+    }
+  ]
+}

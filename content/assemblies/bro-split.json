@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "category": "Fitness",
   "layout": "timeline",
   "methodTitle": "Weekly plan",
@@ -45,7 +45,7 @@
       "label": "Shoulders",
       "kit": "Weekly training",
       "copies": 1,
-      "icon": "gear",
+      "icon": "shirt",
       "tagline": "Presses & raises",
       "info": "Wednesday is shoulders day."
     },

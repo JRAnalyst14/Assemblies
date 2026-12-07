@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 8
+      "const": 9
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -23,6 +23,19 @@
       "$ref": "#/definitions/text"
     },
     "order": { "type": "integer" },
+    "language": { "const": "python" },
+    "codeNote": { "$ref": "#/definitions/text" },
+    "expectedOutput": { "type": "string" },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "position"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "title": { "$ref": "#/definitions/text" },
+        "position": { "type": "integer", "minimum": 1 }
+      }
+    },
     "category": {
       "$ref": "#/definitions/text"
     },
@@ -125,7 +138,8 @@
           },
           "icon": {
             "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box",
-              "weightlifter", "biceps", "leg", "sleeping"]
+              "weightlifter", "biceps", "leg", "sleeping", "shirt", "speech-balloon",
+              "birthday-cake", "ruler", "check-mark", "printer"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"
@@ -173,6 +187,7 @@
             "$ref": "#/definitions/text"
           },
           "label": { "$ref": "#/definitions/text" },
+          "code": { "type": "array", "items": { "type": "string", "pattern": "^[^\\r\\n]*$" } },
           "recipe": {
             "type": "object",
             "additionalProperties": false,

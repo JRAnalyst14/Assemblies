@@ -43,15 +43,25 @@
           Open source (MIT) <a href="https://github.com/JRAnalyst14/Assemblies">GitHub repository</a>
         </footer>
       </section>
+      <section id="roadmap" aria-labelledby="roadmap-title" hidden>
+        <h1 id="roadmap-title" tabindex="-1"></h1>
+        <ol id="roadmap-lessons"></ol>
+      </section>
       <section id="assembly-page" aria-labelledby="title" hidden>
         <h1 id="title" tabindex="-1">Assemblies</h1>
         <p id="progress" aria-live="polite">Loading assembly…</p>
-        <div id="scene"></div>
-        <p id="reason" aria-live="polite"></p>
+        <div id="assembly-workspace">
+          <div class="assembly-stage">
+            <div id="scene"></div>
+            <p id="reason" aria-live="polite"></p>
+          </div>
+          <section id="code-panel" aria-labelledby="code-title" hidden></section>
+        </div>
         <section id="recipe" aria-labelledby="method-title" hidden>
           <h2 id="method-title">Method</h2>
           <ol role="list"></ol>
         </section>
+        <nav id="lesson-navigation" aria-label="Series lessons" hidden></nav>
         <button id="reset" type="button" hidden>Start over</button>
         <div id="assembly-sources"></div>
       </section>

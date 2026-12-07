@@ -1,6 +1,6 @@
 # Assemblies
 
-Use Node.js 24 and run `npm ci`, then `npm run dev`.
+Use Node.js 24 and run `npm ci`, then `npm run dev`. The test suite and snippet checker also require Python 3. CI uses Python 3.12.10.
 
 The gallery opens by default. Drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
 
@@ -10,6 +10,7 @@ Assembly JSON lives in `content/assemblies/`. Valid files appear automatically i
 
 - `npm test` runs engine tests.
 - `npm run validate` checks assembly JSON against the schema and placement constraints.
+- `npm run check:snippets` runs the repository's Python lessons in step order, preserving JSON order for parallel slots. It compares their output with the lesson JSON and reports any mismatch. The checker tries `python3`, `python`, then `py -3`, with a five-second limit per snippet. Run it only on lesson code you trust.
 - `npm run build` type-checks and builds the static site to `dist/`.
 - Run `npx playwright install chromium` once, then `npm run test:browser` for the browser smoke test.
 

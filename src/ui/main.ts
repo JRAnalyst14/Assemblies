@@ -1,7 +1,10 @@
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
-import { validateAssembly } from '../engine/validate';
+import { validateAssembly, validateSeries } from '../engine/validate';
+import { mountCodePanel } from './code-panel';
+import { groupSeries, mountRoadmap, type LessonSeries } from './series';
 import { readCompleted, rememberCompletion } from './completion';
 import { createFinale } from './finale';
 import { connectFeedback } from './feedback';
@@ -56,7 +59,7 @@ function addSources(sources: NonNullable<Assembly['sources']>, title = 'Recipe s
   sourcesHost.append(button, dialog);
 }
 
-async function start(assembly: Assembly, complete: () => void) {
+async function start(assembly: Assembly, complete: () => void, series?: LessonSeries) {
   const { createScene, stageRatio } = await import('../renderer/scene');
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
@@ -65,7 +68,28 @@ async function start(assembly: Assembly, complete: () => void) {
   const scene = await createScene(host, assembly);
   const finale = await createFinale(host, assembly);
   const recipePanel = createRecipePanel(method, assembly);
-  if (assembly.sources?.length) addSources(assembly.sources, assembly.layout === 'timeline' ? 'Training sources' : undefined);
+  const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
+  const codePanel = mountCodePanel(codeHost, assembly);
+  const lessonNavigation = document.querySelector<HTMLElement>('#lesson-navigation')!;
+  let nextLink: HTMLAnchorElement | undefined;
+  if (series) {
+    const index = series.lessons.findIndex(({ id }) => id === assembly.id);
+    const next = series.lessons[index + 1];
+    if (next) {
+      nextLink = document.createElement('a');
+      nextLink.href = `#${encodeURIComponent(next.id)}`;
+      nextLink.textContent = `Next lesson: ${next.title}`;
+      nextLink.hidden = true;
+      lessonNavigation.append(nextLink);
+    }
+    const roadmap = document.createElement('a');
+    roadmap.href = `#${encodeURIComponent(series.id)}`;
+    roadmap.textContent = 'Back to roadmap';
+    lessonNavigation.append(roadmap);
+    lessonNavigation.hidden = false;
+  }
+  if (assembly.sources?.length) addSources(assembly.sources,
+    assembly.language ? 'Learning sources' : assembly.layout === 'timeline' ? 'Training sources' : undefined);
   const { canvas, parts, size } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
@@ -166,7 +190,10 @@ async function start(assembly: Assembly, complete: () => void) {
   function attempt(partId: string, slot?: Slot, focusNext = false) {
     const part = parts.get(partId)!;
     const result = engine.trySnap(state, partId, slot?.id ?? '');
-    reason.textContent = result.ok ? '' : result.reason;
+    const hint = assembly.language && slot && slot.accepts !== partId
+      ? assembly.slots.find((candidate) => candidate.accepts === partId)?.whyHere
+      : undefined;
+    reason.textContent = result.ok ? '' : hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;
     scene.raise(part.view);
@@ -181,7 +208,9 @@ async function start(assembly: Assembly, complete: () => void) {
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
       updateBench();
       updateProgress();
+      codePanel?.update(state, engine.isComplete(state), slot!.id);
       if (engine.isComplete(state)) {
+        if (nextLink) nextLink.hidden = false;
         complete();
         feedback.complete();
         host.classList.add('scene-complete');
@@ -311,6 +340,8 @@ async function start(assembly: Assembly, complete: () => void) {
     scene.reset();
     finale?.reset();
     recipePanel.reset();
+    codePanel?.update(state, false);
+    if (nextLink) nextLink.hidden = true;
     updateBench();
     for (const button of slotButtons.values()) button.hidden = false;
     updateProgress();
@@ -321,6 +352,7 @@ async function start(assembly: Assembly, complete: () => void) {
   setSelected();
   updateBench();
   updateProgress();
+  codePanel?.update(state, false);
 
   return () => {
     reset.removeEventListener('click', restart);
@@ -331,6 +363,10 @@ async function start(assembly: Assembly, complete: () => void) {
     host.classList.remove('scene-complete');
     method.querySelector('ol')!.replaceChildren();
     method.hidden = true;
+    codeHost.replaceChildren();
+    codeHost.hidden = true;
+    lessonNavigation.replaceChildren();
+    lessonNavigation.hidden = true;
     sourcesHost.replaceChildren();
     reset.hidden = true;
     reason.textContent = '';
@@ -346,6 +382,8 @@ function mountRouter() {
     (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title),
   );
   if (!assemblies.length) throw new Error('No assemblies found.');
+  validateSeries(assemblies);
+  const groups = groupSeries(assemblies);
   let storage: Storage | undefined;
   try {
     storage = window.localStorage;
@@ -360,6 +398,9 @@ function mountRouter() {
   const filters = document.querySelector<HTMLElement>('#gallery-filters')!;
   const filterState: { category: string | null } = { category: null };
   const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
+  const roadmap = document.querySelector<HTMLElement>('#roadmap')!;
+  const roadmapTitle = document.querySelector<HTMLHeadingElement>('#roadmap-title')!;
+  const roadmapList = document.querySelector<HTMLOListElement>('#roadmap-lessons')!;
   const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
   const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
 
@@ -369,22 +410,27 @@ function mountRouter() {
     announcement.textContent = heading.textContent;
   }
 
-  let current: Assembly | null | undefined;
+  let current: Assembly | LessonSeries | null | undefined;
   let dispose: (() => void) | undefined;
   let pending = Promise.resolve();
   function navigate() {
     pending = pending.then(async () => {
       const assembly = assemblies.find(({ id }) => `#${encodeURIComponent(id)}` === location.hash) ?? null;
-      if (assembly === current) return;
+      const series = assembly ? undefined :
+        [...groups.values()].find(({ id }) => `#${encodeURIComponent(id)}` === location.hash);
+      const route = assembly ?? series ?? null;
+      if (route === current) return;
       dispose?.();
       dispose = undefined;
       current = undefined;
-      document.title = assembly ? `${assembly.title} · Assemblies` : 'Assemblies';
-      main.dataset.route = assembly ? 'assembly' : 'gallery';
+      document.title = route ? `${route.title} · Assemblies` : 'Assemblies';
+      main.dataset.route = assembly ? 'assembly' : series ? 'series' : 'gallery';
       main.dataset.layout = assembly?.layout ?? '';
-      gallery.hidden = assembly !== null;
+      main.dataset.language = assembly?.language ?? '';
+      gallery.hidden = route !== null;
       assemblyPage.hidden = assembly === null;
-      back.hidden = assembly === null;
+      roadmap.hidden = !series;
+      back.hidden = route === null;
       if (assembly) {
         progress.textContent = 'Loading assembly…';
         title.textContent = assembly.title;
@@ -392,12 +438,16 @@ function mountRouter() {
         dispose = await start(assembly, () => {
           completed.add(assembly.id);
           rememberCompletion(storage, assembly.id);
-        });
+        }, assembly.series ? groups.get(assembly.series.id) : undefined);
+      } else if (series) {
+        roadmapTitle.textContent = series.title;
+        focusHeading(roadmapTitle);
+        dispose = mountRoadmap(roadmapList, series, completed);
       } else {
         focusHeading(galleryTitle);
-        dispose = mountGallery(grid, filters, assemblies, completed, filterState);
+        dispose = mountGallery(grid, filters, assemblies, completed, filterState, groups);
       }
-      current = assembly;
+      current = route;
     }).catch(showLoadError);
   }
   window.addEventListener('hashchange', navigate);

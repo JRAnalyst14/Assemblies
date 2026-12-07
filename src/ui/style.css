@@ -129,12 +129,94 @@ main[data-layout="timeline"] {
 .gallery-preview {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
+  height: 176px;
   box-sizing: border-box;
   padding-inline: var(--space-16);
   border-radius: var(--radius) var(--radius) 0 0;
   background: color-mix(in srgb, var(--tile-accent) 10%, var(--paper));
+}
+
+#roadmap-lessons {
+  margin-top: var(--space-24);
+  padding: 0 0 0 var(--space-32);
+  border-left: 2px solid var(--line);
+}
+
+#roadmap-lessons li { padding: var(--space-8); }
+#roadmap-lessons a, #lesson-navigation a { color: var(--ink); }
+
+#lesson-navigation:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin-top: var(--space-16);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 1100px) {
+  main[data-language="python"] { max-width: 68rem; }
+  main[data-language="python"] #assembly-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+  main[data-language="python"] #code-panel { margin-top: 0; }
+}
+
+#code-panel {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.code-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.code-heading h2, .code-output h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.code-copy {
+  border: 0;
+  background: none;
+  color: var(--mutedInk);
+  text-decoration: underline;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.code-copy:disabled { opacity: 0.6; }
+
+.code-lines, .code-output pre {
+  border-radius: var(--radius);
+  padding: var(--space-8);
+  background: #eee8de;
+  font: 400 0.8125rem / 1.6 'JetBrains Mono', monospace;
+}
+
+.code-lines { min-height: 1.6em; }
+.code-line { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: var(--space-8); }
+.code-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-number, .code-note, .code-output h3 { color: var(--mutedInk); }
+.code-note, .code-output h3 { margin: var(--space-8) 0 0; font-size: 0.875rem; }
+.code-output pre { margin: var(--space-4) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.python-keyword { color: #6c2781; }
+.python-string { color: #236144; }
+.python-number { color: #97402d; }
+.python-comment { color: var(--mutedInk); }
+.python-builtin { color: #25528c; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .code-new { animation: reveal-code 200ms ease-out; }
+  @keyframes reveal-code { from { opacity: 0; } }
 }
 
 .gallery-tile-details {

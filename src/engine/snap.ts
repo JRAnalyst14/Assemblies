@@ -9,7 +9,8 @@ export interface Part {
   kit: string;
   info: string;
   icon?: 'droplet' | 'spices' | 'leaf' | 'milk' | 'laptop' | 'notebook' | 'gear' | 'card-file-box'
-    | 'weightlifter' | 'biceps' | 'leg' | 'sleeping';
+    | 'weightlifter' | 'biceps' | 'leg' | 'sleeping' | 'shirt' | 'speech-balloon'
+    | 'birthday-cake' | 'ruler' | 'check-mark' | 'printer';
   color?: string;
   quantity?: string;
   copies?: number;
@@ -22,14 +23,19 @@ export interface Slot extends Point {
   order: number;
   whyHere: string;
   label?: string;
+  code?: string[];
   recipe?: { instruction: string; minutes?: number; safety?: string };
 }
 
 export interface Assembly {
-  schemaVersion: 8;
+  schemaVersion: 9;
   id: string;
   title: string;
   order?: number;
+  language?: 'python';
+  codeNote?: string;
+  expectedOutput?: string;
+  series?: { id: string; title: string; position: number };
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };

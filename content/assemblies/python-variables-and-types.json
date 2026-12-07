@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 9,
+  "id": "python-variables-and-types",
+  "title": "Variables and Types",
+  "order": 6,
+  "category": "Python",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 1
+  },
+  "layout": "timeline",
+  "accent": "#403586",
+  "methodTitle": "Steps",
+  "language": "python",
+  "codeNote": "The code follows the order shown here, even if you fill the four jars in a different order.",
+  "expectedOutput": "Asha 25 1.62 True\n<class 'int'>\n",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "text",
+      "label": "Asha",
+      "tagline": "text, str",
+      "icon": "speech-balloon",
+      "kit": "Python",
+      "copies": 1,
+      "info": "Placed Asha."
+    },
+    {
+      "id": "integer",
+      "label": "25",
+      "tagline": "whole number, int",
+      "icon": "birthday-cake",
+      "kit": "Python",
+      "copies": 1,
+      "info": "Placed 25."
+    },
+    {
+      "id": "decimal",
+      "label": "1.62",
+      "tagline": "decimal, float",
+      "icon": "ruler",
+      "kit": "Python",
+      "copies": 1,
+      "info": "Placed 1.62."
+    },
+    {
+      "id": "boolean",
+      "label": "True",
+      "tagline": "yes or no, bool",
+      "icon": "check-mark",
+      "kit": "Python",
+      "copies": 1,
+      "info": "Placed True."
+    },
+    {
+      "id": "print",
+      "label": "print()",
+      "tagline": "show the values",
+      "icon": "printer",
+      "kit": "Python",
+      "copies": 1,
+      "info": "Four variables, four types: Python works out the type from the value."
+    }
+  ],
+  "slots": [
+    {
+      "id": "name",
+      "label": "name",
+      "accepts": "text",
+      "x": 100,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Asha is text, so it belongs in the jar called name.",
+      "recipe": {
+        "instruction": "Create a variable called name and store the text “Asha” in it. Text is called a string (str)."
+      },
+      "code": [
+        "name = \"Asha\""
+      ]
+    },
+    {
+      "id": "age",
+      "label": "age",
+      "accepts": "integer",
+      "x": 300,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Age takes the whole number 25.",
+      "recipe": {
+        "instruction": "Store 25 in age. Whole numbers are integers (int)."
+      },
+      "code": [
+        "age = 25"
+      ]
+    },
+    {
+      "id": "height",
+      "label": "height",
+      "accepts": "decimal",
+      "x": 500,
+      "y": 225,
+      "order": 1,
+      "whyHere": "Height takes the decimal number 1.62.",
+      "recipe": {
+        "instruction": "Store 1.62 in height. A number written with a decimal point is a float here."
+      },
+      "code": [
+        "height = 1.62"
+      ]
+    },
+    {
+      "id": "is_student",
+      "label": "is_student",
+      "accepts": "boolean",
+      "x": 700,
+      "y": 225,
+      "order": 1,
+      "whyHere": "The is_student jar takes the boolean True.",
+      "recipe": {
+        "instruction": "Store True in is_student. True and False are booleans (bool)."
+      },
+      "code": [
+        "is_student = True"
+      ]
+    },
+    {
+      "id": "output",
+      "label": "output",
+      "accepts": "print",
+      "x": 900,
+      "y": 225,
+      "order": 2,
+      "whyHere": "Fill the four jars before printing the values.",
+      "recipe": {
+        "instruction": "print() shows values on screen. type() tells you what kind of value a variable holds."
+      },
+      "code": [
+        "print(name, age, height, is_student)",
+        "print(type(age))"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python tutorial · Numbers and strings",
+      "url": "https://docs.python.org/3/tutorial/introduction.html"
+    },
+    {
+      "name": "Python documentation · Built-in types",
+      "url": "https://docs.python.org/3/library/stdtypes.html"
+    }
+  ]
+}

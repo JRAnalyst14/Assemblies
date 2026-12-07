@@ -3,6 +3,7 @@ import chai from '../../content/assemblies/masala-chai.json';
 import web from '../../content/assemblies/web-page-loads.json';
 import week from '../../content/assemblies/push-pull-legs.json';
 import placeholder from '../../tests/fixtures/placeholder.json';
+import lesson from '../../content/assemblies/python-variables-and-types.json';
 import duplicateLink from '../../tests/fixtures/duplicate-link.json';
 import selfLink from '../../tests/fixtures/self-link.json';
 import unknownLinkSlot from '../../tests/fixtures/unknown-link-slot.json';
@@ -14,10 +15,34 @@ import outsideCanvas from '../../tests/fixtures/outside-canvas.json';
 import reusedPart from '../../tests/fixtures/reused-part.json';
 import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
-import { validateAssembly } from './validate';
+import { validateAssembly, validateSeries } from './validate';
 
-it('accepts the version 8 chai assembly and its recipe and visual metadata', () => {
+it('accepts the version 9 chai assembly and its recipe and visual metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it('requires expected output and at least one coded slot in a Python lesson', () => {
+  expect(validateAssembly(lesson)).toBe(lesson);
+  const { expectedOutput: _removed, ...withoutOutput } = lesson;
+  expect(() => validateAssembly(withoutOutput)).toThrow(/expectedOutput/);
+  const slots = lesson.slots.map(({ code: _removed, ...slot }) => slot);
+  expect(() => validateAssembly({ ...lesson, slots })).toThrow(/at least one slot/);
+});
+
+it('rejects code without a language and code entries spanning multiple lines', () => {
+  const { language: _removed, ...withoutLanguage } = lesson;
+  expect(() => validateAssembly(withoutLanguage)).toThrow(/language/);
+  const slots = [{ ...lesson.slots[0], code: ['a\nb'] }, ...lesson.slots.slice(1)];
+  expect(() => validateAssembly({ ...lesson, slots })).toThrow(/code/);
+});
+
+it('requires positive, unique positions and a consistent series title', () => {
+  const first = validateAssembly(lesson);
+  const next = { ...first, id: 'next', series: { ...first.series!, position: 3 } };
+  expect(() => validateSeries([first, next])).not.toThrow();
+  expect(() => validateSeries([first, { ...next, series: first.series }])).toThrow(/duplicate position 1/);
+  expect(() => validateSeries([first, { ...next, series: { ...next.series, title: 'Different' } }])).toThrow(/conflicting titles/);
+  expect(() => validateAssembly({ ...lesson, series: { ...lesson.series, position: 0 } })).toThrow(/position/);
 });
 
 it.each([-1, 0, 2])('accepts an optional integer assembly order: %s', (order) => {

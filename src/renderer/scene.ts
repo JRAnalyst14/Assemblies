@@ -1,24 +1,15 @@
 import { Application, Assets, Container, Graphics, Point as PixiPoint, RenderLayer, Sprite, Text, type Texture } from 'pixi.js';
 import { gsap } from 'gsap';
-import droplet from '../assets/icons/droplet.svg?raw';
-import leaf from '../assets/icons/leaf.svg?raw';
 import milkImage from '../assets/icons/milk-3d.png';
-import spices from '../assets/icons/spices.svg?raw';
-import laptop from '../assets/icons/laptop.svg?raw';
-import notebook from '../assets/icons/notebook.svg?raw';
-import gear from '../assets/icons/gear.svg?raw';
-import cardFileBox from '../assets/icons/card-file-box.svg?raw';
 import webPage from '../assets/icons/web-page.svg?raw';
-import weightlifter from '../assets/icons/weightlifter.svg?raw';
-import biceps from '../assets/icons/biceps.svg?raw';
-import leg from '../assets/icons/leg.svg?raw';
-import sleeping from '../assets/icons/sleeping.svg?raw';
 import type { Assembly, Part, Point } from '../engine/snap';
 import { colors, motion, radius, strokeWidth } from '../ui/tokens';
 import { createSilhouette } from './silhouette';
 import { createConnections, dashedNode, nodeSize } from './connections';
 
-const icons = { droplet, leaf, spices, laptop, notebook, gear, 'card-file-box': cardFileBox, weightlifter, biceps, leg, sleeping };
+const icons = import.meta.glob<string>('../assets/icons/*.svg', {
+  eager: true, query: '?raw', import: 'default',
+});
 export const stageRatio = 0.7;
 
 function fitText(text: Text, preferred: number, width: number, height: number) {
@@ -139,7 +130,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       front.addChild(icon);
       partIcon = icon;
     } else if (part.icon) {
-      const icon = svgIcon(icons[part.icon], size * 0.4);
+      const icon = svgIcon(icons[`../assets/icons/${part.icon}.svg`], size * 0.4);
       front.addChild(icon);
       partIcon = icon;
     }
@@ -208,6 +199,18 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   let onLayout: (() => void) | undefined;
   let narrowTimeline: boolean | undefined;
   const orderedSlots = [...assembly.slots].sort((a, b) => a.order - b.order);
+  const jars = new Set(assembly.language ? orderedSlots.filter((slot) =>
+    orderedSlots.some((candidate) => candidate !== slot && candidate.order === slot.order),
+  ).map(({ id }) => id) : []);
+
+  function jarBody(shape: Graphics, width: number, height: number) {
+    return shape.clear().roundRect(-width / 2, -height / 2 + 15, width, height - 15, 20);
+  }
+
+  function jarLid(shape: Graphics, width: number, height: number) {
+    shape.roundRect(-width * 0.35, -height / 2, width * 0.7, 15, 5)
+      .stroke({ color: colors.ink, width: 3, alpha: 0.65 });
+  }
 
   function layoutTimeline(compact: boolean) {
     const columns = compact ? Math.ceil(orderedSlots.length / 2) : orderedSlots.length;
@@ -240,16 +243,22 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       const highlight = highlights.get(id)!;
       highlight.position.set(target.x, target.y);
       if (timeline && redraw) {
-        dashedNode(target.width, target.height, outline);
+        if (jars.has(id)) {
+          jarBody(outline, target.width, target.height).stroke({ color: colors.line, width: 3 });
+          jarLid(outline, target.width, target.height);
+        } else dashedNode(target.width, target.height, outline);
         tile(highlight, target.width, target.height).stroke({ color: assembly.accent, width: 8 });
       }
       const placed = placedTiles.get(id);
       if (!placed) continue;
       placed.view.position.set(target.x, target.y);
       if (redraw) {
-        tile(placed.shape, target.width, target.height)
+        const outline = jars.has(id)
+          ? jarBody(placed.shape, target.width, target.height) : tile(placed.shape, target.width, target.height);
+        outline
           .fill(connectors || timeline ? { color: assembly.accent, alpha: 0.10 } : '#FFFFFF')
           .stroke({ color: colors.ink, width: 3 });
+        if (jars.has(id)) jarLid(placed.shape, target.width, target.height);
       }
       placed.fit(padding, target.width, target.height);
     }

@@ -7,6 +7,7 @@ import web from '../content/assemblies/web-page-loads.json' with { type: 'json' 
 import week from '../content/assemblies/push-pull-legs.json' with { type: 'json' };
 import fullBody from '../content/assemblies/full-body-alternate-days.json' with { type: 'json' };
 import broSplit from '../content/assemblies/bro-split.json' with { type: 'json' };
+import variables from '../content/assemblies/python-variables-and-types.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -118,11 +119,14 @@ try {
       await checkRoute(page, hero, 'Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 5);
+      assert.equal(await grid.getByRole('link').count(), 6);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
-        '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split',
+        '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
       ]);
-      assert.equal(await grid.locator('svg').count(), 5);
+      assert.equal(await grid.locator('svg').count(), 6);
+      const heights = await grid.locator('svg').evaluateAll((previews) =>
+        previews.map((svg) => svg.getBoundingClientRect().height));
+      assert.equal(new Set(heights).size, 1);
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
       const columns = () => grid.evaluate((element) =>
@@ -211,6 +215,10 @@ try {
         if (screenshotDirectory) await tile.screenshot({ path: join(screenshotDirectory, 'assemblies-tile-preview.png') });
         await food.focus();
         await page.keyboard.press('Tab');
+        assert.equal(await filters.getByRole('button', { name: 'Python' }).evaluate(
+          (element) => element === document.activeElement,
+        ), true);
+        await page.keyboard.press('Tab');
         assert.equal(await filters.getByRole('button', { name: 'Technology' }).evaluate(
           (element) => element === document.activeElement,
         ), true);
@@ -232,7 +240,7 @@ try {
       await page.reload();
       await checkRoute(page, hero, 'Assemblies');
       assert.equal(await filters.getByRole('button', { name: 'All' }).getAttribute('aria-pressed'), 'true');
-      assert.equal(await grid.getByRole('link').count(), 5);
+      assert.equal(await grid.getByRole('link').count(), 6);
       await page.goto(url + '#masala-chai');
       await page.reload();
       await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');
@@ -643,6 +651,87 @@ try {
       await exerciseWeek(plan, false);
       await exerciseWeek(plan, true);
     }
+
+    async function exercisePython(touch) {
+      const viewport = touch ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+      const suffix = touch ? '390' : 'desktop';
+      const page = await open({
+        viewport, hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
+      }, '');
+      const seriesTitle = 'Python Fundamentals';
+      const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 1 lesson' });
+      await seriesTile.waitFor();
+      assert.equal(await page.getByRole('link', { name: /Variables and Types/ }).count(), 0);
+      if (!touch) await capture(page, 'python-series-gallery.png');
+      await (touch ? seriesTile.tap() : seriesTile.click());
+      await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
+      if (!touch) await capture(page, 'python-series-roadmap.png');
+      await page.getByRole('link', { name: variables.title, exact: true }).click();
+      await checkRoute(page, variables.title, `${variables.title} · Assemblies`);
+      const panel = page.getByRole('region', { name: 'Python', exact: true });
+      const region = page.getByRole('region', { name: 'Python code', exact: true });
+      const code = region.locator('code');
+      const output = page.getByRole('region', { name: 'Output' });
+      await panel.waitFor();
+      const canvas = await page.locator('canvas').boundingBox();
+      const panelBounds = await panel.boundingBox();
+      if (touch) {
+        assert.ok(canvas.y >= 0 && canvas.y + canvas.height <= viewport.height);
+        assert.ok(panelBounds.y >= canvas.y + canvas.height);
+      } else {
+        assert.ok(panelBounds.x >= canvas.x + canvas.width);
+        assert.ok(Math.abs(panelBounds.y - canvas.y) < 2);
+      }
+      assert.equal(await output.isVisible(), false);
+      assert.equal(await code.count(), 0);
+      const order = [0, 1, 2, 3];
+      for (let index = order.length - 1; index > 0; index--) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [order[index], order[swap]] = [order[swap], order[index]];
+      }
+      if (order.every((value, index) => value === index)) order.reverse();
+      const placed = new Set();
+      for (const index of [...order, 4]) {
+        const slot = variables.slots[index];
+        const part = variables.parts.find(({ id }) => id === slot.accepts);
+        await page.locator('#scene').scrollIntoViewIfNeeded();
+        const from = await center(partButton(page, part.label));
+        const target = page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}, ${slot.label}` });
+        const to = await center(target);
+        if (touch) {
+          await page.touchscreen.tap(from.x, from.y);
+          await page.touchscreen.tap(to.x, to.y);
+        } else {
+          await page.mouse.move(from.x, from.y);
+          await page.mouse.down();
+          await page.mouse.move(to.x, to.y, { steps: 10 });
+          await page.mouse.up();
+        }
+        placed.add(index);
+        const expectedLines = variables.slots.flatMap(({ code }, i) => placed.has(i) ? code : []);
+        await code.getByText(slot.code[0], { exact: true }).waitFor({ timeout: 5000 });
+        assert.deepEqual(await code.allTextContents(), expectedLines);
+        assert.deepEqual(await region.locator('.code-number').allTextContents(),
+          expectedLines.map((_, i) => String(i + 1)));
+        if (placed.size === 2) await capture(page, `python-variables-mid-${suffix}.png`);
+      }
+      await output.waitFor();
+      assert.equal(await output.locator('pre').textContent(), variables.expectedOutput);
+      assert.equal(await page.getByRole('link', { name: /^Next lesson/ }).count(), 0);
+      if (!touch) {
+        await page.waitForTimeout(300);
+        await capture(page, 'python-variables-completed.png');
+      }
+      await page.getByRole('link', { name: 'Back to roadmap' }).click();
+      await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
+      await page.locator('#roadmap-lessons [aria-label="Completed"]').waitFor();
+      await page.getByRole('link', { name: '← All assemblies' }).click();
+      await checkRoute(page, 'Learn by assembling.', 'Assemblies');
+      console.log(`${viewport.width}px verified Python series routes, layout, canonical code for order ${order.join(',')}, output, and completion.`);
+    }
+
+    await exercisePython(false);
+    await exercisePython(true);
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);
   } finally {

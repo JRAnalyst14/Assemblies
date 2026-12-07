@@ -29,8 +29,12 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
       - run: npm test
       - run: npm run validate
+      - run: npm run check:snippets
       - run: npm run build
         env:
           VITE_SHARE_PAGE_URL: ${{ steps.pages.outputs.base_url }}/

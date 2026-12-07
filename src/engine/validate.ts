@@ -33,6 +33,14 @@ function validateConnections({ slots, links = [], finale }: Assembly) {
 
 export function validateAssembly(value: unknown): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  if (value.language) {
+    if (value.expectedOutput === undefined) throw new Error('A code lesson requires expectedOutput.');
+    if (!value.slots.some(({ code }) => code?.length)) {
+      throw new Error('A code lesson requires code in at least one slot.');
+    }
+  } else if (value.slots.some(({ code }) => code !== undefined)) {
+    throw new Error('Slot code requires an assembly language.');
+  }
   for (const source of value.sources ?? []) {
     if (!URL.canParse(source.url)) throw new Error(`Invalid recipe source URL for "${source.name}".`);
   }
@@ -75,4 +83,18 @@ export function validateAssembly(value: unknown): Assembly {
   }
   validateConnections(value);
   return value;
+}
+
+export function validateSeries(assemblies: Assembly[]): void {
+  const catalog = new Map<string, { title: string; positions: Set<number> }>();
+  for (const { series } of assemblies) {
+    if (!series) continue;
+    const group = catalog.get(series.id) ?? { title: series.title, positions: new Set<number>() };
+    if (group.title !== series.title) throw new Error(`Series "${series.id}" has conflicting titles.`);
+    if (group.positions.has(series.position)) {
+      throw new Error(`Series "${series.id}" has duplicate position ${series.position}.`);
+    }
+    group.positions.add(series.position);
+    catalog.set(series.id, group);
+  }
 }

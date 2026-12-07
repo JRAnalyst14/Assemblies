@@ -1,5 +1,6 @@
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
+import type { LessonSeries } from './series';
 
 const namespace = 'http://www.w3.org/2000/svg';
 const previewDuration = 1200;
@@ -147,6 +148,7 @@ function createPreview(assembly: Assembly, index: number) {
 export function mountGallery(
   grid: HTMLElement, filters: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
   filterState: { category: string | null },
+  series: ReadonlyMap<string, LessonSeries>,
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let navigationTimer: number | undefined;
@@ -154,21 +156,28 @@ export function mountGallery(
   const observer = new ResizeObserver((entries) => {
     for (const { target } of entries) labelLayouts.get(target)?.();
   });
-  const previews = assemblies.map((assembly, index) => {
+  const seen = new Set<string>();
+  const previews = assemblies.flatMap((lesson, index) => {
+    const group = lesson.series ? series.get(lesson.series.id) : undefined;
+    if (group && seen.has(group.id)) return [];
+    if (group) seen.add(group.id);
+    const assembly = group?.lessons[0] ?? lesson;
     const link = document.createElement('a');
     link.className = 'gallery-tile';
-    link.href = `#${encodeURIComponent(assembly.id)}`;
+    link.href = `#${encodeURIComponent(group?.id ?? assembly.id)}`;
     link.style.setProperty('--tile-accent', assembly.accent);
     const preview = createPreview(assembly, index);
     const details = document.createElement('div');
     details.className = 'gallery-tile-details';
     const title = document.createElement('h2');
-    title.textContent = assembly.title;
+    title.textContent = group?.title ?? assembly.title;
     const category = document.createElement('span');
     category.className = 'gallery-category';
-    category.textContent = assembly.category;
+    category.textContent = group
+      ? `${group.lessons.length} ${group.lessons.length === 1 ? 'lesson' : 'lessons'}`
+      : assembly.category;
     details.append(title, category);
-    if (completed.has(assembly.id)) {
+    if (group ? group.lessons.every(({ id }) => completed.has(id)) : completed.has(assembly.id)) {
       const check = document.createElement('span');
       check.className = 'gallery-completed';
       check.innerHTML = '<span aria-hidden="true">✓</span><span class="sr-only">Completed</span>';
@@ -203,10 +212,10 @@ export function mountGallery(
       clearTimeout(navigationTimer);
       navigationTimer = window.setTimeout(() => { location.hash = link.hash; }, previewDuration);
     });
-    return { link, preview, category: assembly.category.trim().toLowerCase() };
+    return [{ link, preview, category: assembly.category.trim().toLowerCase() }];
   });
 
-  if (assemblies.length >= 4) {
+  if (previews.length >= 4) {
     const categories = [...new Set(previews.map(({ category }) => category))].sort();
     const chips = [null, ...categories].map((category) => {
       const button = document.createElement('button');
