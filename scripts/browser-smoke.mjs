@@ -195,8 +195,12 @@ try {
       await page.keyboard.press('Tab');
       assert.equal(await dialog.getByRole('button', { name: 'Close' }).evaluate((el) => el === document.activeElement), true);
       await page.keyboard.press('Tab');
+      await input.fill('p');
+      await dialog.getByRole('status').getByText('Type at least 2 characters to search.').waitFor();
+      assert.equal(await dialog.getByRole('option').count(), 0);
       await input.fill('PYTHON');
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
+      assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
@@ -344,6 +348,32 @@ try {
 
     await exerciseGallery({ width: 1280, height: 800 }, false);
     await exerciseGallery({ width: 390, height: 844 }, true);
+
+    for (const viewport of [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
+      const touch = viewport.width === 390;
+      const page = await open({ viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('#scene canvas').getBoundingClientRect();
+        return canvas.top >= 0 && canvas.bottom <= innerHeight + 1;
+      });
+      const canvas = await page.locator('#scene canvas').boundingBox();
+      assert.ok(Math.abs(canvas.width / canvas.height - 5 / 3) < 0.01);
+      assert.ok(Math.abs(canvas.x + canvas.width / 2 - viewport.width / 2) < 1);
+      if (touch) {
+        const card = await page.locator('.stage-card').boundingBox();
+        const workspace = await page.locator('.assembly-stage').boundingBox();
+        assert.ok(Math.abs(card.width - workspace.width) < 1);
+      }
+      for (const { label } of assembly.parts) {
+        const bench = await partButton(page, label).boundingBox();
+        assert.ok(bench.y >= canvas.y + canvas.height * 0.7 && bench.y + bench.height <= viewport.height);
+      }
+      if (screenshotDirectory) await page.screenshot({
+        path: join(screenshotDirectory, `stage-${viewport.width}x${viewport.height}.png`),
+      });
+      await page.close();
+      console.log(`${viewport.width}×${viewport.height} verified centered, proportional canvas and a fully visible bench.`);
+    }
 
     // Complete the assembly by dragging every part from the bench.
     const desktop = await open({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
@@ -882,6 +912,8 @@ try {
       for (const slot of variables.slots.filter(({ order }) => order === 1)) {
         await page.locator('#recipe').getByText(slot.whyHere, { exact: true }).waitFor();
       }
+      assert.deepEqual(await page.locator('#recipe .recipe-step .method-badge').allTextContents(), ['a', 'b', 'c', 'd', '2']);
+      assert.equal(await page.locator('.recipe-parallel-caption .method-badge').textContent(), '1');
       const order = [0, 1, 2, 3];
       for (let index = order.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));

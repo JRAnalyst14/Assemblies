@@ -7,6 +7,7 @@ import type { LessonSeries } from './series';
 
 const entries: SearchEntry[] = [
   { id: 'chai', title: 'Masala Chai', summary: 'Build a warm drink.', kind: 'Assembly' },
+  { id: 'variables', title: 'Variables and Types', summary: 'Learn how Python stores values.', kind: 'Assembly' },
   { id: 'python', title: 'Python Fundamentals', kind: 'Series' },
   { id: 'cook', title: 'Cook', kind: 'Section' },
 ];
@@ -14,10 +15,12 @@ const entries: SearchEntry[] = [
 it.each([
   ['mAsAlA', ['chai']],
   ['chai warm', ['chai']],
-  [' PYTHON ', ['python']],
+  [' PYTHON ', ['python', 'variables']],
   ['cook', ['cook']],
   ['absent', []],
   ['   ', []],
+  [' c ', []],
+  ['co', ['cook']],
 ])('searches titles and summaries for %j', (query, ids) => {
   expect(searchCatalog(entries, query).map(({ id }) => id)).toEqual(ids);
 });

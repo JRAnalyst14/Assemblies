@@ -13,7 +13,8 @@
     "test:browser": "node scripts/browser-smoke.mjs",
     "check:snippets": "node scripts/check-snippets.ts",
     "check:contrast": "node scripts/check-contrast.ts",
-    "validate": "node scripts/validate.ts"
+    "validate": "node scripts/validate.ts",
+    "spike:kolam": "node scripts/kolam-spike.ts"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

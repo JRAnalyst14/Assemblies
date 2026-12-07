@@ -1,4 +1,4 @@
-import { searchCatalog, type SearchEntry } from './discovery';
+import { minimumSearchLength, searchCatalog, type SearchEntry } from './discovery';
 
 export function mountSearch(entries: readonly SearchEntry[]) {
   const button = document.querySelector<HTMLButtonElement>('#open-search')!;
@@ -44,9 +44,9 @@ export function mountSearch(entries: readonly SearchEntry[]) {
       option.addEventListener('click', () => choose(entry));
       return option;
     }));
-    status.textContent = input.value.trim()
-      ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
-      : '';
+    status.textContent = input.value.trim().length < minimumSearchLength
+      ? `Type at least ${minimumSearchLength} characters to search.`
+      : `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`;
   }
 
   function open() {

@@ -371,6 +371,14 @@ h1[tabindex="-1"]:focus {
   .tutorial-card, #code-panel, #recipe { padding: var(--space-8); }
 }
 
+@media (min-width: 40rem) {
+  .stage-card {
+    box-sizing: border-box;
+    max-width: max(16rem, var(--stage-max-width, 100%));
+    margin-inline: auto;
+  }
+}
+
 #tutorial-breadcrumb:not([hidden]) {
   display: flex;
   align-items: center;
@@ -599,10 +607,14 @@ p {
 }
 
 .recipe-parallel-caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
   margin: var(--space-4) 0;
   padding-inline: var(--space-8);
   color: var(--mutedInk);
   font-size: var(--type-caption);
+  font-weight: 400;
 }
 
 .method-badge {

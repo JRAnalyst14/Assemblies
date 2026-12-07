@@ -96,6 +96,30 @@ function addSources(sources: NonNullable<Assembly['sources']>, title = 'Recipe s
   sourcesHost.append(button, dialog);
 }
 
+function fitStage({ width, height }: Assembly['canvas']) {
+  const card = host.closest<HTMLElement>('.stage-card')!;
+  function update() {
+    const style = getComputedStyle(card);
+    const vertical = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) +
+      parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+    const horizontal = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) +
+      parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    const available = Math.max(0, window.innerHeight - top - vertical);
+    card.style.setProperty('--stage-max-width', `${Math.floor(available * width / height + horizontal)}px`);
+  }
+  const observer = new ResizeObserver(update);
+  observer.observe(document.querySelector('.page-header')!);
+  observer.observe(document.querySelector('#tutorial-header')!);
+  window.addEventListener('resize', update);
+  update();
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('resize', update);
+    card.style.removeProperty('--stage-max-width');
+  };
+}
+
 async function start(assembly: Assembly, complete: () => void, series?: LessonSeries) {
   const setProgress = populateHeader(assembly, series);
   setProgress(0);
@@ -109,6 +133,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
   const codePanel = mountCodePanel(codeHost, assembly);
+  const stopFittingStage = fitStage(assembly.canvas);
   const section = findSection(assembly.section)!;
   const next = series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
   const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
@@ -419,6 +444,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   codePanel?.update(state, false);
 
   return () => {
+    stopFittingStage();
     reset.removeEventListener('click', restart);
     share.removeEventListener('click', handleShare);
     clearShare();

@@ -90,15 +90,20 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
     if (parallel) {
       const group = document.createElement('li');
       group.value = order;
-      const caption = document.createElement('p');
-      caption.className = 'recipe-parallel-caption';
+      const heading = document.createElement('h3');
+      heading.className = 'recipe-parallel-caption';
+      const number = document.createElement('span');
+      number.className = 'method-badge';
+      number.textContent = String(order);
+      const caption = document.createElement('span');
       caption.textContent = 'In any order';
+      heading.append(number, caption);
       rows = document.createElement('ol');
       rows.setAttribute('role', 'list');
-      group.append(caption, rows);
+      group.append(heading, rows);
       list.append(group);
     }
-    return recipes.map((slot) => {
+    return recipes.map((slot, index) => {
       const row = document.createElement('li');
       row.value = order;
       row.className = 'recipe-step';
@@ -137,21 +142,25 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
         details.append(timer.chip);
       }
       rows.append(row);
-      return { order, slot, row, badge, stateLabel };
+      let letter = '';
+      for (let n = index + 1; parallel && n > 0; n = Math.floor((n - 1) / 26)) {
+        letter = String.fromCharCode(97 + (n - 1) % 26) + letter;
+      }
+      return { order, slot, row, badge, stateLabel, letter };
     });
   });
   container.hidden = entries.length === 0;
 
   return {
     show(state: SnapState, current: number | null) {
-      for (const { order, slot, row, badge, stateLabel } of entries) {
+      for (const { order, slot, row, badge, stateLabel, letter } of entries) {
         const complete = Object.hasOwn(state.placed, slot.id);
         const active = !complete && order === current;
         row.dataset.state = complete ? 'complete' : active ? 'current' : 'upcoming';
         if (active) row.setAttribute('aria-current', 'step');
         else row.removeAttribute('aria-current');
-        badge.textContent = complete ? '✓' : String(order);
-        stateLabel.textContent = complete ? `Step ${order}, completed.` : `Step ${order}.`;
+        badge.textContent = complete ? '✓' : letter || String(order);
+        stateLabel.textContent = complete ? `Step ${order}${letter}, completed.` : `Step ${order}${letter}.`;
       }
     },
     reset() {
