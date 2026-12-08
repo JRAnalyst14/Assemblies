@@ -10,7 +10,8 @@ export interface Part {
   info: string;
   icon?: 'droplet' | 'spices' | 'leaf' | 'milk' | 'laptop' | 'notebook' | 'gear' | 'card-file-box'
     | 'weightlifter' | 'biceps' | 'leg' | 'sleeping' | 'shirt' | 'speech-balloon'
-    | 'birthday-cake' | 'ruler' | 'check-mark' | 'printer';
+    | 'birthday-cake' | 'ruler' | 'check-mark' | 'printer'
+    | 'mango' | 'bowl' | 'honey' | 'salt' | 'coffee' | 'kettle' | 'sugar' | 'lemon' | 'ice';
   color?: string;
   quantity?: string;
   copies?: number;
@@ -31,7 +32,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 15;
+  schemaVersion: 16;
   id: string;
   title: string;
   section: string;
@@ -54,10 +55,12 @@ export interface Assembly {
   methodTitle?: string;
   groups?: Partial<Record<number, { instruction: string }>>;
   silhouette?: string;
+  silhouetteDetails?: string;
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };
   links?: { from: string; to: string }[];
-  finale?: { type: 'packet'; path: string[] } | { type: 'draw'; layers: string[] };
+  finale?: { type: 'packet'; path: string[] } | { type: 'draw'; layers: string[] }
+    | { type: 'steam' | 'bubbles' } | { type: 'blend'; color: string };
   parts: Part[];
   slots: Slot[];
 }

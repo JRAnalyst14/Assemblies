@@ -1,11 +1,7 @@
 {
   "title": "Temperature gauge",
-  "viewBox": [
-    0,
-    0,
-    300,
-    420
-  ],
+  "viewBox": [0, 30, 267, 360],
+  "labelSize": 30,
   "layers": [
     {
       "id": "zone-hot",

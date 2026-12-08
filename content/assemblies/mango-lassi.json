@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 16,
+  "id": "mango-lassi",
+  "title": "Mango Lassi",
+  "order": 12,
+  "category": "Food and drink",
+  "section": "cook",
+  "level": "Beginner",
+  "minutes": 5,
+  "summary": "Blend mango and yogurt into a cool, smooth drink.",
+  "keyIdea": "Blend the ingredients until smooth, and chill the glass for the best lassi.",
+  "accent": "#8A4F12",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "silhouette": "M 364 56 H 636 L 595 377 Q 591 405 563 405 H 437 Q 409 405 405 377 Z",
+  "finale": {
+    "type": "blend",
+    "color": "#F1BD52"
+  },
+  "parts": [
+    {
+      "id": "mango",
+      "label": "Mango",
+      "kit": "Ingredients",
+      "icon": "mango",
+      "quantity": "½ cup chopped, ripe or frozen",
+      "color": "#E9983D",
+      "info": "Mango brings fruit and color."
+    },
+    {
+      "id": "yogurt",
+      "label": "Yogurt",
+      "kit": "Ingredients",
+      "icon": "bowl",
+      "quantity": "½ cup plain",
+      "color": "#F4E5CF",
+      "info": "Yogurt gives lassi its tang."
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "kit": "Ingredients",
+      "icon": "milk",
+      "quantity": "¼ cup",
+      "color": "#F3D4A2",
+      "info": "Milk loosens the mixture."
+    },
+    {
+      "id": "sweetener",
+      "label": "Sweetener",
+      "kit": "Ingredients",
+      "icon": "honey",
+      "quantity": "1 tbsp sugar or honey + cardamom",
+      "color": "#DB9A46",
+      "info": "Sweetener balances the yogurt."
+    },
+    {
+      "id": "blend",
+      "label": "Blend",
+      "kit": "Ingredients",
+      "icon": "gear",
+      "quantity": "1 minute",
+      "color": "#EEAB48",
+      "info": "Pour the smooth lassi into a chilled glass."
+    }
+  ],
+  "slots": [
+    {
+      "id": "glass-mango",
+      "accepts": "mango",
+      "x": 500,
+      "y": 369,
+      "order": 1,
+      "whyHere": "Add the mango to the blender first.",
+      "recipe": {
+        "instruction": "Put the chopped mango in the blender jar."
+      }
+    },
+    {
+      "id": "glass-yogurt",
+      "accepts": "yogurt",
+      "x": 500,
+      "y": 304,
+      "order": 2,
+      "whyHere": "Add the yogurt before thinning the mixture.",
+      "recipe": {
+        "instruction": "Spoon in the plain yogurt."
+      }
+    },
+    {
+      "id": "glass-milk",
+      "accepts": "milk",
+      "x": 500,
+      "y": 236,
+      "order": 3,
+      "whyHere": "The milk goes in after the thicker ingredients.",
+      "recipe": {
+        "instruction": "Pour in the milk."
+      }
+    },
+    {
+      "id": "glass-sweetener",
+      "accepts": "sweetener",
+      "x": 500,
+      "y": 165,
+      "order": 4,
+      "whyHere": "Add the seasoning before you blend.",
+      "recipe": {
+        "instruction": "Add a tablespoon of sugar or honey and a pinch of cardamom."
+      }
+    },
+    {
+      "id": "glass-blend",
+      "accepts": "blend",
+      "x": 500,
+      "y": 94,
+      "order": 5,
+      "whyHere": "Blend once the whole mixture is in the jar.",
+      "recipe": {
+        "instruction": "Blend on high for about 1 minute, until smooth. Taste and sweeten a little more if you like.",
+        "minutes": 1,
+        "safety": "Ask an adult to help with the blender."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vegetarian Recipes of India",
+      "url": "https://www.vegrecipesofindia.com/mango-lassi-recipe/"
+    },
+    {
+      "name": "Swasthi’s Recipes",
+      "url": "https://www.indianhealthyrecipes.com/mango-lassi-recipe/"
+    },
+    {
+      "name": "Gimme Some Oven",
+      "url": "https://www.gimmesomeoven.com/mango-lassi/"
+    },
+    {
+      "name": "Food Network Kitchen",
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/mango-lassi-1-17884595"
+    }
+  ]
+}

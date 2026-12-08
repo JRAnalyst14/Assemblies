@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 16,
+  "id": "south-indian-filter-coffee",
+  "title": "South Indian Filter Coffee",
+  "order": 13,
+  "category": "Food and drink",
+  "section": "cook",
+  "level": "Beginner",
+  "minutes": 20,
+  "summary": "Build a tumbler of filter coffee, from the first drip to the froth.",
+  "keyIdea": "Slow dripping makes a strong decoction, and hot milk is added to it, not the other way round.",
+  "accent": "#754836",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "silhouette": "M 366 91 H 634 V 302 Q 634 336 602 336 H 398 Q 366 336 366 302 Z",
+  "silhouetteDetails": "M 366 316 C 289 318 254 333 254 350 C 254 378 366 396 500 396 C 634 396 746 378 746 350 C 746 333 711 318 634 316 M 254 350 C 319 378 681 378 746 350",
+  "finale": {
+    "type": "steam"
+  },
+  "parts": [
+    {
+      "id": "coffee",
+      "label": "Coffee powder",
+      "kit": "Ingredients",
+      "icon": "coffee",
+      "quantity": "3 tsp filter coffee",
+      "color": "#754936",
+      "info": "Coffee powder sits in the upper filter."
+    },
+    {
+      "id": "water",
+      "label": "Hot water",
+      "kit": "Ingredients",
+      "icon": "kettle",
+      "quantity": "1 cup, just off the boil",
+      "color": "#A87553",
+      "info": "The filter collects a strong brew."
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "kit": "Ingredients",
+      "icon": "milk",
+      "quantity": "¾ cup, boiled and hot",
+      "color": "#D8A77C",
+      "info": "Hot milk softens the strong coffee."
+    },
+    {
+      "id": "sugar",
+      "label": "Sugar",
+      "kit": "Ingredients",
+      "icon": "sugar",
+      "quantity": "2 tsp, optional",
+      "color": "#E7C69A",
+      "info": "The frothy coffee is ready to serve."
+    }
+  ],
+  "slots": [
+    {
+      "id": "glass-coffee",
+      "accepts": "coffee",
+      "x": 500,
+      "y": 302,
+      "order": 1,
+      "whyHere": "Put the coffee in the filter before adding water.",
+      "recipe": {
+        "instruction": "Spoon the coffee powder into the upper cup of the filter."
+      }
+    },
+    {
+      "id": "glass-water",
+      "accepts": "water",
+      "x": 500,
+      "y": 237,
+      "order": 2,
+      "whyHere": "The hot water must drip through the coffee powder.",
+      "recipe": {
+        "instruction": "Pour hot water over the powder and cover the filter. Let it drip for 10 to 15 minutes to make a strong brew.",
+        "minutes": 10,
+        "safety": "Ask an adult to help with hot water."
+      }
+    },
+    {
+      "id": "glass-milk",
+      "accepts": "milk",
+      "x": 500,
+      "y": 177,
+      "order": 3,
+      "whyHere": "Collect the strong brew before adding milk.",
+      "recipe": {
+        "instruction": "Heat the milk while the coffee drips. Put about 2 tablespoons of the brew into a tumbler and top with hot milk.",
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "glass-sugar",
+      "accepts": "sugar",
+      "x": 500,
+      "y": 120,
+      "order": 4,
+      "whyHere": "Sweeten and froth after mixing the brew and milk.",
+      "recipe": {
+        "instruction": "Stir in sugar if you like. Pour the coffee between two cups to make froth.",
+        "safety": "Ask an adult to help pour the hot coffee."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vegetarian Recipes of India",
+      "url": "https://www.vegrecipesofindia.com/filter-coffee-recipe/"
+    },
+    {
+      "name": "WhiskAffair",
+      "url": "https://www.whiskaffair.com/filter-coffee-recipe/"
+    },
+    {
+      "name": "CurryTrail",
+      "url": "https://www.currytrail.in/indian-filter-coffee/"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ export interface Artwork {
   viewBox: [number, number, number, number];
   credit?: string;
   title?: string;
+  labelSize?: number;
   layers: ArtworkLayer[];
 }
 
@@ -32,6 +33,7 @@ const validate = ajv.compile<Artwork>({
     viewBox: tuple(number, number, positive, positive),
     credit: text,
     title: text,
+    labelSize: positive,
     layers: {
       type: 'array', minItems: 1,
       items: { oneOf: [

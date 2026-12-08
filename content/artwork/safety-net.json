@@ -1,11 +1,7 @@
 {
   "title": "Five stepping stones, with a safety net under the gap",
-  "viewBox": [
-    0,
-    0,
-    480,
-    300
-  ],
+  "viewBox": [9, 1, 456, 281],
+  "labelSize": 33,
   "layers": [
     {
       "id": "path",

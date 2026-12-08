@@ -165,6 +165,22 @@ it.each(['<svg></svg>', 'M 0 0 L 10 10', 'M 0 L 10 10 Z', 'M 0 0 Z'])(
   },
 );
 
+it.each([{ type: 'steam' }, { type: 'bubbles' }, { type: 'blend', color: '#F1BD52' }])(
+  'accepts a silhouette finale %o',
+  (finale) => expect(validateAssembly({ ...chai, finale }).finale).toEqual(finale),
+);
+
+it('rejects invalid drink finale colors or missing silhouettes', () => {
+  expect(() => validateAssembly({ ...chai, finale: { type: 'blend', color: 'yellow' } })).toThrow(/color/);
+  expect(() => validateAssembly({ ...placeholder, finale: { type: 'bubbles' } })).toThrow(/require a silhouette/);
+  expect(() => validateAssembly({ ...chai, silhouetteDetails: 'M 0 0 Q' })).toThrow(/silhouetteDetails/);
+});
+
+it('accepts fractional minutes for a recipe timer', () => {
+  const slots = chai.slots.map((slot) => ({ ...slot, recipe: { ...slot.recipe, minutes: 0.5 } }));
+  expect(validateAssembly({ ...chai, slots }).slots[0].recipe?.minutes).toBe(0.5);
+});
+
 it('rejects icons outside the supported Lucide set and invalid colors', () => {
   const parts = [{ ...chai.parts[0], icon: 'missing', color: 'red' }, ...chai.parts.slice(1)];
   expect(() => validateAssembly({ ...chai, parts })).toThrow(/icon.*color/);

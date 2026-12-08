@@ -65,6 +65,10 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
+  if (!value.silhouette && (value.silhouetteDetails || value.finale?.type === 'blend' ||
+      value.finale?.type === 'steam' || value.finale?.type === 'bubbles')) {
+    throw new Error('Silhouette details and drink finales require a silhouette.');
+  }
   if (value.language) {
     if (value.expectedOutput === undefined) throw new Error('A code lesson requires expectedOutput.');
     if (!value.slots.some(({ code }) => code?.length)) {
@@ -76,15 +80,16 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   for (const source of value.sources ?? []) {
     if (!URL.canParse(source.url)) throw new Error(`Invalid recipe source URL for "${source.name}".`);
   }
-  if (value.silhouette) {
+  for (const [path, label] of [[value.silhouette, 'silhouette'], [value.silhouetteDetails, 'silhouetteDetails']]) {
+    if (!path) continue;
     try {
-      const commands = parsePath(value.silhouette);
+      const commands = parsePath(path);
       if (!commands.some(([command]) => !/[mz]/i.test(command)) ||
           commands.some(([, ...args]) => !args.every(Number.isFinite))) {
         throw new Error('Missing drawing commands or non-finite coordinates.');
       }
     } catch (cause) {
-      throw new Error('The silhouette must be a valid closed SVG path.', { cause });
+      throw new Error(`The ${label} must be a valid SVG path.`, { cause });
     }
   }
 

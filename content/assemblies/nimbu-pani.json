@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 16,
+  "id": "nimbu-pani",
+  "title": "Nimbu Pani",
+  "order": 14,
+  "category": "Food and drink",
+  "section": "cook",
+  "level": "Beginner",
+  "minutes": 4,
+  "summary": "Make a chilled lemon drink with black salt and cumin.",
+  "keyIdea": "Dissolve the sugar in warm water first, then add the juice and the cold water.",
+  "accent": "#516C22",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "silhouette": "M 398 57 H 602 L 579 373 Q 577 405 548 405 H 452 Q 423 405 421 373 Z",
+  "finale": {
+    "type": "bubbles"
+  },
+  "parts": [
+    {
+      "id": "sugar",
+      "label": "Sugar",
+      "kit": "Ingredients",
+      "icon": "sugar",
+      "quantity": "2 tsp + 2 tbsp warm water",
+      "color": "#E2C974",
+      "info": "The sugar dissolves in a little warm water."
+    },
+    {
+      "id": "lemon",
+      "label": "Lemon juice",
+      "kit": "Ingredients",
+      "icon": "lemon",
+      "quantity": "2 tbsp (30 ml)",
+      "color": "#E9C451",
+      "info": "Lemon gives the drink its sharp taste."
+    },
+    {
+      "id": "seasoning",
+      "label": "Black salt and cumin",
+      "kit": "Ingredients",
+      "icon": "salt",
+      "quantity": "Pinch of black salt + ⅛ tsp cumin",
+      "color": "#DFCE94",
+      "info": "Black salt and roasted cumin season the lemon."
+    },
+    {
+      "id": "water",
+      "label": "Chilled water",
+      "kit": "Ingredients",
+      "icon": "ice",
+      "quantity": "About ¾ cup",
+      "color": "#ECE3A8",
+      "info": "Serve cold, with ice if you like."
+    }
+  ],
+  "slots": [
+    {
+      "id": "glass-sugar",
+      "accepts": "sugar",
+      "x": 500,
+      "y": 357,
+      "order": 1,
+      "whyHere": "Dissolve the sugar before adding cold ingredients.",
+      "recipe": {
+        "instruction": "Stir the sugar into the warm water for about 30 seconds, until it dissolves.",
+        "minutes": 0.5,
+        "safety": "Ask an adult to help with the warm water."
+      }
+    },
+    {
+      "id": "glass-lemon",
+      "accepts": "lemon",
+      "x": 500,
+      "y": 278,
+      "order": 2,
+      "whyHere": "Add the lemon after the sugar has dissolved.",
+      "recipe": {
+        "instruction": "Stir the lemon juice into the sweetened water."
+      }
+    },
+    {
+      "id": "glass-seasoning",
+      "accepts": "seasoning",
+      "x": 500,
+      "y": 197,
+      "order": 3,
+      "whyHere": "Season the lemon mixture before you dilute it.",
+      "recipe": {
+        "instruction": "Stir in a pinch of black salt and ⅛ teaspoon of roasted cumin powder."
+      }
+    },
+    {
+      "id": "glass-water",
+      "accepts": "water",
+      "x": 500,
+      "y": 104,
+      "order": 4,
+      "whyHere": "Add the cold water after the sugar, lemon and seasoning.",
+      "recipe": {
+        "instruction": "Fill the glass with chilled water. Stir, taste and adjust. Add ice if you like."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vegetarian Recipes of India",
+      "url": "https://www.vegrecipesofindia.com/nimbu-pani-or-indian-lemonade/"
+    },
+    {
+      "name": "Cook With Manali",
+      "url": "https://www.cookwithmanali.com/nimbu-pani/"
+    },
+    {
+      "name": "Spice Up The Curry",
+      "url": "https://www.spiceupthecurry.com/nimbu-pani-recipe/"
+    },
+    {
+      "name": "Tasting Table",
+      "url": "https://www.tastingtable.com/1808576/nimbu-pani-recipe/"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 
 Droplet, Ginger Root, Herb, Laptop, Open Book, Gear, Card File Box, Page with Curl, Person Lifting Weights, Flexed Biceps, Leg, Sleeping Face, T-shirt, Speech Balloon, Birthday Cake, Straight Ruler, Check Mark Button, and Printer in src/assets/icons/ are the Flat variants from the [Microsoft Fluent Emoji project](https://github.com/microsoft/fluentui-emoji). Glass of Milk uses the 3D variant.
 
+Mango, Bowl with Spoon, Honey Pot, Salt, Hot Beverage, Teapot, Candy, Lemon, and Ice also use the Flat variants.
+
     MIT License
 
     Copyright (c) Microsoft Corporation.

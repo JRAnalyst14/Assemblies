@@ -274,6 +274,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   let settling: gsap.core.Timeline | undefined;
 
   function resetVisuals() {
+    delete app.canvas.dataset.finaleState;
     bench.visible = true;
     settling?.kill();
     connectors?.reset();
@@ -365,7 +366,13 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
           }
           part.finalIcon.visible = true;
         }, () => done(reduce));
-      } else if (silhouette) silhouette.complete(reduce, () => done(reduce));
+      } else if (silhouette) {
+        app.canvas.dataset.finaleState = 'running';
+        silhouette.complete(reduce, () => {
+          app.canvas.dataset.finaleState = 'complete';
+          done(reduce);
+        });
+      }
       else done(reduce);
     },
     fadeSilhouette(reduce: boolean) {

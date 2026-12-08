@@ -14,6 +14,13 @@ import conditionals from '../content/assemblies/python-conditionals.json' with {
 import functions from '../content/assemblies/python-functions.json' with { type: 'json' };
 import exceptions from '../content/assemblies/python-exceptions.json' with { type: 'json' };
 import logging from '../content/assemblies/python-logging.json' with { type: 'json' };
+import haldi from '../content/assemblies/haldi-doodh.json' with { type: 'json' };
+import lassi from '../content/assemblies/mango-lassi.json' with { type: 'json' };
+import coffee from '../content/assemblies/south-indian-filter-coffee.json' with { type: 'json' };
+import nimbu from '../content/assemblies/nimbu-pani.json' with { type: 'json' };
+import thermometer from '../content/artwork/thermometer.json' with { type: 'json' };
+
+const drinks = [haldi, lassi, coffee, nimbu];
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -180,8 +187,11 @@ try {
         await page.screenshot({ path: join(screenshotDirectory, `home-full-${suffix}.png`), fullPage: true });
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' });
+      assert.match(await sections.locator('a[href="#cook"]').textContent(), /5 lessons/);
       await sections.getByRole('link', { name: /^Cook/ }).click();
       await checkRoute(page, 'Cook', 'Cook · Assemblies');
+      assert.deepEqual(await page.locator('#gallery-grid a').evaluateAll((links) => links.map(({ hash }) => hash)),
+        [assembly, ...drinks].map(({ id }) => `#${id}`));
       assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /real timings/i);
       if (!touch) await capture(page, 'section-cook.png');
       const sectionTile = page.locator('#gallery-grid').getByRole('link', { name: /^Masala Chai/ });
@@ -208,6 +218,10 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
+      for (const drink of drinks) {
+        await input.fill(drink.title);
+        await dialog.getByRole('option', { name: new RegExp(drink.title) }).waitFor();
+      }
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       assert.equal(await searchButton.evaluate((element) => element === document.activeElement), true);
@@ -224,11 +238,12 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 6);
+      assert.equal(await grid.getByRole('link').count(), 10);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
+        ...drinks.map(({ id }) => `#${id}`),
       ]);
-      assert.equal(await grid.locator('svg').count(), 6);
+      assert.equal(await grid.locator('svg').count(), 10);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -315,7 +330,7 @@ try {
       await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Cook' }).click();
       await checkRoute(page, 'Cook', 'Cook · Assemblies');
       assert.equal(await page.locator('canvas').count(), 0);
-      assert.equal(await grid.getByRole('link').count(), 1);
+      assert.equal(await grid.getByRole('link').count(), 5);
       await page.goto(url + '#unknown-assembly');
       await checkRoute(page, hero, 'Assemblies');
       await page.reload();
@@ -879,7 +894,7 @@ try {
         frames.map((frame) => ({ height: getComputedStyle(frame).height, fit: frame.getAttribute('preserveAspectRatio') })));
       assert.ok(previews.every(({ height, fit }) => height === `${previewHeight}px` && fit === 'xMidYMid meet'));
       const portrait = lessons.locator('a[href="#python-conditionals"] .gallery-preview');
-      assert.equal(await portrait.getAttribute('viewBox'), '0 0 300 420');
+      assert.equal(await portrait.getAttribute('viewBox'), thermometer.viewBox.join(' '));
       assert.ok(await portrait.evaluate((svg) => {
         const { x, y, width, height } = svg.viewBox.baseVal;
         const matrix = svg.getScreenCTM();
@@ -1024,6 +1039,21 @@ try {
       const figure = page.locator('.stack-artwork');
       const stack = page.locator('.stack-slots');
       await bench.waitFor();
+      if ([conditionals, exceptions, logging].includes(lesson)) {
+        await page.evaluate(() => document.fonts.ready);
+        const labelBounds = await figure.locator('svg text').evaluateAll((labels) => labels.map((label) => {
+          const rect = label.getBoundingClientRect();
+          const frame = label.ownerSVGElement.getBoundingClientRect();
+          return { text: label.textContent, height: rect.height, inside: rect.left >= frame.left &&
+            rect.top >= frame.top && rect.right <= frame.right && rect.bottom <= frame.bottom };
+        }));
+        assert.ok(labelBounds.length > 0);
+        for (const { text, height, inside } of labelBounds) {
+          assert.ok(height >= (touch ? 11 : 13), `${lesson.id} "${text}" is only ${height}px tall`);
+          assert.ok(inside, `${lesson.id} "${text}" extends beyond the artwork`);
+        }
+        console.log(`${lesson.title} ${suffix}: smallest artwork label ${Math.min(...labelBounds.map(({ height }) => height)).toFixed(1)}px.`);
+      }
       const figureBounds = await figure.boundingBox();
       const slotsBounds = await stack.boundingBox();
       const scrollable = await bench.evaluate((el) => el.scrollWidth > el.clientWidth);
@@ -1209,6 +1239,58 @@ try {
       [exceptions, logging], [logging, undefined]]) {
       await exerciseStack(lesson, false, next);
       await exerciseStack(lesson, true, next);
+    }
+
+    async function exerciseDrink(drink, touch) {
+      const suffix = touch ? '390' : 'desktop';
+      const page = await open({
+        viewport: touch ? { width: 390, height: 844 } : { width: 1366, height: 768 },
+        hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
+      }, `#${drink.id}`);
+      await checkRoute(page, drink.title, `${drink.title} · Assemblies`);
+      await page.locator('#progress').getByText(/Step 1 of/).waitFor();
+      const canvas = page.locator('#scene canvas');
+      await canvas.waitFor();
+      if (screenshotDirectory && !touch) await page.locator('.stage-card').screenshot({
+        path: join(screenshotDirectory, `${drink.id}-empty-desktop.png`),
+      });
+      if (drink === nimbu) {
+        assert.equal(await page.getByRole('timer').textContent(), '0:30');
+      }
+      const hit = ({ x, y }) => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+      async function place(slot) {
+        const { label } = drink.parts.find(({ id }) => id === slot.accepts);
+        const part = partButton(page, label);
+        await part.scrollIntoViewIfNeeded();
+        await hit(await center(part));
+        assert.equal(await part.getAttribute('aria-pressed'), 'true');
+        await hit(await slotCenter(page, slot));
+      }
+
+      await place(drink.slots[1]);
+      await page.locator('#reason').getByText(drink.slots[1].whyHere, { exact: true }).waitFor();
+      await page.locator('#progress').getByText(new RegExp(`Step 1 of ${drink.slots.length}`)).waitFor();
+      await page.waitForTimeout(400);
+      for (const [index, slot] of drink.slots.entries()) {
+        await place(slot);
+        if (index + 1 < drink.slots.length) {
+          await page.locator('#progress').getByText(new RegExp(`Step ${index + 2} of`)).waitFor();
+        }
+      }
+      await page.getByRole('heading', { name: 'Assembly complete' }).waitFor();
+      await canvas.and(page.locator('[data-finale-state="complete"]')).waitFor();
+      assert.equal(await page.locator('.recipe-step[data-state="complete"]').count(), drink.slots.length);
+      if (drink === lassi) await checkLayerColor(page, { x: 550, y: 245 }, drink.finale.color);
+      if (screenshotDirectory) await capture(page, `${drink.id}-complete-${suffix}.png`);
+      await page.getByRole('button', { name: 'Start over' }).click();
+      assert.equal(await canvas.getAttribute('data-finale-state'), null);
+      await page.close();
+      console.log(`${suffix} verified ${drink.title}, rejected placement, tap-to-place, finale end state, and reset.`);
+    }
+
+    for (const drink of drinks) {
+      await exerciseDrink(drink, false);
+      await exerciseDrink(drink, true);
     }
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);

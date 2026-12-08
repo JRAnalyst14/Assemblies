@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 15
+      "const": 16
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -101,6 +101,7 @@
       "type": "string",
       "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*[Zz]\\s*$"
     },
+    "silhouetteDetails": { "type": "string", "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*$" },
     "sources": {
       "type": "array",
       "items": {
@@ -137,6 +138,14 @@
     },
     "finale": {
       "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["type"],
+          "properties": { "type": { "enum": ["steam", "bubbles"] } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "color"],
+          "properties": { "type": { "const": "blend" }, "color": { "$ref": "#/definitions/hexColor" } }
+        },
         {
           "type": "object",
           "additionalProperties": false,
@@ -224,7 +233,8 @@
           "icon": {
             "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box",
               "weightlifter", "biceps", "leg", "sleeping", "shirt", "speech-balloon",
-              "birthday-cake", "ruler", "check-mark", "printer"]
+              "birthday-cake", "ruler", "check-mark", "printer",
+              "mango", "bowl", "honey", "salt", "coffee", "kettle", "sugar", "lemon", "ice"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 16,
+  "id": "haldi-doodh",
+  "title": "Haldi Doodh",
+  "order": 11,
+  "category": "Food and drink",
+  "section": "cook",
+  "level": "Beginner",
+  "minutes": 8,
+  "summary": "Build a warm mug of turmeric milk.",
+  "keyIdea": "Warm the milk first, then simmer the spices gently.",
+  "accent": "#8F5126",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "silhouette": "M 335 92 H 622 V 337 Q 622 400 561 400 H 400 Q 335 400 335 337 Z",
+  "silhouetteDetails": "M 622 154 H 651 C 746 154 740 312 622 320 M 622 181 H 650 C 710 181 707 283 622 292",
+  "finale": {
+    "type": "steam"
+  },
+  "parts": [
+    {
+      "id": "milk",
+      "label": "Milk",
+      "kit": "Ingredients",
+      "icon": "milk",
+      "quantity": "1 cup (240 ml)",
+      "color": "#F3E4CA",
+      "info": "Milk gives the spices a base."
+    },
+    {
+      "id": "turmeric",
+      "label": "Turmeric",
+      "kit": "Ingredients",
+      "icon": "spices",
+      "quantity": "¼ tsp",
+      "color": "#E8B43F",
+      "info": "Turmeric gives the milk its golden color."
+    },
+    {
+      "id": "pepper",
+      "label": "Black pepper",
+      "kit": "Ingredients",
+      "icon": "salt",
+      "quantity": "A pinch",
+      "color": "#B78B51",
+      "info": "A pinch of pepper adds gentle heat."
+    },
+    {
+      "id": "honey",
+      "label": "Honey",
+      "kit": "Ingredients",
+      "icon": "honey",
+      "quantity": "1 tsp",
+      "color": "#DFA45D",
+      "info": "Pour the warm golden milk into a mug."
+    }
+  ],
+  "slots": [
+    {
+      "id": "glass-milk",
+      "accepts": "milk",
+      "x": 478,
+      "y": 354,
+      "order": 1,
+      "whyHere": "Start with the milk so the spices can mix into it.",
+      "recipe": {
+        "instruction": "Heat the milk gently in a small pan for 2 minutes, until it starts to steam.",
+        "minutes": 2,
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "glass-turmeric",
+      "accepts": "turmeric",
+      "x": 478,
+      "y": 283,
+      "order": 2,
+      "whyHere": "Add turmeric once the milk is warm.",
+      "recipe": {
+        "instruction": "Whisk in the turmeric until the milk looks even.",
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "glass-pepper",
+      "accepts": "pepper",
+      "x": 478,
+      "y": 211,
+      "order": 3,
+      "whyHere": "Add the pepper before simmering the spices together.",
+      "recipe": {
+        "instruction": "Stir in the pepper and simmer softly for 3 minutes. Whisk now and then and watch for boil-over.",
+        "minutes": 3,
+        "safety": "Ask an adult to help with the stove."
+      }
+    },
+    {
+      "id": "glass-honey",
+      "accepts": "honey",
+      "x": 478,
+      "y": 132,
+      "order": 4,
+      "whyHere": "Take the pan off the heat before sweetening.",
+      "recipe": {
+        "instruction": "Remove the pan from the heat and let it cool for a minute. Stir in the honey and pour into a mug.",
+        "safety": "Ask an adult to help with the hot pan. Honey is not for babies under one year."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "Vegetarian Recipes of India",
+      "url": "https://www.vegrecipesofindia.com/turmeric-milk-recipe/"
+    },
+    {
+      "name": "Tasting Table",
+      "url": "https://www.tastingtable.com/1075900/turmeric-golden-milk-haldi-doodh-recipe/"
+    },
+    {
+      "name": "Ministry of Curry",
+      "url": "https://ministryofcurry.com/haldi-doodh-turmeric-milk/"
+    }
+  ]
+}

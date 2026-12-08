@@ -1,11 +1,7 @@
 {
   "title": "Logging levels with the output threshold at WARNING",
-  "viewBox": [
-    0,
-    0,
-    480,
-    360
-  ],
+  "viewBox": [12, -5, 464, 319],
+  "labelSize": 31,
   "layers": [
     {
       "id": "threshold-error",
@@ -171,7 +167,7 @@
       ],
       "labels": [
         {
-          "x": 371,
+          "x": 365,
           "y": 120,
           "text": "printed"
         }
@@ -186,7 +182,7 @@
       ],
       "labels": [
         {
-          "x": 371,
+          "x": 365,
           "y": 147.5,
           "text": "printed"
         }
@@ -201,7 +197,7 @@
       ],
       "labels": [
         {
-          "x": 371,
+          "x": 365,
           "y": 93.5,
           "text": "printed"
         }

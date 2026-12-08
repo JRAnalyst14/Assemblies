@@ -75,6 +75,12 @@ export function createPreview(assembly: Assembly, key: string) {
       'stroke-width': 6,
       'stroke-opacity': 0.72,
     }));
+    if (assembly.silhouetteDetails) {
+      svg.append(svgElement('path', {
+        d: assembly.silhouetteDetails, fill: 'none', stroke: 'var(--ink)',
+        'stroke-width': 6, 'stroke-opacity': 0.72, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      }));
+    }
   } else {
     for (const { from, to } of assembly.links ?? []) {
       const a = slots.get(from)!;
