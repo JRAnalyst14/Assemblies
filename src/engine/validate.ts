@@ -65,6 +65,7 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
+  if (value.timelineStyle && value.layout !== 'timeline') throw new Error('timelineStyle requires timeline layout.');
   if (!value.silhouette && (value.silhouetteDetails || value.finale?.type === 'blend' ||
       value.finale?.type === 'steam' || value.finale?.type === 'bubbles')) {
     throw new Error('Silhouette details and drink finales require a silhouette.');
@@ -156,6 +157,12 @@ export function validateCatalog(assemblies: Assembly[], sectionIds = sections.ma
   }
   if (assemblies.filter(({ featured }) => featured).length > 1) {
     throw new Error('Only one assembly may be featured.');
+  }
+  const assemblyIds = new Set(assemblies.map(({ id }) => id));
+  for (const { id, nextLesson } of assemblies) {
+    if (nextLesson && (nextLesson === id || !assemblyIds.has(nextLesson))) {
+      throw new Error(`Assembly "${id}" has an invalid nextLesson "${nextLesson}".`);
+    }
   }
   validateSeries(assemblies);
 }

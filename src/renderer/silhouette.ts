@@ -74,26 +74,32 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
     };
   }) : [];
 
-  const resting = new Graphics();
+  const resting = new Container();
+  const decoration = new Graphics();
+  resting.addChild(decoration);
   const isNimbu = assembly.id === 'nimbu-pani';
   if (isNimbu) {
-    resting.rect(x, y, width, height).fill({ color: '#F3E58A', alpha: 0.85 });
-    resting.poly([x + 23, y + 9, x + 34, y + 9, x + 52, y + height - 21, x + 43, y + height - 21])
+    decoration.rect(x, y, width, height).fill({ color: '#F3E58A', alpha: 0.85 });
+    decoration.poly([x + 23, y + 9, x + 34, y + 9, x + 52, y + height - 21, x + 43, y + height - 21])
       .fill({ color: '#FFF8D9', alpha: 0.66 });
     for (const [offset, top] of [[-39, 26], [9, 42]]) {
-      resting.roundRect(centerX + offset, y + top, 34, 30, 5)
+      decoration.roundRect(centerX + offset, y + top, 34, 30, 5)
         .fill({ color: '#FFFFFF', alpha: 0.46 })
         .stroke({ color: '#B0D2DF', width: 3 });
     }
   } else if (assembly.id === 'mango-lassi') {
-    resting.poly([x + 14, y + 6, x + 28, y + 6, x + 64, y + height - 12, x + 53, y + height - 12])
+    decoration.rect(x, y + 8, width, 22).fill('#FFE4A4');
+    decoration.poly([x + 14, y + 6, x + 28, y + 6, x + 64, y + height - 12, x + 53, y + height - 12])
       .fill({ color: '#FFF2CD', alpha: 0.46 });
-    resting.rect(x, y + 2, width, 6).fill('#FFF2CD')
+    decoration.rect(x, y + 2, width, 6).fill('#FFF2CD')
       .moveTo(x, y + 8).lineTo(x + width, y + 8)
       .stroke({ color: assembly.accent, width: 2, alpha: 0.38 });
   } else if (assembly.id === 'south-indian-filter-coffee') {
     const foam = { color: colors.ink, width: 2, alpha: 0.6 };
-    resting.ellipse(centerX - 64, y + 18, 53, 10).fill('#FFF2DE').stroke(foam)
+    const innerRim = new Graphics().rect(x + 8, y + 2, width - 16, 29).fill('#FFFFFF');
+    resting.addChild(innerRim);
+    decoration.mask = innerRim;
+    decoration.ellipse(centerX - 64, y + 18, 53, 10).fill('#FFF2DE').stroke(foam)
       .ellipse(centerX + 59, y + 18, 54, 10).fill('#FFF2DE').stroke(foam)
       .ellipse(centerX, y + 15, 60, 11).fill('#FFF8EA').stroke(foam);
   }

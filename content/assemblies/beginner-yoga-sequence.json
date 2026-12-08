@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 18,
+  "id": "beginner-yoga-sequence",
+  "title": "Beginner Yoga Sequence",
+  "order": 17,
+  "category": "Fitness",
+  "section": "move",
+  "level": "Beginner",
+  "summary": "Put eight poses in order, from gentle floor movement to lying rest.",
+  "keyIdea": "Let the breath guide the movement and finish with a quiet rest.",
+  "accent": "#68457E",
+  "layout": "timeline",
+  "timelineStyle": "session",
+  "methodTitle": "Session plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "cat-cow",
+      "label": "Cat–cow",
+      "kit": "Beginner Yoga Sequence",
+      "info": "On hands and knees, arch as you inhale and round your back as you exhale. Repeat for 5 breaths.",
+      "copies": 1,
+      "icon": "pose-cat-cow"
+    },
+    {
+      "id": "child",
+      "label": "Child’s pose",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Reach forward and sink your hips toward your heels for 6 slow breaths.",
+      "copies": 1,
+      "icon": "pose-child"
+    },
+    {
+      "id": "down-dog",
+      "label": "Downward dog",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Tuck your toes and press your hips up. Keep your back long for 6 slow breaths.",
+      "copies": 1,
+      "icon": "pose-down-dog"
+    },
+    {
+      "id": "lunge",
+      "label": "Kneeling lunge",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Lower your back knee, reach one arm up, and take 6 slow breaths. Switch sides.",
+      "copies": 1,
+      "icon": "pose-lunge"
+    },
+    {
+      "id": "fold",
+      "label": "Seated forward bend",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Sit with your legs extended and your hands on your shins. Fold forward gently and take 5 steady breaths.",
+      "copies": 1,
+      "icon": "pose-fold"
+    },
+    {
+      "id": "twist",
+      "label": "Seated twist",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Sit tall with your legs crossed, turn to one side for 3–5 breaths, then switch.",
+      "copies": 1,
+      "icon": "pose-twist"
+    },
+    {
+      "id": "bound",
+      "label": "Reclined bound angle",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Lie back with your soles together and knees relaxed. Take 7–10 breaths.",
+      "copies": 1,
+      "icon": "pose-bound-angle"
+    },
+    {
+      "id": "rest",
+      "label": "Final rest",
+      "kit": "Beginner Yoga Sequence",
+      "info": "Your eight-pose sequence is ready.",
+      "copies": 1,
+      "icon": "pose-rest"
+    }
+  ],
+  "slots": [
+    {
+      "id": "block-1",
+      "accepts": "cat-cow",
+      "x": 125,
+      "y": 105,
+      "order": 1,
+      "whyHere": "Start on hands and knees before sitting back.",
+      "recipe": {
+        "instruction": "On hands and knees, arch as you inhale and round your back as you exhale. Repeat for 5 breaths.",
+        "safety": "General information for adults only. Check with a doctor if you have a medical condition or are new to exercise. Stop if you feel pain, dizziness, or breathlessness you cannot manage."
+      }
+    },
+    {
+      "id": "block-2",
+      "accepts": "child",
+      "x": 375,
+      "y": 105,
+      "order": 2,
+      "whyHere": "Sit back from hands and knees before lifting your hips.",
+      "recipe": {
+        "instruction": "Reach forward and sink your hips toward your heels for 6 slow breaths."
+      }
+    },
+    {
+      "id": "block-3",
+      "accepts": "down-dog",
+      "x": 625,
+      "y": 105,
+      "order": 3,
+      "whyHere": "Lift your hips from the floor before coming into the lunge.",
+      "recipe": {
+        "instruction": "Tuck your toes and press your hips up. Keep your back long for 6 slow breaths."
+      }
+    },
+    {
+      "id": "block-4",
+      "accepts": "lunge",
+      "x": 875,
+      "y": 105,
+      "order": 4,
+      "whyHere": "Take the lunge before moving into the seated poses.",
+      "recipe": {
+        "instruction": "Lower your back knee, reach one arm up, and take 6 slow breaths. Switch sides."
+      }
+    },
+    {
+      "id": "block-5",
+      "accepts": "fold",
+      "x": 125,
+      "y": 243,
+      "order": 5,
+      "whyHere": "Come to a seated position before folding forward.",
+      "recipe": {
+        "instruction": "Sit with your legs extended and your hands on your shins. Fold forward gently and take 5 steady breaths."
+      }
+    },
+    {
+      "id": "block-6",
+      "accepts": "twist",
+      "x": 375,
+      "y": 243,
+      "order": 6,
+      "whyHere": "Sit tall again after the forward bend, then turn to each side.",
+      "recipe": {
+        "instruction": "Sit tall with your legs crossed, turn to one side for 3–5 breaths, then switch."
+      }
+    },
+    {
+      "id": "block-7",
+      "accepts": "bound",
+      "x": 625,
+      "y": 243,
+      "order": 7,
+      "whyHere": "Lie back after the seated poses before extending your legs for rest.",
+      "recipe": {
+        "instruction": "Lie back with your soles together and knees relaxed. Take 7–10 breaths."
+      }
+    },
+    {
+      "id": "block-8",
+      "accepts": "rest",
+      "x": 875,
+      "y": 243,
+      "order": 8,
+      "whyHere": "Finish the sequence lying still.",
+      "recipe": {
+        "instruction": "Lie on your back with your palms up and breathe slowly for 5 minutes.",
+        "minutes": 5
+      }
+    }
+  ],
+  "nextLesson": "full-body-alternate-days",
+  "sources": [
+    {
+      "name": "Mayo Clinic: Mindful Movements",
+      "url": "https://sharedfiles.mayoclinic.org/bedside/ope/GNT-20421908.html"
+    },
+    {
+      "name": "Princeton University Athletic Medicine: Yoga Series",
+      "url": "https://uhs.princeton.edu/sites/g/files/toruqf5356/files/documents/Yoga-Series.pdf"
+    },
+    {
+      "name": "UC San Diego: Yoga Home Practice Manual (seated forward bend)",
+      "url": "https://hwsph.ucsd.edu/research/programs-groups/health-services/CSP2009-Yoga-Home-Practice-Manual.pdf#page=16"
+    },
+    {
+      "name": "Newcastle Hospitals NHS: Getting started with exercise",
+      "url": "https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/exercise-and-your-health-a-guide-to-getting-started/"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 18,
+  "id": "cardio-intervals",
+  "title": "Cardio Intervals",
+  "order": 15,
+  "category": "Fitness",
+  "section": "move",
+  "level": "Beginner",
+  "summary": "Build the first NHS Couch to 5K session: short runs with walking breaks.",
+  "keyIdea": "Alternate one-minute runs with longer walking breaks.",
+  "accent": "#236053",
+  "layout": "timeline",
+  "timelineStyle": "session",
+  "methodTitle": "Session plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "warm-up",
+      "label": "Warm-up",
+      "kit": "Cardio Intervals",
+      "info": "Start with a 5-minute walk.",
+      "copies": 1
+    },
+    {
+      "id": "easy-run",
+      "label": "Easy run",
+      "kit": "Cardio Intervals",
+      "info": "Run for 1 minute.",
+      "copies": 8
+    },
+    {
+      "id": "recovery-walk",
+      "label": "Recovery walk",
+      "kit": "Cardio Intervals",
+      "info": "Walk for 90 seconds before the next run.",
+      "copies": 7
+    },
+    {
+      "id": "cool-down",
+      "label": "Cool-down",
+      "kit": "Cardio Intervals",
+      "info": "Your run-and-walk session is ready.",
+      "copies": 1
+    }
+  ],
+  "slots": [
+    {
+      "id": "block-1",
+      "accepts": "warm-up",
+      "x": 83,
+      "y": 105,
+      "order": 1,
+      "whyHere": "Walk before the first running interval.",
+      "recipe": {
+        "instruction": "Start with a 5-minute walk.",
+        "minutes": 5,
+        "safety": "General information for adults only. Check with a doctor if you have a medical condition or are new to exercise. Stop if you feel pain, dizziness, or breathlessness you cannot manage."
+      }
+    },
+    {
+      "id": "block-2",
+      "accepts": "easy-run",
+      "x": 250,
+      "y": 105,
+      "order": 2,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-3",
+      "accepts": "recovery-walk",
+      "x": 417,
+      "y": 105,
+      "order": 3,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-4",
+      "accepts": "easy-run",
+      "x": 583,
+      "y": 105,
+      "order": 4,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-5",
+      "accepts": "recovery-walk",
+      "x": 750,
+      "y": 105,
+      "order": 5,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-6",
+      "accepts": "easy-run",
+      "x": 917,
+      "y": 105,
+      "order": 6,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-7",
+      "accepts": "recovery-walk",
+      "x": 83,
+      "y": 243,
+      "order": 7,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-8",
+      "accepts": "easy-run",
+      "x": 250,
+      "y": 243,
+      "order": 8,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-9",
+      "accepts": "recovery-walk",
+      "x": 417,
+      "y": 243,
+      "order": 9,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-10",
+      "accepts": "easy-run",
+      "x": 583,
+      "y": 243,
+      "order": 10,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-11",
+      "accepts": "recovery-walk",
+      "x": 750,
+      "y": 243,
+      "order": 11,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-12",
+      "accepts": "easy-run",
+      "x": 917,
+      "y": 243,
+      "order": 12,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-13",
+      "accepts": "recovery-walk",
+      "x": 83,
+      "y": 381,
+      "order": 13,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-14",
+      "accepts": "easy-run",
+      "x": 250,
+      "y": 381,
+      "order": 14,
+      "whyHere": "Follow the preceding walk with a short run.",
+      "recipe": {
+        "instruction": "Run for 1 minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-15",
+      "accepts": "recovery-walk",
+      "x": 417,
+      "y": 381,
+      "order": 15,
+      "whyHere": "Put a walking interval between the short runs.",
+      "recipe": {
+        "instruction": "Walk for 90 seconds before the next run.",
+        "minutes": 1.5
+      }
+    },
+    {
+      "id": "block-16",
+      "accepts": "easy-run",
+      "x": 583,
+      "y": 381,
+      "order": 16,
+      "whyHere": "Finish the last running interval before cooling down.",
+      "recipe": {
+        "instruction": "Run for 1 more minute.",
+        "minutes": 1
+      }
+    },
+    {
+      "id": "block-17",
+      "accepts": "cool-down",
+      "x": 750,
+      "y": 381,
+      "order": 17,
+      "whyHere": "Put the cool-down after the final run.",
+      "recipe": {
+        "instruction": "Finish with a 5-minute walk.",
+        "minutes": 5
+      }
+    }
+  ],
+  "nextLesson": "calisthenics-session",
+  "sources": [
+    {
+      "name": "NHS: Couch to 5K running plan",
+      "url": "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/"
+    },
+    {
+      "name": "Newcastle Hospitals NHS: Getting started with exercise",
+      "url": "https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/exercise-and-your-health-a-guide-to-getting-started/"
+    }
+  ]
+}

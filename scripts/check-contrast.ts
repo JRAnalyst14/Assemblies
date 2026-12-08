@@ -41,7 +41,9 @@ console.table(colorsToCheck.map(({ item, accent }) => {
 }));
 
 const originals = ['turmeric', 'sugar-crystals', 'black-pepper', 'black-salt-cumin', 'coffee-powder', 'yogurt'];
-console.table(await Promise.all(originals.map(async (id) => {
+const poses = new Set(assemblies.flatMap(({ parts }) =>
+  parts.flatMap(({ icon }) => icon?.startsWith('pose-') ? [icon] : [])));
+console.table(await Promise.all([...originals, ...poses].map(async (id) => {
   const svg = await readFile(new URL(`../src/assets/icons/${id}.svg`, import.meta.url), 'utf8');
   const outline = svg.match(/stroke="(#[\da-f]{6})"/i)?.[1];
   const ratio = outline ? contrast(outline, '#FFFFFF') : 0;

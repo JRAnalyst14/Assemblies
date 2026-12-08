@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 18,
+  "id": "calisthenics-session",
+  "title": "Calisthenics Session",
+  "order": 16,
+  "category": "Fitness",
+  "section": "move",
+  "level": "Beginner",
+  "summary": "Build a beginner bodyweight circuit using a wall and a sturdy chair.",
+  "keyIdea": "A wall or a sturdy chair can make bodyweight movements more accessible.",
+  "accent": "#344F91",
+  "layout": "timeline",
+  "timelineStyle": "session",
+  "methodTitle": "Session plan",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "warm-up",
+      "label": "Warm-up",
+      "kit": "Calisthenics Session",
+      "info": "Do the 6-minute NHS warm-up, starting with marching in place.",
+      "copies": 1
+    },
+    {
+      "id": "mini-squat",
+      "label": "Mini squat",
+      "kit": "Calisthenics Session",
+      "info": "Hold a sturdy chair, bend your knees a little, and stand back up. Do 5 reps. Easier: make the bend shallower.",
+      "copies": 1
+    },
+    {
+      "id": "wall-press",
+      "label": "Wall press-up",
+      "kit": "Calisthenics Session",
+      "info": "Stand roughly an arm’s length from a wall and bend and straighten your elbows. Do 3 sets of 5–10 reps. Easier: step closer to the wall.",
+      "copies": 1
+    },
+    {
+      "id": "side-lift",
+      "label": "Side leg lift",
+      "kit": "Calisthenics Session",
+      "info": "Hold a chair, stand tall, and lift one leg sideways. Do 5 reps per side. Easier: make the lift smaller.",
+      "copies": 1
+    },
+    {
+      "id": "calf-raise",
+      "label": "Calf raise",
+      "kit": "Calisthenics Session",
+      "info": "Lift and lower your heels 5 times. Easier: hold a sturdy chair for balance.",
+      "copies": 1
+    },
+    {
+      "id": "cool-down",
+      "label": "Cool-down",
+      "kit": "Calisthenics Session",
+      "info": "Your bodyweight circuit is ready.",
+      "copies": 1
+    }
+  ],
+  "slots": [
+    {
+      "id": "block-1",
+      "accepts": "warm-up",
+      "x": 125,
+      "y": 105,
+      "order": 1,
+      "whyHere": "Warm up before the strength exercises.",
+      "recipe": {
+        "instruction": "Do the 6-minute NHS warm-up, starting with marching in place.",
+        "minutes": 6,
+        "safety": "General information for adults only. Check with a doctor if you have a medical condition or are new to exercise. Stop if you feel pain, dizziness, or breathlessness you cannot manage."
+      }
+    },
+    {
+      "id": "block-2",
+      "accepts": "mini-squat",
+      "x": 375,
+      "y": 105,
+      "order": 2,
+      "whyHere": "Start the circuit with the supported squat.",
+      "recipe": {
+        "instruction": "Hold a sturdy chair, bend your knees a little, and stand back up. Do 5 reps. Easier: make the bend shallower."
+      }
+    },
+    {
+      "id": "block-3",
+      "accepts": "wall-press",
+      "x": 625,
+      "y": 105,
+      "order": 3,
+      "whyHere": "Do the wall press-up after the squat.",
+      "recipe": {
+        "instruction": "Stand roughly an arm’s length from a wall and bend and straighten your elbows. Do 3 sets of 5–10 reps. Easier: step closer to the wall."
+      }
+    },
+    {
+      "id": "block-4",
+      "accepts": "side-lift",
+      "x": 875,
+      "y": 105,
+      "order": 4,
+      "whyHere": "Move to the side leg lift after the wall press-up.",
+      "recipe": {
+        "instruction": "Hold a chair, stand tall, and lift one leg sideways. Do 5 reps per side. Easier: make the lift smaller."
+      }
+    },
+    {
+      "id": "block-5",
+      "accepts": "calf-raise",
+      "x": 125,
+      "y": 243,
+      "order": 5,
+      "whyHere": "Finish the circuit with calf raises.",
+      "recipe": {
+        "instruction": "Lift and lower your heels 5 times. Easier: hold a sturdy chair for balance."
+      }
+    },
+    {
+      "id": "block-6",
+      "accepts": "cool-down",
+      "x": 375,
+      "y": 243,
+      "order": 6,
+      "whyHere": "Stretch gently after the last strength exercise.",
+      "recipe": {
+        "instruction": "Spend about 5 minutes on the gentle stretches in the NHS cool-down.",
+        "minutes": 5
+      }
+    }
+  ],
+  "nextLesson": "beginner-yoga-sequence",
+  "sources": [
+    {
+      "name": "NHS: Strength exercises",
+      "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/"
+    },
+    {
+      "name": "NHS: How to warm up before exercising",
+      "url": "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/"
+    },
+    {
+      "name": "NHS: How to stretch after exercising",
+      "url": "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/"
+    },
+    {
+      "name": "NSW Health: Physical activity manual (wall push-ups)",
+      "url": "https://cdn.activeandhealthy.nsw.gov.au/assets/Healthy-ageing-resources/Physical-Activity-Manual.pdf#page=15"
+    },
+    {
+      "name": "Newcastle Hospitals NHS: Getting started with exercise",
+      "url": "https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/exercise-and-your-health-a-guide-to-getting-started/"
+    }
+  ]
+}

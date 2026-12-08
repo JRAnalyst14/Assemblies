@@ -17,8 +17,22 @@ import skippedOrder from '../../tests/fixtures/skipped-order.json';
 import unknownPart from '../../tests/fixtures/unknown-part.json';
 import { validateAssembly, validateCatalog, validateSeries } from './validate';
 
-it('accepts the version 10 chai assembly and its recipe and tutorial metadata', () => {
+it('accepts the chai assembly and its recipe and tutorial metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
+});
+
+it('only allows the session presentation on a timeline', () => {
+  expect(validateAssembly({ ...week, timelineStyle: 'session' }).timelineStyle).toBe('session');
+  expect(() => validateAssembly({ ...chai, timelineStyle: 'session' })).toThrow(/timeline layout/);
+});
+
+it('requires a next lesson to reference a different assembly in the catalog', () => {
+  const first = validateAssembly(chai);
+  const next = validateAssembly(week);
+  expect(() => validateCatalog([{ ...first, nextLesson: next.id }, next])).not.toThrow();
+  for (const nextLesson of [first.id, 'missing']) {
+    expect(() => validateCatalog([{ ...first, nextLesson }, next])).toThrow(/invalid nextLesson/);
+  }
 });
 
 it('requires a section from the catalog', () => {

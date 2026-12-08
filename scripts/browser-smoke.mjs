@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import assembly from '../content/assemblies/masala-chai.json' with { type: 'json' };
@@ -18,9 +18,13 @@ import haldi from '../content/assemblies/haldi-doodh.json' with { type: 'json' }
 import lassi from '../content/assemblies/mango-lassi.json' with { type: 'json' };
 import coffee from '../content/assemblies/south-indian-filter-coffee.json' with { type: 'json' };
 import nimbu from '../content/assemblies/nimbu-pani.json' with { type: 'json' };
+import cardio from '../content/assemblies/cardio-intervals.json' with { type: 'json' };
+import calisthenics from '../content/assemblies/calisthenics-session.json' with { type: 'json' };
+import yoga from '../content/assemblies/beginner-yoga-sequence.json' with { type: 'json' };
 import thermometer from '../content/artwork/thermometer.json' with { type: 'json' };
 
 const drinks = [haldi, lassi, coffee, nimbu];
+const sessions = [cardio, calisthenics, yoga];
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -201,6 +205,13 @@ try {
       await checkRoute(page, 'Cook', 'Cook · Assemblies');
       await page.getByRole('link', { name: '← All sections' }).click();
       await checkRoute(page, hero, 'Assemblies');
+      await sections.getByRole('link', { name: /^Move/ }).click();
+      await checkRoute(page, 'Move', 'Move · Assemblies');
+      for (const session of sessions) {
+        await page.locator('#gallery-grid').getByRole('link', { name: new RegExp(session.title) }).waitFor();
+      }
+      await page.getByRole('link', { name: '← All sections' }).click();
+      await checkRoute(page, hero, 'Assemblies');
 
       const searchButton = page.getByRole('button', { name: 'Search', exact: true });
       await page.keyboard.press('/');
@@ -218,9 +229,9 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const drink of drinks) {
-        await input.fill(drink.title);
-        await dialog.getByRole('option', { name: new RegExp(drink.title) }).waitFor();
+      for (const { title } of [...drinks, ...sessions]) {
+        await input.fill(title);
+        await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
@@ -238,12 +249,13 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 10);
+      assert.equal(await grid.getByRole('link').count(), 13);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
+        ...sessions.map(({ id }) => `#${id}`),
       ]);
-      assert.equal(await grid.locator('svg').count(), 10);
+      assert.equal(await grid.locator('svg').count(), 13);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -1241,6 +1253,72 @@ try {
       await exerciseStack(lesson, true, next);
     }
 
+    for (const session of sessions) {
+      const page = await open({
+        viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
+      }, `#${session.id}`);
+      await checkRoute(page, session.title, `${session.title} · Assemblies`);
+      await page.locator('.recipe-safety').getByText(/Stop if you feel pain/).waitFor();
+      const stage = page.locator('.session-timeline');
+      const bench = stage.getByRole('group', { name: 'Session blocks on the bench' });
+      const checkTileText = async () => {
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+        assert.deepEqual(await stage.locator('button:visible').evaluateAll((tiles) => tiles.flatMap((tile) => {
+          const bounds = tile.getBoundingClientRect();
+          const walker = document.createTreeWalker(tile, NodeFilter.SHOW_TEXT);
+          const failures = [];
+          while (walker.nextNode()) {
+            const text = walker.currentNode;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const size = parseFloat(getComputedStyle(text.parentElement).fontSize);
+            const minimum = text.parentElement.matches('.stack-copy-count') ? 12 : 14;
+            if (size < minimum || [...range.getClientRects()].some((box) => (
+              box.left < bounds.left - 1 || box.right > bounds.right + 1 ||
+              box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1
+            ))) failures.push(text.textContent);
+          }
+          return failures;
+        })), []);
+      };
+      await checkTileText();
+      await page.getByRole('button', { name: 'Sources', exact: true }).tap();
+      const sources = page.getByRole('dialog', { name: 'Training sources' });
+      assert.equal(await sources.getByRole('link').count(), session.sources.length);
+      await page.keyboard.press('Escape');
+      await sources.waitFor({ state: 'hidden' });
+      const timedSlots = session.slots.filter((slot) => slot.recipe.minutes);
+      assert.equal(await page.getByRole('timer').count(), timedSlots.length);
+      const firstTimed = timedSlots[0];
+      const row = page.locator('.recipe-step').nth(firstTimed.order - 1);
+      const timer = row.getByRole('timer');
+      const initialTime = await timer.textContent();
+      await row.getByRole('button', { name: /^Start / }).tap();
+      await page.waitForFunction(({ order, initial }) => {
+        const chip = document.querySelectorAll('.recipe-step')[order - 1].querySelector('[role="timer"]');
+        return chip.textContent !== initial;
+      }, { order: firstTimed.order, initial: initialTime });
+      await row.getByRole('button', { name: /^Pause / }).tap();
+      await row.getByRole('button', { name: /^Resume / }).tap();
+      await row.getByRole('button', { name: /^Pause / }).waitFor();
+      await row.getByRole('button', { name: `Reset timer for step ${firstTimed.order}` }).tap();
+      await row.getByRole('button', { name: /^Start / }).waitFor();
+      assert.equal(await timer.textContent(), initialTime);
+      for (const slot of session.slots) {
+        const part = session.parts.find(({ id }) => id === slot.accepts);
+        await bench.getByRole('button', { name: part.label, exact: true }).tap();
+        await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+      }
+      await page.locator('#completion-panel').waitFor();
+      assert.equal(await page.locator('#completion-idea span').textContent(), session.keyIdea);
+      await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
+      assert.equal(await page.locator('#completion-next').getAttribute('href'), `#${session.nextLesson}`);
+      assert.equal(await page.getByRole('timer').count(), timedSlots.length);
+      await checkTileText();
+      await page.close();
+      console.log(`390×844 touch verified ${session.title}, including completion, tile fit, sources, and timer controls.`);
+    }
+
     async function exerciseDrink(drink, touch) {
       const suffix = touch ? '390' : 'desktop';
       const page = await open({
@@ -1251,6 +1329,12 @@ try {
       await page.locator('#progress').getByText(/Step 1 of/).waitFor();
       const canvas = page.locator('#scene canvas');
       await canvas.waitFor();
+      if (drink === coffee) {
+        const powder = page.locator('[data-cook-part="coffee"] svg');
+        const icon = await readFile(new URL('../src/assets/icons/coffee-powder.svg', import.meta.url), 'utf8');
+        const scoop = icon.match(/<path [^>]*d="([^"]+)"/)[1];
+        assert.equal(await powder.locator('path').first().getAttribute('d'), scoop);
+      }
       if (touch) {
         const tiles = await page.locator('.cook-part').evaluateAll((buttons) => buttons.map((button) => {
           const tile = button.getBoundingClientRect();

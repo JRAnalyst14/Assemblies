@@ -124,13 +124,13 @@ function fitStage({ width, height }: Assembly['canvas']) {
   };
 }
 
-async function start(assembly: Assembly, complete: () => void, series?: LessonSeries) {
+async function start(assembly: Assembly, complete: () => void, series?: LessonSeries, linkedNext?: Assembly) {
   const setProgress = populateHeader(assembly, series);
   setProgress(0);
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
   await document.fonts.load('1rem Manrope');
-  const stack = assembly.layout === 'stack' ? createStack(host, assembly,
+  const stack = assembly.layout === 'stack' || assembly.timelineStyle === 'session' ? createStack(host, assembly,
     assembly.artworkRef ? validateArtwork(artworks.get(artworkId(assembly.artworkRef))) : undefined,
     select, placeSelection, attempt) : undefined;
   const renderer = stack ? undefined : await import('../renderer/scene');
@@ -144,7 +144,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const codePanel = mountCodePanel(codeHost, assembly);
   const stopFittingStage = scene && fitStage(assembly.canvas);
   const section = findSection(assembly.section)!;
-  const next = series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
+  const next = linkedNext ?? series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
   const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
   nextLink.hidden = !next;
   if (next) {
@@ -598,7 +598,7 @@ function mountRouter() {
         dispose = await start(assembly, () => {
           completed.add(assembly.id);
           rememberCompletion(storage, assembly.id);
-        }, assembly.series ? groups.get(assembly.series.id) : undefined);
+        }, assembly.series ? groups.get(assembly.series.id) : undefined, assemblies.find(({ id }) => id === assembly.nextLesson));
       } else if (series) {
         const parent = findSection(series.lessons[0].section)!;
         back.href = `#${parent.id}`;

@@ -1,16 +1,19 @@
 import { revealedLayers, variantOnlyLayers, type Artwork } from '../engine/artwork';
-import type { Assembly, Slot, SnapState, Variant } from '../engine/snap';
+import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
+import { createPartArt } from '../ui/cook-tray';
 
 export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
   onSelect: (id: string) => void, onPlace: (slot: Slot, keyboard: boolean) => void,
   onDrop: (id: string, slot: Slot) => void) {
   const layout = document.createElement('div');
   layout.className = 'stack-layout';
+  const session = assembly.timelineStyle === 'session';
+  layout.classList.toggle('session-timeline', session);
   const bench = document.createElement('div');
   bench.className = 'stack-bench';
   bench.setAttribute('role', 'group');
-  bench.setAttribute('aria-label', 'Code blocks on the bench');
+  bench.setAttribute('aria-label', session ? 'Session blocks on the bench' : 'Code blocks on the bench');
   const slots = document.createElement('div');
   slots.className = 'stack-slots';
   const figure = document.createElement('figure');
@@ -36,10 +39,14 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   let draggedPart: string | undefined;
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const copyBadges = new Map<string, HTMLSpanElement>();
+  function showPart(button: HTMLButtonElement, part: Part) {
+    button.textContent = part.label;
+    if (session && part.icon) button.prepend(createPartArt(part.icon));
+  }
   const partButtons = new Map(assembly.parts.map((part) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = part.label;
+    showPart(button, part);
     button.setAttribute('aria-label', part.label);
     if ((part.copies ?? 1) > 1) {
       const badge = document.createElement('span');
@@ -59,7 +66,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     bench.append(button);
     return [part.id, button];
   }));
-  const slotButtons = new Map(assembly.slots.map((slot) => {
+  const orderedSlots = session ? assembly.slots.toSorted((a, b) => a.order - b.order) : assembly.slots;
+  const slotButtons = new Map(orderedSlots.map((slot) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = String(slot.order);
@@ -134,7 +142,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       const button = slotButtons.get(slot.id)!;
       const part = parts.get(partId)!;
       button.disabled = true;
-      button.textContent = part.label;
+      showPart(button, part);
       button.classList.toggle('mono', !!part.mono);
       updateCopies(partId, remaining);
       for (const id of revealedLayers(assembly.slots, state)) {

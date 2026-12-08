@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "id": "mango-lassi",
   "title": "Mango Lassi",
   "order": 12,
@@ -17,7 +17,7 @@
   "silhouette": "M 364 56 H 636 L 595 377 Q 591 405 563 405 H 437 Q 409 405 405 377 Z",
   "finale": {
     "type": "blend",
-    "color": "#F1BD52"
+    "color": "#F6C65B"
   },
   "parts": [
     {

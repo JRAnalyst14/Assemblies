@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 17
+      "const": 18
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -81,6 +81,8 @@
       ]
     },
     "artworkRef": {"type":"string","pattern":"^(content/artwork/)?[A-Za-z0-9-]+(\\.json)?$"},
+    "timelineStyle": { "const": "session" },
+    "nextLesson": { "$ref": "#/definitions/text" },
     "methodTitle": { "$ref": "#/definitions/text" },
     "groups": {
       "type": "object",
@@ -235,7 +237,9 @@
               "weightlifter", "biceps", "leg", "sleeping", "shirt", "speech-balloon",
               "birthday-cake", "ruler", "check-mark", "printer",
               "mango", "bowl", "honey", "salt", "coffee", "kettle", "sugar", "lemon", "ice",
-              "turmeric", "sugar-crystals", "black-pepper", "black-salt-cumin", "coffee-powder", "yogurt"]
+              "turmeric", "sugar-crystals", "black-pepper", "black-salt-cumin", "coffee-powder", "yogurt",
+              "pose-cat-cow", "pose-child", "pose-down-dog", "pose-lunge",
+              "pose-fold", "pose-rest", "pose-bound-angle", "pose-twist"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

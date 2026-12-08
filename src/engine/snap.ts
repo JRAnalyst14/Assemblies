@@ -12,7 +12,9 @@ export interface Part {
     | 'weightlifter' | 'biceps' | 'leg' | 'sleeping' | 'shirt' | 'speech-balloon'
     | 'birthday-cake' | 'ruler' | 'check-mark' | 'printer'
     | 'mango' | 'bowl' | 'honey' | 'salt' | 'coffee' | 'kettle' | 'sugar' | 'lemon' | 'ice'
-    | 'turmeric' | 'sugar-crystals' | 'black-pepper' | 'black-salt-cumin' | 'coffee-powder' | 'yogurt';
+    | 'turmeric' | 'sugar-crystals' | 'black-pepper' | 'black-salt-cumin' | 'coffee-powder' | 'yogurt'
+    | 'pose-cat-cow' | 'pose-child' | 'pose-down-dog' | 'pose-lunge'
+    | 'pose-fold' | 'pose-rest' | 'pose-bound-angle' | 'pose-twist';
   color?: string;
   quantity?: string;
   copies?: number;
@@ -33,7 +35,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 17;
+  schemaVersion: 18;
   id: string;
   title: string;
   section: string;
@@ -52,6 +54,8 @@ export interface Assembly {
   accent: string;
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline' | 'stack';
+  timelineStyle?: 'session';
+  nextLesson?: string;
   artworkRef?: string;
   methodTitle?: string;
   groups?: Partial<Record<number, { instruction: string }>>;

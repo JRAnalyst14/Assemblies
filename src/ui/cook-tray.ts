@@ -3,6 +3,22 @@ import milk from '../assets/icons/milk-3d.png';
 
 const icons = import.meta.glob<string>('../assets/icons/*.svg', { eager: true, query: '?raw', import: 'default' });
 
+export function createPartArt(icon: NonNullable<Part['icon']>) {
+  const art = document.createElement('span');
+  art.className = 'cook-part-art';
+  art.setAttribute('aria-hidden', 'true');
+  if (icon === 'milk') {
+    const image = document.createElement('img');
+    image.src = milk;
+    image.alt = '';
+    image.draggable = false;
+    art.append(image);
+  } else {
+    art.innerHTML = icons[`../assets/icons/${icon}.svg`];
+  }
+  return art;
+}
+
 export function createCookTray(host: HTMLElement, parts: Part[], select: (id: string) => void) {
   const tray = document.createElement('div');
   tray.className = 'cook-tray';
@@ -13,22 +29,11 @@ export function createCookTray(host: HTMLElement, parts: Part[], select: (id: st
     button.type = 'button';
     button.dataset.cookPart = part.id;
     button.setAttribute('aria-label', part.label);
-    const art = document.createElement('span');
-    art.className = 'cook-part-art';
-    art.setAttribute('aria-hidden', 'true');
-    if (part.icon === 'milk') {
-      const image = document.createElement('img');
-      image.src = milk;
-      image.alt = '';
-      image.draggable = false;
-      art.append(image);
-    } else if (part.icon) {
-      art.innerHTML = icons[`../assets/icons/${part.icon}.svg`];
-    }
+    if (part.icon) button.append(createPartArt(part.icon));
     const name = document.createElement('span');
     name.className = 'cook-part-name';
     name.textContent = part.label;
-    button.append(art, name);
+    button.append(name);
     if (part.quantity) {
       const quantity = document.createElement('span');
       quantity.className = 'cook-part-quantity';
