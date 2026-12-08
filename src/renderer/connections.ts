@@ -86,7 +86,7 @@ export function createConnections(assembly: Assembly, stage: Container, packetLa
       }
     },
     complete(reduce: boolean, swap: (slotId: string) => void, done: () => void) {
-      const path = assembly.finale?.path;
+      const path = assembly.finale?.type === 'packet' ? assembly.finale.path : undefined;
       if (!path) { done(); return; }
       const finish = () => {
         packet.visible = false;

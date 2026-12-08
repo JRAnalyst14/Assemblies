@@ -2,6 +2,9 @@ import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import type { LessonSeries } from './series';
 import { createWeave } from './marks/weave';
+import { artworkId, validateArtwork } from '../engine/artwork';
+import { createArtwork } from '../renderer/artwork';
+import { artworks } from './artwork-catalog';
 
 const namespace = 'http://www.w3.org/2000/svg';
 const previewDuration = 1200;
@@ -36,7 +39,21 @@ export function createPreview(assembly: Assembly, key: string) {
     items.push({ shape, order });
   };
 
-  if (assembly.silhouette) {
+  if (assembly.artworkRef) {
+    const artwork = validateArtwork(artworks.get(artworkId(assembly.artworkRef)));
+    const drawing = createArtwork(artwork);
+    svg.setAttribute('viewBox', artwork.viewBox.join(' '));
+    const orders = new Map(assembly.slots.flatMap(({ order, reveal }) =>
+      (reveal ?? []).map((id) => [id, order] as const)));
+    const last = Math.max(...assembly.slots.map(({ order }) => order));
+    if (assembly.finale?.type === 'draw') {
+      assembly.finale.layers.forEach((id, index) => orders.set(id, last + index + 1));
+    }
+    for (const [id, { group, opacity }] of drawing.groups) {
+      group.style.opacity = String(opacity);
+      add(svg, group, orders.get(id) ?? 1);
+    }
+  } else if (assembly.silhouette) {
     const clipId = `preview-outline-${key}`;
     const defs = svgElement('defs', {});
     const clip = svgElement('clipPath', { id: clipId });

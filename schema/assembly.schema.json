@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 13
+      "const": 14
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -48,7 +48,13 @@
     "category": {
       "$ref": "#/definitions/text"
     },
-    "layout": { "const": "timeline" },
+    "layout": {
+      "enum": [
+        "timeline",
+        "stack"
+      ]
+    },
+    "artworkRef": {"type":"string","pattern":"^(content/artwork/)?[A-Za-z0-9-]+(\\.json)?$"},
     "methodTitle": { "$ref": "#/definitions/text" },
     "groups": {
       "type": "object",
@@ -104,17 +110,49 @@
       }
     },
     "finale": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["type", "path"],
-      "properties": {
-        "type": { "const": "packet" },
-        "path": {
-          "type": "array",
-          "minItems": 2,
-          "items": { "$ref": "#/definitions/text" }
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "path"
+          ],
+          "properties": {
+            "type": {
+              "const": "packet"
+            },
+            "path": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "layers"
+          ],
+          "properties": {
+            "type": {
+              "const": "draw"
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
         }
-      }
+      ]
     },
     "canvas": {
       "type": "object",
@@ -165,6 +203,7 @@
           "color": {
             "$ref": "#/definitions/hexColor"
           },
+          "mono": {"type": "boolean"},
           "quantity": {
             "$ref": "#/definitions/text"
           },
@@ -208,6 +247,8 @@
             "$ref": "#/definitions/text"
           },
           "label": { "$ref": "#/definitions/text" },
+          "indent": {"type": "integer", "minimum": 0, "maximum": 3},
+          "reveal": {"type":"array","uniqueItems":true,"items":{"$ref":"#/definitions/text"}},
           "code": { "type": "array", "items": { "type": "string", "pattern": "^[^\\r\\n]*$" } },
           "recipe": {
             "type": "object",

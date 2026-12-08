@@ -36,6 +36,7 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: npm run check:snippets
+      - run: npm run check:generated
       - run: npm run check:contrast
       - run: npm run build
         env:

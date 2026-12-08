@@ -15,6 +15,7 @@ export interface Part {
   quantity?: string;
   copies?: number;
   tagline?: string;
+  mono?: boolean;
 }
 
 export interface Slot extends Point {
@@ -24,11 +25,13 @@ export interface Slot extends Point {
   whyHere: string;
   label?: string;
   code?: string[];
+  indent?: number;
+  reveal?: string[];
   recipe?: { instruction: string; minutes?: number; safety?: string };
 }
 
 export interface Assembly {
-  schemaVersion: 13;
+  schemaVersion: 14;
   id: string;
   title: string;
   section: string;
@@ -45,14 +48,15 @@ export interface Assembly {
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
-  layout?: 'timeline';
+  layout?: 'timeline' | 'stack';
+  artworkRef?: string;
   methodTitle?: string;
   groups?: Partial<Record<number, { instruction: string }>>;
   silhouette?: string;
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };
   links?: { from: string; to: string }[];
-  finale?: { type: 'packet'; path: string[] };
+  finale?: { type: 'packet'; path: string[] } | { type: 'draw'; layers: string[] };
   parts: Part[];
   slots: Slot[];
 }

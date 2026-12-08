@@ -346,13 +346,58 @@ h1[tabindex="-1"]:focus {
 }
 
 @media (min-width: 1100px) {
-  main[data-language="python"] #assembly-workspace {
+  main[data-language="python"]:not([data-layout="stack"]) #assembly-workspace {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: var(--space-16);
     align-items: start;
   }
-  main[data-language="python"] #code-panel { margin-top: 0; }
+  main[data-language="python"]:not([data-layout="stack"]) #code-panel { margin-top: 0; }
+}
+
+main[data-layout="stack"] .stage-card { max-width: none; }
+
+.stack-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-areas: "slots artwork" "bench bench";
+  gap: var(--space-16);
+}
+
+.stack-slots { grid-area: slots; display: grid; gap: var(--space-4); align-content: center; }
+.stack-bench { grid-area: bench; display: flex; flex-wrap: wrap; gap: var(--space-8); padding: var(--space-8); background: #F1E8DB; }
+.stack-bench[hidden] { display: none; }
+.stack-slots button, .stack-bench button {
+  min-height: var(--space-32);
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.stack-slots button {
+  margin-inline-start: calc(var(--indent) * var(--space-24));
+  border-style: dashed;
+  color: var(--mutedInk);
+  text-align: start;
+}
+.stack-slots button:disabled, .stack-bench button[aria-pressed="true"] {
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  color: var(--accent);
+}
+.stack-layout button.mono { font-family: "JetBrains Mono", monospace; }
+.stack-artwork { grid-area: artwork; min-width: 0; margin: 0; text-align: center; }
+.stack-artwork svg { display: block; margin-inline: auto; width: min(100%, 22rem); }
+.stack-artwork figcaption { color: var(--mutedInk); font-size: var(--type-caption); }
+
+@media (max-width: 40rem) {
+  .stack-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "artwork" "slots" "bench"; }
+  .stack-artwork svg { width: min(100%, 11rem); }
+  .stack-slots button { margin-inline-start: calc(var(--indent) * var(--space-16)); }
+  .stack-bench { flex-wrap: nowrap; overflow-x: auto; }
+  .stack-bench button { flex: none; white-space: nowrap; }
 }
 
 #code-panel {

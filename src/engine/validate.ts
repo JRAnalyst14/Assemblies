@@ -3,6 +3,7 @@ import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
 import type { Assembly } from './snap.ts';
 import { findSection, sections } from './sections.ts';
+import { artworkId, validateArtwork } from './artwork.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const validate = ajv.compile<Assembly>(schema);
@@ -21,7 +22,7 @@ function validateConnections({ slots, links = [], finale }: Assembly) {
     if (connections.has(key)) throw new Error(`Duplicate link between "${from}" and "${to}".`);
     connections.add(key);
   }
-  if (!finale) return;
+  if (finale?.type !== 'packet') return;
 
   for (const [index, slot] of finale.path.entries()) {
     if (!slotIds.has(slot)) throw new Error(`The packet path references unknown slot "${slot}".`);
@@ -32,8 +33,23 @@ function validateConnections({ slots, links = [], finale }: Assembly) {
   }
 }
 
-export function validateAssembly(value: unknown): Assembly {
+export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, unknown>): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  const draws = value.finale?.type === 'draw' ? value.finale.layers : [];
+  const reveals = value.slots.flatMap(({ reveal }) => reveal ?? []);
+  if (value.artworkRef) {
+    const artwork = artworks?.get(artworkId(value.artworkRef));
+    if (!artwork) throw new Error(`Artwork "${value.artworkRef}" does not exist.`);
+    const layers = new Map(validateArtwork(artwork).layers.map((layer) => [layer.id, layer]));
+    for (const id of [...reveals, ...draws]) {
+      if (!layers.has(id)) throw new Error(`Unknown artwork layer "${id}".`);
+    }
+    for (const id of draws) {
+      if (layers.get(id)?.kind === 'dots') throw new Error(`Finale layer "${id}" needs a drawable stroke.`);
+    }
+  } else if (reveals.length || draws.length) {
+    throw new Error('Reveals and draw finales require artworkRef.');
+  }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
   if (value.language) {
     if (value.expectedOutput === undefined) throw new Error('A code lesson requires expectedOutput.');

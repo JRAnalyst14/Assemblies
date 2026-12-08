@@ -14,7 +14,8 @@
     "check:snippets": "node scripts/check-snippets.ts",
     "check:contrast": "node scripts/check-contrast.ts",
     "validate": "node scripts/validate.ts",
-    "spike:kolam": "node scripts/kolam-spike.ts"
+    "generate:kolam": "node scripts/generate-kolam.ts",
+    "check:generated": "node scripts/generate-kolam.ts --check"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

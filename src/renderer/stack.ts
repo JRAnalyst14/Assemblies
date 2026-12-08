@@ -1,0 +1,137 @@
+import { revealedLayers, type Artwork } from '../engine/artwork';
+import type { Assembly, Slot, SnapState } from '../engine/snap';
+import { createArtwork } from './artwork';
+
+export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
+  onSelect: (id: string) => void, onPlace: (slot: Slot, keyboard: boolean) => void,
+  onDrop: (id: string, slot: Slot) => void) {
+  const layout = document.createElement('div');
+  layout.className = 'stack-layout';
+  const bench = document.createElement('div');
+  bench.className = 'stack-bench';
+  bench.setAttribute('role', 'group');
+  bench.setAttribute('aria-label', 'Code blocks on the bench');
+  const slots = document.createElement('div');
+  slots.className = 'stack-slots';
+  const figure = document.createElement('figure');
+  figure.className = 'stack-artwork';
+  const drawing = artwork && createArtwork(artwork);
+  if (drawing) {
+    drawing.svg.setAttribute('role', 'img');
+    drawing.svg.setAttribute('aria-label', 'Diamond grid artwork');
+    drawing.svg.removeAttribute('aria-hidden');
+    figure.append(drawing.svg);
+  } else figure.hidden = true;
+  if (artwork?.credit) {
+    const credit = document.createElement('figcaption');
+    credit.textContent = artwork.credit;
+    figure.append(credit);
+  }
+  layout.append(bench, slots, figure);
+  host.append(layout);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const animations: Animation[] = [];
+  const shown = new Set<string>();
+  let draggedPart: string | undefined;
+  const parts = new Map(assembly.parts.map((part) => [part.id, part]));
+  const partButtons = new Map(assembly.parts.map((part) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = part.label;
+    button.classList.toggle('mono', !!part.mono);
+    button.addEventListener('click', () => onSelect(part.id));
+    button.draggable = true;
+    button.addEventListener('dragstart', (event) => {
+      draggedPart = part.id;
+      event.dataTransfer?.setData('text/plain', part.label);
+    });
+    button.addEventListener('dragend', () => { draggedPart = undefined; });
+    bench.append(button);
+    return [part.id, button];
+  }));
+  const slotButtons = new Map(assembly.slots.map((slot) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(slot.order);
+    button.style.setProperty('--indent', String(slot.indent ?? 0));
+    button.setAttribute('aria-label', `Step ${slot.order} slot for ${parts.get(slot.accepts)!.label}`);
+    button.addEventListener('click', (event) => onPlace(slot, event.detail === 0));
+    button.addEventListener('dragover', (event) => { if (draggedPart) event.preventDefault(); });
+    button.addEventListener('drop', (event) => {
+      if (!draggedPart) return;
+      event.preventDefault();
+      onDrop(draggedPart, slot);
+      draggedPart = undefined;
+    });
+    slots.append(button);
+    return [slot.id, button];
+  }));
+
+  function show(id: string, delay = 0, duration = 200, draw = false) {
+    const info = drawing?.groups.get(id);
+    if (!info) return;
+    shown.add(id);
+    info.group.dataset.revealed = 'true';
+    info.group.style.opacity = String(info.opacity);
+    if (motion.matches) return;
+    if (!draw) {
+      animations.push(info.group.animate([{ opacity: 0.12 * info.opacity }, { opacity: info.opacity }],
+        { duration, easing: 'ease-out' }));
+      return;
+    }
+    for (const shape of info.group.querySelectorAll<SVGGeometryElement>('path, line')) {
+      const length = `${shape.getTotalLength()}px`;
+      animations.push(shape.animate([
+        { strokeDasharray: length, strokeDashoffset: length, opacity: 0 },
+        { strokeDasharray: length, strokeDashoffset: '0px', opacity: 1 },
+      ], { delay, duration, easing: 'ease-in-out', fill: 'backwards' }));
+    }
+  }
+
+  function stopAnimations() {
+    for (const animation of animations.splice(0)) animation.cancel();
+  }
+  motion.addEventListener('change', stopAnimations);
+
+  function reset() {
+    draggedPart = undefined;
+    bench.hidden = false;
+    stopAnimations();
+    shown.clear();
+    for (const { group, opacity } of drawing?.groups.values() ?? []) {
+      delete group.dataset.revealed;
+      group.style.opacity = String(opacity * 0.12);
+    }
+    for (const { id, order } of assembly.slots) {
+      const button = slotButtons.get(id)!;
+      button.textContent = String(order);
+      button.disabled = false;
+      button.classList.remove('mono');
+    }
+  }
+  reset();
+  return {
+    partButtons, slotButtons, reset,
+    place(slot: Slot, partId: string, state: SnapState) {
+      const button = slotButtons.get(slot.id)!;
+      const part = parts.get(partId)!;
+      button.disabled = true;
+      button.textContent = part.label;
+      button.classList.toggle('mono', !!part.mono);
+      for (const id of revealedLayers(assembly.slots, state)) {
+        if (!shown.has(id)) show(id);
+      }
+    },
+    complete() {
+      bench.hidden = true;
+      if (assembly.finale?.type !== 'draw') return;
+      const duration = 2500 / assembly.finale.layers.length;
+      assembly.finale.layers.forEach((id, index) => show(id, index * duration, duration, true));
+    },
+    destroy() {
+      stopAnimations();
+      motion.removeEventListener('change', stopAnimations);
+      layout.remove();
+    },
+  };
+}

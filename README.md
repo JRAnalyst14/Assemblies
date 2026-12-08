@@ -11,6 +11,7 @@ Assembly JSON lives in `content/assemblies/`. Valid files appear automatically i
 - `npm test` runs engine tests.
 - `npm run validate` checks assembly JSON against the schema and placement constraints.
 - `npm run check:contrast` checks section and assembly accents against the paper background.
+- `npm run generate:kolam` regenerates the Loops lesson artwork. `npm run check:generated` checks it against the tracked file.
 - `npm run check:snippets` runs the repository's Python lessons in step order, preserving JSON order for parallel slots. It compares their output with the lesson JSON and reports any mismatch. The checker tries `python3`, `python`, then `py -3`, with a five-second limit per snippet. Run it only on lesson code you trust.
 - `npm run build` type-checks and builds the static site to `dist/`.
 - Run `npx playwright install chromium` once, then `npm run test:browser` for the browser smoke test.

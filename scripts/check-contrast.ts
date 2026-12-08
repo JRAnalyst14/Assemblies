@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { sections } from '../src/engine/sections.ts';
 import { validateAssembly } from '../src/engine/validate.ts';
+import { artworks } from './artwork.ts';
 import { colors } from '../src/ui/tokens.ts';
 
 function luminance(hex: string) {
@@ -12,7 +13,7 @@ function luminance(hex: string) {
 const directory = new URL('../content/assemblies/', import.meta.url);
 const files = (await readdir(directory)).filter((file) => file.endsWith('.json')).sort();
 const assemblies = await Promise.all(files.map(async (file) =>
-  validateAssembly(JSON.parse(await readFile(new URL(encodeURIComponent(file), directory), 'utf8')))));
+  validateAssembly(JSON.parse(await readFile(new URL(encodeURIComponent(file), directory), 'utf8')), artworks)));
 const colorsToCheck = [
   ...sections.map(({ id, accent }) => ({ item: `section:${id}`, accent })),
   ...assemblies.map(({ id, accent }) => ({ item: `assembly:${id}`, accent })),

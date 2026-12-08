@@ -5,6 +5,9 @@ import { createEngine, resetState, type Assembly, type Point, type Slot } from '
 import { validateAssembly, validateCatalog } from '../engine/validate';
 import { mountCodePanel } from './code-panel';
 import { findSection, sections } from '../engine/sections';
+import { artworkId, validateArtwork } from '../engine/artwork';
+import { artworks } from './artwork-catalog';
+import { createStack } from '../renderer/stack';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
@@ -123,17 +126,20 @@ function fitStage({ width, height }: Assembly['canvas']) {
 async function start(assembly: Assembly, complete: () => void, series?: LessonSeries) {
   const setProgress = populateHeader(assembly, series);
   setProgress(0);
-  const { createScene, stageRatio } = await import('../renderer/scene');
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
-  host.style.setProperty('--bench-height', `${100 * (1 - stageRatio) * height / width}%`);
   await document.fonts.load('1rem Manrope');
-  const scene = await createScene(host, assembly);
-  const finale = await createFinale(host, assembly);
+  const stack = assembly.layout === 'stack' ? createStack(host, assembly,
+    assembly.artworkRef ? validateArtwork(artworks.get(artworkId(assembly.artworkRef))) : undefined,
+    select, placeSelection, attempt) : undefined;
+  const renderer = stack ? undefined : await import('../renderer/scene');
+  if (renderer) host.style.setProperty('--bench-height', `${100 * (1 - renderer.stageRatio) * height / width}%`);
+  const scene = await renderer?.createScene(host, assembly);
+  const finale = scene ? await createFinale(host, assembly) : undefined;
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
   const codePanel = mountCodePanel(codeHost, assembly);
-  const stopFittingStage = fitStage(assembly.canvas);
+  const stopFittingStage = scene && fitStage(assembly.canvas);
   const section = findSection(assembly.section)!;
   const next = series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
   const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
@@ -174,7 +180,6 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(assembly.sources,
     assembly.language ? 'Learning sources' : assembly.layout === 'timeline' ? 'Training sources' : undefined);
-  const { canvas, parts, size } = scene;
   const engine = createEngine(assembly);
   let state = resetState();
   let selected: string | undefined;
@@ -212,12 +217,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     return button;
   }
 
-  const partButtons = new Map(assembly.parts.map((part) => [
+  const partButtons = stack?.partButtons ?? new Map(assembly.parts.map((part) => [
     part.id,
-    addTarget(part.label, parts.get(part.id)!.home, { width: size, height: size }, () => select(part.id)),
+    addTarget(part.label, scene!.parts.get(part.id)!.home, { width: scene!.size, height: scene!.size }, () => select(part.id)),
   ]));
-  const slotButtons = new Map(assembly.slots.map((slot) => {
-    const location = scene.slotLocation(slot.id);
+  const slotButtons = stack?.slotButtons ?? new Map(assembly.slots.map((slot) => {
+    const location = scene!.slotLocation(slot.id);
     const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
     const day = slot.label ? `, ${slot.label}` : '';
     return [slot.id, addTarget(
@@ -227,7 +232,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       () => placeSelection(slot, true),
     )];
   }));
-  scene.onLayout(() => {
+  scene?.onLayout(() => {
     for (const [id, button] of slotButtons) {
       const location = scene.slotLocation(id);
       positionTarget(button, location, location);
@@ -266,7 +271,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       completionMessage.textContent = placementInfo;
       completionMessage.hidden = !shouldShowFinale(placementInfo, assembly.keyIdea);
       for (const button of partButtons.values()) button.hidden = true;
-      for (const button of slotButtons.values()) button.hidden = true;
+      if (scene) for (const button of slotButtons.values()) button.hidden = true;
       return;
     }
     const current = assembly.slots.filter((slot) => slot.order === step);
@@ -277,7 +282,6 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
 
   function attempt(partId: string, slot?: Slot, focusNext = false) {
-    const part = parts.get(partId)!;
     const result = engine.trySnap(state, partId, slot?.id ?? '');
     const matching = slot && slot.accepts !== partId
       ? assembly.slots.find((candidate) => candidate.accepts === partId && candidate.order === slot.order)
@@ -287,13 +291,13 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     reason.textContent = result.ok ? '' : hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;
-    scene.raise(part.view);
     if (result.ok) setSelected();
-    scene.settle(partId, result.ok ? scene.slotLocation(slot!.id) : part.home, result.ok, () => {
+    function settled() {
       settling = false;
       if (!result.ok) return;
 
-      scene.place(partId, slot!.id, engine.remainingCopies(state, partId));
+      scene?.place(partId, slot!.id, engine.remainingCopies(state, partId));
+      stack?.place(slot!, partId, state);
       feedback.placement(true);
       lastSlot = slot;
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;
@@ -303,8 +307,9 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       if (engine.isComplete(state)) {
         complete();
         feedback.complete();
-        host.classList.add('scene-complete');
-        scene.complete((reduce) => {
+        stack?.complete();
+        if (scene) host.classList.add('scene-complete');
+        scene?.complete((reduce) => {
           if (!finale) return;
           finale.show(reduce);
           scene.fadeSilhouette(reduce);
@@ -319,7 +324,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
           if (next) partButtons.get(next.accepts)?.focus();
         }
       }
-    });
+    }
+    if (scene) {
+      const part = scene.parts.get(partId)!;
+      scene.raise(part.view);
+      scene.settle(partId, result.ok ? scene.slotLocation(slot!.id) : part.home, result.ok, settled);
+    } else settled();
   }
 
   function placeSelection(slot: Slot, focusNext = false) {
@@ -328,96 +338,101 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     else reason.textContent = 'Select a part from the bench first.';
   }
 
-  function slotAt(point: Point) {
-    let closest: Slot | undefined;
-    let minDistance = Infinity;
-    for (const slot of assembly.slots) {
-      const location = scene.slotLocation(slot.id);
-      if (!scene.contains(location, point, location.width, location.height)) continue;
-      const distance = Math.hypot(location.x - point.x, location.y - point.y);
-      if (distance < minDistance) {
-        closest = slot;
-        minDistance = distance;
+  type CanvasScene = NonNullable<typeof scene>;
+  function bindCanvasInteractions(scene: CanvasScene) {
+    const { canvas, parts } = scene;
+    function slotAt(point: Point) {
+      let closest: Slot | undefined;
+      let minDistance = Infinity;
+      for (const slot of assembly.slots) {
+        const location = scene.slotLocation(slot.id);
+        if (!scene.contains(location, point, location.width, location.height)) continue;
+        const distance = Math.hypot(location.x - point.x, location.y - point.y);
+        if (distance < minDistance) {
+          closest = slot;
+          minDistance = distance;
+        }
+      }
+      return closest;
+    }
+
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || gesture || settling || engine.isComplete(state)) return;
+      const point = scene.toScenePoint(event);
+      const part = assembly.parts.find(({ id }) =>
+        !partButtons.get(id)!.hidden && scene.contains(parts.get(id)!.home, point),
+      );
+      const slot = part ? undefined : slotAt(point);
+      if (!part && !slot) return;
+
+      const home = part ? parts.get(part.id)!.home : point;
+      gesture = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: home.x - point.x,
+        offsetY: home.y - point.y,
+        lift: event.pointerType === 'touch' ? scene.cssToScene(24) : 0,
+        partId: part?.id,
+        slot,
+        moved: false,
+      };
+      canvas.setPointerCapture(event.pointerId);
+    });
+
+    function move(event: PointerEvent) {
+      if (!gesture || event.pointerId !== gesture.pointerId) return;
+      if (!gesture.moved) {
+        if (Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < 4) return;
+        gesture.moved = true;
+        if (gesture.partId) {
+          setSelected();
+          reason.textContent = '';
+          scene.raise(parts.get(gesture.partId)!.view);
+          scene.pickUp(gesture.partId);
+        }
+      }
+      if (!gesture.partId) return;
+
+      const part = parts.get(gesture.partId)!;
+      const point = scene.toScenePoint(event);
+      dragPoint.x = point.x + gesture.offsetX;
+      dragPoint.y = point.y + gesture.offsetY;
+      part.view.position.set(dragPoint.x, dragPoint.y - gesture.lift);
+      scene.highlight(dragPoint);
+    }
+
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', (event) => {
+      if (!gesture || event.pointerId !== gesture.pointerId) return;
+      move(event);
+      const { partId, slot, moved } = gesture;
+      gesture = undefined;
+      scene.highlight();
+      if (partId) {
+        if (moved) attempt(partId, slotAt(dragPoint));
+        else select(partId);
+      } else if (!moved && slot && slotAt(scene.toScenePoint(event)) === slot) {
+        placeSelection(slot);
+      }
+    });
+
+    function cancel(event: PointerEvent) {
+      if (!gesture || event.pointerId !== gesture.pointerId) return;
+      const { partId, moved } = gesture;
+      gesture = undefined;
+      scene.highlight();
+      if (partId && moved) {
+        const part = parts.get(partId)!;
+        settling = true;
+        scene.settle(partId, part.home, false, () => { settling = false; }, true);
       }
     }
-    return closest;
+
+    canvas.addEventListener('pointercancel', cancel);
+    canvas.addEventListener('lostpointercapture', cancel);
   }
-
-  canvas.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || gesture || settling || engine.isComplete(state)) return;
-    const point = scene.toScenePoint(event);
-    const part = assembly.parts.find(({ id }) =>
-      !partButtons.get(id)!.hidden && scene.contains(parts.get(id)!.home, point),
-    );
-    const slot = part ? undefined : slotAt(point);
-    if (!part && !slot) return;
-
-    const home = part ? parts.get(part.id)!.home : point;
-    gesture = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      offsetX: home.x - point.x,
-      offsetY: home.y - point.y,
-      lift: event.pointerType === 'touch' ? scene.cssToScene(24) : 0,
-      partId: part?.id,
-      slot,
-      moved: false,
-    };
-    canvas.setPointerCapture(event.pointerId);
-  });
-
-  function move(event: PointerEvent) {
-    if (!gesture || event.pointerId !== gesture.pointerId) return;
-    if (!gesture.moved) {
-      if (Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY) < 4) return;
-      gesture.moved = true;
-      if (gesture.partId) {
-        setSelected();
-        reason.textContent = '';
-        scene.raise(parts.get(gesture.partId)!.view);
-        scene.pickUp(gesture.partId);
-      }
-    }
-    if (!gesture.partId) return;
-
-    const part = parts.get(gesture.partId)!;
-    const point = scene.toScenePoint(event);
-    dragPoint.x = point.x + gesture.offsetX;
-    dragPoint.y = point.y + gesture.offsetY;
-    part.view.position.set(dragPoint.x, dragPoint.y - gesture.lift);
-    scene.highlight(dragPoint);
-  }
-
-  canvas.addEventListener('pointermove', move);
-  canvas.addEventListener('pointerup', (event) => {
-    if (!gesture || event.pointerId !== gesture.pointerId) return;
-    move(event);
-    const { partId, slot, moved } = gesture;
-    gesture = undefined;
-    scene.highlight();
-    if (partId) {
-      if (moved) attempt(partId, slotAt(dragPoint));
-      else select(partId);
-    } else if (!moved && slot && slotAt(scene.toScenePoint(event)) === slot) {
-      placeSelection(slot);
-    }
-  });
-
-  function cancel(event: PointerEvent) {
-    if (!gesture || event.pointerId !== gesture.pointerId) return;
-    const { partId, moved } = gesture;
-    gesture = undefined;
-    scene.highlight();
-    if (partId && moved) {
-      const part = parts.get(partId)!;
-      settling = true;
-      scene.settle(partId, part.home, false, () => { settling = false; }, true);
-    }
-  }
-
-  canvas.addEventListener('pointercancel', cancel);
-  canvas.addEventListener('lostpointercapture', cancel);
+  if (scene) bindCanvasInteractions(scene);
 
   function restart() {
     state = resetState();
@@ -427,7 +442,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     reason.textContent = '';
     clearShare();
     host.classList.remove('scene-complete');
-    scene.reset();
+    scene?.reset();
+    stack?.reset();
     finale?.reset();
     recipePanel.reset();
     codePanel?.update(state, false);
@@ -444,13 +460,14 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   codePanel?.update(state, false);
 
   return () => {
-    stopFittingStage();
+    stopFittingStage?.();
     reset.removeEventListener('click', restart);
     share.removeEventListener('click', handleShare);
     clearShare();
     recipePanel.reset();
     finale?.reset();
-    scene.destroy();
+    scene?.destroy();
+    stack?.destroy();
     host.replaceChildren();
     host.classList.remove('scene-complete');
     method.querySelector('ol')!.replaceChildren();
@@ -468,7 +485,7 @@ function mountRouter() {
     eager: true,
     import: 'default',
   });
-  const assemblies = Object.values(modules).map(validateAssembly).sort((a, b) =>
+  const assemblies = Object.values(modules).map((value) => validateAssembly(value, artworks)).sort((a, b) =>
     (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title),
   );
   if (!assemblies.length) throw new Error('No assemblies found.');

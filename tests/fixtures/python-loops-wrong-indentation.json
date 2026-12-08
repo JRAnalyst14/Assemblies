@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 14,
+  "id": "python-loops",
+  "title": "Loops",
+  "order": 7,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 8,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-diamond",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 2
+  },
+  "summary": "Build a nested loop that prints a diamond of dots.",
+  "keyIdea": "A loop repeats work, and a loop inside a loop covers a whole grid.",
+  "codeNote": "The program prints the dots as text. The woven loops are drawn around them for fun.",
+  "expectedOutput": "    •\n  • • •\n• • • • •\n  • • •\n    •",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "row-loop",
+      "label": "for row",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "for row placed."
+    },
+    {
+      "id": "empty-line",
+      "label": "empty line",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "empty line placed."
+    },
+    {
+      "id": "col-loop",
+      "label": "for col",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "for col placed."
+    },
+    {
+      "id": "diamond-rule",
+      "label": "diamond rule",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "diamond rule placed."
+    },
+    {
+      "id": "add-dot",
+      "label": "add a dot",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "add a dot placed."
+    },
+    {
+      "id": "else-gap",
+      "label": "else gap",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "else gap placed."
+    },
+    {
+      "id": "print-row",
+      "label": "print row",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Your program printed a diamond of dots."
+    }
+  ],
+  "slots": [
+    {
+      "id": "row-loop-slot",
+      "accepts": "row-loop",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "for row in range(5):"
+      ],
+      "reveal": [
+        "guides-rows"
+      ],
+      "whyHere": "Start with the row loop so the program works one row at a time.",
+      "recipe": {
+        "instruction": "A for loop repeats the steps inside it. range(5) gives row numbers 0 to 4."
+      }
+    },
+    {
+      "id": "empty-line-slot",
+      "accepts": "empty-line",
+      "x": 244,
+      "y": 97,
+      "order": 2,
+      "indent": 1,
+      "code": [
+        "    line = \"\""
+      ],
+      "whyHere": "Clear the line before adding any cells for the new row.",
+      "recipe": {
+        "instruction": "Start each row with an empty line of text."
+      }
+    },
+    {
+      "id": "col-loop-slot",
+      "accepts": "col-loop",
+      "x": 244,
+      "y": 149,
+      "order": 3,
+      "indent": 1,
+      "code": [
+        "    for col in range(5):"
+      ],
+      "reveal": [
+        "guides-cols"
+      ],
+      "whyHere": "Open the column loop after starting the new line.",
+      "recipe": {
+        "instruction": "A loop inside a loop visits every column of every row, like walking a grid."
+      }
+    },
+    {
+      "id": "diamond-rule-slot",
+      "accepts": "diamond-rule",
+      "x": 268,
+      "y": 201,
+      "order": 4,
+      "indent": 2,
+      "code": [
+        "        if abs(row - 2) + abs(col - 2) <= 2:"
+      ],
+      "reveal": [
+        "diamond"
+      ],
+      "whyHere": "Check each cell before deciding what to add to the line.",
+      "recipe": {
+        "instruction": "abs() gives a distance. Cells within two steps of the centre form a diamond."
+      }
+    },
+    {
+      "id": "add-dot-slot",
+      "accepts": "add-dot",
+      "x": 292,
+      "y": 253,
+      "order": 5,
+      "indent": 3,
+      "code": [
+        "            line += \"• \""
+      ],
+      "reveal": [
+        "dots"
+      ],
+      "whyHere": "Add the dot inside the rule so it only appears in matching cells.",
+      "recipe": {
+        "instruction": "Add a dot to the line for cells inside the diamond."
+      }
+    },
+    {
+      "id": "else-gap-slot",
+      "accepts": "else-gap",
+      "x": 268,
+      "y": 305,
+      "order": 6,
+      "indent": 2,
+      "code": [
+        "        else:",
+        "            line += \"  \""
+      ],
+      "whyHere": "Add the alternative after the dot case to handle cells outside the diamond.",
+      "recipe": {
+        "instruction": "Cells outside the diamond get empty space so the dots stay aligned."
+      }
+    },
+    {
+      "id": "print-row-slot",
+      "accepts": "print-row",
+      "x": 244,
+      "y": 357,
+      "order": 7,
+      "indent": 1,
+      "code": [
+        "        print(line.rstrip())"
+      ],
+      "whyHere": "Print after the column loop so each row appears once.",
+      "recipe": {
+        "instruction": "print() shows the finished row. rstrip() trims spaces at the end."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Python Tutorial · for statements and range()",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "name": "Sahapedia · Significance of Kolam in Tamil Culture",
+      "url": "https://www.sahapedia.org/significance-of-kolam-tamil-culture"
+    }
+  ]
+}

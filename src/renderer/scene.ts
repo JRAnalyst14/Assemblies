@@ -115,7 +115,8 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     const label = new Text({
       text: part.label,
       style: {
-        ...textStyle, fontSize: size * (connectors ? 0.21 : 0.16), align: 'center',
+        ...textStyle, fontFamily: part.mono ? 'JetBrains Mono' : textStyle.fontFamily,
+        fontSize: size * (connectors ? 0.21 : 0.16), align: 'center',
       },
     });
     label.anchor.set(0.5);
