@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 14,
+  "id": "python-exceptions",
+  "title": "Exceptions",
+  "order": 9,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Intermediate",
+  "minutes": 8,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "safety-net",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 100
+  },
+  "summary": "Catch errors so a program can recover instead of crashing.",
+  "keyIdea": "try attempts risky code, except handles the failure, and finally always runs.",
+  "expectedOutput": "Not a number\nDone",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "try",
+      "label": "try",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed try."
+    },
+    {
+      "id": "risky",
+      "label": "risky line",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed risky line."
+    },
+    {
+      "id": "except",
+      "label": "except",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed except."
+    },
+    {
+      "id": "handle",
+      "label": "handle it",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed handle it."
+    },
+    {
+      "id": "else",
+      "label": "else",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed else."
+    },
+    {
+      "id": "success",
+      "label": "success path",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed success path."
+    },
+    {
+      "id": "finally",
+      "label": "finally",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed finally."
+    },
+    {
+      "id": "always",
+      "label": "always runs",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "The error was caught and the program carried on."
+    }
+  ],
+  "slots": [
+    {
+      "id": "try-slot",
+      "accepts": "try",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "try:"
+      ],
+      "reveal": [
+        "path"
+      ],
+      "whyHere": "Open the try block before writing code that might fail.",
+      "recipe": {
+        "instruction": "Code that might fail goes inside try."
+      }
+    },
+    {
+      "id": "risky-slot",
+      "accepts": "risky",
+      "x": 244,
+      "y": 93,
+      "order": 2,
+      "indent": 1,
+      "code": [
+        "    number = int(\"abc\")"
+      ],
+      "reveal": [
+        "gap"
+      ],
+      "whyHere": "Put the conversion inside try so an error can be caught.",
+      "recipe": {
+        "instruction": "int(\"abc\") cannot turn text into a number, so Python raises a ValueError."
+      }
+    },
+    {
+      "id": "except-slot",
+      "accepts": "except",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "except ValueError:"
+      ],
+      "reveal": [
+        "net"
+      ],
+      "whyHere": "except must come right after the try block.",
+      "recipe": {
+        "instruction": "except catches that kind of error, so the program does not crash."
+      }
+    },
+    {
+      "id": "handle-slot",
+      "accepts": "handle",
+      "x": 244,
+      "y": 189,
+      "order": 4,
+      "indent": 1,
+      "code": [
+        "    print(\"Not a number\")"
+      ],
+      "reveal": [
+        "caught"
+      ],
+      "whyHere": "Indent the error message inside the except block.",
+      "recipe": {
+        "instruction": "This line runs because an error was caught."
+      }
+    },
+    {
+      "id": "else-slot",
+      "accepts": "else",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "else:"
+      ],
+      "reveal": [
+        "else-route"
+      ],
+      "whyHere": "Add else after the error handling block.",
+      "recipe": {
+        "instruction": "else runs only when no error happened."
+      }
+    },
+    {
+      "id": "success-slot",
+      "accepts": "success",
+      "x": 244,
+      "y": 285,
+      "order": 6,
+      "indent": 1,
+      "code": [
+        "    print(\"Converted\", number)"
+      ],
+      "whyHere": "Put the success message in else so it runs only after a successful conversion.",
+      "recipe": {
+        "instruction": "Python skips this line because the conversion raised an error."
+      }
+    },
+    {
+      "id": "finally-slot",
+      "accepts": "finally",
+      "x": 220,
+      "y": 333,
+      "order": 7,
+      "indent": 0,
+      "code": [
+        "finally:"
+      ],
+      "reveal": [
+        "finish"
+      ],
+      "whyHere": "finally comes last, after the optional success path.",
+      "recipe": {
+        "instruction": "finally always runs, even after an error. It is where cleanup belongs."
+      }
+    },
+    {
+      "id": "always-slot",
+      "accepts": "always",
+      "x": 244,
+      "y": 381,
+      "order": 8,
+      "indent": 1,
+      "code": [
+        "    print(\"Done\")"
+      ],
+      "whyHere": "Indent Done inside finally so it always prints.",
+      "recipe": {
+        "instruction": "This prints no matter what happened above."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "flow"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Python Tutorial · Errors and Exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html"
+    }
+  ]
+}

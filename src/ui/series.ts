@@ -29,6 +29,10 @@ export function groupSeries(assemblies: Assembly[]) {
   return series;
 }
 
+export function roadmapEntries(lessons: readonly Assembly[]) {
+  return lessons.map((lesson, index) => ({ lesson, ordinal: index + 1 }));
+}
+
 export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed: ReadonlySet<string>) {
   const list = page.querySelector<HTMLOListElement>('#roadmap-lessons')!;
   const first = series.lessons[0];
@@ -50,21 +54,21 @@ export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed:
   const observer = new ResizeObserver((entries) => {
     for (const { target } of entries) layouts.get(target)?.();
   });
-  for (const [index, lesson] of series.lessons.entries()) {
+  for (const { ordinal, lesson } of roadmapEntries(series.lessons)) {
     const done = completed.has(lesson.id);
     const item = document.createElement('li');
-    item.value = lesson.series!.position;
     const node = document.createElement('span');
     node.className = 'roadmap-node';
     node.setAttribute('aria-hidden', 'true');
-    node.textContent = done ? '✓' : String(item.value);
+    node.textContent = done ? '✓' : String(ordinal);
     item.classList.toggle('roadmap-done', done);
 
     const link = document.createElement('a');
     link.href = `#${encodeURIComponent(lesson.id)}`;
     link.className = 'roadmap-lesson';
     link.style.setProperty('--tile-accent', lesson.accent);
-    const preview = createPreview(lesson, `roadmap-${index}`);
+    const preview = createPreview(lesson, `roadmap-${ordinal}`);
+    preview.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     const details = document.createElement('div');
     details.className = 'roadmap-details';
     const title = document.createElement('h2');

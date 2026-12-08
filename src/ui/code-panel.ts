@@ -1,5 +1,5 @@
 import type { Assembly, SnapState } from '../engine/snap';
-import { canonicalSlots } from '../engine/code';
+import { codeLines } from '../engine/code';
 import { tokenizePython } from './python';
 
 export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
@@ -45,7 +45,7 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
   }
   panel.append(output, status);
 
-  const slots = canonicalSlots(assembly.slots);
+  const program = codeLines(assembly.slots);
   let source = '';
   copy.addEventListener('click', async () => {
     try {
@@ -58,8 +58,7 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
 
   return {
     update(state: SnapState, complete: boolean, newest?: string) {
-      const lines = slots.flatMap((slot) => Object.hasOwn(state.placed, slot.id)
-        ? (slot.code ?? []).map((text) => ({ text, slotId: slot.id })) : []);
+      const lines = program.filter(({ slotId }) => Object.hasOwn(state.placed, slotId));
       source = lines.map(({ text }) => text).join('\n');
       copy.disabled = !lines.length;
       output.hidden = !complete;

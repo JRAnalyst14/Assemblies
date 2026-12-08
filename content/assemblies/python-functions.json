@@ -14,7 +14,7 @@
   "series": {
     "id": "python-fundamentals",
     "title": "Python Fundamentals",
-    "position": 4
+    "position": 40
   },
   "summary": "Write a function once and call it again and again.",
   "keyIdea": "A function packages steps with a name, and a parameter lets one function do many jobs.",

@@ -19,6 +19,12 @@ it('reports expected and actual lines for a failing fixture', () => {
     .toThrow('Output differs (- expected, + actual):\n- "wrong"\n+ "first second"');
 });
 
+it('preserves blank source lines when passing a program to Python', () => {
+  const assembly = validateAssembly(good);
+  const slots = [{ ...assembly.slots[0], order: 1, code: ['import sys', '', 'print(sys._getframe().f_lineno)'] }];
+  expect(() => checkSnippet({ ...assembly, slots, expectedOutput: '3' }, python)).not.toThrow();
+});
+
 const artworks = new Map([['kolam-diamond', kolam]]);
 
 it('runs the Loops program and preserves the diamond’s leading spaces', () => {

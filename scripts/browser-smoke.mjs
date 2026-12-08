@@ -12,6 +12,8 @@ import variables from '../content/assemblies/python-variables-and-types.json' wi
 import loops from '../content/assemblies/python-loops.json' with { type: 'json' };
 import conditionals from '../content/assemblies/python-conditionals.json' with { type: 'json' };
 import functions from '../content/assemblies/python-functions.json' with { type: 'json' };
+import exceptions from '../content/assemblies/python-exceptions.json' with { type: 'json' };
+import logging from '../content/assemblies/python-logging.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -335,7 +337,7 @@ try {
       const continuation = page.locator('#continue-strip').getByRole('link', { name: /Continue: Conditionals/ });
       await continuation.waitFor();
       assert.match(await continuation.textContent(), /Python Fundamentals/);
-      assert.match(await sections.locator('a[href="#code"]').textContent(), /4 lessons/);
+      assert.match(await sections.locator('a[href="#code"]').textContent(), /6 lessons/);
       await continuation.click();
       await checkRoute(page, conditionals.title, `${conditionals.title} · Assemblies`);
       await page.close();
@@ -800,7 +802,7 @@ try {
         };
       });
       const seriesTitle = 'Python Fundamentals';
-      const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 4 lessons' });
+      const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 6 lessons' });
       await seriesTile.waitFor();
       assert.equal(await page.getByRole('link', { name: /Variables and Types/ }).count(), 0);
       const tileMark = seriesTile.locator('.weave-mark');
@@ -859,15 +861,34 @@ try {
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       const lessons = page.locator('#roadmap-lessons');
       assert.deepEqual(await lessons.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
-        [variables, conditionals, loops, functions].map(({ id }) => `#${id}`));
+        [variables, conditionals, loops, functions, exceptions, logging].map(({ id }) => `#${id}`));
+      assert.deepEqual(await lessons.locator('.roadmap-node').allTextContents(), ['1', '2', '3', '4', '5', '6']);
       assert.equal(await page.locator('#roadmap-section').textContent(), 'Code');
       assert.equal(await page.locator('#roadmap-description').textContent(), variables.series.description);
-      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '0 of 4 complete');
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '0 of 6 complete');
       await lessons.getByText('Start', { exact: true }).waitFor();
       const markBounds = await page.locator('#roadmap-mark .weave-mark').boundingBox();
       const introBounds = await page.locator('.roadmap-intro').boundingBox();
       const previewBounds = await lessons.locator('.gallery-preview').first().boundingBox();
       const detailsBounds = await lessons.locator('.roadmap-details').first().boundingBox();
+      const cardHeights = await lessons.locator('.roadmap-lesson').evaluateAll((cards) =>
+        cards.map((card) => card.getBoundingClientRect().height));
+      assert.ok(cardHeights.every((height) => Math.abs(height - cardHeights[0]) < 1));
+      const previewHeight = touch ? 180 : 220;
+      const previews = await lessons.locator('.gallery-preview').evaluateAll((frames) =>
+        frames.map((frame) => ({ height: getComputedStyle(frame).height, fit: frame.getAttribute('preserveAspectRatio') })));
+      assert.ok(previews.every(({ height, fit }) => height === `${previewHeight}px` && fit === 'xMidYMid meet'));
+      const portrait = lessons.locator('a[href="#python-conditionals"] .gallery-preview');
+      assert.equal(await portrait.getAttribute('viewBox'), '0 0 300 420');
+      assert.ok(await portrait.evaluate((svg) => {
+        const { x, y, width, height } = svg.viewBox.baseVal;
+        const matrix = svg.getScreenCTM();
+        const start = new DOMPoint(x, y).matrixTransform(matrix);
+        const end = new DOMPoint(x + width, y + height).matrixTransform(matrix);
+        const frame = svg.getBoundingClientRect();
+        return start.x > frame.left && start.y > frame.top && end.x < frame.right && end.y < frame.bottom &&
+          Math.abs((end.x - start.x) / (end.y - start.y) - width / height) < 0.001;
+      }));
       if (touch) {
         assert.ok(introBounds.y >= markBounds.y + markBounds.height);
         assert.ok(detailsBounds.y >= previewBounds.y + previewBounds.height);
@@ -971,10 +992,15 @@ try {
       await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: seriesTitle }).click();
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       await page.locator('#roadmap-lessons [aria-label="Completed"]').waitFor();
-      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 4 complete');
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 6 complete');
       assert.equal(await lessons.locator('.roadmap-node').first().textContent(), '✓');
       await lessons.getByRole('link', { name: /Conditionals.*Continue/ }).waitFor();
-      await capture(page, `python-four-lesson-roadmap-${suffix}.png`);
+      if (!touch) {
+        const path = page.locator('#roadmap-mark path[data-weave-played]');
+        await path.waitFor();
+        await path.evaluate(async (line) => Promise.all(line.getAnimations().map(({ finished }) => finished)));
+      }
+      await capture(page, `python-six-lesson-roadmap-${suffix}.png`);
       await page.getByRole('link', { name: '← Code' }).click();
       await checkRoute(page, 'Code', 'Code · Assemblies');
       await page.getByRole('link', { name: '← All sections' }).click();
@@ -1073,6 +1099,17 @@ try {
         for (const id of slot.reveal ?? []) layers.add(id);
         if (index === lesson.slots.length - 1) for (const id of lesson.finale.layers) layers.add(id);
         assert.deepEqual((await revealed()).sort(), [...layers].sort());
+        if (lesson === logging && index === 0) {
+          const lines = page.locator('.code-line');
+          assert.equal(await lines.count(), slot.code.length);
+          assert.equal(await lines.nth(2).locator('.code-number').textContent(), '3');
+          assert.equal(await lines.nth(2).locator('code').textContent(), '');
+          assert.equal(await lines.nth(3).locator('.code-number').textContent(), '4');
+          assert.equal(await lines.nth(3).locator('code').textContent(), 'logging.basicConfig(');
+          const empty = await lines.nth(2).boundingBox();
+          const basicConfig = await lines.nth(3).boundingBox();
+          assert.ok(empty.height > 0 && basicConfig.y >= empty.y + empty.height - 1);
+        }
         if (lesson === conditionals && index === 0) {
           await figure.getByText('30', { exact: true }).waitFor();
           for (const zone of ['Hot', 'Warm', 'Cool']) await figure.getByText(zone, { exact: true }).waitFor();
@@ -1095,7 +1132,8 @@ try {
           await shot('.code-line:nth-child(4)', 'line-4');
           await shot('.stage-card', 'diamond');
         }
-        if ((lesson === conditionals && index === 3) || (lesson !== conditionals && index === 4)) {
+        const mid = lesson === loops || lesson === functions ? 4 : 3;
+        if (index === mid) {
           await shot('#assembly-workspace', 'mid-build');
         }
       }
@@ -1116,7 +1154,8 @@ try {
       await page.close();
       console.log(`${suffix} verified ${lesson.title} order, block selection, staged artwork, finale, output, and reset.`);
     }
-    for (const [lesson, next] of [[conditionals, loops], [loops, functions], [functions, undefined]]) {
+    for (const [lesson, next] of [[conditionals, loops], [loops, functions], [functions, exceptions],
+      [exceptions, logging], [logging, undefined]]) {
       await exerciseStack(lesson, false, next);
       await exerciseStack(lesson, true, next);
     }

@@ -1,0 +1,48 @@
+{
+  "title": "Five stepping stones, with a safety net under the gap",
+  "viewBox": [0, 0, 480, 300],
+  "layers": [
+    {
+      "id": "path",
+      "kind": "paths",
+      "stroke": "#403586",
+      "fill": "#403586",
+      "fillOpacity": 0.12,
+      "elements": [
+        "M 28 114 h 38 q 9 0 9 9 v 8 q 0 9 -9 9 H 28 q -9 0 -9 -9 v -8 q 0 -9 9 -9 Z",
+        "M 104 114 h 38 q 9 0 9 9 v 8 q 0 9 -9 9 h -38 q -9 0 -9 -9 v -8 q 0 -9 9 -9 Z",
+        "M 180 114 h 38 q 9 0 9 9 v 8 q 0 9 -9 9 h -38 q -9 0 -9 -9 v -8 q 0 -9 9 -9 Z",
+        "M 332 114 h 38 q 9 0 9 9 v 8 q 0 9 -9 9 h -38 q -9 0 -9 -9 v -8 q 0 -9 9 -9 Z",
+        "M 408 114 h 38 q 9 0 9 9 v 8 q 0 9 -9 9 h -38 q -9 0 -9 -9 v -8 q 0 -9 9 -9 Z"
+      ]
+    },
+    {
+      "id": "gap", "kind": "paths", "stroke": "#403586", "dash": [6, 7], "opacity": 0.7,
+      "elements": ["M 234 127 H 316"],
+      "labels": [{ "x": 275, "y": 103, "text": "!", "align": "middle" }]
+    },
+    {
+      "id": "net", "kind": "paths", "stroke": "#625D61", "opacity": 0.85,
+      "elements": [
+        "M 220 147 C 227 205 251 232 275 232 C 299 232 323 205 330 147",
+        "M 226 168 C 253 203 293 221 308 212 M 324 168 C 297 203 257 221 242 212",
+        "M 235 194 Q 275 220 315 194 M 246 212 Q 275 229 304 212"
+      ]
+    },
+    { "id": "caught", "kind": "dots", "fill": "#403586", "elements": [[275, 217, 8]] },
+    {
+      "id": "else-route", "kind": "paths", "stroke": "#625D61", "dash": [6, 7], "opacity": 0.7,
+      "elements": ["M 222 112 C 242 53 308 53 328 112"],
+      "labels": [{ "x": 275, "y": 54, "text": "else", "align": "middle" }]
+    },
+    {
+      "id": "finish", "kind": "paths", "stroke": "#403586",
+      "elements": ["M 427 114 V 56 L 454 66 L 427 77"],
+      "labels": [{ "x": 447, "y": 34, "text": "finally", "align": "end" }]
+    },
+    {
+      "id": "flow", "kind": "paths", "stroke": "#403586",
+      "elements": ["M 47 127 H 199 C 232 127 239 217 275 217 S 314 127 350 127 H 427 V 80"]
+    }
+  ]
+}

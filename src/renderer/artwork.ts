@@ -16,6 +16,8 @@ export function createArtwork(artwork: Artwork) {
       group.setAttribute('stroke', layer.stroke);
       group.setAttribute('stroke-width', layer.kind === 'lines' ? '1' : '3');
     }
+    if (layer.dash) group.setAttribute('stroke-dasharray', layer.dash.join(' '));
+    if (layer.fillOpacity !== undefined) group.setAttribute('fill-opacity', String(layer.fillOpacity));
     const shapes = layer.kind === 'lines'
       ? layer.elements.map(([x1, y1, x2, y2]) => element('line', { x1, y1, x2, y2 }))
       : layer.kind === 'dots'
@@ -24,7 +26,7 @@ export function createArtwork(artwork: Artwork) {
     group.append(...shapes, ...(layer.labels ?? []).map(({ x, y, text, align = 'start' }) => {
       const label = element('text', {
         x, y, 'text-anchor': align, 'dominant-baseline': 'middle',
-        fill: 'var(--ink)', stroke: 'none', 'font-family': 'Manrope, sans-serif', 'font-size': 24,
+        fill: 'var(--ink)', 'fill-opacity': 1, stroke: 'none', 'font-family': 'Manrope, sans-serif', 'font-size': 24,
       });
       label.textContent = text;
       return label;

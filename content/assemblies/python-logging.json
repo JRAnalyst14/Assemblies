@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 14,
+  "id": "python-logging",
+  "title": "Logging",
+  "order": 10,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Intermediate",
+  "minutes": 8,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "log-levels",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 110
+  },
+  "summary": "Record what a program does, and filter by severity.",
+  "keyIdea": "Logging records what a program is doing, and the level decides which messages appear.",
+  "codeNote": "Logging writes to the error stream by default. This example sends it to standard output so it appears below.",
+  "expectedOutput": "WARNING: Disk space is low\nERROR: Could not save file\nCRITICAL: System shutting down",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "config",
+      "label": "set up",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed set up."
+    },
+    {
+      "id": "debug",
+      "label": "debug",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed debug."
+    },
+    {
+      "id": "info",
+      "label": "info",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed info."
+    },
+    {
+      "id": "warning",
+      "label": "warning",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed warning."
+    },
+    {
+      "id": "error",
+      "label": "error",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed error."
+    },
+    {
+      "id": "critical",
+      "label": "critical",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Three messages made it past the threshold."
+    }
+  ],
+  "slots": [
+    {
+      "id": "config-slot",
+      "accepts": "config",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "import logging",
+        "import sys",
+        "",
+        "logging.basicConfig(",
+        "    stream=sys.stdout,",
+        "    level=logging.WARNING,",
+        "    format=\"%(levelname)s: %(message)s\",",
+        ")"
+      ],
+      "reveal": [
+        "ladder",
+        "threshold"
+      ],
+      "whyHere": "Set the threshold before sending any log messages.",
+      "recipe": {
+        "instruction": "Set up logging once. level=WARNING means only WARNING and above are printed."
+      }
+    },
+    {
+      "id": "debug-slot",
+      "accepts": "debug",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "logging.debug(\"Details for developers\")"
+      ],
+      "reveal": [
+        "rung-debug"
+      ],
+      "whyHere": "Start at DEBUG, the least severe level in this example.",
+      "recipe": {
+        "instruction": "DEBUG gives details while developing. It is below the threshold, so it is hidden."
+      }
+    },
+    {
+      "id": "info-slot",
+      "accepts": "info",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "logging.info(\"Program started\")"
+      ],
+      "reveal": [
+        "rung-info"
+      ],
+      "whyHere": "INFO is more serious than DEBUG and comes next on the ladder.",
+      "recipe": {
+        "instruction": "INFO confirms things are working. It is also hidden at this level."
+      }
+    },
+    {
+      "id": "warning-slot",
+      "accepts": "warning",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "logging.warning(\"Disk space is low\")"
+      ],
+      "reveal": [
+        "rung-warning"
+      ],
+      "whyHere": "Reach WARNING after the two levels below the threshold.",
+      "recipe": {
+        "instruction": "WARNING signals something unexpected. It is at the threshold, so it prints."
+      }
+    },
+    {
+      "id": "error-slot",
+      "accepts": "error",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "logging.error(\"Could not save file\")"
+      ],
+      "reveal": [
+        "rung-error"
+      ],
+      "whyHere": "Show ERROR above WARNING because it is more serious.",
+      "recipe": {
+        "instruction": "ERROR means something failed."
+      }
+    },
+    {
+      "id": "critical-slot",
+      "accepts": "critical",
+      "x": 220,
+      "y": 285,
+      "order": 6,
+      "indent": 0,
+      "code": [
+        "logging.critical(\"System shutting down\")"
+      ],
+      "reveal": [
+        "rung-critical"
+      ],
+      "whyHere": "Finish with CRITICAL, the most serious level.",
+      "recipe": {
+        "instruction": "CRITICAL means the program may not be able to continue."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "shown"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Python Logging HOWTO",
+      "url": "https://docs.python.org/3/howto/logging.html"
+    },
+    {
+      "name": "Python logging module reference",
+      "url": "https://docs.python.org/3/library/logging.html"
+    }
+  ]
+}

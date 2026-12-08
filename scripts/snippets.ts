@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import type { Assembly } from '../src/engine/snap.ts';
-import { canonicalSlots } from '../src/engine/code.ts';
+import { codeLines } from '../src/engine/code.ts';
 
 interface Interpreter { command: string; args: string[] }
 
@@ -15,7 +15,7 @@ export function findPython(): Interpreter {
 }
 
 export function checkSnippet(assembly: Assembly, interpreter: Interpreter): void {
-  const program = canonicalSlots(assembly.slots).flatMap(({ code }) => code ?? []).join('\n');
+  const program = codeLines(assembly.slots).map(({ text }) => text).join('\n');
   const result = spawnSync(interpreter.command, [...interpreter.args, '-I', '-X', 'utf8', '-'], {
     input: program + '\n', encoding: 'utf8', timeout: 5000, maxBuffer: 1024 * 1024, windowsHide: true,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8' },

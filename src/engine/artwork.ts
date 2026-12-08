@@ -4,6 +4,8 @@ import type { Slot, SnapState } from './snap.ts';
 
 type Style = {
   id: string; stroke?: string; fill?: string; opacity?: number;
+  dash?: number[];
+  fillOpacity?: number;
   labels?: { x: number; y: number; text: string; align?: 'start' | 'middle' | 'end' }[];
 };
 export type ArtworkLayer = Style & (
@@ -41,6 +43,8 @@ const validate = ajv.compile<Artwork>({
         properties: {
           id: text, kind: { const: kind }, stroke: color, fill: color,
           opacity: { type: 'number', minimum: 0, maximum: 1 },
+          fillOpacity: { type: 'number', minimum: 0, maximum: 1 },
+          dash: { type: 'array', minItems: 1, items: positive },
           labels: {
             type: 'array', items: {
               type: 'object', additionalProperties: false, required: ['x', 'y', 'text'],

@@ -284,6 +284,7 @@ h1[tabindex="-1"]:focus {
 
 #roadmap-lessons {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: var(--space-16);
   margin: var(--space-24) 0 0;
   padding: 0;
@@ -329,10 +330,17 @@ h1[tabindex="-1"]:focus {
 
 .roadmap-lesson {
   display: grid;
+  align-self: stretch;
+  grid-template-rows: 180px auto;
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   text-decoration: none;
+}
+
+.roadmap-lesson .gallery-preview {
+  height: 180px;
+  padding: var(--space-16);
 }
 
 .roadmap-details { padding: var(--space-16); }
@@ -346,10 +354,12 @@ h1[tabindex="-1"]:focus {
   #roadmap-mark { grid-area: 1 / 2; }
   #roadmap-mark .weave-mark { width: 15rem; }
   #roadmap-lessons > li { gap: var(--space-16); }
-  .roadmap-lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .roadmap-lesson {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto;
+  }
   .roadmap-lesson .gallery-preview {
-    height: 100%;
-    min-height: 9rem;
+    height: 220px;
     border-radius: var(--radius) 0 0 var(--radius);
   }
 }

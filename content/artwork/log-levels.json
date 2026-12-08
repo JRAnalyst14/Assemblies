@@ -1,0 +1,51 @@
+{
+  "title": "Logging levels with the output threshold at WARNING",
+  "viewBox": [0, 0, 480, 360],
+  "layers": [
+    {
+      "id": "threshold", "kind": "paths", "stroke": "#403586", "dash": [6, 7], "opacity": 0.8,
+      "fill": "#403586", "fillOpacity": 0.14,
+      "elements": ["M 48 45 H 310 V 193 H 48 Z", "M 21 175 H 47 M 311 175 H 350"],
+      "labels": [{ "x": 44, "y": 25, "text": "level=WARNING" }]
+    },
+    {
+      "id": "ladder", "kind": "paths", "stroke": "#403586",
+      "elements": [
+        "M 48 45 V 305 M 310 45 V 305",
+        "M 48 85 H 310 M 48 139 H 310 M 48 193 H 310 M 48 247 H 310 M 48 301 H 310"
+      ],
+      "labels": [
+        { "x": 66, "y": 66, "text": "CRITICAL 50" },
+        { "x": 66, "y": 120, "text": "ERROR 40" },
+        { "x": 66, "y": 174, "text": "WARNING 30" },
+        { "x": 66, "y": 228, "text": "INFO 20" },
+        { "x": 66, "y": 282, "text": "DEBUG 10" }
+      ]
+    },
+    {
+      "id": "rung-debug", "kind": "paths", "stroke": "#625D61", "dash": [4, 5], "opacity": 0.65,
+      "elements": ["M 250 270 H 294 V 293 H 250 Z"]
+    },
+    {
+      "id": "rung-info", "kind": "paths", "stroke": "#625D61", "dash": [4, 5], "opacity": 0.65,
+      "elements": ["M 250 216 H 294 V 239 H 250 Z"]
+    },
+    {
+      "id": "rung-warning", "kind": "paths", "fill": "#403586",
+      "elements": ["M 250 162 H 294 V 185 H 250 Z"]
+    },
+    {
+      "id": "rung-error", "kind": "paths", "fill": "#403586",
+      "elements": ["M 250 108 H 294 V 131 H 250 Z"]
+    },
+    {
+      "id": "rung-critical", "kind": "paths", "fill": "#403586",
+      "elements": ["M 250 54 H 294 V 77 H 250 Z"]
+    },
+    {
+      "id": "shown", "kind": "paths", "stroke": "#403586",
+      "elements": ["M 332 48 H 355 V 191 H 332"],
+      "labels": [{ "x": 371, "y": 120, "text": "printed" }]
+    }
+  ]
+}
