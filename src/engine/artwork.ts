@@ -1,6 +1,6 @@
 import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
-import type { Slot, SnapState } from './snap.ts';
+import type { Assembly, Slot, SnapState } from './snap.ts';
 
 type Style = {
   id: string; stroke?: string; fill?: string; opacity?: number;
@@ -81,4 +81,12 @@ export function validateArtwork(value: unknown): Artwork {
 
 export function revealedLayers(slots: readonly Slot[], state: SnapState) {
   return new Set(slots.flatMap(({ id, reveal }) => Object.hasOwn(state.placed, id) ? reveal ?? [] : []));
+}
+
+export function variantOnlyLayers(assembly: Assembly) {
+  const original = new Set(assembly.slots.flatMap(({ reveal }) => reveal ?? []));
+  if (assembly.finale?.type === 'draw') {
+    for (const id of assembly.finale.layers) original.add(id);
+  }
+  return new Set((assembly.variants ?? []).flatMap(({ show }) => show).filter((id) => !original.has(id)));
 }

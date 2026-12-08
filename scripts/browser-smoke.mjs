@@ -1148,8 +1148,59 @@ try {
       const nextLink = page.getByRole('link', { name: /^Next lesson/ });
       if (next) assert.equal(await nextLink.getAttribute('href'), `#${next.id}`);
       else assert.equal(await nextLink.count(), 0);
+      if (lesson.variants?.length) {
+        const panel = page.getByRole('region', { name: 'Try changing it' });
+        const original = panel.getByRole('button', { name: 'Original', exact: true });
+        await original.waitFor();
+        assert.equal(await original.getAttribute('aria-pressed'), 'true');
+        const layerOpacities = () => figure.locator('[data-layer]').evaluateAll((layers) =>
+          Object.fromEntries(layers.map((layer) => [layer.dataset.layer, Number(getComputedStyle(layer).opacity)])));
+        const originalOpacity = await layerOpacities();
+        const code = page.locator('.code-lines code');
+        const originalCode = await code.allTextContents();
+        const edited = page.locator('.code-line.code-edited');
+        for (const variant of lesson.variants) {
+          const choice = panel.getByRole('button', { name: variant.label, exact: true });
+          await activate(choice);
+          assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+          assert.equal(await original.getAttribute('aria-pressed'), 'false');
+          await panel.locator('[aria-live="polite"]').getByText('Output updated', { exact: true }).waitFor();
+          assert.equal(await output.locator('pre').textContent(), variant.expectedOutput);
+          assert.equal(await page.locator('#completion-finale').isVisible(), false);
+          assert.equal(await panel.locator('.variant-description').textContent(), variant.description);
+          assert.deepEqual(await edited.locator('code').allTextContents(),
+            lesson.slots.flatMap(({ id, code }) => (variant.changes[id] ?? [])
+              .filter((line, index) => line !== code[index])));
+          assert.ok((await edited.locator('.code-edited-label').allTextContents()).every((label) => label === 'edited'));
+          const note = output.locator('.code-error-note');
+          assert.equal(await note.isVisible(), !!variant.expectError);
+          if (variant.expectError) assert.equal(await note.textContent(), variant.errorNote);
+          if (touch) assert.equal(await figure.evaluate((node) => node.getAnimations({ subtree: true }).length), 0);
+          await figure.evaluate(async (node) => Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished)));
+          const opacity = await layerOpacities();
+          for (const id of variant.show) assert.ok(opacity[id] > 0);
+          for (const id of variant.hide) assert.equal(opacity[id], 0);
+          if (['temperature-40', 'division-by-zero', 'level-error'].includes(variant.id)) {
+            await shot('#assembly-page', `variant-${variant.id}`);
+          }
+          await activate(original);
+          assert.equal(await original.getAttribute('aria-pressed'), 'true');
+          assert.equal(await choice.getAttribute('aria-pressed'), 'false');
+          assert.equal(await output.locator('pre').textContent(), lesson.expectedOutput);
+          assert.equal(await page.locator('#completion-finale').isVisible(), true);
+          assert.equal(await note.isVisible(), false);
+          assert.equal(await edited.count(), 0);
+          assert.deepEqual(await code.allTextContents(), originalCode);
+          await figure.evaluate(async (node) => Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished)));
+          assert.deepEqual(await layerOpacities(), originalOpacity);
+        }
+        await activate(panel.getByRole('button', { name: lesson.variants[0].label, exact: true }));
+      }
       await page.getByRole('button', { name: 'Start over', exact: true }).click();
       assert.deepEqual(await revealed(), []);
+      assert.equal(await page.locator('#variants-panel').isVisible(), false);
+      if (lesson.variants?.length) assert.equal(await page.locator('#variants-panel button').first()
+        .getAttribute('aria-pressed'), 'true');
       for (const { label } of repeats) await part(label).getByText('x2', { exact: true }).waitFor();
       await page.close();
       console.log(`${suffix} verified ${lesson.title} order, block selection, staged artwork, finale, output, and reset.`);

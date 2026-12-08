@@ -37,18 +37,32 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
   const draws = value.finale?.type === 'draw' ? value.finale.layers : [];
   const reveals = value.slots.flatMap(({ reveal }) => reveal ?? []);
+  const variantLayers = (value.variants ?? []).flatMap(({ show, hide }) => [...show, ...hide]);
   if (value.artworkRef) {
     const artwork = artworks?.get(artworkId(value.artworkRef));
     if (!artwork) throw new Error(`Artwork "${value.artworkRef}" does not exist.`);
     const layers = new Map(validateArtwork(artwork).layers.map((layer) => [layer.id, layer]));
-    for (const id of [...reveals, ...draws]) {
+    for (const id of [...reveals, ...draws, ...variantLayers]) {
       if (!layers.has(id)) throw new Error(`Unknown artwork layer "${id}".`);
     }
     for (const id of draws) {
       if (layers.get(id)?.kind === 'dots') throw new Error(`Finale layer "${id}" needs a drawable stroke.`);
     }
-  } else if (reveals.length || draws.length) {
-    throw new Error('Reveals and draw finales require artworkRef.');
+  } else if (reveals.length || draws.length || variantLayers.length) {
+    throw new Error('Artwork layer references require artworkRef.');
+  }
+  if (value.variants !== undefined && !value.language) throw new Error('Variants require an assembly language.');
+  const variantIds = new Set<string>();
+  const variantSlots = new Set(value.slots.map(({ id }) => id));
+  for (const { id, changes, show, hide } of value.variants ?? []) {
+    if (variantIds.has(id)) throw new Error(`Duplicate variant ID "${id}".`);
+    variantIds.add(id);
+    for (const slot of Object.keys(changes)) {
+      if (!variantSlots.has(slot)) throw new Error(`Variant "${id}" references unknown slot "${slot}".`);
+    }
+    if (show.some((layer) => hide.includes(layer))) {
+      throw new Error(`Variant "${id}" both shows and hides the same artwork layer.`);
+    }
   }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
   if (value.language) {

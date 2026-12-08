@@ -490,20 +490,21 @@ main[data-layout="stack"] .stage-card { max-width: none; }
 .segmented-progress .filled { background: var(--series-accent, var(--accent)); }
 
 #completion-panel { margin-top: var(--space-16); }
-#completion-panel h2 { margin: 0; font-size: var(--type-heading); }
+#variants-panel { margin-top: var(--space-16); }
+#completion-panel h2, #variants-panel h2 { margin: 0; font-size: var(--type-heading); }
 #completion-panel p { color: var(--ink); }
 #completion-idea strong { display: block; }
 #share-status { margin: var(--space-8) 0 0; font-size: var(--type-caption); }
 #share-status:empty { margin: 0; }
 
-.completion-actions {
+.completion-actions, .variant-buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-8);
 }
 
-.completion-actions :is(button, a) {
+.completion-actions :is(button, a), .variant-buttons button {
   padding: var(--space-4) var(--space-8);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -513,6 +514,13 @@ main[data-layout="stack"] .stage-card { max-width: none; }
   font-size: var(--type-caption);
   text-decoration: none;
 }
+
+.variant-buttons button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  color: var(--accent);
+}
+.variant-description { margin-bottom: 0; }
 
 .completion-actions .completion-primary {
   border-color: var(--accent);
@@ -565,6 +573,18 @@ main[data-layout="stack"] .stage-card { max-width: none; }
 }
 .code-line { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: var(--space-8); }
 .code-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-line.code-edited {
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+}
+.code-edited-label { color: var(--accent); font-size: var(--type-code); }
+.code-error-note {
+  margin-bottom: 0;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--type-caption);
+}
 .code-number, .code-note, .code-output h3 { color: var(--mutedInk); }
 .code-note, .code-output h3 { margin: var(--space-8) 0 0; font-size: 0.875rem; }
 .code-output pre { margin: var(--space-4) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

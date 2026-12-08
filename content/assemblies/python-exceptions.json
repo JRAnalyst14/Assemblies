@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "id": "python-exceptions",
   "title": "Exceptions",
   "order": 9,
@@ -240,6 +240,48 @@
     {
       "name": "Python Tutorial · Errors and Exceptions",
       "url": "https://docs.python.org/3/tutorial/errors.html"
+    }
+  ],
+  "variants": [
+    {
+      "id": "valid-int",
+      "label": "int(\"42\")",
+      "description": "Convert text that contains a valid integer.",
+      "changes": {
+        "risky-slot": [
+          "    number = int(\"42\")"
+        ]
+      },
+      "expectedOutput": "Converted 42\nDone",
+      "show": [
+        "flow-ok",
+        "else-active"
+      ],
+      "hide": [
+        "flow",
+        "net",
+        "caught"
+      ]
+    },
+    {
+      "id": "division-by-zero",
+      "label": "10 / 0",
+      "description": "Raise an error the except block does not handle.",
+      "changes": {
+        "risky-slot": [
+          "    number = 10 / 0"
+        ]
+      },
+      "expectedOutput": "Done",
+      "show": [
+        "flow-crash"
+      ],
+      "hide": [
+        "flow",
+        "caught"
+      ],
+      "expectError": true,
+      "errorNote": "Python runs finally, then stops with: ZeroDivisionError: division by zero. This error is not a ValueError, so except ValueError does not catch it."
     }
   ]
 }

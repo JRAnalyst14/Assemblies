@@ -7,6 +7,7 @@ import { findSection, sections } from '../engine/sections';
 import { artworkId, validateArtwork } from '../engine/artwork';
 import { artworks } from './artwork-catalog';
 import { createStack } from '../renderer/stack';
+import { mountVariants } from './variants';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
@@ -181,6 +182,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     assembly.language ? 'Learning sources' : assembly.layout === 'timeline' ? 'Training sources' : undefined);
   const engine = createEngine(assembly);
   let state = resetState();
+  const variantPanel = mountVariants(document.querySelector('#variants-panel')!, assembly.variants ?? [], (variant) => {
+    if (!engine.isComplete(state)) return;
+    completionMessage.hidden = !!variant || !shouldShowFinale(placementInfo, assembly.keyIdea);
+    codePanel?.update(state, true, undefined, variant);
+    stack?.displayVariant(variant);
+  });
   let selected: string | undefined;
   let placementInfo = '';
   let lastSlot: Slot | undefined;
@@ -266,6 +273,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     setProgress(step === null ? engine.totalSteps : step - 1);
     progress.hidden = step === null;
     completionPanel.hidden = step !== null;
+    variantPanel.show(step === null);
     if (step === null) {
       completionMessage.textContent = placementInfo;
       completionMessage.hidden = !shouldShowFinale(placementInfo, assembly.keyIdea);
@@ -438,6 +446,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     state = resetState();
     placementInfo = '';
     lastSlot = undefined;
+    variantPanel.reset();
     setSelected();
     reason.textContent = '';
     clearShare();
@@ -460,6 +469,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   codePanel?.update(state, false);
 
   return () => {
+    variantPanel.destroy();
     stopFittingStage?.();
     reset.removeEventListener('click', restart);
     share.removeEventListener('click', handleShare);

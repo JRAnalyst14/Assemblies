@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 14
+      "const": 15
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -33,6 +33,32 @@
     "language": { "const": "python" },
     "codeNote": { "$ref": "#/definitions/text" },
     "expectedOutput": { "type": "string" },
+    "variants": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "description", "changes", "expectedOutput", "show", "hide"],
+        "properties": {
+          "id": { "$ref": "#/definitions/text" },
+          "label": { "$ref": "#/definitions/text" },
+          "description": { "$ref": "#/definitions/text" },
+          "changes": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "$ref": "#/definitions/codeLines" }
+          },
+          "expectedOutput": { "type": "string" },
+          "expectError": { "type": "boolean", "default": false },
+          "errorNote": { "$ref": "#/definitions/text" },
+          "show": { "$ref": "#/definitions/layerIds" },
+          "hide": { "$ref": "#/definitions/layerIds" }
+        },
+        "if": { "required": ["expectError"], "properties": { "expectError": { "const": true } } },
+        "then": { "required": ["errorNote"] }
+      }
+    },
     "series": {
       "type": "object",
       "additionalProperties": false,
@@ -248,8 +274,8 @@
           },
           "label": { "$ref": "#/definitions/text" },
           "indent": {"type": "integer", "minimum": 0, "maximum": 3},
-          "reveal": {"type":"array","uniqueItems":true,"items":{"$ref":"#/definitions/text"}},
-          "code": { "type": "array", "items": { "type": "string", "pattern": "^[^\\r\\n]*$" } },
+          "reveal": { "$ref": "#/definitions/layerIds" },
+          "code": { "$ref": "#/definitions/codeLines" },
           "recipe": {
             "type": "object",
             "additionalProperties": false,
@@ -265,6 +291,8 @@
     }
   },
   "definitions": {
+    "codeLines": { "type": "array", "items": { "type": "string", "pattern": "^[^\\r\\n]*$" } },
+    "layerIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
     "hexColor": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"

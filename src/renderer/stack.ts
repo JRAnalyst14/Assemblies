@@ -1,5 +1,5 @@
-import { revealedLayers, type Artwork } from '../engine/artwork';
-import type { Assembly, Slot, SnapState } from '../engine/snap';
+import { revealedLayers, variantOnlyLayers, type Artwork } from '../engine/artwork';
+import type { Assembly, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
 
 export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
@@ -32,6 +32,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const animations: Animation[] = [];
   const shown = new Set<string>();
+  const alternatives = variantOnlyLayers(assembly);
   let draggedPart: string | undefined;
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const copyBadges = new Map<string, HTMLSpanElement>();
@@ -115,9 +116,9 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     stopAnimations();
     shown.clear();
     for (const part of parts.values()) updateCopies(part.id, part.copies ?? 1);
-    for (const { group, opacity } of drawing?.groups.values() ?? []) {
+    for (const [id, { group, opacity }] of drawing?.groups ?? []) {
       delete group.dataset.revealed;
-      group.style.opacity = String(opacity * 0.12);
+      group.style.opacity = String(alternatives.has(id) ? 0 : opacity * 0.12);
     }
     for (const { id, order } of assembly.slots) {
       const button = slotButtons.get(id)!;
@@ -145,6 +146,20 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       if (assembly.finale?.type !== 'draw') return;
       const duration = 2500 / assembly.finale.layers.length;
       assembly.finale.layers.forEach((id, index) => show(id, index * duration, duration, true));
+    },
+    displayVariant(variant?: Variant) {
+      if (!drawing) return;
+      const starts = new Map([...drawing.groups].map(([id, { group }]) => [id, Number(getComputedStyle(group).opacity)]));
+      stopAnimations();
+      for (const [id, { group, opacity }] of drawing.groups) {
+        const visible = variant?.show.includes(id) || (shown.has(id) && !variant?.hide.includes(id));
+        const end = visible ? opacity : variant?.hide.includes(id) || alternatives.has(id) ? 0 : opacity * 0.12;
+        group.style.opacity = String(end);
+        const start = starts.get(id)!;
+        if (start !== end && !motion.matches) {
+          animations.push(group.animate([{ opacity: start }, { opacity: end }], { duration: 220, easing: 'ease-in-out' }));
+        }
+      }
     },
     destroy() {
       stopAnimations();

@@ -1,6 +1,8 @@
 import { beforeAll, expect, it } from 'vitest';
 import good from '../tests/fixtures/python-snippet-pass.json';
 import bad from '../tests/fixtures/python-snippet-fail.json';
+import wrongVariantOutput from '../tests/fixtures/python-variant-wrong-output.json';
+import variantUnexpectedSuccess from '../tests/fixtures/python-variant-unexpected-success.json';
 import loops from '../content/assemblies/python-loops.json';
 import wrongIndentation from '../tests/fixtures/python-loops-wrong-indentation.json';
 import kolam from '../content/artwork/kolam-diamond.json';
@@ -17,6 +19,16 @@ it('runs a fixture in canonical order and accepts trailing whitespace', () => {
 it('reports expected and actual lines for a failing fixture', () => {
   expect(() => checkSnippet(validateAssembly(bad), python))
     .toThrow('Output differs (- expected, + actual):\n- "wrong"\n+ "first second"');
+});
+
+it('rejects a variant with the wrong stdout', () => {
+  expect(() => checkSnippet(validateAssembly(wrongVariantOutput), python))
+    .toThrow(/Variant "wrong-output": Output differs/);
+});
+
+it('rejects a variant that unexpectedly exits successfully', () => {
+  expect(() => checkSnippet(validateAssembly(variantUnexpectedSuccess), python))
+    .toThrow(/Variant "unexpected-success": Python unexpectedly succeeded/);
 });
 
 it('preserves blank source lines when passing a program to Python', () => {

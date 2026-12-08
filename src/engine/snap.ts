@@ -31,7 +31,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 14;
+  schemaVersion: 15;
   id: string;
   title: string;
   section: string;
@@ -44,6 +44,7 @@ export interface Assembly {
   language?: 'python';
   codeNote?: string;
   expectedOutput?: string;
+  variants?: Variant[];
   series?: { id: string; title: string; position: number; description?: string; mark?: 'weave' };
   category: string;
   accent: string;
@@ -59,6 +60,18 @@ export interface Assembly {
   finale?: { type: 'packet'; path: string[] } | { type: 'draw'; layers: string[] };
   parts: Part[];
   slots: Slot[];
+}
+
+export interface Variant {
+  id: string;
+  label: string;
+  description: string;
+  changes: Record<string, string[]>;
+  expectedOutput: string;
+  expectError?: boolean;
+  errorNote?: string;
+  show: string[];
+  hide: string[];
 }
 
 export interface SnapState {

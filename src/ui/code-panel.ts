@@ -1,5 +1,5 @@
-import type { Assembly, SnapState } from '../engine/snap';
-import { codeLines } from '../engine/code';
+import type { Assembly, SnapState, Variant } from '../engine/snap';
+import { applyVariant } from '../engine/code';
 import { tokenizePython } from './python';
 
 export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
@@ -33,8 +33,10 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
   outputTitle.id = 'output-title';
   outputTitle.textContent = 'Output';
   const stdout = document.createElement('pre');
-  stdout.textContent = assembly.expectedOutput ?? '';
-  output.append(outputTitle, stdout);
+  const error = document.createElement('p');
+  error.className = 'code-error-note';
+  error.hidden = true;
+  output.append(outputTitle, stdout, error);
   output.hidden = true;
   panel.append(header, code);
   if (assembly.codeNote) {
@@ -45,7 +47,7 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
   }
   panel.append(output, status);
 
-  const program = codeLines(assembly.slots);
+  const original = applyVariant(assembly);
   let source = '';
   copy.addEventListener('click', async () => {
     try {
@@ -57,12 +59,16 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
   });
 
   return {
-    update(state: SnapState, complete: boolean, newest?: string) {
-      const lines = program.filter(({ slotId }) => Object.hasOwn(state.placed, slotId));
+    update(state: SnapState, complete: boolean, newest?: string, variant?: Variant) {
+      const program = variant ? applyVariant(assembly, variant) : original;
+      const lines = program.lines.filter(({ slotId }) => Object.hasOwn(state.placed, slotId));
+      stdout.textContent = program.expectedOutput;
+      error.textContent = program.errorNote ?? '';
+      error.hidden = !complete || !program.errorNote;
       source = lines.map(({ text }) => text).join('\n');
       copy.disabled = !lines.length;
       output.hidden = !complete;
-      code.replaceChildren(...(lines.length ? lines.map(({ text, slotId }, index) => {
+      code.replaceChildren(...(lines.length ? lines.map(({ text, slotId, edited }, index) => {
         const row = document.createElement('div');
         row.className = 'code-line';
         if (newest === slotId) row.classList.add('code-new');
@@ -78,6 +84,13 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
           return token;
         }));
         row.append(number, content);
+        if (edited) {
+          row.classList.add('code-edited');
+          const badge = document.createElement('span');
+          badge.className = 'code-edited-label';
+          badge.textContent = 'edited';
+          row.append(badge);
+        }
         return row;
       }) : [placeholder]));
       const revealed = lines.filter(({ slotId }) => slotId === newest);

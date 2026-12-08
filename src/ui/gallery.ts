@@ -2,7 +2,7 @@ import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import type { LessonSeries } from './series';
 import { createWeave } from './marks/weave';
-import { artworkId, validateArtwork } from '../engine/artwork';
+import { artworkId, validateArtwork, variantOnlyLayers } from '../engine/artwork';
 import { createArtwork } from '../renderer/artwork';
 import { artworks } from './artwork-catalog';
 
@@ -42,6 +42,7 @@ export function createPreview(assembly: Assembly, key: string) {
   if (assembly.artworkRef) {
     const artwork = validateArtwork(artworks.get(artworkId(assembly.artworkRef)));
     const drawing = createArtwork(artwork);
+    const alternatives = variantOnlyLayers(assembly);
     svg.setAttribute('viewBox', artwork.viewBox.join(' '));
     const orders = new Map(assembly.slots.flatMap(({ order, reveal }) =>
       (reveal ?? []).map((id) => [id, order] as const)));
@@ -50,6 +51,7 @@ export function createPreview(assembly: Assembly, key: string) {
       assembly.finale.layers.forEach((id, index) => orders.set(id, last + index + 1));
     }
     for (const [id, { group, opacity }] of drawing.groups) {
+      if (alternatives.has(id)) continue;
       group.style.opacity = String(opacity);
       add(svg, group, orders.get(id) ?? 1);
     }

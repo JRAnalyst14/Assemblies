@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "id": "python-logging",
   "title": "Logging",
   "order": 10,
@@ -207,6 +207,64 @@
     {
       "name": "Python logging module reference",
       "url": "https://docs.python.org/3/library/logging.html"
+    }
+  ],
+  "variants": [
+    {
+      "id": "level-info",
+      "label": "level = INFO",
+      "description": "Lower the threshold to include informational messages.",
+      "changes": {
+        "config-slot": [
+          "import logging",
+          "import sys",
+          "",
+          "logging.basicConfig(",
+          "    stream=sys.stdout,",
+          "    level=logging.INFO,",
+          "    format=\"%(levelname)s: %(message)s\",",
+          ")"
+        ]
+      },
+      "expectedOutput": "INFO: Program started\nWARNING: Disk space is low\nERROR: Could not save file\nCRITICAL: System shutting down",
+      "show": [
+        "threshold-info",
+        "shown-info",
+        "rung-info-on"
+      ],
+      "hide": [
+        "threshold",
+        "shown",
+        "rung-info"
+      ]
+    },
+    {
+      "id": "level-error",
+      "label": "level = ERROR",
+      "description": "Raise the threshold to show only errors and critical messages.",
+      "changes": {
+        "config-slot": [
+          "import logging",
+          "import sys",
+          "",
+          "logging.basicConfig(",
+          "    stream=sys.stdout,",
+          "    level=logging.ERROR,",
+          "    format=\"%(levelname)s: %(message)s\",",
+          ")"
+        ]
+      },
+      "expectedOutput": "ERROR: Could not save file\nCRITICAL: System shutting down",
+      "show": [
+        "threshold-error",
+        "shown-error",
+        "rung-warning-off"
+      ],
+      "hide": [
+        "threshold",
+        "shown",
+        "rung-warning"
+      ]
     }
   ]
 }
