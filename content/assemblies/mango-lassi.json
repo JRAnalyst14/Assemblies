@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "id": "mango-lassi",
   "title": "Mango Lassi",
   "order": 12,
@@ -33,7 +33,7 @@
       "id": "yogurt",
       "label": "Yogurt",
       "kit": "Ingredients",
-      "icon": "bowl",
+      "icon": "yogurt",
       "quantity": "½ cup plain",
       "color": "#F4E5CF",
       "info": "Yogurt gives lassi its tang."
@@ -52,7 +52,7 @@
       "label": "Sweetener",
       "kit": "Ingredients",
       "icon": "honey",
-      "quantity": "1 tbsp sugar or honey + cardamom",
+      "quantity": "1 tbsp sugar or honey",
       "color": "#DB9A46",
       "info": "Sweetener balances the yogurt."
     },

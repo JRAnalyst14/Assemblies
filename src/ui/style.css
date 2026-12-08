@@ -665,6 +665,46 @@ p {
   transition: margin-bottom 260ms ease-in-out;
 }
 
+.cook-scene canvas {
+  margin-bottom: calc(-1 * var(--bench-height));
+  clip-path: inset(0 0 30%);
+}
+
+.cook-tray {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  background: #F1E8DB;
+  border-top: 1px solid var(--line);
+}
+
+.scene-complete .cook-tray { display: none; }
+.cook-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-8);
+  border: var(--stroke-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  overflow-wrap: anywhere;
+  touch-action: none;
+  user-select: none;
+}
+.cook-part[hidden] { visibility: hidden; }
+.cook-part[aria-pressed="true"] { border-color: var(--accent); }
+.cook-part-art, .cook-part-art :is(svg, img) { width: 48px; height: 48px; display: block; }
+.cook-part-art [data-accent] { fill: var(--accent); }
+.cook-part-name { font-size: 14px; line-height: 1.3; }
+.cook-part-quantity { font-size: 12px; line-height: 1.3; color: var(--mutedInk); }
+
 #recipe {
   margin-top: var(--space-24);
 }

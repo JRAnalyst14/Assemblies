@@ -74,6 +74,32 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
     };
   }) : [];
 
+  const resting = new Graphics();
+  const isNimbu = assembly.id === 'nimbu-pani';
+  if (isNimbu) {
+    resting.rect(x, y, width, height).fill({ color: '#F3E58A', alpha: 0.85 });
+    resting.poly([x + 23, y + 9, x + 34, y + 9, x + 52, y + height - 21, x + 43, y + height - 21])
+      .fill({ color: '#FFF8D9', alpha: 0.66 });
+    for (const [offset, top] of [[-39, 26], [9, 42]]) {
+      resting.roundRect(centerX + offset, y + top, 34, 30, 5)
+        .fill({ color: '#FFFFFF', alpha: 0.46 })
+        .stroke({ color: '#B0D2DF', width: 3 });
+    }
+  } else if (assembly.id === 'mango-lassi') {
+    resting.poly([x + 14, y + 6, x + 28, y + 6, x + 64, y + height - 12, x + 53, y + height - 12])
+      .fill({ color: '#FFF2CD', alpha: 0.46 });
+    resting.rect(x, y + 2, width, 6).fill('#FFF2CD')
+      .moveTo(x, y + 8).lineTo(x + width, y + 8)
+      .stroke({ color: assembly.accent, width: 2, alpha: 0.38 });
+  } else if (assembly.id === 'south-indian-filter-coffee') {
+    const foam = { color: colors.ink, width: 2, alpha: 0.6 };
+    resting.ellipse(centerX - 64, y + 18, 53, 10).fill('#FFF2DE').stroke(foam)
+      .ellipse(centerX + 59, y + 18, 54, 10).fill('#FFF2DE').stroke(foam)
+      .ellipse(centerX, y + 15, 60, 11).fill('#FFF8EA').stroke(foam);
+  }
+  resting.visible = false;
+  fills.addChild(resting);
+
   let finale: gsap.core.Timeline | undefined;
   const restingSteam = 0.28;
 
@@ -83,13 +109,18 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
       regions.get(slotId)!.visible = true;
     },
     complete(reducedMotion: boolean, done: () => void) {
+      const finish = () => {
+        if (isNimbu) ingredients.visible = false;
+        resting.visible = true;
+        done();
+      };
       if (blended && shine) {
         if (reducedMotion) {
           blended.alpha = 1;
-          done();
+          finish();
           return;
         }
-        finale = gsap.timeline({ onComplete: done })
+        finale = gsap.timeline({ onComplete: finish })
           .to(ingredients, { rotation: 0.27, duration: 1.05, ease: 'sine.inOut' }, 0)
           .to(ingredients.scale, { x: 1.35, y: 1.35, duration: 1.05 }, 0)
           .to(blended, { alpha: 1, duration: 0.87, ease: 'sine.inOut' }, 0.28)
@@ -100,10 +131,10 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
       }
       if (bubbles.length) {
         if (reducedMotion) {
-          done();
+          finish();
           return;
         }
-        finale = gsap.timeline({ onComplete: done });
+        finale = gsap.timeline({ onComplete: finish });
         for (const [index, { bubble, x: startX, y: startY }] of bubbles.entries()) {
           const delay = index * 0.085;
           finale.fromTo(bubble, { x: startX, y: startY, alpha: 0 },
@@ -115,11 +146,11 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
       }
       if (reducedMotion) {
         steam.alpha = restingSteam;
-        done();
+        finish();
         return;
       }
       // Fade the rising strokes before restoring the quiet steam in the final pose.
-      finale = gsap.timeline({ onComplete: done })
+      finale = gsap.timeline({ onComplete: finish })
         .fromTo(view.scale, { x: 1.025, y: 1.025 }, { x: 1, y: 1, duration: motion.settle, ease: 'power2.out' }, 0)
         .fromTo(view, { y: centerY - 7 }, { y: centerY, duration: motion.settle, ease: 'power2.out' }, 0)
         .to(steam, { alpha: 0.52, duration: motion.steamIn }, 0)
@@ -137,7 +168,9 @@ export function createSilhouette(assembly: Assembly, pathData: string) {
       steam.y = 0;
       steam.alpha = 0;
       ingredients.rotation = 0;
+      ingredients.visible = true;
       ingredients.scale.set(1);
+      resting.visible = false;
       if (blended) blended.alpha = 0;
       if (shine) shine.alpha = 0;
       for (const { bubble } of bubbles) bubble.alpha = 0;

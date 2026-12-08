@@ -7,6 +7,7 @@ import { findSection, sections } from '../engine/sections';
 import { artworkId, validateArtwork } from '../engine/artwork';
 import { artworks } from './artwork-catalog';
 import { createStack } from '../renderer/stack';
+import { createCookTray } from './cook-tray';
 import { mountVariants } from './variants';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
@@ -135,6 +136,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const renderer = stack ? undefined : await import('../renderer/scene');
   if (renderer) host.style.setProperty('--bench-height', `${100 * (1 - renderer.stageRatio) * height / width}%`);
   const scene = await renderer?.createScene(host, assembly);
+  const cookTray = !!scene && assembly.section === 'cook' && !!assembly.silhouette;
+  host.classList.toggle('cook-scene', cookTray);
   const finale = scene ? await createFinale(host, assembly) : undefined;
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
@@ -206,6 +209,14 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   } | undefined;
 
   function positionTarget(button: HTMLButtonElement, { x, y }: Point, target: { width: number; height: number }) {
+    if (cookTray) {
+      const scale = scene!.canvas.clientWidth / width;
+      button.style.left = `${x * scale}px`;
+      button.style.top = `${y * scale}px`;
+      button.style.width = `${target.width * scale}px`;
+      button.style.height = `${target.height * scale}px`;
+      return;
+    }
     button.style.left = `${100 * x / width}%`;
     button.style.top = `${100 * y / height}%`;
     button.style.width = `${100 * target.width / width}%`;
@@ -223,10 +234,10 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     return button;
   }
 
-  const partButtons = stack?.partButtons ?? new Map(assembly.parts.map((part) => [
+  const partButtons = stack?.partButtons ?? (cookTray ? createCookTray(host, assembly.parts, select) : new Map(assembly.parts.map((part) => [
     part.id,
     addTarget(part.label, scene!.parts.get(part.id)!.home, { width: scene!.size, height: scene!.size }, () => select(part.id)),
-  ]));
+  ])));
   const slotButtons = stack?.slotButtons ?? new Map(assembly.slots.map((slot) => {
     const location = scene!.slotLocation(slot.id);
     const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
@@ -301,6 +312,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     if (result.ok) setSelected();
     function settled() {
       settling = false;
+      if (cookTray) scene!.parts.get(partId)!.view.visible = false;
       if (!result.ok) return;
 
       const remaining = engine.remainingCopies(state, partId);
@@ -349,6 +361,9 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   type CanvasScene = NonNullable<typeof scene>;
   function bindCanvasInteractions(scene: CanvasScene) {
     const { canvas, parts } = scene;
+    const surface: HTMLElement = cookTray ? host : canvas;
+    const controller = new AbortController();
+    const listener = { signal: controller.signal };
     function slotAt(point: Point) {
       let closest: Slot | undefined;
       let minDistance = Infinity;
@@ -364,16 +379,17 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       return closest;
     }
 
-    canvas.addEventListener('pointerdown', (event) => {
+    surface.addEventListener('pointerdown', (event) => {
       if (event.button !== 0 || gesture || settling || engine.isComplete(state)) return;
       const point = scene.toScenePoint(event);
-      const part = assembly.parts.find(({ id }) =>
-        !partButtons.get(id)!.hidden && scene.contains(parts.get(id)!.home, point),
-      );
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-cook-part]') : null;
+      const part = assembly.parts.find(({ id }) => !partButtons.get(id)!.hidden &&
+        (cookTray ? target?.dataset.cookPart === id : scene.contains(parts.get(id)!.home, point)));
+      if (cookTray && !part && event.target !== canvas) return;
       const slot = part ? undefined : slotAt(point);
       if (!part && !slot) return;
 
-      const home = part ? parts.get(part.id)!.home : point;
+      const home = part && !cookTray ? parts.get(part.id)!.home : point;
       gesture = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -385,8 +401,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
         slot,
         moved: false,
       };
-      canvas.setPointerCapture(event.pointerId);
-    });
+      surface.setPointerCapture(event.pointerId);
+    }, listener);
 
     function move(event: PointerEvent) {
       if (!gesture || event.pointerId !== gesture.pointerId) return;
@@ -410,8 +426,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       scene.highlight(dragPoint);
     }
 
-    canvas.addEventListener('pointermove', move);
-    canvas.addEventListener('pointerup', (event) => {
+    surface.addEventListener('pointermove', move, listener);
+    surface.addEventListener('pointerup', (event) => {
       if (!gesture || event.pointerId !== gesture.pointerId) return;
       move(event);
       const { partId, slot, moved } = gesture;
@@ -423,7 +439,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       } else if (!moved && slot && slotAt(scene.toScenePoint(event)) === slot) {
         placeSelection(slot);
       }
-    });
+    }, listener);
 
     function cancel(event: PointerEvent) {
       if (!gesture || event.pointerId !== gesture.pointerId) return;
@@ -433,14 +449,18 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       if (partId && moved) {
         const part = parts.get(partId)!;
         settling = true;
-        scene.settle(partId, part.home, false, () => { settling = false; }, true);
+        scene.settle(partId, part.home, false, () => {
+          settling = false;
+          if (cookTray) part.view.visible = false;
+        }, true);
       }
     }
 
-    canvas.addEventListener('pointercancel', cancel);
-    canvas.addEventListener('lostpointercapture', cancel);
+    surface.addEventListener('pointercancel', cancel, listener);
+    surface.addEventListener('lostpointercapture', cancel, listener);
+    return () => controller.abort();
   }
-  if (scene) bindCanvasInteractions(scene);
+  const unbindCanvas = scene && bindCanvasInteractions(scene);
 
   function restart() {
     state = resetState();
@@ -469,6 +489,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   codePanel?.update(state, false);
 
   return () => {
+    unbindCanvas?.();
+    host.classList.remove('cook-scene');
     variantPanel.destroy();
     stopFittingStage?.();
     reset.removeEventListener('click', restart);

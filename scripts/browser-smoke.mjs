@@ -1251,6 +1251,34 @@ try {
       await page.locator('#progress').getByText(/Step 1 of/).waitFor();
       const canvas = page.locator('#scene canvas');
       await canvas.waitFor();
+      if (touch) {
+        const tiles = await page.locator('.cook-part').evaluateAll((buttons) => buttons.map((button) => {
+          const tile = button.getBoundingClientRect();
+          const style = getComputedStyle(button);
+          const inset = parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
+          return { height: tile.height, text: [...button.querySelectorAll('.cook-part-name, .cook-part-quantity')]
+            .map((label) => {
+              const range = document.createRange();
+              range.selectNodeContents(label);
+              const bounds = range.getBoundingClientRect();
+              const textStyle = getComputedStyle(label);
+              return {
+                content: label.textContent, size: parseFloat(textStyle.fontSize),
+                lines: label.clientHeight / parseFloat(textStyle.lineHeight),
+                padded: bounds.left >= tile.left + inset - 1 && bounds.right <= tile.right - inset + 1 &&
+                  bounds.top >= tile.top + inset - 1 && bounds.bottom <= tile.bottom - inset + 1,
+              };
+            }) };
+        }));
+        assert.equal(tiles.length, drink.parts.length);
+        assert.ok(tiles.every(({ height }) => Math.abs(height - tiles[0].height) < 1));
+        for (const { text } of tiles) {
+          assert.ok(text[0].size >= 14);
+          for (const { content, size, lines, padded } of text) {
+            assert.ok(size >= 12 && lines <= 2.03 && padded, `Tile text does not fit: ${content}`);
+          }
+        }
+      }
       if (screenshotDirectory && !touch) await page.locator('.stage-card').screenshot({
         path: join(screenshotDirectory, `${drink.id}-empty-desktop.png`),
       });

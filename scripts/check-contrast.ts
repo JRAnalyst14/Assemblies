@@ -10,6 +10,12 @@ function luminance(hex: string) {
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
 
+function contrast(foreground: string, background: string) {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 const directory = new URL('../content/assemblies/', import.meta.url);
 const files = (await readdir(directory)).filter((file) => file.endsWith('.json')).sort();
 const assemblies = await Promise.all(files.map(async (file) =>
@@ -33,3 +39,12 @@ console.table(colorsToCheck.map(({ item, accent }) => {
     outlinesAndFills: ratio >= 3 ? 'Pass' : 'FAIL',
   };
 }));
+
+const originals = ['turmeric', 'sugar-crystals', 'black-pepper', 'black-salt-cumin', 'coffee-powder', 'yogurt'];
+console.table(await Promise.all(originals.map(async (id) => {
+  const svg = await readFile(new URL(`../src/assets/icons/${id}.svg`, import.meta.url), 'utf8');
+  const outline = svg.match(/stroke="(#[\da-f]{6})"/i)?.[1];
+  const ratio = outline ? contrast(outline, '#FFFFFF') : 0;
+  if (ratio < 3) process.exitCode = 1;
+  return { icon: id, outlineOnTile: `${ratio.toFixed(2)}:1`, result: ratio >= 3 ? 'Pass' : 'FAIL' };
+})));

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "id": "nimbu-pani",
   "title": "Nimbu Pani",
   "order": 14,
@@ -23,7 +23,7 @@
       "id": "sugar",
       "label": "Sugar",
       "kit": "Ingredients",
-      "icon": "sugar",
+      "icon": "sugar-crystals",
       "quantity": "2 tsp + 2 tbsp warm water",
       "color": "#E2C974",
       "info": "The sugar dissolves in a little warm water."
@@ -39,10 +39,10 @@
     },
     {
       "id": "seasoning",
-      "label": "Black salt and cumin",
+      "label": "Black salt + cumin",
       "kit": "Ingredients",
-      "icon": "salt",
-      "quantity": "Pinch of black salt + ⅛ tsp cumin",
+      "icon": "black-salt-cumin",
+      "quantity": "Pinch salt, 1/8 tsp cumin",
       "color": "#DFCE94",
       "info": "Black salt and roasted cumin season the lemon."
     },

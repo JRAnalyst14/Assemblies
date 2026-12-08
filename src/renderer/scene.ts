@@ -28,6 +28,7 @@ function fitText(text: Text, preferred: number, width: number, height: number) {
 export async function createScene(host: HTMLElement, assembly: Assembly) {
   const { width, height } = assembly.canvas;
   const timeline = assembly.layout === 'timeline';
+  const cookTray = assembly.section === 'cook' && !!assembly.silhouette;
   const app = new Application();
   const milk = assembly.parts.some(({ icon }) => icon === 'milk')
     ? await Assets.load<Texture>(milkImage)
@@ -97,7 +98,8 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   const normalTile = (shape: Graphics) => tile(shape).fill('#FFFFFF').stroke({ color: colors.ink, width: 4 });
   function svgIcon(source: string, scale: number) {
     const icon = new Graphics().svg(source);
-    icon.scale.set(scale / 32);
+    const viewWidth = Number(source.match(/viewBox="0 0 (\d+) \d+"/)?.[1] ?? 32);
+    icon.scale.set(scale / viewWidth);
     icon.position.set(-scale / 2, -size * 0.36);
     return icon;
   }
@@ -113,7 +115,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     const shape = new Graphics();
     if (!placed) normalTile(shape);
     const label = new Text({
-      text: part.label,
+      text: cookTray ? '' : part.label,
       style: {
         ...textStyle, fontFamily: part.mono ? 'JetBrains Mono' : textStyle.fontFamily,
         fontSize: size * (connectors ? 0.21 : 0.16), align: 'center',
@@ -135,7 +137,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       front.addChild(icon);
       partIcon = icon;
     }
-    const caption = placed ? part.tagline ?? part.quantity : part.quantity;
+    const caption = cookTray ? undefined : placed ? part.tagline ?? part.quantity : part.quantity;
     const quantity = caption ? new Text({
         text: caption,
         style: { ...textStyle, fontSize: size * 0.125, fill: placed && part.tagline ? colors.ink : colors.mutedInk },
@@ -154,6 +156,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       front.addChild(badge);
     }
     function fit(padding: number, tileWidth = size, tileHeight = size) {
+      if (cookTray) return;
       const textWidth = Math.max(1, tileWidth - 2 * padding);
       const bottom = Math.max(0, tileHeight / 2 - padding);
       if (timeline && placed) {
@@ -183,6 +186,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   const parts = new Map(assembly.parts.map((part, index) => {
     const home = { x: benchSpacing * (index + 0.5), y: benchY };
     const tile = makeTile(part, false);
+    tile.view.visible = !cookTray;
     tile.view.position.set(home.x, home.y);
     app.stage.addChild(tile.view);
     return [part.id, { ...tile, home, copies: part.copies ?? 1 }];
@@ -284,7 +288,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       gsap.killTweensOf(view);
       view.position.set(home.x, home.y);
       view.scale.set(1);
-      view.visible = true;
+      view.visible = !cookTray;
       view.alpha = 1;
       shadow.visible = false;
       if (badge) {
@@ -314,6 +318,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
     },
     pickUp(partId: string) {
       const { view, shadow } = parts.get(partId)!;
+      view.visible = true;
       if (reducedMotion.matches) gsap.to(view, { alpha: 0.82, duration: motion.reduced / 2 });
       else {
         view.scale.set(1.06);
@@ -341,7 +346,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
       markers.get(slotId)!.empty.visible = false;
       const part = parts.get(partId)!;
       part.view.position.set(part.home.x, part.home.y);
-      part.view.visible = remaining > 0;
+      part.view.visible = !cookTray && remaining > 0;
       if (part.badge) {
         part.badge.text = `x${remaining}`;
         part.badge.visible = remaining > 1;

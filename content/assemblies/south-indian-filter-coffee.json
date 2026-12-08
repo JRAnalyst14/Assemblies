@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "id": "south-indian-filter-coffee",
   "title": "South Indian Filter Coffee",
   "order": 13,
@@ -24,7 +24,7 @@
       "id": "coffee",
       "label": "Coffee powder",
       "kit": "Ingredients",
-      "icon": "coffee",
+      "icon": "coffee-powder",
       "quantity": "3 tsp filter coffee",
       "color": "#754936",
       "info": "Coffee powder sits in the upper filter."
@@ -51,7 +51,7 @@
       "id": "sugar",
       "label": "Sugar",
       "kit": "Ingredients",
-      "icon": "sugar",
+      "icon": "sugar-crystals",
       "quantity": "2 tsp, optional",
       "color": "#E7C69A",
       "info": "The frothy coffee is ready to serve."

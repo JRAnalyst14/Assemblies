@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 16
+      "const": 17
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -234,7 +234,8 @@
             "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box",
               "weightlifter", "biceps", "leg", "sleeping", "shirt", "speech-balloon",
               "birthday-cake", "ruler", "check-mark", "printer",
-              "mango", "bowl", "honey", "salt", "coffee", "kettle", "sugar", "lemon", "ice"]
+              "mango", "bowl", "honey", "salt", "coffee", "kettle", "sugar", "lemon", "ice",
+              "turmeric", "sugar-crystals", "black-pepper", "black-salt-cumin", "coffee-powder", "yogurt"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

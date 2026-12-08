@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "id": "haldi-doodh",
   "title": "Haldi Doodh",
   "order": 11,
@@ -33,7 +33,7 @@
       "id": "turmeric",
       "label": "Turmeric",
       "kit": "Ingredients",
-      "icon": "spices",
+      "icon": "turmeric",
       "quantity": "¼ tsp",
       "color": "#E8B43F",
       "info": "Turmeric gives the milk its golden color."
@@ -42,7 +42,7 @@
       "id": "pepper",
       "label": "Black pepper",
       "kit": "Ingredients",
-      "icon": "salt",
+      "icon": "black-pepper",
       "quantity": "A pinch",
       "color": "#B78B51",
       "info": "A pinch of pepper adds gentle heat."
