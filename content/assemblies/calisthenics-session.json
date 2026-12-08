@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 18,
+  "schemaVersion": 19,
   "id": "calisthenics-session",
   "title": "Calisthenics Session",
   "order": 16,
@@ -22,42 +22,48 @@
       "label": "Warm-up",
       "kit": "Calisthenics Session",
       "info": "Do the 6-minute NHS warm-up, starting with marching in place.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-march"
     },
     {
       "id": "mini-squat",
       "label": "Mini squat",
       "kit": "Calisthenics Session",
       "info": "Hold a sturdy chair, bend your knees a little, and stand back up. Do 5 reps. Easier: make the bend shallower.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-mini-squat"
     },
     {
       "id": "wall-press",
       "label": "Wall press-up",
       "kit": "Calisthenics Session",
       "info": "Stand roughly an arm’s length from a wall and bend and straighten your elbows. Do 3 sets of 5–10 reps. Easier: step closer to the wall.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-wall-press"
     },
     {
       "id": "side-lift",
       "label": "Side leg lift",
       "kit": "Calisthenics Session",
       "info": "Hold a chair, stand tall, and lift one leg sideways. Do 5 reps per side. Easier: make the lift smaller.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-side-lift"
     },
     {
       "id": "calf-raise",
       "label": "Calf raise",
       "kit": "Calisthenics Session",
       "info": "Lift and lower your heels 5 times. Easier: hold a sturdy chair for balance.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-calf-raise"
     },
     {
       "id": "cool-down",
       "label": "Cool-down",
       "kit": "Calisthenics Session",
       "info": "Your bodyweight circuit is ready.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-stretch"
     }
   ],
   "slots": [

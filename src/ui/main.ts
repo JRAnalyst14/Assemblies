@@ -130,7 +130,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
   await document.fonts.load('1rem Manrope');
-  const stack = assembly.layout === 'stack' || assembly.timelineStyle === 'session' ? createStack(host, assembly,
+  const stack = assembly.layout === 'stack' || assembly.timelineStyle ? createStack(host, assembly,
     assembly.artworkRef ? validateArtwork(artworks.get(artworkId(assembly.artworkRef))) : undefined,
     select, placeSelection, attempt) : undefined;
   const renderer = stack ? undefined : await import('../renderer/scene');

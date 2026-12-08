@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 18
+      "const": 19
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -81,7 +81,7 @@
       ]
     },
     "artworkRef": {"type":"string","pattern":"^(content/artwork/)?[A-Za-z0-9-]+(\\.json)?$"},
-    "timelineStyle": { "const": "session" },
+    "timelineStyle": { "enum": ["session", "intervals"] },
     "nextLesson": { "$ref": "#/definitions/text" },
     "methodTitle": { "$ref": "#/definitions/text" },
     "groups": {
@@ -239,7 +239,9 @@
               "mango", "bowl", "honey", "salt", "coffee", "kettle", "sugar", "lemon", "ice",
               "turmeric", "sugar-crystals", "black-pepper", "black-salt-cumin", "coffee-powder", "yogurt",
               "pose-cat-cow", "pose-child", "pose-down-dog", "pose-lunge",
-              "pose-fold", "pose-rest", "pose-bound-angle", "pose-twist"]
+              "pose-fold", "pose-rest", "pose-bound-angle", "pose-twist",
+              "move-walk", "move-run", "move-recovery", "move-stretch", "move-march",
+              "move-mini-squat", "move-wall-press", "move-side-lift", "move-calf-raise"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

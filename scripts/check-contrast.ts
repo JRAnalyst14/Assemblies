@@ -41,12 +41,12 @@ console.table(colorsToCheck.map(({ item, accent }) => {
 }));
 
 const originals = ['turmeric', 'sugar-crystals', 'black-pepper', 'black-salt-cumin', 'coffee-powder', 'yogurt'];
-const poses = new Set(assemblies.flatMap(({ parts }) =>
-  parts.flatMap(({ icon }) => icon?.startsWith('pose-') ? [icon] : [])));
-console.table(await Promise.all([...originals, ...poses].map(async (id) => {
+const exerciseIcons = new Set(assemblies.flatMap(({ parts }) =>
+  parts.flatMap(({ icon }) => icon && /^(pose|move)-/.test(icon) ? [icon] : [])));
+console.table(await Promise.all([...originals, ...exerciseIcons].map(async (id) => {
   const svg = await readFile(new URL(`../src/assets/icons/${id}.svg`, import.meta.url), 'utf8');
   const outline = svg.match(/stroke="(#[\da-f]{6})"/i)?.[1];
-  const ratio = outline ? contrast(outline, '#FFFFFF') : 0;
+  const ratio = outline ? contrast(outline, exerciseIcons.has(id) ? colors.paper : '#FFFFFF') : 0;
   if (ratio < 3) process.exitCode = 1;
   return { icon: id, outlineOnTile: `${ratio.toFixed(2)}:1`, result: ratio >= 3 ? 'Pass' : 'FAIL' };
 })));

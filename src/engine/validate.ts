@@ -103,6 +103,9 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   const orders = new Set<number>();
   for (const slot of slots) {
     if (!partIds.has(slot.accepts)) throw new Error(`Slot "${slot.id}" accepts an unknown part.`);
+    if (value.timelineStyle === 'intervals' && slot.recipe?.minutes === undefined) {
+      throw new Error(`Interval "${slot.id}" requires recipe.minutes.`);
+    }
     if (slot.x < 0 || slot.x > canvas.width || slot.y < 0 || slot.y > canvas.height) {
       throw new Error(`Slot "${slot.id}" is outside the canvas.`);
     }

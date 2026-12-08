@@ -1261,6 +1261,18 @@ try {
       await page.locator('.recipe-safety').getByText(/Stop if you feel pain/).waitFor();
       const stage = page.locator('.session-timeline');
       const bench = stage.getByRole('group', { name: 'Session blocks on the bench' });
+      const checkFigures = async (tiles) => {
+        assert.deepEqual(await tiles.evaluateAll((buttons) => buttons.map((button) => {
+          const svg = button.querySelector('svg');
+          const name = button.querySelector('.session-part-name');
+          if (!svg || !name) return false;
+          const figure = svg.getBoundingClientRect();
+          return figure.width === 56 && figure.height === 56 &&
+            figure.bottom <= name.getBoundingClientRect().top;
+        })), Array(await tiles.count()).fill(true));
+        assert.equal(await tiles.evaluateAll((buttons) =>
+          new Set(buttons.map((button) => button.getBoundingClientRect().height)).size), 1);
+      };
       const checkTileText = async () => {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         assert.deepEqual(await stage.locator('button:visible').evaluateAll((tiles) => tiles.flatMap((tile) => {
@@ -1272,7 +1284,7 @@ try {
             const range = document.createRange();
             range.selectNodeContents(text);
             const size = parseFloat(getComputedStyle(text.parentElement).fontSize);
-            const minimum = text.parentElement.matches('.stack-copy-count') ? 12 : 14;
+            const minimum = text.parentElement.matches('.stack-copy-count, .interval-duration') ? 12 : 14;
             if (size < minimum || [...range.getClientRects()].some((box) => (
               box.left < bounds.left - 1 || box.right > bounds.right + 1 ||
               box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1
@@ -1282,6 +1294,31 @@ try {
         })), []);
       };
       await checkTileText();
+      await checkFigures(bench.getByRole('button'));
+      if (screenshotDirectory) {
+        await bench.screenshot({ path: join(screenshotDirectory, `${session.id}-tray-390.png`) });
+      }
+      if (session === cardio) {
+        const strip = stage.getByRole('group', { name: 'Interval strip' });
+        const blocks = strip.getByRole('button');
+        const geometry = await blocks.evaluateAll((buttons) => buttons.map((button) => {
+          const { left, right, width } = button.getBoundingClientRect();
+          return { left, right, width, fill: getComputedStyle(button).backgroundColor };
+        }));
+        const totalWidth = geometry.at(-1).right - geometry[0].left;
+        const minutes = session.slots.reduce((sum, slot) => sum + slot.recipe.minutes, 0);
+        assert.equal(geometry.length, session.slots.length);
+        geometry.forEach(({ width, left, right }, index) => {
+          assert.ok(width >= 6 && left >= 0 && right <= 390);
+          assert.ok(Math.abs(width - totalWidth * session.slots[index].recipe.minutes / minutes) < 1);
+          if (index > 0) assert.equal(left, geometry[index - 1].right);
+        });
+        assert.deepEqual(geometry.slice(0, 3).map(({ fill }) => fill),
+          ['rgb(222, 215, 202)', 'rgb(35, 96, 83)', 'rgb(213, 233, 223)']);
+        assert.deepEqual(await strip.locator('.interval-duration').allTextContents(), ['5 min', '5 min']);
+        assert.deepEqual(await bench.locator('.stack-copy-count').allTextContents(), ['x8', 'x7']);
+        if (screenshotDirectory) await strip.screenshot({ path: join(screenshotDirectory, 'cardio-strip-390.png') });
+      }
       await page.getByRole('button', { name: 'Sources', exact: true }).tap();
       const sources = page.getByRole('dialog', { name: 'Training sources' });
       assert.equal(await sources.getByRole('link').count(), session.sources.length);
@@ -1315,6 +1352,7 @@ try {
       assert.equal(await page.locator('#completion-next').getAttribute('href'), `#${session.nextLesson}`);
       assert.equal(await page.getByRole('timer').count(), timedSlots.length);
       await checkTileText();
+      if (session !== cardio) await checkFigures(stage.locator('.stack-slots button'));
       await page.close();
       console.log(`390×844 touch verified ${session.title}, including completion, tile fit, sources, and timer controls.`);
     }

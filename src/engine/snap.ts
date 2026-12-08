@@ -14,7 +14,9 @@ export interface Part {
     | 'mango' | 'bowl' | 'honey' | 'salt' | 'coffee' | 'kettle' | 'sugar' | 'lemon' | 'ice'
     | 'turmeric' | 'sugar-crystals' | 'black-pepper' | 'black-salt-cumin' | 'coffee-powder' | 'yogurt'
     | 'pose-cat-cow' | 'pose-child' | 'pose-down-dog' | 'pose-lunge'
-    | 'pose-fold' | 'pose-rest' | 'pose-bound-angle' | 'pose-twist';
+    | 'pose-fold' | 'pose-rest' | 'pose-bound-angle' | 'pose-twist'
+    | 'move-walk' | 'move-run' | 'move-recovery' | 'move-stretch' | 'move-march'
+    | 'move-mini-squat' | 'move-wall-press' | 'move-side-lift' | 'move-calf-raise';
   color?: string;
   quantity?: string;
   copies?: number;
@@ -35,7 +37,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 18;
+  schemaVersion: 19;
   id: string;
   title: string;
   section: string;
@@ -54,7 +56,7 @@ export interface Assembly {
   accent: string;
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline' | 'stack';
-  timelineStyle?: 'session';
+  timelineStyle?: 'session' | 'intervals';
   nextLesson?: string;
   artworkRef?: string;
   methodTitle?: string;

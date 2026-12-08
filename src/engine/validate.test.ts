@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import chai from '../../content/assemblies/masala-chai.json';
 import web from '../../content/assemblies/web-page-loads.json';
 import week from '../../content/assemblies/push-pull-legs.json';
+import cardio from '../../content/assemblies/cardio-intervals.json';
 import placeholder from '../../tests/fixtures/placeholder.json';
 import lesson from '../../content/assemblies/python-variables-and-types.json';
 import duplicateLink from '../../tests/fixtures/duplicate-link.json';
@@ -24,6 +25,11 @@ it('accepts the chai assembly and its recipe and tutorial metadata', () => {
 it('only allows the session presentation on a timeline', () => {
   expect(validateAssembly({ ...week, timelineStyle: 'session' }).timelineStyle).toBe('session');
   expect(() => validateAssembly({ ...chai, timelineStyle: 'session' })).toThrow(/timeline layout/);
+});
+
+it('requires a duration for every interval', () => {
+  expect(validateAssembly(cardio)).toBe(cardio);
+  expect(() => validateAssembly({ ...week, timelineStyle: 'intervals' })).toThrow(/requires recipe.minutes/);
 });
 
 it('requires a next lesson to reference a different assembly in the catalog', () => {

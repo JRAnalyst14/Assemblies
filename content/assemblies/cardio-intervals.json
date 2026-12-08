@@ -1,16 +1,16 @@
 {
-  "schemaVersion": 18,
+  "schemaVersion": 19,
   "id": "cardio-intervals",
   "title": "Cardio Intervals",
   "order": 15,
   "category": "Fitness",
   "section": "move",
   "level": "Beginner",
-  "summary": "Build the first NHS Couch to 5K session: short runs with walking breaks.",
+  "summary": "A beginner run-walk session based on the NHS Couch to 5K plan.",
   "keyIdea": "Alternate one-minute runs with longer walking breaks.",
   "accent": "#236053",
   "layout": "timeline",
-  "timelineStyle": "session",
+  "timelineStyle": "intervals",
   "methodTitle": "Session plan",
   "canvas": {
     "width": 1000,
@@ -22,28 +22,36 @@
       "label": "Warm-up",
       "kit": "Cardio Intervals",
       "info": "Start with a 5-minute walk.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-walk",
+      "color": "#DED7CA"
     },
     {
       "id": "easy-run",
       "label": "Easy run",
       "kit": "Cardio Intervals",
       "info": "Run for 1 minute.",
-      "copies": 8
+      "copies": 8,
+      "icon": "move-run",
+      "color": "#236053"
     },
     {
       "id": "recovery-walk",
       "label": "Recovery walk",
       "kit": "Cardio Intervals",
       "info": "Walk for 90 seconds before the next run.",
-      "copies": 7
+      "copies": 7,
+      "icon": "move-recovery",
+      "color": "#D5E9DF"
     },
     {
       "id": "cool-down",
       "label": "Cool-down",
       "kit": "Cardio Intervals",
       "info": "Your run-and-walk session is ready.",
-      "copies": 1
+      "copies": 1,
+      "icon": "move-stretch",
+      "color": "#DED7CA"
     }
   ],
   "slots": [
