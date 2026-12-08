@@ -1,0 +1,53 @@
+{
+  "title": "Temperature gauge",
+  "viewBox": [0, 0, 300, 420],
+  "layers": [
+    {
+      "id": "zone-hot",
+      "kind": "paths",
+      "stroke": "#403586",
+      "opacity": 0.8,
+      "elements": ["M 85 47 H 141 V 137 H 85 Z"]
+    },
+    {
+      "id": "zone-warm",
+      "kind": "paths",
+      "stroke": "#403586",
+      "opacity": 0.6,
+      "elements": ["M 85 147 H 141 V 257 H 85 Z"]
+    },
+    {
+      "id": "zone-cool",
+      "kind": "paths",
+      "stroke": "#403586",
+      "opacity": 0.4,
+      "elements": ["M 85 267 H 141 V 373 H 85 Z"]
+    },
+    {
+      "id": "answer-warm",
+      "kind": "paths",
+      "stroke": "#403586",
+      "fill": "#403586",
+      "elements": ["M 86 148 H 140 V 256 H 86 Z"]
+    },
+    {
+      "id": "scale",
+      "kind": "paths",
+      "stroke": "#403586",
+      "opacity": 0.9,
+      "elements": ["M 80 42 H 146 V 378 H 80 Z M 80 142 H 146 M 80 262 H 146"],
+      "labels": [
+        { "x": 175, "y": 92, "text": "Hot" },
+        { "x": 175, "y": 202, "text": "Warm" },
+        { "x": 175, "y": 320, "text": "Cool" }
+      ]
+    },
+    {
+      "id": "marker",
+      "kind": "paths",
+      "stroke": "#403586",
+      "elements": ["M 54 183 H 80"],
+      "labels": [{ "x": 43, "y": 183, "text": "30", "align": "end" }]
+    }
+  ]
+}

@@ -1,3 +1,12 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -388,6 +397,7 @@ main[data-layout="stack"] .stage-card { max-width: none; }
   color: var(--accent);
 }
 .stack-layout button.mono { font-family: "JetBrains Mono", monospace; }
+.stack-copy-count { margin-inline-start: var(--space-8); color: var(--accent); font-weight: 700; }
 .stack-artwork { grid-area: artwork; min-width: 0; margin: 0; text-align: center; }
 .stack-artwork svg { display: block; margin-inline: auto; width: min(100%, 22rem); }
 .stack-artwork figcaption { color: var(--mutedInk); font-size: var(--type-caption); }
@@ -548,6 +558,10 @@ main[data-layout="stack"] .stage-card { max-width: none; }
 .code-number, .code-note, .code-output h3 { color: var(--mutedInk); }
 .code-note, .code-output h3 { margin: var(--space-8) 0 0; font-size: 0.875rem; }
 .code-output pre { margin: var(--space-4) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.stack-layout button.mono, .code-lines, .code-lines code, .code-output pre {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
 .python-keyword { color: #6c2781; }
 .python-string { color: #236144; }
 .python-number { color: #97402d; }

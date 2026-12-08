@@ -10,6 +10,8 @@ import fullBody from '../content/assemblies/full-body-alternate-days.json' with 
 import broSplit from '../content/assemblies/bro-split.json' with { type: 'json' };
 import variables from '../content/assemblies/python-variables-and-types.json' with { type: 'json' };
 import loops from '../content/assemblies/python-loops.json' with { type: 'json' };
+import conditionals from '../content/assemblies/python-conditionals.json' with { type: 'json' };
+import functions from '../content/assemblies/python-functions.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -330,12 +332,12 @@ try {
       await page.goto(url);
       await page.reload();
       await checkRoute(page, hero, 'Assemblies');
-      const continuation = page.locator('#continue-strip').getByRole('link', { name: /Continue: Loops/ });
+      const continuation = page.locator('#continue-strip').getByRole('link', { name: /Continue: Conditionals/ });
       await continuation.waitFor();
       assert.match(await continuation.textContent(), /Python Fundamentals/);
-      assert.match(await sections.locator('a[href="#code"]').textContent(), /2 lessons/);
+      assert.match(await sections.locator('a[href="#code"]').textContent(), /4 lessons/);
       await continuation.click();
-      await checkRoute(page, loops.title, `${loops.title} · Assemblies`);
+      await checkRoute(page, conditionals.title, `${conditionals.title} · Assemblies`);
       await page.close();
       console.log(`${viewport.width}px verified home, section, all assemblies, search, focus order, and preview padding.`);
     }
@@ -798,7 +800,7 @@ try {
         };
       });
       const seriesTitle = 'Python Fundamentals';
-      const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 2 lessons' });
+      const seriesTile = page.getByRole('link', { name: 'Python Fundamentals 4 lessons' });
       await seriesTile.waitFor();
       assert.equal(await page.getByRole('link', { name: /Variables and Types/ }).count(), 0);
       const tileMark = seriesTile.locator('.weave-mark');
@@ -856,10 +858,11 @@ try {
       await (touch ? seriesTile.tap() : seriesTile.click());
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       const lessons = page.locator('#roadmap-lessons');
-      assert.equal(await lessons.getByRole('link').count(), 2);
+      assert.deepEqual(await lessons.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
+        [variables, conditionals, loops, functions].map(({ id }) => `#${id}`));
       assert.equal(await page.locator('#roadmap-section').textContent(), 'Code');
       assert.equal(await page.locator('#roadmap-description').textContent(), variables.series.description);
-      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '0 of 2 complete');
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '0 of 4 complete');
       await lessons.getByText('Start', { exact: true }).waitFor();
       const markBounds = await page.locator('#roadmap-mark .weave-mark').boundingBox();
       const introBounds = await page.locator('.roadmap-intro').boundingBox();
@@ -953,7 +956,7 @@ try {
       await output.waitFor();
       assert.equal(await output.locator('pre').textContent(), variables.expectedOutput);
       assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '2');
-      await verifyCompletion(page, variables, loops);
+      await verifyCompletion(page, variables, conditionals);
       if (!touch && screenshotDirectory) await page.locator('#completion-panel').screenshot({
         path: join(screenshotDirectory, 'python-completion-panel.png'),
       });
@@ -968,10 +971,10 @@ try {
       await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: seriesTitle }).click();
       await checkRoute(page, seriesTitle, `${seriesTitle} · Assemblies`);
       await page.locator('#roadmap-lessons [aria-label="Completed"]').waitFor();
-      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 2 complete');
+      assert.equal(await page.locator('#roadmap-progress-text').textContent(), '1 of 4 complete');
       assert.equal(await lessons.locator('.roadmap-node').first().textContent(), '✓');
-      await lessons.getByRole('link', { name: /Loops.*Continue/ }).waitFor();
-      await capture(page, `python-two-lesson-roadmap-${suffix}.png`);
+      await lessons.getByRole('link', { name: /Conditionals.*Continue/ }).waitFor();
+      await capture(page, `python-four-lesson-roadmap-${suffix}.png`);
       await page.getByRole('link', { name: '← Code' }).click();
       await checkRoute(page, 'Code', 'Code · Assemblies');
       await page.getByRole('link', { name: '← All sections' }).click();
@@ -984,13 +987,13 @@ try {
     await exercisePython(false);
     await exercisePython(true);
 
-    for (const touch of [false, true]) {
+    async function exerciseStack(lesson, touch, next) {
       const suffix = touch ? '390' : 'desktop';
       const page = await open({
         viewport: touch ? { width: 390, height: 844 } : { width: 1366, height: 768 },
         hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
-      }, '#python-loops');
-      await checkRoute(page, 'Loops', 'Loops · Assemblies');
+      }, `#${lesson.id}`);
+      await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
       const bench = page.locator('.stack-bench');
       const figure = page.locator('.stack-artwork');
       const stack = page.locator('.stack-slots');
@@ -1003,7 +1006,7 @@ try {
         assert.equal(scrollable, true);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         const benchBounds = await bench.boundingBox();
-        console.log(`390×844 Loops bench runs from y=${Math.round(benchBounds.y)} to ${Math.round(benchBounds.y + benchBounds.height)} before scrolling.`);
+        console.log(`390×844 ${lesson.title} bench runs from y=${Math.round(benchBounds.y)} to ${Math.round(benchBounds.y + benchBounds.height)} before scrolling.`);
       } else {
         assert.ok(slotsBounds.x + slotsBounds.width <= figureBounds.x);
         assert.equal(scrollable, false);
@@ -1011,7 +1014,7 @@ try {
       const revealed = () => figure.locator('[data-revealed]').evaluateAll((nodes) => nodes.map((node) => node.dataset.layer));
       const shot = async (selector, stage) => {
         if (screenshotDirectory) await page.locator(selector).screenshot({
-          path: join(screenshotDirectory, `python-loops-${stage}-${suffix}.png`),
+          path: join(screenshotDirectory, `${lesson.id}-${stage}-${suffix}.png`),
           animations: 'disabled',
         });
       };
@@ -1020,13 +1023,32 @@ try {
       const activate = (button) => touch ? button.tap() : button.click();
       const part = (label) => bench.getByRole('button', { name: label, exact: true });
       const target = (label, order) => stack.getByRole('button', { name: `Step ${order} slot for ${label}` });
-      await activate(part(loops.parts[1].label));
-      await activate(target(loops.parts[1].label, 2));
-      await page.locator('#reason').getByText(loops.slots[1].whyHere, { exact: true }).waitFor();
+      async function assertNoLigatures(locator) {
+        const style = await locator.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return [style.fontVariantLigatures, style.fontFeatureSettings];
+        });
+        assert.equal(style[0], 'none');
+        assert.match(style[1], /"liga" 0/);
+        assert.match(style[1], /"calt" 0/);
+      }
+      const repeats = lesson.parts.filter(({ copies }) => copies > 1);
+      for (const { label } of repeats) {
+        await part(label).getByText('x2', { exact: true }).waitFor();
+        assert.equal(await part(label).getAttribute('aria-description'), '2 copies remaining');
+      }
+      await assertNoLigatures(part(lesson.parts[0].label));
+      const partsById = new Map(lesson.parts.map((entry) => [entry.id, entry]));
+      const second = partsById.get(lesson.slots[1].accepts).label;
+      await activate(part(second));
+      await activate(target(second, 2));
+      await page.locator('#reason').getByText(lesson.slots[1].whyHere, { exact: true }).waitFor();
       assert.deepEqual(await revealed(), []);
-      await activate(part(loops.parts[1].label));
-      for (const [index, slot] of loops.slots.entries()) {
-        const label = loops.parts[index].label;
+      await activate(part(second));
+      const layers = new Set();
+      const remaining = new Map(lesson.parts.map(({ id, copies }) => [id, copies]));
+      for (const [index, slot] of lesson.slots.entries()) {
+        const label = partsById.get(slot.accepts).label;
         if (!touch && index === 0) {
           await part(label).press('Enter');
           await target(label, slot.order).press('Enter');
@@ -1037,26 +1059,66 @@ try {
           await activate(target(label, slot.order));
         }
         assert.equal(await target(label, slot.order).isDisabled(), true);
-        if (index === 3) {
-          assert.deepEqual(await revealed(), ['guides-rows', 'guides-cols', 'diamond']);
+        await assertNoLigatures(target(label, slot.order));
+        remaining.set(slot.accepts, remaining.get(slot.accepts) - 1);
+        if (repeats.some(({ id }) => id === slot.accepts)) {
+          assert.equal(await part(label).locator('.stack-copy-count').isVisible(), false);
+          if (remaining.get(slot.accepts) === 1) {
+            assert.equal(await part(label).getAttribute('aria-description'), '1 copy remaining');
+            assert.equal(await part(label).isVisible(), true);
+          } else {
+            assert.equal(await part(label).isVisible(), false);
+          }
+        }
+        for (const id of slot.reveal ?? []) layers.add(id);
+        if (index === lesson.slots.length - 1) for (const id of lesson.finale.layers) layers.add(id);
+        assert.deepEqual((await revealed()).sort(), [...layers].sort());
+        if (lesson === conditionals && index === 0) {
+          await figure.getByText('30', { exact: true }).waitFor();
+          for (const zone of ['Hot', 'Warm', 'Cool']) await figure.getByText(zone, { exact: true }).waitFor();
+        }
+        if (lesson === loops && index === 3) {
+          const line = page.locator('.code-line').nth(3);
+          const code = line.locator('code');
+          assert.ok((await code.textContent()).includes('<='));
+          await assertNoLigatures(code);
+          const widths = await code.evaluate((element) => {
+            const tokens = [...element.children];
+            const index = tokens.findIndex((token, offset) => token.textContent === '<' && tokens[offset + 1]?.textContent === '=');
+            return tokens.slice(index, index + 2).map((token) => {
+              const { x, width } = token.getBoundingClientRect();
+              return { x, width };
+            });
+          });
+          assert.equal(widths.length, 2);
+          assert.ok(widths[0].width > 0 && widths[1].width > 0 && widths[1].x > widths[0].x);
+          await shot('.code-line:nth-child(4)', 'line-4');
           await shot('.stage-card', 'diamond');
         }
-        if (index === 4) {
-          assert.deepEqual(await revealed(), ['guides-rows', 'guides-cols', 'diamond', 'dots']);
-          await shot('.stage-card', 'dots');
+        if ((lesson === conditionals && index === 3) || (lesson !== conditionals && index === 4)) {
+          await shot('#assembly-workspace', 'mid-build');
         }
       }
-      assert.deepEqual(await revealed(), ['guides-rows', 'guides-cols', 'diamond', 'dots', 'rings', 'joins']);
       const output = page.getByRole('region', { name: 'Output' });
-      assert.equal(await output.locator('pre').textContent(), loops.expectedOutput);
-      const animations = await figure.locator('[data-layer="rings"]').evaluate((group) => group.getAnimations({ subtree: true }).length);
+      assert.equal(await output.locator('pre').textContent(), lesson.expectedOutput);
+      await assertNoLigatures(output.locator('pre'));
+      const animations = await figure.locator(`[data-layer="${lesson.finale.layers[0]}"]`)
+        .evaluate((group) => group.getAnimations({ subtree: true }).length);
       assert.equal(animations > 0, !touch);
       await figure.evaluate(async (node) => Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished)));
       await shot('#assembly-workspace', 'complete');
+      const nextLink = page.getByRole('link', { name: /^Next lesson/ });
+      if (next) assert.equal(await nextLink.getAttribute('href'), `#${next.id}`);
+      else assert.equal(await nextLink.count(), 0);
       await page.getByRole('button', { name: 'Start over', exact: true }).click();
       assert.deepEqual(await revealed(), []);
+      for (const { label } of repeats) await part(label).getByText('x2', { exact: true }).waitFor();
       await page.close();
-      console.log(`${suffix} verified Loops order, block selection, staged artwork, finale, output, and reset.`);
+      console.log(`${suffix} verified ${lesson.title} order, block selection, staged artwork, finale, output, and reset.`);
+    }
+    for (const [lesson, next] of [[conditionals, loops], [loops, functions], [functions, undefined]]) {
+      await exerciseStack(lesson, false, next);
+      await exerciseStack(lesson, true, next);
     }
     assert.deepEqual(browserErrors, []);
     assert.deepEqual(externalRequests, []);

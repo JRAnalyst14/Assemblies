@@ -1,6 +1,5 @@
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
 import { validateAssembly, validateCatalog } from '../engine/validate';
 import { mountCodePanel } from './code-panel';
@@ -296,8 +295,9 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       settling = false;
       if (!result.ok) return;
 
-      scene?.place(partId, slot!.id, engine.remainingCopies(state, partId));
-      stack?.place(slot!, partId, state);
+      const remaining = engine.remainingCopies(state, partId);
+      scene?.place(partId, slot!.id, remaining);
+      stack?.place(slot!, partId, state, remaining);
       feedback.placement(true);
       lastSlot = slot;
       placementInfo = assembly.parts.find(({ id }) => id === partId)!.info;

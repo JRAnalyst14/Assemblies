@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 14,
+  "id": "python-conditionals",
+  "title": "Conditionals",
+  "order": 7,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 6,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "thermometer",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 2
+  },
+  "summary": "Make a program choose between branches with if, elif and else.",
+  "keyIdea": "Python runs the first branch whose condition is true, checking from the top.",
+  "expectedOutput": "Warm",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "answer-warm"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Python Tutorial · if statements",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    }
+  ],
+  "parts": [
+    {
+      "id": "temperature",
+      "label": "set temperature",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed set temperature."
+    },
+    {
+      "id": "if-hot",
+      "label": "if > 35",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed if > 35."
+    },
+    {
+      "id": "print-hot",
+      "label": "print Hot",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed print Hot."
+    },
+    {
+      "id": "elif-warm",
+      "label": "elif > 20",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed elif > 20."
+    },
+    {
+      "id": "print-warm",
+      "label": "print Warm",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed print Warm."
+    },
+    {
+      "id": "else-cool",
+      "label": "else",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed else."
+    },
+    {
+      "id": "print-cool",
+      "label": "print Cool",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "At 30, the program prints Warm."
+    }
+  ],
+  "slots": [
+    {
+      "id": "temperature-step-1",
+      "accepts": "temperature",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "temperature = 30"
+      ],
+      "reveal": [
+        "scale",
+        "marker"
+      ],
+      "whyHere": "Set the temperature before testing it.",
+      "recipe": {
+        "instruction": "A variable holds the temperature the program will test."
+      }
+    },
+    {
+      "id": "if-hot-step-2",
+      "accepts": "if-hot",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "if temperature > 35:"
+      ],
+      "reveal": [
+        "zone-hot"
+      ],
+      "whyHere": "Start the branch chain with the Hot test.",
+      "recipe": {
+        "instruction": "if checks a condition. The indented lines below run only when it is true."
+      }
+    },
+    {
+      "id": "print-hot-step-3",
+      "accepts": "print-hot",
+      "x": 244,
+      "y": 141,
+      "order": 3,
+      "indent": 1,
+      "code": [
+        "    print(\"Hot\")"
+      ],
+      "whyHere": "Indent this print under the Hot test so that branch controls it.",
+      "recipe": {
+        "instruction": "Print Hot when the temperature is above 35."
+      }
+    },
+    {
+      "id": "elif-warm-step-4",
+      "accepts": "elif-warm",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "elif temperature > 20:"
+      ],
+      "reveal": [
+        "zone-warm"
+      ],
+      "whyHere": "elif follows the if branch and its indented print.",
+      "recipe": {
+        "instruction": "elif means “otherwise, if”. Python checks it only if the earlier test was false."
+      }
+    },
+    {
+      "id": "print-warm-step-5",
+      "accepts": "print-warm",
+      "x": 244,
+      "y": 237,
+      "order": 5,
+      "indent": 1,
+      "code": [
+        "    print(\"Warm\")"
+      ],
+      "whyHere": "Put the Warm print inside the elif branch it belongs to.",
+      "recipe": {
+        "instruction": "Print Warm when the temperature is above 20 and the Hot test failed."
+      }
+    },
+    {
+      "id": "else-cool-step-6",
+      "accepts": "else-cool",
+      "x": 220,
+      "y": 285,
+      "order": 6,
+      "indent": 0,
+      "code": [
+        "else:"
+      ],
+      "reveal": [
+        "zone-cool"
+      ],
+      "whyHere": "Add else after both temperature tests.",
+      "recipe": {
+        "instruction": "else catches everything that is left."
+      }
+    },
+    {
+      "id": "print-cool-step-7",
+      "accepts": "print-cool",
+      "x": 244,
+      "y": 333,
+      "order": 7,
+      "indent": 1,
+      "code": [
+        "    print(\"Cool\")"
+      ],
+      "whyHere": "Indent the final print under else.",
+      "recipe": {
+        "instruction": "Print Cool when neither temperature test passes."
+      }
+    }
+  ]
+}

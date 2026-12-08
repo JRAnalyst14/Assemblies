@@ -14,7 +14,7 @@
   "series": {
     "id": "python-fundamentals",
     "title": "Python Fundamentals",
-    "position": 2
+    "position": 3
   },
   "summary": "Build a nested loop that prints a diamond of dots.",
   "keyIdea": "A loop repeats work, and a loop inside a loop covers a whole grid.",

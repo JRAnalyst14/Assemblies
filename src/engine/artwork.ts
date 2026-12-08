@@ -2,7 +2,10 @@ import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import type { Slot, SnapState } from './snap.ts';
 
-type Style = { id: string; stroke?: string; fill?: string; opacity?: number };
+type Style = {
+  id: string; stroke?: string; fill?: string; opacity?: number;
+  labels?: { x: number; y: number; text: string; align?: 'start' | 'middle' | 'end' }[];
+};
 export type ArtworkLayer = Style & (
   { kind: 'lines'; elements: [number, number, number, number][] } |
   { kind: 'dots'; elements: [number, number, number][] } |
@@ -11,6 +14,7 @@ export type ArtworkLayer = Style & (
 export interface Artwork {
   viewBox: [number, number, number, number];
   credit?: string;
+  title?: string;
   layers: ArtworkLayer[];
 }
 
@@ -25,6 +29,7 @@ const validate = ajv.compile<Artwork>({
   properties: {
     viewBox: tuple(number, number, positive, positive),
     credit: text,
+    title: text,
     layers: {
       type: 'array', minItems: 1,
       items: { oneOf: [
@@ -36,6 +41,12 @@ const validate = ajv.compile<Artwork>({
         properties: {
           id: text, kind: { const: kind }, stroke: color, fill: color,
           opacity: { type: 'number', minimum: 0, maximum: 1 },
+          labels: {
+            type: 'array', items: {
+              type: 'object', additionalProperties: false, required: ['x', 'y', 'text'],
+              properties: { x: number, y: number, text, align: { enum: ['start', 'middle', 'end'] } },
+            },
+          },
           elements: { type: 'array', minItems: 1, items: elements },
         },
       })) },

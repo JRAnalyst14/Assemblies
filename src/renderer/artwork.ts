@@ -21,7 +21,14 @@ export function createArtwork(artwork: Artwork) {
       : layer.kind === 'dots'
         ? layer.elements.map(([cx, cy, r]) => element('circle', { cx, cy, r }))
         : layer.elements.map((d) => element('path', { d }));
-    group.append(...shapes);
+    group.append(...shapes, ...(layer.labels ?? []).map(({ x, y, text, align = 'start' }) => {
+      const label = element('text', {
+        x, y, 'text-anchor': align, 'dominant-baseline': 'middle',
+        fill: 'var(--ink)', stroke: 'none', 'font-family': 'Manrope, sans-serif', 'font-size': 24,
+      });
+      label.textContent = text;
+      return label;
+    }));
     svg.append(group);
     return [layer.id, { group, opacity: layer.opacity ?? 1 }];
   }));

@@ -40,17 +40,30 @@ const artwork = {
 const output = fileURLToPath(new URL('../content/artwork/', import.meta.url));
 const check = process.argv.includes('--check');
 const directory = check ? await mkdtemp(join(tmpdir(), 'assemblies-kolam-')) : output;
-const name = 'kolam-diamond.json';
-const generated = join(directory, name);
+const rowArtwork = {
+  viewBox: artwork.viewBox,
+  credit: artwork.credit,
+  layers: [
+    ...positions.map((y, row) => ({
+      id: `row-${row}`, kind: 'dots', elements: dots.filter((dot) => dot.y === y).map(({ x, y }) => [x, y, 3.5]),
+    })),
+    ...artwork.layers.slice(-2),
+  ],
+};
+const files = { 'kolam-diamond.json': artwork, 'kolam-diamond-rows.json': rowArtwork };
 try {
   await mkdir(directory, { recursive: true });
-  await writeFile(generated, JSON.stringify(artwork, null, 2) + '\n');
-  if (check && !(await readFile(generated)).equals(await readFile(join(output, name)))) {
-    throw new Error('Kolam artwork is out of date. Run npm run generate:kolam.');
+  for (const [name, value] of Object.entries(files)) {
+    const generated = join(directory, name);
+    await writeFile(generated, JSON.stringify(value, null, 2) + '\n');
+    if (check) {
+      const actual = await readFile(generated);
+      await unlink(generated);
+      if (!actual.equals(await readFile(join(output, name)))) {
+        throw new Error(`${name} is out of date. Run npm run generate:kolam.`);
+      }
+    }
   }
 } finally {
-  if (check) {
-    await unlink(generated);
-    await rmdir(directory);
-  }
+  if (check) await rmdir(directory);
 }

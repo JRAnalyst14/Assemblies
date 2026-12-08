@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 14,
+  "id": "python-functions",
+  "title": "Functions",
+  "order": 9,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 8,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-diamond-rows",
+  "series": {
+    "id": "python-fundamentals",
+    "title": "Python Fundamentals",
+    "position": 4
+  },
+  "summary": "Write a function once and call it again and again.",
+  "keyIdea": "A function packages steps with a name, and a parameter lets one function do many jobs.",
+  "codeNote": "The function prints the dots as text. The woven loops are drawn around them for fun.",
+  "expectedOutput": "    •\n  • • •\n• • • • •\n  • • •\n    •",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Python Tutorial · Defining functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+      "name": "Python standard library · str.join",
+      "url": "https://docs.python.org/3/library/stdtypes.html#str.join"
+    },
+    {
+      "name": "Python standard library · str.center",
+      "url": "https://docs.python.org/3/library/stdtypes.html#str.center"
+    },
+    {
+      "name": "Sahapedia · Significance of Kolam in Tamil Culture",
+      "url": "https://www.sahapedia.org/significance-of-kolam-tamil-culture"
+    }
+  ],
+  "parts": [
+    {
+      "id": "define",
+      "label": "def dots(n)",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed def dots(n)."
+    },
+    {
+      "id": "build-row",
+      "label": "build the row",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed build the row."
+    },
+    {
+      "id": "print-centred",
+      "label": "print centred",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed print centred."
+    },
+    {
+      "id": "dots-one",
+      "label": "dots(1)",
+      "kit": "Python",
+      "copies": 2,
+      "mono": true,
+      "info": "The same function printed all five rows."
+    },
+    {
+      "id": "dots-three",
+      "label": "dots(3)",
+      "kit": "Python",
+      "copies": 2,
+      "mono": true,
+      "info": "Placed dots(3)."
+    },
+    {
+      "id": "dots-five",
+      "label": "dots(5)",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Placed dots(5)."
+    }
+  ],
+  "slots": [
+    {
+      "id": "define-step-1",
+      "accepts": "define",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "def dots(n):"
+      ],
+      "whyHere": "Define the function before adding its body or calling it.",
+      "recipe": {
+        "instruction": "def defines a function. n is a parameter you give a value when you call it."
+      }
+    },
+    {
+      "id": "build-row-step-2",
+      "accepts": "build-row",
+      "x": 244,
+      "y": 93,
+      "order": 2,
+      "indent": 1,
+      "code": [
+        "    row = \" \".join([\"•\"] * n)"
+      ],
+      "whyHere": "Build the row inside the function, using its parameter n.",
+      "recipe": {
+        "instruction": "join builds one string of n dots with spaces between them."
+      }
+    },
+    {
+      "id": "print-centred-step-3",
+      "accepts": "print-centred",
+      "x": 244,
+      "y": 141,
+      "order": 3,
+      "indent": 1,
+      "code": [
+        "    print(row.center(9))"
+      ],
+      "whyHere": "Print the row after building it.",
+      "recipe": {
+        "instruction": "center(9) pads the row so it sits in the middle of a 9-character line."
+      }
+    },
+    {
+      "id": "dots-one-step-4",
+      "accepts": "dots-one",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "dots(1)"
+      ],
+      "reveal": [
+        "row-0"
+      ],
+      "whyHere": "After the definition, print the single dot at the top.",
+      "recipe": {
+        "instruction": "Calling dots(1) runs the function with n set to 1."
+      }
+    },
+    {
+      "id": "dots-three-step-5",
+      "accepts": "dots-three",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "dots(3)"
+      ],
+      "reveal": [
+        "row-1"
+      ],
+      "whyHere": "Print the first three-dot row after the top dot.",
+      "recipe": {
+        "instruction": "Call the same function with 3 to print a wider row."
+      }
+    },
+    {
+      "id": "dots-five-step-6",
+      "accepts": "dots-five",
+      "x": 220,
+      "y": 285,
+      "order": 6,
+      "indent": 0,
+      "code": [
+        "dots(5)"
+      ],
+      "reveal": [
+        "row-2"
+      ],
+      "whyHere": "Put the five-dot row in the middle of the diamond.",
+      "recipe": {
+        "instruction": "Passing 5 prints the widest row."
+      }
+    },
+    {
+      "id": "dots-three-step-7",
+      "accepts": "dots-three",
+      "x": 220,
+      "y": 333,
+      "order": 7,
+      "indent": 0,
+      "code": [
+        "dots(3)"
+      ],
+      "reveal": [
+        "row-3"
+      ],
+      "whyHere": "The second three-dot row comes after the widest row.",
+      "recipe": {
+        "instruction": "Call dots(3) again to narrow the diamond."
+      }
+    },
+    {
+      "id": "dots-one-step-8",
+      "accepts": "dots-one",
+      "x": 220,
+      "y": 381,
+      "order": 8,
+      "indent": 0,
+      "code": [
+        "dots(1)"
+      ],
+      "reveal": [
+        "row-4"
+      ],
+      "whyHere": "Finish with one dot to match the top row.",
+      "recipe": {
+        "instruction": "Call dots(1) again to finish with a single dot."
+      }
+    }
+  ]
+}

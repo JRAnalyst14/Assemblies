@@ -18,7 +18,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const drawing = artwork && createArtwork(artwork);
   if (drawing) {
     drawing.svg.setAttribute('role', 'img');
-    drawing.svg.setAttribute('aria-label', 'Diamond grid artwork');
+    drawing.svg.setAttribute('aria-label', artwork?.title ?? 'Diamond grid artwork');
     drawing.svg.removeAttribute('aria-hidden');
     figure.append(drawing.svg);
   } else figure.hidden = true;
@@ -34,10 +34,19 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const shown = new Set<string>();
   let draggedPart: string | undefined;
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
+  const copyBadges = new Map<string, HTMLSpanElement>();
   const partButtons = new Map(assembly.parts.map((part) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = part.label;
+    button.setAttribute('aria-label', part.label);
+    if ((part.copies ?? 1) > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'stack-copy-count';
+      badge.setAttribute('aria-hidden', 'true');
+      button.append(badge);
+      copyBadges.set(part.id, badge);
+    }
     button.classList.toggle('mono', !!part.mono);
     button.addEventListener('click', () => onSelect(part.id));
     button.draggable = true;
@@ -93,11 +102,19 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   }
   motion.addEventListener('change', stopAnimations);
 
+  function updateCopies(id: string, remaining: number) {
+    const badge = copyBadges.get(id);
+    if (!badge) return;
+    badge.textContent = `x${remaining}`;
+    badge.hidden = remaining <= 1;
+  }
+
   function reset() {
     draggedPart = undefined;
     bench.hidden = false;
     stopAnimations();
     shown.clear();
+    for (const part of parts.values()) updateCopies(part.id, part.copies ?? 1);
     for (const { group, opacity } of drawing?.groups.values() ?? []) {
       delete group.dataset.revealed;
       group.style.opacity = String(opacity * 0.12);
@@ -112,12 +129,13 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   reset();
   return {
     partButtons, slotButtons, reset,
-    place(slot: Slot, partId: string, state: SnapState) {
+    place(slot: Slot, partId: string, state: SnapState, remaining: number) {
       const button = slotButtons.get(slot.id)!;
       const part = parts.get(partId)!;
       button.disabled = true;
       button.textContent = part.label;
       button.classList.toggle('mono', !!part.mono);
+      updateCopies(partId, remaining);
       for (const id of revealedLayers(assembly.slots, state)) {
         if (!shown.has(id)) show(id);
       }
