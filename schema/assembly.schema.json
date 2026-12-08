@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 19
+      "const": 20
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -74,6 +74,7 @@
     "category": {
       "$ref": "#/definitions/text"
     },
+    "diagram": { "type": "object", "required": ["lanes"], "additionalProperties": false, "properties": { "lanes": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/definitions/text" } }, "messages": { "type": "boolean" } } },
     "layout": {
       "enum": [
         "timeline",
@@ -159,6 +160,7 @@
             "type": {
               "const": "packet"
             },
+            "locked": { "type": "boolean" },
             "path": {
               "type": "array",
               "minItems": 2,
@@ -232,6 +234,7 @@
           "info": {
             "$ref": "#/definitions/text"
           },
+          "command": { "$ref": "#/definitions/text" },
           "icon": {
             "enum": ["droplet", "spices", "leaf", "milk", "laptop", "notebook", "gear", "card-file-box",
               "weightlifter", "biceps", "leg", "sleeping", "shirt", "speech-balloon",
@@ -241,7 +244,9 @@
               "pose-cat-cow", "pose-child", "pose-down-dog", "pose-lunge",
               "pose-fold", "pose-rest", "pose-bound-angle", "pose-twist",
               "move-walk", "move-run", "move-recovery", "move-stretch", "move-march",
-              "move-mini-squat", "move-wall-press", "move-side-lift", "move-calf-raise"]
+              "move-mini-squat", "move-wall-press", "move-side-lift", "move-calf-raise",
+              "system-browser", "system-server", "system-lock", "system-certificate", "system-folder",
+              "system-stage", "system-repo", "system-remote", "system-shield"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"

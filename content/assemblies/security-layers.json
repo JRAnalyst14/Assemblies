@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 20,
+  "section": "systems",
+  "category": "technology",
+  "level": "Beginner",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "id": "security-layers",
+  "title": "Security Layers",
+  "order": 20,
+  "accent": "#305B8A",
+  "layout": "stack",
+  "methodTitle": "Layers",
+  "summary": "Build six layers for industrial control systems, from risk planning to protection on individual hosts.",
+  "keyIdea": "No single control can do everything. Layered safeguards cover gaps when one layer falls short.",
+  "sources": [
+    {
+      "name": "CISA ICS-CERT: Defense-in-Depth Recommended Practice, Table 2",
+      "url": "https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf#page=15"
+    },
+    {
+      "name": "NIST CSRC: Defense-in-depth",
+      "url": "https://csrc.nist.gov/glossary/term/defense_in_depth"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Risk Management Program",
+      "kit": "Security Layers",
+      "icon": "system-shield",
+      "info": "Keep an inventory of assets and assess the risks they face."
+    },
+    {
+      "id": "part-2",
+      "label": "Cybersecurity Architecture",
+      "kit": "Security Layers",
+      "icon": "system-certificate",
+      "info": "Use standards, policies, and procedures to guide the design."
+    },
+    {
+      "id": "part-3",
+      "label": "Physical Security",
+      "kit": "Security Layers",
+      "icon": "system-lock",
+      "info": "Lock field equipment and control who can enter control rooms."
+    },
+    {
+      "id": "part-4",
+      "label": "ICS Network Architecture",
+      "kit": "Security Layers",
+      "icon": "system-shield",
+      "info": "Divide the industrial control system network into zones."
+    },
+    {
+      "id": "part-5",
+      "label": "ICS Network Perimeter Security",
+      "kit": "Security Layers",
+      "icon": "system-shield",
+      "info": "Use firewalls and authenticated remote access at network boundaries."
+    },
+    {
+      "id": "part-6",
+      "label": "Host Security",
+      "kit": "Security Layers",
+      "icon": "system-server",
+      "info": "Keep individual systems patched, including the devices used in the field."
+    }
+  ],
+  "slots": [
+    {
+      "id": "step-1",
+      "accepts": "part-1",
+      "x": 500,
+      "y": 45,
+      "order": 1,
+      "whyHere": "Begin by deciding what needs protection.",
+      "recipe": {
+        "instruction": "Keep an inventory of assets and assess the risks they face."
+      }
+    },
+    {
+      "id": "step-2",
+      "accepts": "part-2",
+      "x": 500,
+      "y": 110,
+      "order": 2,
+      "whyHere": "Use the risk assessment to guide the design.",
+      "recipe": {
+        "instruction": "Use standards, policies, and procedures to guide the design."
+      }
+    },
+    {
+      "id": "step-3",
+      "accepts": "part-3",
+      "x": 500,
+      "y": 175,
+      "order": 3,
+      "whyHere": "Put the physical safeguards around the equipment next.",
+      "recipe": {
+        "instruction": "Lock field equipment and control who can enter control rooms."
+      }
+    },
+    {
+      "id": "step-4",
+      "accepts": "part-4",
+      "x": 500,
+      "y": 240,
+      "order": 4,
+      "whyHere": "Lay out the network zones before protecting their boundaries.",
+      "recipe": {
+        "instruction": "Divide the industrial control system network into zones."
+      }
+    },
+    {
+      "id": "step-5",
+      "accepts": "part-5",
+      "x": 500,
+      "y": 305,
+      "order": 5,
+      "whyHere": "Protect the boundaries before moving to individual hosts.",
+      "recipe": {
+        "instruction": "Use firewalls and authenticated remote access at network boundaries."
+      }
+    },
+    {
+      "id": "step-6",
+      "accepts": "part-6",
+      "x": 500,
+      "y": 370,
+      "order": 6,
+      "whyHere": "Finish with the safeguards on each host.",
+      "recipe": {
+        "instruction": "Keep individual systems patched, including the devices used in the field."
+      }
+    }
+  ]
+}

@@ -9,12 +9,15 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const layout = document.createElement('div');
   layout.className = 'stack-layout';
   const session = !!assembly.timelineStyle;
+  const defence = assembly.section === 'systems';
   const intervals = assembly.timelineStyle === 'intervals';
   layout.classList.toggle('session-timeline', session);
+  layout.classList.toggle('defence-stack', defence);
   const bench = document.createElement('div');
   bench.className = 'stack-bench';
   bench.setAttribute('role', 'group');
-  bench.setAttribute('aria-label', session ? 'Session blocks on the bench' : 'Code blocks on the bench');
+  bench.setAttribute('aria-label', session ? 'Session blocks on the bench' :
+    defence ? 'Security layers on the bench' : 'Code blocks on the bench');
   const slots = document.createElement('div');
   slots.className = 'stack-slots';
   slots.classList.toggle('interval-strip', intervals);
@@ -43,10 +46,11 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const shown = new Set<string>();
   const alternatives = variantOnlyLayers(assembly);
   let draggedPart: string | undefined;
+  const targets = new Map<Element, Slot>();
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const copyBadges = new Map<string, HTMLSpanElement>();
   function showPart(button: HTMLButtonElement, part: Part) {
-    if (!session) {
+    if (!session && !defence) {
       button.textContent = part.label;
       return;
     }
@@ -69,13 +73,39 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       copyBadges.set(part.id, badge);
     }
     button.classList.toggle('mono', !!part.mono);
-    button.addEventListener('click', () => onSelect(part.id));
+    let suppressClick = false;
+    button.addEventListener('click', () => {
+      if (suppressClick) suppressClick = false;
+      else onSelect(part.id);
+    });
     button.draggable = true;
     button.addEventListener('dragstart', (event) => {
       draggedPart = part.id;
       event.dataTransfer?.setData('text/plain', part.label);
     });
     button.addEventListener('dragend', () => { draggedPart = undefined; });
+    if (defence) {
+      let touch: { id: number; x: number; y: number; moved: boolean } | undefined;
+      button.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !event.isPrimary) return;
+        suppressClick = false;
+        touch = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        button.setPointerCapture(event.pointerId);
+      });
+      button.addEventListener('pointermove', (event) => {
+        if (touch?.id === event.pointerId && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 8) {
+          touch.moved = true;
+        }
+      });
+      button.addEventListener('lostpointercapture', () => { touch = undefined; });
+      button.addEventListener('pointerup', (event) => {
+        if (touch?.id !== event.pointerId || !touch.moved) return;
+        suppressClick = true;
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('button');
+        const slot = target && targets.get(target);
+        if (slot) onDrop(part.id, slot);
+      });
+    }
     bench.append(button);
     return [part.id, button];
   }));
@@ -110,6 +140,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       draggedPart = undefined;
     });
     slots.append(button);
+    if (defence) targets.set(button, slot);
     return [slot.id, button];
   }));
 

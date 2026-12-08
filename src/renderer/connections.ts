@@ -1,6 +1,7 @@
 import { Container, Graphics } from 'pixi.js';
 import { gsap } from 'gsap';
-import type { Assembly, Slot } from '../engine/snap';
+import type { Assembly, Point } from '../engine/snap';
+import padlock from '../assets/icons/system-lock.svg?raw';
 import { colors, motion, radius } from '../ui/tokens';
 
 export const nodeSize = { width: 176, height: 152 };
@@ -28,19 +29,20 @@ export function dashedNode(width = nodeSize.width, height = nodeSize.height, sha
   return shape.stroke({ color: colors.ink, width: 3, alpha: 0.65 });
 }
 
-function createArrow(from: Slot, to: Slot) {
+function createArrow(from: Point, to: Point, size: typeof nodeSize, bidirectional = false, color = colors.ink) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
   const centerDistance = Math.hypot(dx, dy);
-  const edgeFraction = Math.min(nodeSize.width / 2 / Math.abs(dx), nodeSize.height / 2 / Math.abs(dy));
+  const edgeFraction = Math.min(size.width / 2 / Math.abs(dx), size.height / 2 / Math.abs(dy));
   const offset = centerDistance ? edgeFraction * centerDistance + 5 : 0;
   const length = Math.max(0, centerDistance - 2 * offset);
   const arrow = new Container();
   arrow.rotation = Math.atan2(dy, dx);
   arrow.position.set(from.x + Math.cos(arrow.rotation) * offset, from.y + Math.sin(arrow.rotation) * offset);
-  const line = new Graphics().rect(0, -1.5, length, 3).fill(colors.ink);
-  const head = new Graphics().poly([0, 0, -12, -6, -12, 6]).fill(colors.ink);
+  const line = new Graphics().rect(0, -1.5, length, 3).fill(color);
+  const head = new Graphics().poly([0, 0, -12, -6, -12, 6]).fill(color);
   arrow.addChild(line, head);
+  if (bidirectional) arrow.addChild(new Graphics().poly([0, 0, 12, -6, 12, 6]).fill(color));
   arrow.visible = false;
   let tween: gsap.core.Timeline | undefined;
 
@@ -64,11 +66,17 @@ function createArrow(from: Slot, to: Slot) {
   };
 }
 
-export function createConnections(assembly: Assembly, stage: Container, packetLayer: Container) {
+export function createConnections(assembly: Assembly, stage: Container, packetLayer: Container, size: typeof nodeSize) {
   const slots = new Map(assembly.slots.map((slot) => [slot.id, slot]));
   const placed = new Map<string, Container>();
-  const arrows = (assembly.links ?? []).map(({ from, to }) => {
-    const connector = createArrow(slots.get(from)!, slots.get(to)!);
+  const messageFlow = assembly.diagram?.messages;
+  const receiver = ({ x, y }: Point) => ({ x: assembly.canvas.width - x, y });
+  const finalStep = Math.max(...assembly.slots.map(({ order }) => order));
+  const links = messageFlow ? assembly.slots.map(({ id }) => ({ from: id, to: id })) : assembly.links ?? [];
+  const arrows = links.map(({ from, to }) => {
+    const start = slots.get(from)!;
+    const data = messageFlow && start.order === finalStep;
+    const connector = createArrow(start, messageFlow ? receiver(start) : slots.get(to)!, size, data, data ? assembly.accent : colors.ink);
     stage.addChild(connector.arrow);
     return { from, to, connector };
   });
@@ -76,6 +84,16 @@ export function createConnections(assembly: Assembly, stage: Container, packetLa
     .stroke({ color: '#FFFFFF', width: 3 });
   packet.visible = false;
   packetLayer.addChild(packet);
+  const locked = assembly.finale?.type === 'packet' && assembly.finale.locked;
+  const lock = locked ? new Container() : undefined;
+  if (lock) {
+    lock.addChild(new Graphics().circle(0, 0, 47).fill(colors.paper).stroke({ color: assembly.accent, width: 4 }),
+      new Graphics().svg(padlock));
+    lock.children[1].position.set(-32, -32);
+    lock.position.set(assembly.canvas.width / 2, assembly.canvas.height * 0.35);
+    lock.visible = false;
+    packetLayer.addChild(lock);
+  }
   let travel: gsap.core.Timeline | undefined;
 
   return {
@@ -90,10 +108,28 @@ export function createConnections(assembly: Assembly, stage: Container, packetLa
       if (!path) { done(); return; }
       const finish = () => {
         packet.visible = false;
-        swap(path[0]);
+        if (lock) lock.visible = true;
+        else swap(path[0]);
         done();
       };
       if (reduce) { finish(); return; }
+
+      if (messageFlow && lock) {
+        travel = gsap.timeline({ onComplete: finish });
+        for (const id of path) {
+          const from = slots.get(id)!;
+          const to = receiver(from);
+          if (from.order === finalStep) {
+            travel.set(packet, { visible: false }).set(lock, { visible: true });
+          }
+          travel.set(packet.position, { x: from.x, y: from.y }).set(packet, { visible: true })
+            .to(packet.position, {
+              x: to.x, duration: motion.packet / path.length, ease: 'sine.inOut',
+              repeat: from.order === finalStep ? 1 : 0, yoyo: true,
+            });
+        }
+        return;
+      }
 
       const start = slots.get(path[0])!;
       packet.position.set(start.x, start.y);
@@ -112,6 +148,7 @@ export function createConnections(assembly: Assembly, stage: Container, packetLa
     reset() {
       travel?.kill();
       packet.visible = false;
+      if (lock) lock.visible = false;
       for (const { connector } of arrows) connector.reset();
       placed.clear();
     },

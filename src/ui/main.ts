@@ -135,9 +135,22 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     select, placeSelection, attempt) : undefined;
   const renderer = stack ? undefined : await import('../renderer/scene');
   if (renderer) host.style.setProperty('--bench-height', `${100 * (1 - renderer.stageRatio) * height / width}%`);
-  const scene = await renderer?.createScene(host, assembly);
-  const cookTray = !!scene && assembly.section === 'cook' && !!assembly.silhouette;
-  host.classList.toggle('cook-scene', cookTray);
+  const surface = assembly.diagram ? document.createElement('div') : host;
+  if (assembly.diagram) {
+    const lanes = document.createElement('div');
+    lanes.className = 'diagram-lanes';
+    for (const name of assembly.diagram.lanes) {
+      const lane = document.createElement('span');
+      lane.textContent = name;
+      lanes.append(lane);
+    }
+    surface.className = 'diagram-surface';
+    host.append(lanes, surface);
+  }
+  const scene = await renderer?.createScene(surface, assembly);
+  const externalTray = !!scene && (!!assembly.diagram || (assembly.section === 'cook' && !!assembly.silhouette));
+  host.classList.toggle('cook-scene', externalTray);
+  host.classList.toggle('diagram-scene', !!assembly.diagram);
   const finale = scene ? await createFinale(host, assembly) : undefined;
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
@@ -182,7 +195,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(assembly.sources,
-    assembly.language ? 'Learning sources' : assembly.layout === 'timeline' ? 'Training sources' : undefined);
+    assembly.language || assembly.section === 'systems' ? 'Learning sources' :
+      assembly.layout === 'timeline' ? 'Training sources' : undefined);
   const engine = createEngine(assembly);
   let state = resetState();
   const variantPanel = mountVariants(document.querySelector('#variants-panel')!, assembly.variants ?? [], (variant) => {
@@ -209,7 +223,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   } | undefined;
 
   function positionTarget(button: HTMLButtonElement, { x, y }: Point, target: { width: number; height: number }) {
-    if (cookTray) {
+    if (externalTray) {
       const scale = scene!.canvas.clientWidth / width;
       button.style.left = `${x * scale}px`;
       button.style.top = `${y * scale}px`;
@@ -230,11 +244,11 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     button.setAttribute('aria-label', label);
     positionTarget(button, point, target);
     button.addEventListener('click', action);
-    host.append(button);
+    surface.append(button);
     return button;
   }
 
-  const partButtons = stack?.partButtons ?? (cookTray ? createCookTray(host, assembly.parts, select) : new Map(assembly.parts.map((part) => [
+  const partButtons = stack?.partButtons ?? (externalTray ? createCookTray(host, assembly.parts, select) : new Map(assembly.parts.map((part) => [
     part.id,
     addTarget(part.label, scene!.parts.get(part.id)!.home, { width: scene!.size, height: scene!.size }, () => select(part.id)),
   ])));
@@ -242,12 +256,19 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     const location = scene!.slotLocation(slot.id);
     const part = assembly.parts.find(({ id }) => id === slot.accepts)!;
     const day = slot.label ? `, ${slot.label}` : '';
-    return [slot.id, addTarget(
+    const button = addTarget(
       `Step ${slot.order} slot for ${part.label}${day}`,
       location,
       location,
       () => placeSelection(slot, true),
-    )];
+    );
+    if (assembly.diagram) {
+      button.textContent = String(slot.order);
+      const lane = Math.min(assembly.diagram.lanes.length - 1,
+        Math.floor(slot.x / width * assembly.diagram.lanes.length));
+      button.setAttribute('aria-description', assembly.diagram.lanes[lane]);
+    }
+    return [slot.id, button];
   }));
   scene?.onLayout(() => {
     for (const [id, button] of slotButtons) {
@@ -289,7 +310,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       completionMessage.textContent = placementInfo;
       completionMessage.hidden = !shouldShowFinale(placementInfo, assembly.keyIdea);
       for (const button of partButtons.values()) button.hidden = true;
-      if (scene) for (const button of slotButtons.values()) button.hidden = true;
+      if (scene && !assembly.diagram) for (const button of slotButtons.values()) button.hidden = true;
       return;
     }
     const current = assembly.slots.filter((slot) => slot.order === step);
@@ -312,11 +333,16 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     if (result.ok) setSelected();
     function settled() {
       settling = false;
-      if (cookTray) scene!.parts.get(partId)!.view.visible = false;
+      if (externalTray) scene!.parts.get(partId)!.view.visible = false;
       if (!result.ok) return;
 
       const remaining = engine.remainingCopies(state, partId);
       scene?.place(partId, slot!.id, remaining);
+      if (assembly.diagram) {
+        const target = slotButtons.get(slot!.id)!;
+        target.textContent = assembly.parts.find(({ id }) => id === partId)!.label;
+        target.disabled = true;
+      }
       stack?.place(slot!, partId, state, remaining);
       feedback.placement(true);
       lastSlot = slot;
@@ -361,7 +387,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   type CanvasScene = NonNullable<typeof scene>;
   function bindCanvasInteractions(scene: CanvasScene) {
     const { canvas, parts } = scene;
-    const surface: HTMLElement = cookTray ? host : canvas;
+    const surface: HTMLElement = externalTray ? host : canvas;
     const controller = new AbortController();
     const listener = { signal: controller.signal };
     function slotAt(point: Point) {
@@ -384,12 +410,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       const point = scene.toScenePoint(event);
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-cook-part]') : null;
       const part = assembly.parts.find(({ id }) => !partButtons.get(id)!.hidden &&
-        (cookTray ? target?.dataset.cookPart === id : scene.contains(parts.get(id)!.home, point)));
-      if (cookTray && !part && event.target !== canvas) return;
+        (externalTray ? target?.dataset.cookPart === id : scene.contains(parts.get(id)!.home, point)));
+      if (externalTray && !part && event.target !== canvas) return;
       const slot = part ? undefined : slotAt(point);
       if (!part && !slot) return;
 
-      const home = part && !cookTray ? parts.get(part.id)!.home : point;
+      const home = part && !externalTray ? parts.get(part.id)!.home : point;
       gesture = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -451,7 +477,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
         settling = true;
         scene.settle(partId, part.home, false, () => {
           settling = false;
-          if (cookTray) part.view.visible = false;
+          if (externalTray) part.view.visible = false;
         }, true);
       }
     }
@@ -478,6 +504,13 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     codePanel?.update(state, false);
     updateBench();
     for (const button of slotButtons.values()) button.hidden = false;
+    if (assembly.diagram) {
+      for (const slot of assembly.slots) {
+        const target = slotButtons.get(slot.id)!;
+        target.textContent = String(slot.order);
+        target.disabled = false;
+      }
+    }
     updateProgress();
     partButtons.values().next().value?.focus();
   }
@@ -490,7 +523,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
 
   return () => {
     unbindCanvas?.();
-    host.classList.remove('cook-scene');
+    host.classList.remove('cook-scene', 'diagram-scene');
     variantPanel.destroy();
     stopFittingStage?.();
     reset.removeEventListener('click', restart);

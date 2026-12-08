@@ -82,20 +82,24 @@ export function createPreview(assembly: Assembly, key: string) {
       }));
     }
   } else {
-    for (const { from, to } of assembly.links ?? []) {
+    const messages = assembly.diagram?.messages;
+    const defence = assembly.section === 'systems' && assembly.layout === 'stack';
+    const links = messages ? assembly.slots.map(({ id }) => ({ from: id, to: id })) : assembly.links ?? [];
+    for (const { from, to } of links) {
       const a = slots.get(from)!;
       const b = slots.get(to)!;
       add(svg, svgElement('line', {
-        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+        x1: a.x, y1: a.y, x2: messages ? width - a.x : b.x, y2: b.y,
         stroke: assembly.accent, 'stroke-width': 7, 'stroke-linecap': 'round',
       }), Math.max(a.order, b.order));
     }
-    const size = 118;
     const timeline = assembly.layout === 'timeline';
     for (const slot of assembly.slots) {
+      const size = defence ? 356 - slot.order * 26 : messages ? 350 : 118;
+      const tileHeight = defence || messages ? 48 : size;
       const group = svgElement('g', {});
       group.append(svgElement('rect', {
-        x: slot.x - size / 2, y: slot.y - size / 2, width: size, height: size, rx: 18,
+        x: slot.x - size / 2, y: slot.y - tileHeight / 2, width: size, height: tileHeight, rx: 18,
         fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 6,
       }));
       const part = parts.get(slot.accepts);
@@ -109,7 +113,7 @@ export function createPreview(assembly: Assembly, key: string) {
       group.append(label);
       const iconName = part?.icon === 'milk' ? 'milk-3d.png' : `${part?.icon}.svg`;
       const image = icons[`../assets/icons/${iconName}`];
-      const iconSize = size * 0.68;
+      const iconSize = Math.min(size, tileHeight) * 0.68;
       const icon = image ? svgElement('image', {
         href: image,
         x: slot.x - iconSize / 2,

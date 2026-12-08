@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 19,
+  "schemaVersion": 20,
   "id": "web-page-loads",
   "title": "How a Web Page Loads",
   "order": 2,
@@ -115,5 +115,6 @@
       "server",
       "browser"
     ]
-  }
+  },
+  "nextLesson": "https-handshake"
 }

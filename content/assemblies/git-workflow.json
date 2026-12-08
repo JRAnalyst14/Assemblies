@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 20,
+  "section": "systems",
+  "category": "technology",
+  "level": "Beginner",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "id": "git-workflow",
+  "title": "Git Workflow",
+  "order": 19,
+  "accent": "#97502E",
+  "nextLesson": "security-layers",
+  "methodTitle": "Commands",
+  "diagram": {
+    "lanes": [
+      "Working folder",
+      "Staging area",
+      "Local repository",
+      "Remote repository"
+    ]
+  },
+  "summary": "Track a file change from your working folder to a shared repository and bring a teammate’s work back.",
+  "keyIdea": "Editing, staging, committing and sharing are separate steps. Pull brings remote changes into your current branch.",
+  "sources": [
+    {
+      "name": "Pro Git: Recording Changes to the Repository",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    },
+    {
+      "name": "Pro Git: Working with Remotes",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes"
+    },
+    {
+      "name": "Git reference: git pull",
+      "url": "https://git-scm.com/docs/git-pull"
+    },
+    {
+      "name": "Node.js: fs.writeFileSync",
+      "url": "https://nodejs.org/api/fs.html#fswritefilesyncfile-data-options"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Edit a file",
+      "kit": "Git Workflow",
+      "icon": "system-folder",
+      "info": "Create notes.txt in the working folder. Git sees it as untracked. Assume main is checked out and origin is configured.",
+      "command": "node -e \"require('fs').writeFileSync('notes.txt','A note')\""
+    },
+    {
+      "id": "part-2",
+      "label": "Git add",
+      "kit": "Git Workflow",
+      "icon": "system-stage",
+      "info": "Stage the version of notes.txt you just wrote.",
+      "command": "git add notes.txt"
+    },
+    {
+      "id": "part-3",
+      "label": "Git commit",
+      "kit": "Git Workflow",
+      "icon": "system-repo",
+      "info": "Record the staged file in a local commit.",
+      "command": "git commit -m \"Add note\""
+    },
+    {
+      "id": "part-4",
+      "label": "Git push",
+      "kit": "Git Workflow",
+      "icon": "system-remote",
+      "info": "Send your main branch to origin and set it as the upstream.",
+      "command": "git push -u origin main"
+    },
+    {
+      "id": "part-5",
+      "label": "Git pull",
+      "kit": "Git Workflow",
+      "icon": "system-repo",
+      "info": "After a teammate pushes, bring their commit into your current branch with a fast-forward.",
+      "command": "git pull --ff-only"
+    }
+  ],
+  "slots": [
+    {
+      "id": "step-1",
+      "accepts": "part-1",
+      "x": 125,
+      "y": 115,
+      "order": 1,
+      "whyHere": "Start with edit a file.",
+      "recipe": {
+        "instruction": "Create notes.txt in the working folder. Git sees it as untracked. Assume main is checked out and origin is configured."
+      }
+    },
+    {
+      "id": "step-2",
+      "accepts": "part-2",
+      "x": 375,
+      "y": 115,
+      "order": 2,
+      "whyHere": "Place edit a file first.",
+      "recipe": {
+        "instruction": "Stage the version of notes.txt you just wrote."
+      }
+    },
+    {
+      "id": "step-3",
+      "accepts": "part-3",
+      "x": 625,
+      "y": 115,
+      "order": 3,
+      "whyHere": "Place git add first.",
+      "recipe": {
+        "instruction": "Record the staged file in a local commit."
+      }
+    },
+    {
+      "id": "step-4",
+      "accepts": "part-4",
+      "x": 875,
+      "y": 115,
+      "order": 4,
+      "whyHere": "Place git commit first.",
+      "recipe": {
+        "instruction": "Send your main branch to origin and set it as the upstream."
+      }
+    },
+    {
+      "id": "step-5",
+      "accepts": "part-5",
+      "x": 625,
+      "y": 310,
+      "order": 5,
+      "whyHere": "Place git push first.",
+      "recipe": {
+        "instruction": "After a teammate pushes, bring their commit into your current branch with a fast-forward."
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "step-1",
+      "to": "step-2"
+    },
+    {
+      "from": "step-2",
+      "to": "step-3"
+    },
+    {
+      "from": "step-3",
+      "to": "step-4"
+    },
+    {
+      "from": "step-4",
+      "to": "step-5"
+    }
+  ]
+}

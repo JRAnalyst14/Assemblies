@@ -16,7 +16,10 @@ export interface Part {
     | 'pose-cat-cow' | 'pose-child' | 'pose-down-dog' | 'pose-lunge'
     | 'pose-fold' | 'pose-rest' | 'pose-bound-angle' | 'pose-twist'
     | 'move-walk' | 'move-run' | 'move-recovery' | 'move-stretch' | 'move-march'
-    | 'move-mini-squat' | 'move-wall-press' | 'move-side-lift' | 'move-calf-raise';
+    | 'move-mini-squat' | 'move-wall-press' | 'move-side-lift' | 'move-calf-raise'
+    | 'system-browser' | 'system-server' | 'system-lock' | 'system-certificate'
+    | 'system-folder' | 'system-stage' | 'system-repo' | 'system-remote' | 'system-shield';
+  command?: string;
   color?: string;
   quantity?: string;
   copies?: number;
@@ -37,7 +40,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 19;
+  schemaVersion: 20;
   id: string;
   title: string;
   section: string;
@@ -56,6 +59,7 @@ export interface Assembly {
   accent: string;
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline' | 'stack';
+  diagram?: { lanes: string[]; messages?: boolean };
   timelineStyle?: 'session' | 'intervals';
   nextLesson?: string;
   artworkRef?: string;
@@ -66,7 +70,7 @@ export interface Assembly {
   sources?: { name: string; url: string }[];
   finaleImage?: { src: string; credit?: string; placeholder?: boolean };
   links?: { from: string; to: string }[];
-  finale?: { type: 'packet'; path: string[] } | { type: 'draw'; layers: string[] }
+  finale?: { type: 'packet'; path: string[]; locked?: boolean } | { type: 'draw'; layers: string[] }
     | { type: 'steam' | 'bubbles' } | { type: 'blend'; color: string };
   parts: Part[];
   slots: Slot[];

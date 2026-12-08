@@ -21,10 +21,14 @@ import nimbu from '../content/assemblies/nimbu-pani.json' with { type: 'json' };
 import cardio from '../content/assemblies/cardio-intervals.json' with { type: 'json' };
 import calisthenics from '../content/assemblies/calisthenics-session.json' with { type: 'json' };
 import yoga from '../content/assemblies/beginner-yoga-sequence.json' with { type: 'json' };
+import tls from '../content/assemblies/https-handshake.json' with { type: 'json' };
+import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
+import security from '../content/assemblies/security-layers.json' with { type: 'json' };
 import thermometer from '../content/artwork/thermometer.json' with { type: 'json' };
 
 const drinks = [haldi, lassi, coffee, nimbu];
 const sessions = [cardio, calisthenics, yoga];
+const systems = [tls, git, security];
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -229,7 +233,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions]) {
+      for (const { title } of [...drinks, ...sessions, ...systems]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -249,13 +253,14 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 13);
+      assert.equal(await grid.getByRole('link').count(), 16);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
         ...sessions.map(({ id }) => `#${id}`),
+        ...systems.map(({ id }) => `#${id}`),
       ]);
-      assert.equal(await grid.locator('svg').count(), 13);
+      assert.equal(await grid.locator('svg').count(), 16);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -1355,6 +1360,85 @@ try {
       if (session !== cardio) await checkFigures(stage.locator('.stack-slots button'));
       await page.close();
       console.log(`390×844 touch verified ${session.title}, including completion, tile fit, sources, and timer controls.`);
+    }
+
+    for (const lesson of systems) {
+      const page = await open({
+        viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
+      }, `#${lesson.id}`);
+      await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
+      const stage = page.locator('#scene');
+      await stage.getByRole('button', { name: lesson.parts[0].label, exact: true }).waitFor();
+      const checkText = async () => {
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+        assert.deepEqual(await stage.locator('button:visible, .diagram-lanes span').evaluateAll((tiles) => tiles.flatMap((tile) => {
+          const bounds = tile.getBoundingClientRect();
+          const walker = document.createTreeWalker(tile, NodeFilter.SHOW_TEXT);
+          const problems = [];
+          while (walker.nextNode()) {
+            const text = walker.currentNode;
+            if (!text.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const parent = text.parentElement;
+            const minimum = parent.matches('code, .diagram-lanes span') ? 12 : 14;
+            if (parseFloat(getComputedStyle(parent).fontSize) < minimum ||
+                [...range.getClientRects()].some((box) => box.left < bounds.left - 1 ||
+                  box.right > bounds.right + 1 || box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1)) {
+              problems.push(text.textContent);
+            }
+          }
+          return problems;
+        })), []);
+      };
+      await checkText();
+      if (lesson === git) assert.deepEqual(await stage.locator('.command-chip').allTextContents(),
+        lesson.parts.map(({ command }) => command));
+      await page.getByRole('button', { name: 'Sources', exact: true }).tap();
+      const sources = page.getByRole('dialog', { name: 'Learning sources' });
+      assert.equal(await sources.getByRole('link').count(), lesson.sources.length);
+      await page.keyboard.press('Escape');
+      for (const [index, slot] of lesson.slots.entries()) {
+        const part = lesson.parts.find(({ id }) => id === slot.accepts);
+        await stage.getByRole('button', { name: part.label, exact: true }).tap();
+        const target = stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` });
+        if (lesson.diagram) {
+          await target.scrollIntoViewIfNeeded();
+          const { x, y } = await center(target);
+          await page.touchscreen.tap(x, y);
+        } else await target.tap();
+        if (index === lesson.slots.length - 1) await page.locator('#completion-panel').waitFor();
+        else await page.locator('#progress').getByText(new RegExp(`Step ${index + 2} of`)).waitFor();
+        assert.equal(await target.isDisabled(), true);
+        await checkText();
+      }
+      assert.equal(await page.locator('#completion-idea span').textContent(), lesson.keyIdea);
+      await page.getByRole('button', { name: 'Share', exact: true }).waitFor();
+      if (lesson.nextLesson) assert.equal(await page.locator('#completion-next').getAttribute('href'), `#${lesson.nextLesson}`);
+      if (lesson.diagram) await stage.locator('canvas[data-finale-state="complete"]').waitFor();
+      if (screenshotDirectory) await capture(page, `${lesson.id}-complete-390.png`);
+      await page.locator('#completion-back').tap();
+      await checkRoute(page, 'Systems', 'Systems · Assemblies');
+      assert.equal(await page.locator('#gallery-grid a').count(), 4);
+      await page.getByRole('link', { name: '← All sections' }).tap();
+      if (lesson.nextLesson) {
+        await page.locator(`#continue-strip a[href="#${lesson.nextLesson}"]`).waitFor();
+      }
+      await page.goto(url + `#${lesson.id}`);
+      await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
+      const first = stage.getByRole('button', { name: lesson.parts[0].label, exact: true });
+      const firstSlot = stage.getByRole('button', { name: `Step 1 slot for ${lesson.parts[0].label}` });
+      await first.scrollIntoViewIfNeeded();
+      const from = await center(first);
+      const to = await center(firstSlot);
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await cdp.detach();
+      await page.locator('#progress').getByText(/Step 2 of/).waitFor();
+      await page.close();
+      console.log(`390×844 touch verified ${lesson.title}, including completion, drag, tile fit, sources and Systems discovery.`);
     }
 
     async function exerciseDrink(drink, touch) {

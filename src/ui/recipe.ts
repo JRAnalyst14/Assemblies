@@ -124,6 +124,12 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       const text = document.createElement('p');
       text.textContent = recipe?.instruction ?? slot.whyHere;
       details.append(text);
+      if (part.command) {
+        const command = document.createElement('code');
+        command.className = 'command-chip';
+        command.textContent = part.command;
+        details.append(command);
+      }
       if (parallel && recipe && recipe.instruction !== slot.whyHere) {
         const hint = document.createElement('p');
         hint.className = 'recipe-hint';

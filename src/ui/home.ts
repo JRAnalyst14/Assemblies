@@ -62,7 +62,7 @@ export function mountHome(
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
   const featured = assemblies.find(({ featured }) => featured);
-  const nextLessons = selectContinuations(groups.values(), completed);
+  const nextLessons = selectContinuations(groups.values(), completed, assemblies.filter(({ section }) => section === 'systems'));
   continuations.hidden = !nextLessons.length;
   for (const { next, seriesTitle } of nextLessons) {
     const link = document.createElement('a');

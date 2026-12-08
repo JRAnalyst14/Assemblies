@@ -3,6 +3,8 @@ import first from '../../content/assemblies/python-variables-and-types.json';
 import second from '../../tests/fixtures/python-series-second-lesson.json';
 import { validateAssembly } from '../engine/validate';
 import { searchCatalog, selectContinuations, type SearchEntry } from './discovery';
+import web from '../../content/assemblies/web-page-loads.json';
+import tls from '../../content/assemblies/https-handshake.json';
 import type { LessonSeries } from './series';
 
 const entries: SearchEntry[] = [
@@ -40,4 +42,11 @@ it('limits the strip to the first two in-progress series', () => {
     id, title: id, lessons: [lesson, { ...next, id }],
   }));
   expect(selectContinuations(groups, new Set([lesson.id])).map(({ next }) => next.id)).toEqual(['a', 'b']);
+});
+it('continues linked Systems lessons without grouping the section tiles', () => {
+  const first = validateAssembly(web);
+  const next = validateAssembly(tls);
+  const catalog = [first, next];
+  expect(selectContinuations([], new Set([first.id]), catalog)).toEqual([{ next, seriesTitle: 'Systems' }]);
+  expect(selectContinuations([], new Set([first.id, next.id]), catalog)).toEqual([]);
 });

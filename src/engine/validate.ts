@@ -65,6 +65,15 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
+  if (value.diagram && (!value.links?.length || value.layout || value.silhouette)) {
+    throw new Error('A diagram requires the connector layout.');
+  }
+  if (value.diagram?.messages && value.diagram.lanes.length !== 2) {
+    throw new Error('A message diagram requires two lanes.');
+  }
+  if (value.finale?.type === 'packet' && value.finale.locked && !value.diagram?.messages) {
+    throw new Error('A locked packet finale requires a message diagram.');
+  }
   if (value.timelineStyle && value.layout !== 'timeline') throw new Error('timelineStyle requires timeline layout.');
   if (!value.silhouette && (value.silhouetteDetails || value.finale?.type === 'blend' ||
       value.finale?.type === 'steam' || value.finale?.type === 'bubbles')) {

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 20,
+  "section": "systems",
+  "category": "technology",
+  "level": "Beginner",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "id": "https-handshake",
+  "title": "HTTPS Handshake",
+  "order": 18,
+  "accent": "#754681",
+  "nextLesson": "git-workflow",
+  "methodTitle": "Messages",
+  "diagram": {
+    "lanes": [
+      "Browser",
+      "Server"
+    ],
+    "messages": true
+  },
+  "summary": "Follow a browser and server as they set up an encrypted connection.",
+  "keyIdea": "In this simplified TLS 1.3 view, both sides derive shared keys without sending them, and the certificate helps the browser check the server’s identity.",
+  "sources": [
+    {
+      "name": "IETF RFC 8446: TLS 1.3 handshake",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2"
+    },
+    {
+      "name": "IETF RFC 9846: TLS 1.3 protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2"
+    },
+    {
+      "name": "IETF RFC 9525: Service identity in TLS",
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html#section-6"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Client hello",
+      "kit": "HTTPS Handshake",
+      "icon": "system-browser",
+      "info": "The browser offers supported options and sends its public key share."
+    },
+    {
+      "id": "part-2",
+      "label": "Server hello",
+      "kit": "HTTPS Handshake",
+      "icon": "system-server",
+      "info": "The server selects compatible options and sends its public key share."
+    },
+    {
+      "id": "part-3",
+      "label": "Server certificate",
+      "kit": "HTTPS Handshake",
+      "icon": "system-certificate",
+      "info": "The browser checks the certificate. A separate signature proves the server has the matching private key."
+    },
+    {
+      "id": "part-4",
+      "label": "Server finished",
+      "kit": "HTTPS Handshake",
+      "icon": "system-server",
+      "info": "The server sends a check over the handshake messages so far."
+    },
+    {
+      "id": "part-5",
+      "label": "Client finished",
+      "kit": "HTTPS Handshake",
+      "icon": "system-browser",
+      "info": "The browser verifies the server’s check and sends its own."
+    },
+    {
+      "id": "part-6",
+      "label": "Application data",
+      "kit": "HTTPS Handshake",
+      "icon": "system-lock",
+      "info": "The browser and server can now exchange encrypted application data."
+    }
+  ],
+  "slots": [
+    {
+      "id": "step-1",
+      "accepts": "part-1",
+      "x": 210,
+      "y": 34,
+      "order": 1,
+      "whyHere": "Start with client hello.",
+      "recipe": {
+        "instruction": "The browser offers supported options and sends its public key share."
+      }
+    },
+    {
+      "id": "step-2",
+      "accepts": "part-2",
+      "x": 790,
+      "y": 104,
+      "order": 2,
+      "whyHere": "Place client hello first.",
+      "recipe": {
+        "instruction": "The server selects compatible options and sends its public key share."
+      }
+    },
+    {
+      "id": "step-3",
+      "accepts": "part-3",
+      "x": 790,
+      "y": 174,
+      "order": 3,
+      "whyHere": "Place server hello first.",
+      "recipe": {
+        "instruction": "The browser checks the certificate. A separate signature proves the server has the matching private key."
+      }
+    },
+    {
+      "id": "step-4",
+      "accepts": "part-4",
+      "x": 790,
+      "y": 244,
+      "order": 4,
+      "whyHere": "Place server certificate first.",
+      "recipe": {
+        "instruction": "The server sends a check over the handshake messages so far."
+      }
+    },
+    {
+      "id": "step-5",
+      "accepts": "part-5",
+      "x": 210,
+      "y": 314,
+      "order": 5,
+      "whyHere": "Place server finished first.",
+      "recipe": {
+        "instruction": "The browser verifies the server’s check and sends its own."
+      }
+    },
+    {
+      "id": "step-6",
+      "accepts": "part-6",
+      "x": 210,
+      "y": 384,
+      "order": 6,
+      "whyHere": "Place client finished first.",
+      "recipe": {
+        "instruction": "The browser and server can now exchange encrypted application data."
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "step-1",
+      "to": "step-2"
+    },
+    {
+      "from": "step-2",
+      "to": "step-3"
+    },
+    {
+      "from": "step-3",
+      "to": "step-4"
+    },
+    {
+      "from": "step-4",
+      "to": "step-5"
+    },
+    {
+      "from": "step-5",
+      "to": "step-6"
+    }
+  ],
+  "finale": {
+    "type": "packet",
+    "path": [
+      "step-1",
+      "step-2",
+      "step-3",
+      "step-4",
+      "step-5",
+      "step-6"
+    ],
+    "locked": true
+  }
+}

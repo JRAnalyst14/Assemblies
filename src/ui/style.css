@@ -460,6 +460,38 @@ main[data-layout="stack"] .stage-card { max-width: none; }
 .session-timeline .interval-strip button:focus-visible { z-index: 1; }
 .interval-duration { font-size: 12px; }
 
+.stack-layout.defence-stack {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "slots bench";
+  align-items: start;
+}
+.defence-stack :is(.stack-slots, .stack-bench) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+.defence-stack .stack-bench[hidden], .defence-stack button[hidden] { display: none; }
+.stack-layout.defence-stack:has(.stack-bench[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "slots";
+}
+.defence-stack :is(.stack-slots, .stack-bench) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 54px;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  touch-action: none;
+}
+.defence-stack .session-part-name { min-width: 0; }
+.defence-stack .cook-part-art,
+.defence-stack .cook-part-art svg { flex: none; width: 24px; height: 24px; }
+
 @media (max-width: 40rem) {
   .stack-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "artwork" "slots" "bench"; }
   .stack-artwork svg { width: min(100%, 11rem); }
@@ -752,6 +784,33 @@ p {
 .cook-part-art [data-accent] { fill: var(--accent); }
 .cook-part-name { font-size: 14px; line-height: 1.3; }
 .cook-part-quantity { font-size: 12px; line-height: 1.3; color: var(--mutedInk); }
+.diagram-surface { position: relative; }
+.diagram-lanes {
+  display: flex;
+  text-align: center;
+  padding-block: var(--space-8);
+  font-size: 12px;
+}
+.diagram-lanes span { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.diagram-scene .scene-target {
+  padding: 0 var(--space-4);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.diagram-scene .scene-target:focus-visible { outline-offset: 0; }
+.command-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
 
 #recipe {
   margin-top: var(--space-24);

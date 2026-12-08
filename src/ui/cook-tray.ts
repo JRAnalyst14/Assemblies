@@ -34,6 +34,12 @@ export function createCookTray(host: HTMLElement, parts: Part[], select: (id: st
     name.className = 'cook-part-name';
     name.textContent = part.label;
     button.append(name);
+    if (part.command) {
+      const command = document.createElement('code');
+      command.className = 'command-chip';
+      command.textContent = part.command;
+      button.append(command);
+    }
     if (part.quantity) {
       const quantity = document.createElement('span');
       quantity.className = 'cook-part-quantity';

@@ -1,4 +1,6 @@
 import type { LessonSeries } from './series';
+import type { Assembly } from '../engine/snap';
+import { findSection } from '../engine/sections';
 
 export interface SearchEntry {
   id: string;
@@ -24,13 +26,23 @@ export function searchCatalog(entries: readonly SearchEntry[], query: string) {
   return [...titleMatches, ...summaryMatches];
 }
 
-export function selectContinuations(series: Iterable<LessonSeries>, completed: ReadonlySet<string>) {
+export function selectContinuations(series: Iterable<LessonSeries>, completed: ReadonlySet<string>,
+  assemblies: readonly Assembly[] = []) {
   const result = [];
   for (const group of series) {
     if (!group.lessons.some(({ id }) => completed.has(id))) continue;
     const next = group.lessons.find(({ id }) => !completed.has(id));
     if (next) result.push({ next, seriesTitle: group.title });
     if (result.length === 2) break;
+  }
+  for (const lesson of assemblies) {
+    if (result.length === 2) break;
+    if (lesson.series || !lesson.nextLesson || !completed.has(lesson.id)) continue;
+    const next = assemblies.find(({ id }) => id === lesson.nextLesson);
+    if (next && next.section === lesson.section && !completed.has(next.id) &&
+        !result.some((entry) => entry.next.id === next.id)) {
+      result.push({ next, seriesTitle: findSection(lesson.section)!.title });
+    }
   }
   return result;
 }
