@@ -1,14 +1,14 @@
 import type { Assembly } from '../engine/snap';
 import { findSection } from '../engine/sections';
 import { createPreview } from './gallery';
-import { createWeave } from './marks/weave';
+import { createSeriesMark } from './marks/series-mark';
 import { mountProgressBar } from './progress';
 
 export interface LessonSeries {
   id: string;
   title: string;
   description?: string;
-  mark?: 'weave';
+  mark?: 'weave' | 'data-boxes';
   lessons: Assembly[];
 }
 
@@ -42,7 +42,7 @@ export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed:
   description.textContent = series.description ?? '';
   description.hidden = !series.description;
   const markHost = page.querySelector<HTMLElement>('#roadmap-mark')!;
-  const mark = series.mark === 'weave' ? createWeave(first.accent) : undefined;
+  const mark = createSeriesMark(series.mark, first.accent);
   markHost.hidden = !mark;
   if (mark) markHost.append(mark.svg);
   const count = series.lessons.filter(({ id }) => completed.has(id)).length;

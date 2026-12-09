@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "id": "python-lists",
   "title": "Lists",
   "order": 23,
@@ -10,7 +10,6 @@
   "minutes": 6,
   "language": "python",
   "accent": "#403586",
-  "artworkRef": "kolam-lists",
   "series": {
     "id": "python-data",
     "title": "Python: Working with Data",
@@ -77,9 +76,6 @@
       "code": [
         "tracks = [\"Orbit\", \"Daylight\"]"
       ],
-      "reveal": [
-        "step-1"
-      ],
       "whyHere": "Start by setting up the data.",
       "recipe": {
         "instruction": "Start with two tracks in a list."
@@ -94,9 +90,6 @@
       "indent": 0,
       "code": [
         "tracks.append(\"Bloom\")"
-      ],
-      "reveal": [
-        "step-2"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -114,9 +107,6 @@
         "print(f\"First: {tracks[0]}\")",
         "print(f\"Preview: {tracks[:2]}\")"
       ],
-      "reveal": [
-        "step-3"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Use index zero for the first track and a slice for the first two."
@@ -131,9 +121,6 @@
       "indent": 0,
       "code": [
         "tracks.sort()"
-      ],
-      "reveal": [
-        "step-4"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -151,22 +138,12 @@
         "for track in tracks:",
         "    print(track)"
       ],
-      "reveal": [
-        "step-5"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "The loop prints each track in the new order."
       }
     }
   ],
-  "finale": {
-    "type": "draw",
-    "layers": [
-      "rings",
-      "joins"
-    ]
-  },
   "variants": [
     {
       "id": "echo-track",
@@ -179,7 +156,39 @@
       },
       "expectedOutput": "First: Orbit\nPreview: ['Orbit', 'Daylight']\nDaylight\nEcho\nOrbit",
       "show": [],
-      "hide": []
+      "hide": [],
+      "pictureValues": [
+        [
+          "Orbit",
+          "Daylight"
+        ],
+        [
+          "Orbit",
+          "Daylight",
+          "Echo"
+        ],
+        [
+          [
+            "Orbit",
+            "Daylight",
+            "Echo"
+          ],
+          [
+            "Orbit",
+            "Daylight"
+          ]
+        ],
+        [
+          "Daylight",
+          "Echo",
+          "Orbit"
+        ],
+        [
+          "Daylight",
+          "Echo",
+          "Orbit"
+        ]
+      ]
     }
   ],
   "sources": [
@@ -195,5 +204,55 @@
       "name": "Python 3.12 · For statements",
       "url": "https://docs.python.org/3.12/tutorial/controlflow.html#for-statements"
     }
-  ]
+  ],
+  "dataPicture": {
+    "kind": "lists",
+    "frames": [
+      {
+        "watch": "tracks",
+        "value": [
+          "Orbit",
+          "Daylight"
+        ]
+      },
+      {
+        "watch": "tracks",
+        "value": [
+          "Orbit",
+          "Daylight",
+          "Bloom"
+        ]
+      },
+      {
+        "watch": "[tracks, tracks[:2]]",
+        "value": [
+          [
+            "Orbit",
+            "Daylight",
+            "Bloom"
+          ],
+          [
+            "Orbit",
+            "Daylight"
+          ]
+        ]
+      },
+      {
+        "watch": "tracks",
+        "value": [
+          "Bloom",
+          "Daylight",
+          "Orbit"
+        ]
+      },
+      {
+        "watch": "tracks",
+        "value": [
+          "Bloom",
+          "Daylight",
+          "Orbit"
+        ]
+      }
+    ]
+  }
 }

@@ -52,6 +52,19 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     throw new Error('Artwork layer references require artworkRef.');
   }
   if (value.variants !== undefined && !value.language) throw new Error('Variants require an assembly language.');
+  if (value.dataPicture) {
+    const { frames } = value.dataPicture;
+    if (value.schemaVersion < 23 || value.layout !== 'stack' || !value.language || value.artworkRef ||
+        frames.length !== value.slots.length || value.slots.some(({ code }) => !code?.length) ||
+        new Set(value.slots.map(({ order }) => order)).size !== frames.length) {
+      throw new Error('A data picture needs one frame per sequential code block and no artwork reference.');
+    }
+    if (frames.some(({ watch }) => /[\r\n]/.test(watch))) throw new Error('Data picture watches must be single-line expressions.');
+  }
+  for (const variant of value.variants ?? []) {
+    if ((value.dataPicture && (variant.expectError || variant.pictureValues?.length !== value.dataPicture.frames.length)) ||
+        (!value.dataPicture && variant.pictureValues)) throw new Error('Variant data picture frames must match the base picture.');
+  }
   const variantIds = new Set<string>();
   const variantSlots = new Set(value.slots.map(({ id }) => id));
   for (const { id, changes, show, hide } of value.variants ?? []) {

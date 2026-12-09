@@ -5,6 +5,8 @@ import week from '../../content/assemblies/push-pull-legs.json';
 import cardio from '../../content/assemblies/cardio-intervals.json';
 import handshake from '../../content/assemblies/https-handshake.json';
 import engine from '../../content/assemblies/four-stroke-engine.json';
+import strings from '../../content/assemblies/python-strings.json';
+import incompletePicture from '../../tests/fixtures/data-picture-invalid.json';
 import brokenStrokes from '../../tests/fixtures/exploded-invalid.json';
 import placeholder from '../../tests/fixtures/placeholder.json';
 import lesson from '../../content/assemblies/python-variables-and-types.json';
@@ -248,4 +250,9 @@ it('accepts exploded positions and rejects missing or overlapping ghosts', () =>
 it.each(brokenStrokes)('rejects an invalid stroke with $error', ({ step, change, error }) => {
   const strokes = engine.exploded.strokes.map((stroke, index) => step === index ? { ...stroke, ...change } : stroke);
   expect(() => validateAssembly({ ...engine, exploded: { ...engine.exploded, strokes } })).toThrow(error);
+});
+it('requires a data picture frame for every sequential part', () => {
+  expect(validateAssembly(strings)).toBe(strings);
+  expect(() => validateAssembly({ ...strings, dataPicture: { ...strings.dataPicture, frames: incompletePicture } }))
+    .toThrow(/one frame per sequential code block/);
 });

@@ -1,6 +1,7 @@
 import { revealedLayers, variantOnlyLayers, type Artwork } from '../engine/artwork';
 import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
+import { renderDataPicture } from './data-picture';
 import { createPartArt } from '../ui/cook-tray';
 
 export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
@@ -27,13 +28,22 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   }
   const figure = document.createElement('figure');
   figure.className = 'stack-artwork';
+  const picture = assembly.dataPicture;
+  let pictureStep = 0;
+  const pictureHost = document.createElement('div');
+  if (picture) {
+    pictureHost.className = 'data-picture';
+    pictureHost.setAttribute('role', 'group');
+    pictureHost.setAttribute('aria-label', 'Data picture');
+    figure.append(pictureHost);
+  }
   const drawing = artwork && createArtwork(artwork);
   if (drawing) {
     drawing.svg.setAttribute('role', 'img');
     drawing.svg.setAttribute('aria-label', artwork?.title ?? 'Diamond grid artwork');
     drawing.svg.removeAttribute('aria-hidden');
     figure.append(drawing.svg);
-  } else figure.hidden = true;
+  } else figure.hidden = !picture;
   if (artwork?.credit) {
     const credit = document.createElement('figcaption');
     credit.textContent = artwork.credit;
@@ -183,6 +193,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   }
 
   function reset() {
+    pictureStep = 0;
+    if (picture) renderDataPicture(pictureHost, picture, pictureStep);
     draggedPart = undefined;
     bench.hidden = false;
     stopAnimations();
@@ -203,6 +215,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   return {
     partButtons, slotButtons, reset,
     place(slot: Slot, partId: string, state: SnapState, remaining: number) {
+      pictureStep = slot.order;
+      if (picture) renderDataPicture(pictureHost, picture, pictureStep);
       const button = slotButtons.get(slot.id)!;
       const part = parts.get(partId)!;
       button.disabled = true;
@@ -220,6 +234,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       assembly.finale.layers.forEach((id, index) => show(id, index * duration, duration, true));
     },
     displayVariant(variant?: Variant) {
+      if (picture) renderDataPicture(pictureHost, picture, pictureStep, variant?.pictureValues);
       if (!drawing) return;
       const starts = new Map([...drawing.groups].map(([id, { group }]) => [id, Number(getComputedStyle(group).opacity)]));
       stopAnimations();

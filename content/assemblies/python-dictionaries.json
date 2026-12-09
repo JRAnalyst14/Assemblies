@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "id": "python-dictionaries",
   "title": "Dictionaries",
   "order": 24,
@@ -10,7 +10,6 @@
   "minutes": 6,
   "language": "python",
   "accent": "#403586",
-  "artworkRef": "kolam-dictionaries",
   "series": {
     "id": "python-data",
     "title": "Python: Working with Data",
@@ -77,9 +76,6 @@
       "code": [
         "menu = {\"matcha\": 4, \"chai\": 3}"
       ],
-      "reveal": [
-        "step-1"
-      ],
       "whyHere": "Start by setting up the data.",
       "recipe": {
         "instruction": "Pair each drink name with its price."
@@ -94,9 +90,6 @@
       "indent": 0,
       "code": [
         "print(f\"Matcha was {menu['matcha']}\")"
-      ],
-      "reveal": [
-        "step-2"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -114,9 +107,6 @@
         "menu[\"matcha\"] = 5",
         "menu[\"mocha\"] = 6"
       ],
-      "reveal": [
-        "step-3"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Assign to an existing key to update it and a new key to add it."
@@ -131,9 +121,6 @@
       "indent": 0,
       "code": [
         "print(f\"Cocoa: {menu.get('cocoa', 0)}\")"
-      ],
-      "reveal": [
-        "step-4"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -151,22 +138,12 @@
         "for drink, price in menu.items():",
         "    print(f\"{drink}: {price}\")"
       ],
-      "reveal": [
-        "step-5"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Use items to get the drink and price together."
       }
     }
   ],
-  "finale": {
-    "type": "draw",
-    "layers": [
-      "rings",
-      "joins"
-    ]
-  },
   "variants": [
     {
       "id": "matcha-six",
@@ -180,7 +157,77 @@
       },
       "expectedOutput": "Matcha was 4\nCocoa: 0\nmatcha: 6\nchai: 3\nmocha: 6",
       "show": [],
-      "hide": []
+      "hide": [],
+      "pictureValues": [
+        [
+          [
+            "matcha",
+            4
+          ],
+          [
+            "chai",
+            3
+          ]
+        ],
+        [
+          [
+            [
+              "matcha",
+              4
+            ],
+            [
+              "chai",
+              3
+            ]
+          ],
+          4
+        ],
+        [
+          [
+            "matcha",
+            6
+          ],
+          [
+            "chai",
+            3
+          ],
+          [
+            "mocha",
+            6
+          ]
+        ],
+        [
+          [
+            [
+              "matcha",
+              6
+            ],
+            [
+              "chai",
+              3
+            ],
+            [
+              "mocha",
+              6
+            ]
+          ],
+          0
+        ],
+        [
+          [
+            "matcha",
+            6
+          ],
+          [
+            "chai",
+            3
+          ],
+          [
+            "mocha",
+            6
+          ]
+        ]
+      ]
     }
   ],
   "sources": [
@@ -196,5 +243,93 @@
       "name": "Python 3.12 · Mapping types",
       "url": "https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict"
     }
-  ]
+  ],
+  "dataPicture": {
+    "kind": "dictionaries",
+    "frames": [
+      {
+        "watch": "list(menu.items())",
+        "value": [
+          [
+            "matcha",
+            4
+          ],
+          [
+            "chai",
+            3
+          ]
+        ]
+      },
+      {
+        "watch": "[list(menu.items()), menu[\"matcha\"]]",
+        "value": [
+          [
+            [
+              "matcha",
+              4
+            ],
+            [
+              "chai",
+              3
+            ]
+          ],
+          4
+        ]
+      },
+      {
+        "watch": "list(menu.items())",
+        "value": [
+          [
+            "matcha",
+            5
+          ],
+          [
+            "chai",
+            3
+          ],
+          [
+            "mocha",
+            6
+          ]
+        ]
+      },
+      {
+        "watch": "[list(menu.items()), menu.get(\"cocoa\", 0)]",
+        "value": [
+          [
+            [
+              "matcha",
+              5
+            ],
+            [
+              "chai",
+              3
+            ],
+            [
+              "mocha",
+              6
+            ]
+          ],
+          0
+        ]
+      },
+      {
+        "watch": "list(menu.items())",
+        "value": [
+          [
+            "matcha",
+            5
+          ],
+          [
+            "chai",
+            3
+          ],
+          [
+            "mocha",
+            6
+          ]
+        ]
+      }
+    ]
+  }
 }

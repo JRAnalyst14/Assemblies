@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,7 +31,20 @@ export function checkSnippet(assembly: Assembly, interpreter: Interpreter): void
 
 function checkProgram(assembly: Assembly, interpreter: Interpreter, variant?: Variant) {
   const { lines, expectedOutput, expectError } = applyVariant(assembly, variant);
-  const program = lines.map(({ text }) => text).join('\n');
+  const picture = assembly.dataPicture;
+  const prefix = 'DATA_PICTURE_TRACE:';
+  const source = lines.map(({ text }) => text);
+  if (picture) {
+    const captures = assembly.slots.toSorted((a, b) => a.order - b.order).map((slot, index) => ({
+      end: lines.findLastIndex(({ slotId }) => slotId === slot.id) + 1, frame: picture.frames[index],
+    }));
+    for (const { end, frame } of captures.reverse()) {
+      source.splice(end, 0, `${'    '.repeat(frame.scope ?? 0)}__picture_values.append(__picture_json.loads(__picture_json.dumps(${frame.watch})))`);
+    }
+    source.unshift('import json as __picture_json, sys as __picture_sys', '__picture_values = []');
+    source.push(`print("${prefix}" + __picture_json.dumps(__picture_values), file=__picture_sys.stderr)`);
+  }
+  const program = source.join('\n');
   const scratch = mkdtempSync(join(tmpdir(), 'assemblies-snippet-'));
   const result = (() => {
     try {
@@ -62,5 +76,11 @@ function checkProgram(assembly: Assembly, interpreter: Interpreter, variant?: Va
   if (actual !== expected) {
     const lines = (prefix: string, value: string) => value.split('\n').map((line) => `${prefix} ${JSON.stringify(line)}`).join('\n');
     throw new Error(`Output differs (- expected, + actual):\n${lines('-', expected)}\n${lines('+', actual)}`);
+  }
+  if (picture) {
+    const trace = result.stderr.split(/\r?\n/).find((line) => line.startsWith(prefix));
+    assert.ok(trace, 'Missing data picture trace.');
+    assert.deepEqual(JSON.parse(trace.slice(prefix.length)),
+      variant?.pictureValues ?? picture.frames.map(({ value }) => value), 'Data picture trace differs from the lesson.');
   }
 }

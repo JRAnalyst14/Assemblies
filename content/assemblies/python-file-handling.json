@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "id": "python-file-handling",
   "title": "File Handling",
   "order": 26,
@@ -10,7 +10,6 @@
   "minutes": 8,
   "language": "python",
   "accent": "#403586",
-  "artworkRef": "kolam-file-handling",
   "series": {
     "id": "python-data",
     "title": "Python: Working with Data",
@@ -91,9 +90,6 @@
         "with TemporaryDirectory() as folder:",
         "    todo = Path(folder) / \"todo.txt\""
       ],
-      "reveal": [
-        "step-1"
-      ],
       "whyHere": "Start by setting up the data.",
       "recipe": {
         "instruction": "Make a temporary directory and choose a path for the new file."
@@ -109,9 +105,6 @@
       "code": [
         "    with open(todo, \"w\", encoding=\"utf-8\") as file:",
         "        file.write(\"Pack tote\\n\")"
-      ],
-      "reveal": [
-        "step-2"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -129,9 +122,6 @@
         "    with open(todo, \"r\", encoding=\"utf-8\") as file:",
         "        print(f\"First task: {file.read()}\", end=\"\")"
       ],
-      "reveal": [
-        "step-3"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Open in read mode and print the text without adding another newline."
@@ -147,9 +137,6 @@
       "code": [
         "    with open(todo, \"a\", encoding=\"utf-8\") as file:",
         "        file.write(\"Charge headphones\\n\")"
-      ],
-      "reveal": [
-        "step-4"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -167,9 +154,6 @@
         "    with open(todo, \"r\", encoding=\"utf-8\") as file:",
         "        for line in file.readlines():",
         "            print(f\"- {line}\", end=\"\")"
-      ],
-      "reveal": [
-        "step-5"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -190,22 +174,12 @@
         "    except FileNotFoundError:",
         "        print(\"No extra tasks file.\")"
       ],
-      "reveal": [
-        "step-6"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Catch FileNotFoundError when opening a file this program never created."
       }
     }
   ],
-  "finale": {
-    "type": "draw",
-    "layers": [
-      "rings",
-      "joins"
-    ]
-  },
   "variants": [
     {
       "id": "water-task",
@@ -219,7 +193,31 @@
       },
       "expectedOutput": "First task: Pack tote\n- Pack tote\n- Fill water bottle\nNo extra tasks file.",
       "show": [],
-      "hide": []
+      "hide": [],
+      "pictureValues": [
+        [],
+        [
+          "Pack tote"
+        ],
+        [
+          "Pack tote"
+        ],
+        [
+          "Pack tote",
+          "Fill water bottle"
+        ],
+        [
+          "Pack tote",
+          "Fill water bottle"
+        ],
+        [
+          [
+            "Pack tote",
+            "Fill water bottle"
+          ],
+          false
+        ]
+      ]
     }
   ],
   "sources": [
@@ -243,5 +241,56 @@
       "name": "Python 3.12 · FileNotFoundError",
       "url": "https://docs.python.org/3.12/library/exceptions.html#FileNotFoundError"
     }
-  ]
+  ],
+  "dataPicture": {
+    "kind": "file-handling",
+    "frames": [
+      {
+        "watch": "sorted(p.name for p in todo.parent.iterdir())",
+        "value": [],
+        "scope": 1
+      },
+      {
+        "watch": "todo.read_text(encoding=\"utf-8\").splitlines()",
+        "value": [
+          "Pack tote"
+        ],
+        "scope": 1
+      },
+      {
+        "watch": "todo.read_text(encoding=\"utf-8\").splitlines()",
+        "value": [
+          "Pack tote"
+        ],
+        "scope": 1
+      },
+      {
+        "watch": "todo.read_text(encoding=\"utf-8\").splitlines()",
+        "value": [
+          "Pack tote",
+          "Charge headphones"
+        ],
+        "scope": 1
+      },
+      {
+        "watch": "todo.read_text(encoding=\"utf-8\").splitlines()",
+        "value": [
+          "Pack tote",
+          "Charge headphones"
+        ],
+        "scope": 1
+      },
+      {
+        "watch": "[todo.read_text(encoding=\"utf-8\").splitlines(), (todo.parent / \"missing.txt\").exists()]",
+        "value": [
+          [
+            "Pack tote",
+            "Charge headphones"
+          ],
+          false
+        ],
+        "scope": 1
+      }
+    ]
+  }
 }

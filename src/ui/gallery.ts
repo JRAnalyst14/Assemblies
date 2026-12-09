@@ -1,7 +1,7 @@
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import type { LessonSeries } from './series';
-import { createWeave } from './marks/weave';
+import { createSeriesMark } from './marks/series-mark';
 import { artworkId, validateArtwork, variantOnlyLayers } from '../engine/artwork';
 import { createArtwork } from '../renderer/artwork';
 import { artworks } from './artwork-catalog';
@@ -22,6 +22,10 @@ function svgElement<Tag extends keyof SVGElementTagNameMap>(
 }
 
 export function createPreview(assembly: Assembly, key: string) {
+  if (assembly.dataPicture) {
+    const { svg, stop } = createSeriesMark('data-boxes', assembly.accent)!;
+    return { svg, stop, replay() {}, fitLabels() {} };
+  }
   const { width, height } = assembly.canvas;
   const stageHeight = height * 0.7;
   const svg = svgElement('svg', {
@@ -204,7 +208,7 @@ export function mountGallery(
     link.className = 'gallery-tile';
     link.href = `#${encodeURIComponent(group?.id ?? assembly.id)}`;
     link.style.setProperty('--tile-accent', assembly.accent);
-    const mark = group?.mark === 'weave' ? createWeave(assembly.accent, link) : undefined;
+    const mark = createSeriesMark(group?.mark, assembly.accent, link);
     const preview = mark ? undefined : createPreview(assembly, `gallery-${index}`);
     const visual = mark?.svg ?? preview!.svg;
     visual.classList.add('gallery-preview');

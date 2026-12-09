@@ -4,6 +4,8 @@ import bad from '../tests/fixtures/python-snippet-fail.json';
 import wrongVariantOutput from '../tests/fixtures/python-variant-wrong-output.json';
 import variantUnexpectedSuccess from '../tests/fixtures/python-variant-unexpected-success.json';
 import loops from '../content/assemblies/python-loops.json';
+import strings from '../content/assemblies/python-strings.json';
+import incorrectPicture from '../tests/fixtures/data-picture-invalid.json';
 import wrongIndentation from '../tests/fixtures/python-loops-wrong-indentation.json';
 import kolam from '../content/artwork/kolam-diamond.json';
 import { validateAssembly } from '../src/engine/validate';
@@ -51,4 +53,13 @@ const artworks = new Map([['kolam-diamond', kolam]]);
 it('runs the Loops program and preserves the diamond’s leading spaces', () => {
   expect(() => checkSnippet(validateAssembly(loops, artworks), python)).not.toThrow();
   expect(() => checkSnippet(validateAssembly(wrongIndentation, artworks), python)).toThrow(/Output differs/);
+});
+
+it('rejects picture data that differs from the live Python state', () => {
+  const assembly = validateAssembly(strings);
+  const picture = assembly.dataPicture!;
+  expect(() => checkSnippet(assembly, python)).not.toThrow();
+  expect(() => checkSnippet({
+    ...assembly, dataPicture: { ...picture, frames: [...incorrectPicture, ...picture.frames.slice(1)] },
+  }, python)).toThrow(/Data picture trace differs/);
 });

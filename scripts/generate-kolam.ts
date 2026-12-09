@@ -50,28 +50,7 @@ const rowArtwork = {
     ...artwork.layers.slice(-2),
   ],
 };
-const files: Record<string, unknown> = { 'kolam-diamond.json': artwork, 'kolam-diamond-rows.json': rowArtwork };
-const dataPatterns = [
-  ['strings', 'Name tag', [2, 5, 6, 7, 10]],
-  ['lists', 'Playlist', [4, 5, 6, 7, 8]],
-  ['dictionaries', 'Menu', [1, 3, 6, 9, 11]],
-  ['comprehensions', 'Filter', [0, 2, 6, 10, 12]],
-  ['file-handling', 'To-do file', [1, 4, 6, 8, 11, 12]],
-] as const;
-for (const [id, label, indices] of dataPatterns) {
-  const selected = indices.map((index) => dots[index]);
-  files[`kolam-${id}.json`] = {
-    viewBox: artwork.viewBox, credit: artwork.credit, title: `${label} kolam`, labelSize: 32,
-    layers: [
-      ...selected.map(({ x, y }, index) => ({
-        id: `step-${index + 1}`, kind: 'dots', elements: [[x, y, 4]],
-        ...(index === 0 ? { labels: [{ x: 210, y: 47, text: label }] } : {}),
-      })),
-      { id: 'rings', kind: 'paths', stroke: accent, elements: rings },
-      { id: 'joins', kind: 'paths', stroke: accent, elements: joins },
-    ],
-  };
-}
+const files = { 'kolam-diamond.json': artwork, 'kolam-diamond-rows.json': rowArtwork };
 try {
   await mkdir(directory, { recursive: true });
   for (const [name, value] of Object.entries(files)) {

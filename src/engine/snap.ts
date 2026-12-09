@@ -3,6 +3,12 @@ export interface Point {
   y: number;
 }
 
+export type PictureValue = string | number | boolean | PictureValue[];
+export interface DataPicture {
+  kind: 'strings' | 'lists' | 'dictionaries' | 'comprehensions' | 'file-handling';
+  frames: { watch: string; value: PictureValue; scope?: number }[];
+}
+
 export interface Stroke {
   stroke: 'intake' | 'compression' | 'power' | 'exhaust';
   direction: 'up' | 'down';
@@ -57,7 +63,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 22;
+  schemaVersion: 22 | 23;
   id: string;
   title: string;
   section: string;
@@ -71,7 +77,7 @@ export interface Assembly {
   codeNote?: string;
   expectedOutput?: string;
   variants?: Variant[];
-  series?: { id: string; title: string; position: number; description?: string; mark?: 'weave' };
+  series?: { id: string; title: string; position: number; description?: string; mark?: 'weave' | 'data-boxes' };
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
@@ -82,6 +88,7 @@ export interface Assembly {
   nextLesson?: string;
   relatedLesson?: string;
   artworkRef?: string;
+  dataPicture?: DataPicture;
   methodTitle?: string;
   groups?: Partial<Record<number, { instruction: string }>>;
   silhouette?: string;
@@ -96,6 +103,7 @@ export interface Assembly {
 }
 
 export interface Variant {
+  pictureValues?: PictureValue[];
   id: string;
   label: string;
   description: string;

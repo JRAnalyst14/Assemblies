@@ -1278,17 +1278,21 @@ try {
         ['#python-fundamentals', '#python-data']);
       await grid.getByRole('link', { name: 'Python: Working with Data 5 lessons' }).tap();
       await checkRoute(page, strings.series.title, `${strings.series.title} · Assemblies`);
-      await page.locator('#roadmap-mark .weave-mark').waitFor();
+      await page.locator('#roadmap-mark .data-boxes-mark').waitFor();
       assert.deepEqual(await page.locator('#roadmap-lessons a').evaluateAll((links) => links.map(({ hash }) => hash)),
         dataLessons.map(({ id }) => `#${id}`));
       await page.locator(`#roadmap-lessons a[href="#${strings.id}"]`).tap();
       for (const [index, lesson] of dataLessons.entries()) {
         await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
         const bench = page.getByRole('group', { name: 'Code blocks on the bench' });
+        const picture = page.getByRole('group', { name: 'Data picture' });
         for (const slot of lesson.slots) {
           const part = lesson.parts.find(({ id }) => id === slot.accepts);
           await bench.getByRole('button', { name: part.label, exact: true }).tap();
           await page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+          assert.equal(await picture.getAttribute('data-picture-step'), String(slot.order));
+          assert.deepEqual(JSON.parse(await picture.getAttribute('data-picture-value')), lesson.dataPicture.frames[slot.order - 1].value);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         }
         await page.getByRole('heading', { name: 'Assembly complete' }).waitFor();
         const output = page.getByRole('region', { name: 'Output' }).locator('pre');
@@ -1305,10 +1309,10 @@ try {
             }
             return true;
           }), true);
-          const labels = page.locator('.stack-artwork svg text');
+          const labels = picture.locator('p, span, strong, div').filter({ visible: true });
           assert.ok(await labels.count() > 0);
           assert.equal(await labels.evaluateAll((nodes) => nodes.every((label) =>
-            label.getBoundingClientRect().height >= 11)), true);
+            parseFloat(getComputedStyle(label).fontSize) >= 12)), true);
           assert.equal(await page.locator('.code-line code').evaluateAll((nodes) =>
             nodes.every((code) => getComputedStyle(code).whiteSpace === 'pre')), true);
         };
@@ -1316,6 +1320,7 @@ try {
         const variant = lesson.variants[0];
         await page.getByRole('button', { name: variant.label, exact: true }).tap();
         assert.equal(await output.textContent(), variant.expectedOutput);
+        assert.deepEqual(JSON.parse(await picture.getAttribute('data-picture-value')), variant.pictureValues.at(-1));
         assert.ok(await page.locator('.code-edited').count() > 0);
         await checkType();
         await page.getByRole('button', { name: 'Original', exact: true }).tap();

@@ -1113,3 +1113,52 @@ button:focus-visible {
 @media (min-width: 62rem) {
   .exploded-layout { grid-template-columns: minmax(0, 360px) minmax(0, 360px); align-items: center; gap: var(--space-24); }
 }
+
+.data-picture {
+  min-width: 0;
+  max-width: 100%;
+  display: grid;
+  gap: var(--space-8);
+  justify-items: center;
+  padding: var(--space-8);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.data-picture p { margin: 0; }
+.picture-heading { color: var(--ink); font-weight: 700; }
+.picture-row { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; min-width: 0; }
+.picture-indexed { display: grid; justify-items: center; align-content: end; font-size: 12px; }
+.picture-index { color: var(--mutedInk); }
+.picture-cell, .picture-file, .picture-ghost, .picture-folder {
+  min-width: 22px;
+  max-width: 100%;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+}
+.picture-indexed .picture-cell { padding-inline: var(--space-4); }
+.picture-cell.picture-space, .picture-ghost { border-style: dashed; }
+.picture-cell.picture-slice { border-bottom: 3px solid var(--accent); }
+.picture-cell.picture-active { background: var(--accent); color: var(--paper); }
+.picture-result { color: var(--accent); font-weight: 700; }
+.picture-belt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-8); }
+.picture-transform { color: var(--accent); }
+.picture-folder { border-color: var(--accent); }
+.picture-folder > div { margin-top: var(--space-4); }
+.picture-shield { display: inline-block; padding: var(--space-4) var(--space-8); background: var(--accent); color: var(--paper); border-radius: 4px 4px 50% 50%; }
+.picture-pointer { opacity: 0; color: var(--accent); }
+.picture-last .picture-pointer { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .picture-pointer { animation: picture-pointer 240ms var(--pointer-delay) both; }
+  .picture-last .picture-pointer { animation-name: picture-last; }
+  .picture-enter { animation: picture-arrive 220ms ease-out both; }
+  .picture-sort { animation: picture-sort 240ms ease-out both; }
+  .picture-drop { animation: picture-drop 240ms ease-out both; }
+  @keyframes picture-pointer { 0%,100% { opacity: 0; } 30%,70% { opacity: 1; } }
+  @keyframes picture-last { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes picture-arrive { from { opacity: 0; transform: translateX(12px); } }
+  @keyframes picture-sort { from { transform: translateX(var(--sort-shift)); } }
+  @keyframes picture-drop { from { opacity: 0; transform: translateY(-8px); } }
+}

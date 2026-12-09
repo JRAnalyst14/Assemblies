@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "id": "python-strings",
   "title": "Strings",
   "order": 22,
@@ -10,12 +10,11 @@
   "minutes": 6,
   "language": "python",
   "accent": "#403586",
-  "artworkRef": "kolam-strings",
   "series": {
     "id": "python-data",
     "title": "Python: Working with Data",
     "position": 1,
-    "mark": "weave",
+    "mark": "data-boxes",
     "description": "Clean text, organize collections, and work with files in Python."
   },
   "summary": "Turn a messy café name into a clean name tag.",
@@ -79,9 +78,6 @@
       "code": [
         "raw = \"  pixel cafe  \""
       ],
-      "reveal": [
-        "step-1"
-      ],
       "whyHere": "Start by setting up the data.",
       "recipe": {
         "instruction": "Start with a name that has extra spaces."
@@ -96,9 +92,6 @@
       "indent": 0,
       "code": [
         "name = raw.strip().title()"
-      ],
-      "reveal": [
-        "step-2"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -116,9 +109,6 @@
         "print(f\"Initial: {name[0]}\")",
         "print(f\"Short name: {name[:5]}\")"
       ],
-      "reveal": [
-        "step-3"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Index zero gives the first character. The slice stops before index five."
@@ -134,9 +124,6 @@
       "code": [
         "words = name.split()",
         "tag = \"-\".join(words).upper()"
-      ],
-      "reveal": [
-        "step-4"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -154,22 +141,12 @@
         "print(f\"Tag: {tag}\")",
         "print(f\"Original: {raw!r}\")"
       ],
-      "reveal": [
-        "step-5"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "The f-string inserts the tag. The original name still has its spaces."
       }
     }
   ],
-  "finale": {
-    "type": "draw",
-    "layers": [
-      "rings",
-      "joins"
-    ]
-  },
   "variants": [
     {
       "id": "indie-tag",
@@ -182,7 +159,24 @@
       },
       "expectedOutput": "Initial: I\nShort name: Indie\nTag: INDIE-STUDIO\nOriginal: '  indie studio  '",
       "show": [],
-      "hide": []
+      "hide": [],
+      "pictureValues": [
+        "  indie studio  ",
+        "Indie Studio",
+        [
+          "Indie Studio",
+          "I",
+          "Indie"
+        ],
+        [
+          [
+            "Indie",
+            "Studio"
+          ],
+          "INDIE-STUDIO"
+        ],
+        "INDIE-STUDIO"
+      ]
     }
   ],
   "sources": [
@@ -198,5 +192,40 @@
       "name": "Python 3.12 · Formatted string literals",
       "url": "https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals"
     }
-  ]
+  ],
+  "dataPicture": {
+    "kind": "strings",
+    "frames": [
+      {
+        "watch": "raw",
+        "value": "  pixel cafe  "
+      },
+      {
+        "watch": "name",
+        "value": "Pixel Cafe"
+      },
+      {
+        "watch": "[name, name[0], name[:5]]",
+        "value": [
+          "Pixel Cafe",
+          "P",
+          "Pixel"
+        ]
+      },
+      {
+        "watch": "[words, tag]",
+        "value": [
+          [
+            "Pixel",
+            "Cafe"
+          ],
+          "PIXEL-CAFE"
+        ]
+      },
+      {
+        "watch": "tag",
+        "value": "PIXEL-CAFE"
+      }
+    ]
+  }
 }

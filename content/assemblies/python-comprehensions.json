@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "id": "python-comprehensions",
   "title": "Comprehensions",
   "order": 25,
@@ -10,7 +10,6 @@
   "minutes": 7,
   "language": "python",
   "accent": "#403586",
-  "artworkRef": "kolam-comprehensions",
   "series": {
     "id": "python-data",
     "title": "Python: Working with Data",
@@ -78,9 +77,6 @@
         "minutes = [12, 25, 8, 30]",
         "titles = [\"Pulse\", \"Tide\", \"Glow Up\"]"
       ],
-      "reveal": [
-        "step-1"
-      ],
       "whyHere": "Start by setting up the data.",
       "recipe": {
         "instruction": "Start with study block lengths and three playlist titles."
@@ -99,9 +95,6 @@
         "    with_break.append(length + 5)",
         "print(f\"Loop: {with_break}\")"
       ],
-      "reveal": [
-        "step-2"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Add five minutes to every block and collect the results."
@@ -117,9 +110,6 @@
       "code": [
         "quick = [length + 5 for length in minutes]",
         "print(f\"Comprehension: {quick}\")"
-      ],
-      "reveal": [
-        "step-3"
       ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
@@ -137,9 +127,6 @@
         "long_blocks = [length for length in minutes if length >= 20]",
         "print(f\"Long blocks: {long_blocks}\")"
       ],
-      "reveal": [
-        "step-4"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Include only original blocks that last at least twenty minutes."
@@ -156,22 +143,12 @@
         "sizes = {title: len(title) for title in titles}",
         "print(f\"Title sizes: {sizes}\")"
       ],
-      "reveal": [
-        "step-5"
-      ],
       "whyHere": "Place the preceding code block first.",
       "recipe": {
         "instruction": "Use a dictionary comprehension to pair each title with its character count."
       }
     }
   ],
-  "finale": {
-    "type": "draw",
-    "layers": [
-      "rings",
-      "joins"
-    ]
-  },
   "variants": [
     {
       "id": "longer-blocks",
@@ -185,7 +162,68 @@
       },
       "expectedOutput": "Loop: [17, 30, 13, 35]\nComprehension: [17, 30, 13, 35]\nLong blocks: [30]\nTitle sizes: {'Pulse': 5, 'Tide': 4, 'Glow Up': 7}",
       "show": [],
-      "hide": []
+      "hide": [],
+      "pictureValues": [
+        [
+          12,
+          25,
+          8,
+          30
+        ],
+        [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            17,
+            30,
+            13,
+            35
+          ]
+        ],
+        [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            17,
+            30,
+            13,
+            35
+          ]
+        ],
+        [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            30
+          ]
+        ],
+        [
+          [
+            "Pulse",
+            5
+          ],
+          [
+            "Tide",
+            4
+          ],
+          [
+            "Glow Up",
+            7
+          ]
+        ]
+      ]
     }
   ],
   "sources": [
@@ -201,5 +239,85 @@
       "name": "Python 3.12 · Built-in len",
       "url": "https://docs.python.org/3.12/library/functions.html#len"
     }
-  ]
+  ],
+  "dataPicture": {
+    "kind": "comprehensions",
+    "frames": [
+      {
+        "watch": "minutes",
+        "value": [
+          12,
+          25,
+          8,
+          30
+        ]
+      },
+      {
+        "watch": "[minutes, with_break]",
+        "value": [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            17,
+            30,
+            13,
+            35
+          ]
+        ]
+      },
+      {
+        "watch": "[minutes, quick]",
+        "value": [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            17,
+            30,
+            13,
+            35
+          ]
+        ]
+      },
+      {
+        "watch": "[minutes, long_blocks]",
+        "value": [
+          [
+            12,
+            25,
+            8,
+            30
+          ],
+          [
+            25,
+            30
+          ]
+        ]
+      },
+      {
+        "watch": "list(sizes.items())",
+        "value": [
+          [
+            "Pulse",
+            5
+          ],
+          [
+            "Tide",
+            4
+          ],
+          [
+            "Glow Up",
+            7
+          ]
+        ]
+      }
+    ]
+  }
 }
