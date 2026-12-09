@@ -1381,7 +1381,7 @@ try {
             const range = document.createRange();
             range.selectNodeContents(text);
             const parent = text.parentElement;
-            const minimum = parent.matches('code, .diagram-lanes span') ? 12 : 14;
+            const minimum = parent.matches('code, small, .diagram-lanes span') ? 12 : 14;
             if (parseFloat(getComputedStyle(parent).fontSize) < minimum ||
                 [...range.getClientRects()].some((box) => box.left < bounds.left - 1 ||
                   box.right > bounds.right + 1 || box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1)) {
@@ -1393,7 +1393,7 @@ try {
       };
       await checkText();
       if (lesson === git) assert.deepEqual(await stage.locator('.command-chip').allTextContents(),
-        lesson.parts.map(({ command }) => command));
+        lesson.parts.flatMap(({ command }) => command ? [command] : []));
       await page.getByRole('button', { name: 'Sources', exact: true }).tap();
       const sources = page.getByRole('dialog', { name: 'Learning sources' });
       assert.equal(await sources.getByRole('link').count(), lesson.sources.length);

@@ -145,6 +145,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       lanes.append(lane);
     }
     surface.className = 'diagram-surface';
+    surface.classList.toggle('message-surface', !!assembly.diagram.messages);
     host.append(lanes, surface);
   }
   const scene = await renderer?.createScene(surface, assembly);
@@ -224,11 +225,12 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
 
   function positionTarget(button: HTMLButtonElement, { x, y }: Point, target: { width: number; height: number }) {
     if (externalTray) {
-      const scale = scene!.canvas.clientWidth / width;
-      button.style.left = `${x * scale}px`;
-      button.style.top = `${y * scale}px`;
-      button.style.width = `${target.width * scale}px`;
-      button.style.height = `${target.height * scale}px`;
+      const scaleX = scene!.canvas.clientWidth / width;
+      const scaleY = scene!.canvas.clientHeight / height;
+      button.style.left = `${x * scaleX}px`;
+      button.style.top = `${y * scaleY}px`;
+      button.style.width = `${target.width * scaleX}px`;
+      button.style.height = `${target.height * scaleY}px`;
       return;
     }
     button.style.left = `${100 * x / width}%`;
@@ -340,7 +342,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       scene?.place(partId, slot!.id, remaining);
       if (assembly.diagram) {
         const target = slotButtons.get(slot!.id)!;
-        target.textContent = assembly.parts.find(({ id }) => id === partId)!.label;
+        const part = assembly.parts.find(({ id }) => id === partId)!;
+        target.textContent = part.tagline ?? part.label;
         target.disabled = true;
       }
       stack?.place(slot!, partId, state, remaining);

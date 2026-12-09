@@ -785,6 +785,22 @@ p {
 .cook-part-name { font-size: 14px; line-height: 1.3; }
 .cook-part-quantity { font-size: 12px; line-height: 1.3; color: var(--mutedInk); }
 .diagram-surface { position: relative; }
+.diagram-scene .diagram-surface {
+  --diagram-height: max(252px, 60cqw);
+  height: calc(var(--diagram-height) * .7);
+  overflow: clip;
+}
+.diagram-scene { container-type: inline-size; }
+.diagram-scene .diagram-surface.message-surface { --diagram-height: max(494px, 60cqw); }
+.diagram-scene .diagram-surface canvas {
+  height: var(--diagram-height);
+  margin-bottom: 0;
+}
+.defence-stack .session-part-name small { display: block; font-size: 12px; }
+@media (max-width: 420px) {
+  .stack-layout:not(.session-timeline) .stack-slots { gap: var(--space-8); }
+  .stack-layout:not(.session-timeline) .stack-slots button { min-height: 44px; }
+}
 .diagram-lanes {
   display: flex;
   text-align: center;
@@ -808,7 +824,9 @@ p {
   border-radius: var(--radius);
   background: var(--paper);
   font-size: 12px;
-  overflow-wrap: anywhere;
+  font-family: "JetBrains Mono", monospace;
+  overflow-wrap: normal;
+  word-break: normal;
   white-space: pre-wrap;
 }
 

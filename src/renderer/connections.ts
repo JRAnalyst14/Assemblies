@@ -90,13 +90,17 @@ export function createConnections(assembly: Assembly, stage: Container, packetLa
     lock.addChild(new Graphics().circle(0, 0, 47).fill(colors.paper).stroke({ color: assembly.accent, width: 4 }),
       new Graphics().svg(padlock));
     lock.children[1].position.set(-32, -32);
-    lock.position.set(assembly.canvas.width / 2, assembly.canvas.height * 0.35);
+    lock.position.set(assembly.canvas.width / 2, assembly.slots.find(({ order }) => order === finalStep)!.y);
     lock.visible = false;
     packetLayer.addChild(lock);
   }
   let travel: gsap.core.Timeline | undefined;
 
   return {
+    resize(cssWidth: number, cssHeight: number) {
+      if (lock) lock.scale.set(40 / 94 * assembly.canvas.width / cssWidth,
+        40 / 94 * assembly.canvas.height / cssHeight);
+    },
     place(slot: string, view: Container, reduce: boolean) {
       placed.set(slot, view);
       for (const { from, to, connector } of arrows) {

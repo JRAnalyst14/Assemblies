@@ -57,6 +57,11 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     const name = document.createElement('span');
     name.className = 'session-part-name';
     name.textContent = part.label;
+    if (defence && part.tagline) {
+      const formal = document.createElement('small');
+      formal.textContent = part.tagline;
+      name.append(formal);
+    }
     button.replaceChildren(name);
     if (part.icon) button.prepend(createPartArt(part.icon));
   }

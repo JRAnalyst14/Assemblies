@@ -239,6 +239,7 @@ export async function createScene(host: HTMLElement, assembly: Assembly) {
   function layoutLabels() {
     canvasWidth = app.canvas.getBoundingClientRect().width;
     if (!canvasWidth) return;
+    connectors?.resize(canvasWidth, app.canvas.getBoundingClientRect().height);
     const padding = 6 / 0.94 * width / canvasWidth + 2;
     const compact = canvasWidth < 580;
     const redraw = narrowTimeline === undefined || (timeline && narrowTimeline !== compact);

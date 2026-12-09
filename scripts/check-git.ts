@@ -9,6 +9,8 @@ const lesson = validateAssembly(JSON.parse(readFileSync(
   new URL('../content/assemblies/git-workflow.json', import.meta.url), 'utf8')));
 const commands = lesson.slots.toSorted((a, b) => a.order - b.order)
   .map(({ accepts }) => lesson.parts.find(({ id }) => id === accepts)!.command ?? '');
+assert.equal(commands[0], '', 'The editor step should have no visible command.');
+commands[0] = `node -e "require('fs').writeFileSync('notes.txt','A note')"`;
 const forms = [
   /^node -e "require\('fs'\)\.writeFileSync\('notes\.txt','[A-Za-z ]+'\)"$/,
   /^git add notes\.txt$/,

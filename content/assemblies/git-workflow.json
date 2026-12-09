@@ -44,11 +44,11 @@
   "parts": [
     {
       "id": "part-1",
-      "label": "Edit a file",
+      "label": "Edit notes.txt in your editor",
+      "tagline": "Edit notes.txt",
       "kit": "Git Workflow",
       "icon": "system-folder",
-      "info": "Create notes.txt in the working folder. Git sees it as untracked. Assume main is checked out and origin is configured.",
-      "command": "node -e \"require('fs').writeFileSync('notes.txt','A note')\""
+      "info": "Create notes.txt in the working folder. Git sees it as untracked. Assume main is checked out and origin is configured."
     },
     {
       "id": "part-2",

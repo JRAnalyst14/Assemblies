@@ -13,7 +13,7 @@
   "accent": "#305B8A",
   "layout": "stack",
   "methodTitle": "Layers",
-  "summary": "Build six layers for industrial control systems, from risk planning to protection on individual hosts.",
+  "summary": "Six layers that protect each other, from planning to individual devices, based on NIST guidance for industrial control systems.",
   "keyIdea": "No single control can do everything. Layered safeguards cover gaps when one layer falls short.",
   "sources": [
     {
@@ -28,45 +28,51 @@
   "parts": [
     {
       "id": "part-1",
-      "label": "Risk Management Program",
+      "label": "Plan for risk",
       "kit": "Security Layers",
-      "icon": "system-shield",
-      "info": "Keep an inventory of assets and assess the risks they face."
+      "icon": "system-repo",
+      "info": "Keep an inventory of assets and assess the risks they face.",
+      "tagline": "Risk Management Program"
     },
     {
       "id": "part-2",
-      "label": "Cybersecurity Architecture",
+      "label": "Secure design",
       "kit": "Security Layers",
       "icon": "system-certificate",
-      "info": "Use standards, policies, and procedures to guide the design."
+      "info": "Use standards, policies, and procedures to guide the design.",
+      "tagline": "Cybersecurity Architecture"
     },
     {
       "id": "part-3",
-      "label": "Physical Security",
+      "label": "Physical security",
       "kit": "Security Layers",
       "icon": "system-lock",
-      "info": "Lock field equipment and control who can enter control rooms."
+      "info": "Lock field equipment and control who can enter control rooms.",
+      "tagline": "Physical Security"
     },
     {
       "id": "part-4",
-      "label": "ICS Network Architecture",
+      "label": "Network design",
       "kit": "Security Layers",
-      "icon": "system-shield",
-      "info": "Divide the industrial control system network into zones."
+      "icon": "system-remote",
+      "info": "Divide the industrial control system network into zones.",
+      "tagline": "ICS Network Architecture"
     },
     {
       "id": "part-5",
-      "label": "ICS Network Perimeter Security",
+      "label": "Network perimeter",
       "kit": "Security Layers",
       "icon": "system-shield",
-      "info": "Use firewalls and authenticated remote access at network boundaries."
+      "info": "Use firewalls and authenticated remote access at network boundaries.",
+      "tagline": "ICS Network Perimeter Security"
     },
     {
       "id": "part-6",
-      "label": "Host Security",
+      "label": "Device security",
       "kit": "Security Layers",
       "icon": "system-server",
-      "info": "Keep individual systems patched, including the devices used in the field."
+      "info": "Keep individual systems patched, including the devices used in the field.",
+      "tagline": "Host Security"
     }
   ],
   "slots": [
