@@ -1272,35 +1272,57 @@ try {
       await exerciseStack(lesson, true, next);
     }
 
-    async function exercisePythonData() {
-      const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#code');
+    async function exercisePythonData(touch) {
+      const width = touch ? 390 : 1280;
+      const page = await open({ viewport: { width, height: 844 }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' }, '#code');
+      const activate = (locator) => touch ? locator.tap() : locator.click();
       await checkRoute(page, 'Code', 'Code · Assemblies');
       const grid = page.locator('#gallery-grid');
       assert.deepEqual(await grid.locator('a').evaluateAll((links) => links.map(({ hash }) => hash)),
         ['#python-fundamentals', '#python-data']);
-      await grid.getByRole('link', { name: 'Python: Working with Data 5 lessons' }).tap();
+      await activate(grid.getByRole('link', { name: 'Python: Working with Data 5 lessons' }));
       await checkRoute(page, strings.series.title, `${strings.series.title} · Assemblies`);
       await page.locator('#roadmap-mark .data-boxes-mark').waitFor();
       assert.deepEqual(await page.locator('#roadmap-lessons a').evaluateAll((links) => links.map(({ hash }) => hash)),
         dataLessons.map(({ id }) => `#${id}`));
-      await page.locator(`#roadmap-lessons a[href="#${strings.id}"]`).tap();
+      const miniatures = page.locator('#roadmap-lessons .data-picture-mini');
+      assert.deepEqual(await miniatures.evaluateAll((pictures) => pictures.map((picture) => ({
+        step: Number(picture.dataset.pictureStep), width: picture.offsetWidth,
+        animations: picture.getAnimations({ subtree: true }).length,
+      }))), dataLessons.map(({ slots }) => ({ step: slots.length, width: 120, animations: 0 })));
+      await activate(page.locator(`#roadmap-lessons a[href="#${strings.id}"]`));
       for (const [index, lesson] of dataLessons.entries()) {
         await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
         const bench = page.getByRole('group', { name: 'Code blocks on the bench' });
         const picture = page.getByRole('group', { name: 'Data picture' });
         for (const slot of lesson.slots) {
           const part = lesson.parts.find(({ id }) => id === slot.accepts);
-          await bench.getByRole('button', { name: part.label, exact: true }).tap();
-          await page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+          await activate(bench.getByRole('button', { name: part.label, exact: true }));
+          await activate(page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }));
           assert.equal(await picture.getAttribute('data-picture-step'), String(slot.order));
           assert.deepEqual(JSON.parse(await picture.getAttribute('data-picture-value')), lesson.dataPicture.frames[slot.order - 1].value);
-          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         }
         await page.getByRole('heading', { name: 'Assembly complete' }).waitFor();
         const output = page.getByRole('region', { name: 'Output' }).locator('pre');
         assert.equal(await output.textContent(), lesson.expectedOutput);
         const checkType = async () => {
-          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+          const sizing = await picture.evaluate((element, narrow) => ({
+            ratio: element.offsetWidth / (narrow ? element.closest('.data-stack').clientWidth : element.parentElement.clientWidth),
+            height: element.offsetHeight,
+            overflow: element.scrollWidth - element.clientWidth,
+          }), touch);
+          assert.ok(sizing.ratio >= (touch ? 0.8 : 0.6));
+          assert.ok(touch || sizing.height >= 240);
+          assert.equal(sizing.overflow, 0);
+          assert.equal(await page.locator('.data-stack .stack-slots button').evaluateAll((buttons) =>
+            buttons.every((button) => button.getBoundingClientRect().height >= 44)), true);
+          assert.equal(await picture.locator('.picture-cell, .picture-file, .picture-ghost, .picture-folder').evaluateAll((cells) =>
+            cells.every((cell) => {
+              const { width, height } = cell.getBoundingClientRect();
+              return width >= 40 && height >= 44;
+            })), true);
           assert.equal(await page.locator('#assembly-workspace').evaluate((workspace) => {
             const walker = document.createTreeWalker(workspace, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
@@ -1313,36 +1335,46 @@ try {
           }), true);
           const labels = picture.locator('p, span, strong, div').filter({ visible: true });
           assert.ok(await labels.count() > 0);
-          assert.equal(await labels.evaluateAll((nodes) => nodes.every((label) =>
-            parseFloat(getComputedStyle(label).fontSize) >= 12)), true);
+          assert.equal(await labels.evaluateAll((nodes, minimum) => nodes.every((label) =>
+            parseFloat(getComputedStyle(label).fontSize) >= (label.matches('.picture-index') ? 12 : minimum)), touch ? 14 : 16), true);
           assert.equal(await page.locator('.code-line code').evaluateAll((nodes) =>
             nodes.every((code) => getComputedStyle(code).whiteSpace === 'pre')), true);
         };
         await checkType();
+        if (lesson === strings) {
+          assert.equal((await picture.locator('.picture-tag .picture-cell').allTextContents()).join(''), 'PIXEL-CAFE');
+          assert.match(await picture.locator('.picture-raw').textContent(), /  pixel cafe  /);
+        }
         const variant = lesson.variants[0];
-        await page.getByRole('button', { name: variant.label, exact: true }).tap();
+        await activate(page.getByRole('button', { name: variant.label, exact: true }));
         assert.equal(await output.textContent(), variant.expectedOutput);
         assert.deepEqual(JSON.parse(await picture.getAttribute('data-picture-value')), variant.pictureValues.at(-1));
         assert.ok(await page.locator('.code-edited').count() > 0);
         await checkType();
-        await page.getByRole('button', { name: 'Original', exact: true }).tap();
+        await activate(page.getByRole('button', { name: 'Original', exact: true }));
         assert.equal(await output.textContent(), lesson.expectedOutput);
         assert.equal(await page.locator('.code-edited').count(), 0);
         if (!index) {
+          await page.getByRole('navigation', { name: 'Breadcrumb' })
+            .getByRole('link', { name: strings.series.title }).click();
+          const finished = page.locator(`#roadmap-lessons a[href="#${strings.id}"]`);
+          await finished.locator('.roadmap-status[aria-label="Completed"]').waitFor();
+          assert.equal(await finished.locator('.picture-tag').count(), 1);
           await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
-          await page.locator('#continue-strip').getByRole('link', { name: 'Continue: Lists' }).tap();
+          await activate(page.locator('#continue-strip').getByRole('link', { name: 'Continue: Lists' }));
         } else if (lesson === fileHandling) {
           assert.equal(await page.locator('.code-note a').getAttribute('href'), '#python-exceptions');
           assert.equal(await page.locator('#completion-next').isVisible(), false);
-          assert.ok(await page.locator('.code-lines').evaluate((block) => block.scrollWidth > block.clientWidth));
+          if (touch) assert.ok(await page.locator('.code-lines').evaluate((block) => block.scrollWidth > block.clientWidth));
         } else {
-          await page.getByRole('link', { name: `Next lesson: ${dataLessons[index + 1].title}` }).tap();
+          await activate(page.getByRole('link', { name: `Next lesson: ${dataLessons[index + 1].title}` }));
         }
-        console.log(`390×844 verified ${lesson.title} placement, output, layout and variant.`);
+        console.log(`${width}×844 verified ${lesson.title} placement, output, layout and variant.`);
       }
       await page.close();
     }
-    await exercisePythonData();
+    await exercisePythonData(true);
+    await exercisePythonData(false);
 
     for (const session of sessions) {
       const page = await open({

@@ -29,6 +29,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const figure = document.createElement('figure');
   figure.className = 'stack-artwork';
   const picture = assembly.dataPicture;
+  layout.classList.toggle('data-stack', !!picture);
   let pictureStep = 0;
   const pictureHost = document.createElement('div');
   if (picture) {

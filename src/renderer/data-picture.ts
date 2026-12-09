@@ -23,8 +23,11 @@ export function renderDataPicture(host: HTMLElement, picture: DataPicture, step:
   const state = frames[step - 1];
   host.dataset.pictureValue = JSON.stringify(state);
   const title = (text: string) => host.append(node('p', text, 'picture-heading'));
-  const row = (items: PictureValue[], options: { active?: number; slice?: number; walk?: boolean; slide?: boolean; sort?: PictureValue[] } = {}) => {
+  const row = (items: PictureValue[], options: { active?: number; slice?: number; walk?: boolean; slide?: boolean;
+    sort?: PictureValue[]; characters?: boolean; tag?: boolean } = {}) => {
     const container = node('div', '', 'picture-row');
+    container.classList.toggle('picture-characters', !!options.characters);
+    container.classList.toggle('picture-tag', !!options.tag);
     items.forEach((item, index) => {
       const itemBox = node('span', '', 'picture-indexed');
       const caption = node('span', String(index), 'picture-index');
@@ -76,17 +79,24 @@ export function renderDataPicture(host: HTMLElement, picture: DataPicture, step:
   };
   switch (picture.kind) {
     case 'strings':
-      if (step < 3) { title(step === 1 ? 'Raw text' : 'Cleaned text'); row(Array.from(String(state))); }
+      if (step < 3) {
+        title(step === 1 ? 'Raw text' : 'Cleaned text');
+        row(Array.from(String(state)), { characters: true });
+      }
       else if (step === 3) {
         const [text, initial, slice] = values(state).map(String);
         title('Index 0: ' + initial + ' · Slice: ' + slice);
-        row(Array.from(text), { active: 0, slice: slice.length });
+        row(Array.from(text), { active: 0, slice: slice.length, characters: true });
       } else if (step === 4) {
         const [words, joined] = values(state);
         title('Word groups');
         row(values(words));
         host.append(node('p', 'Joined: ' + joined, 'picture-result'));
-      } else { title('Name tag'); host.append(node('p', String(state), 'picture-result')); }
+      } else {
+        host.append(node('p', 'Raw text: “' + String(frames[0]) + '”', 'picture-raw'));
+        title('Name tag');
+        row(Array.from(String(state)), { characters: true, tag: true });
+      }
       break;
     case 'lists':
       title(['Playlist', 'Track appended', 'First two tracks', 'Sorted playlist', 'Loop order'][step - 1]);

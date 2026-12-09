@@ -3,6 +3,7 @@ import { findSection } from '../engine/sections';
 import { createPreview } from './gallery';
 import { createSeriesMark } from './marks/series-mark';
 import { mountProgressBar } from './progress';
+import { renderDataPicture } from '../renderer/data-picture';
 
 export interface LessonSeries {
   id: string;
@@ -67,8 +68,24 @@ export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed:
     link.href = `#${encodeURIComponent(lesson.id)}`;
     link.className = 'roadmap-lesson';
     link.style.setProperty('--tile-accent', lesson.accent);
-    const preview = createPreview(lesson, `roadmap-${ordinal}`);
-    preview.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const picture = lesson.dataPicture;
+    const preview = picture ? undefined : createPreview(lesson, `roadmap-${ordinal}`);
+    let visual: Element;
+    if (picture) {
+      const miniature = document.createElement('div');
+      miniature.className = 'roadmap-picture';
+      miniature.setAttribute('aria-hidden', 'true');
+      const drawing = document.createElement('div');
+      drawing.className = 'data-picture data-picture-mini';
+      drawing.style.setProperty('--accent', lesson.accent);
+      renderDataPicture(drawing, picture, picture.frames.length);
+      miniature.append(drawing);
+      link.classList.add('roadmap-picture-card');
+      visual = miniature;
+    } else {
+      preview!.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      visual = preview!.svg;
+    }
     const details = document.createElement('div');
     details.className = 'roadmap-details';
     const title = document.createElement('h2');
@@ -99,11 +116,13 @@ export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed:
       }
       details.append(tick);
     }
-    link.append(preview.svg, details);
+    link.append(visual, details);
     item.append(node, link);
     list.append(item);
-    layouts.set(preview.svg, preview.fitLabels);
-    observer.observe(preview.svg);
+    if (preview) {
+      layouts.set(preview.svg, preview.fitLabels);
+      observer.observe(preview.svg);
+    }
   }
   void document.fonts.ready.then(() => {
     for (const fit of layouts.values()) fit();
