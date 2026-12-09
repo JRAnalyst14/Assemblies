@@ -127,7 +127,7 @@
       "crankshaft": {
         "exploded": {
           "x": 48,
-          "y": 100
+          "y": 385
         },
         "assembled": {
           "x": 180,
@@ -141,8 +141,8 @@
       },
       "rod": {
         "exploded": {
-          "x": 48,
-          "y": 250
+          "x": 310,
+          "y": 269
         },
         "assembled": {
           "x": 180,
@@ -157,7 +157,7 @@
       "piston": {
         "exploded": {
           "x": 48,
-          "y": 400
+          "y": 229
         },
         "assembled": {
           "x": 180,
@@ -171,8 +171,8 @@
       },
       "intake-valve": {
         "exploded": {
-          "x": 310,
-          "y": 100
+          "x": 48,
+          "y": 117
         },
         "assembled": {
           "x": 146,
@@ -187,7 +187,7 @@
       "exhaust-valve": {
         "exploded": {
           "x": 310,
-          "y": 250
+          "y": 117
         },
         "assembled": {
           "x": 214,
@@ -201,8 +201,8 @@
       },
       "spark-plug": {
         "exploded": {
-          "x": 310,
-          "y": 400
+          "x": 180,
+          "y": 48
         },
         "assembled": {
           "x": 180,

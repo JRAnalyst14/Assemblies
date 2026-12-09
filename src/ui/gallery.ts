@@ -40,7 +40,7 @@ export function createPreview(assembly: Assembly, key: string) {
   };
 
   if (assembly.exploded) {
-    svg.setAttribute('viewBox', '0 70 360 500');
+    svg.setAttribute('viewBox', '0 32 360 538');
     svg.append(svgElement('path', { d: assembly.exploded.outline, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }));
     for (const slot of assembly.slots) {
       const { assembled, shape } = assembly.exploded.parts[slot.accepts];
