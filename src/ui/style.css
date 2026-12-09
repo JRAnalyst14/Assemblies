@@ -1162,3 +1162,11 @@ button:focus-visible {
   @keyframes picture-sort { from { transform: translateX(var(--sort-shift)); } }
   @keyframes picture-drop { from { opacity: 0; transform: translateY(-8px); } }
 }
+
+.brake-pressure {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+}

@@ -1,0 +1,8 @@
+[
+  { "step": 0, "change": { "padGap": 0 }, "error": "Pad gap" },
+  { "step": 2, "change": { "padGap": 0.5 }, "error": "Pad gap" },
+  { "step": 3, "change": { "padGap": 0.5 }, "error": "Pad gap" },
+  { "step": 3, "change": { "rotorSpeed": 0.9 }, "error": "Rotor speed" },
+  { "step": 0, "change": { "piston": 0.5 }, "error": "Pistons cannot" },
+  { "step": 2, "change": { "lever": 0 }, "error": "Pistons cannot" }
+]

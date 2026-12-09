@@ -5,6 +5,8 @@ import week from '../../content/assemblies/push-pull-legs.json';
 import cardio from '../../content/assemblies/cardio-intervals.json';
 import handshake from '../../content/assemblies/https-handshake.json';
 import engine from '../../content/assemblies/four-stroke-engine.json';
+import brake from '../../content/assemblies/hydraulic-disc-brake.json';
+import brokenBrakeFrames from '../../tests/fixtures/brake-frames-invalid.json';
 import strings from '../../content/assemblies/python-strings.json';
 import incompletePicture from '../../tests/fixtures/data-picture-invalid.json';
 import brokenStrokes from '../../tests/fixtures/exploded-invalid.json';
@@ -255,4 +257,9 @@ it('requires a data picture frame for every sequential part', () => {
   expect(validateAssembly(strings)).toBe(strings);
   expect(() => validateAssembly({ ...strings, dataPicture: { ...strings.dataPicture, frames: incompletePicture } }))
     .toThrow(/one frame per sequential code block/);
+});
+it.each(brokenBrakeFrames)('rejects an inconsistent brake frame with $error', ({ step, change, error }) => {
+  expect(validateAssembly(brake)).toBe(brake);
+  const brakeFrames = brake.exploded.brakeFrames.map((frame, index) => index === step ? { ...frame, ...change } : frame);
+  expect(() => validateAssembly({ ...brake, exploded: { ...brake.exploded, brakeFrames } })).toThrow(error);
 });

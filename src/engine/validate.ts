@@ -1,7 +1,7 @@
 import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
-import type { Assembly } from './snap.ts';
+import type { Assembly, BrakeFrame, Stroke } from './snap.ts';
 import { findSection, sections } from './sections.ts';
 import { artworkId, validateArtwork } from './artwork.ts';
 
@@ -30,6 +30,39 @@ function validateConnections({ slots, links = [], finale }: Assembly) {
     if (index > 0 && !connections.has(connectionKey(previous, slot))) {
       throw new Error(`No link connects "${previous}" and "${slot}" in the packet path.`);
     }
+  }
+}
+
+function validateStrokes(strokes: Stroke[]) {
+  if (strokes.some(({ intake, exhaust }) => intake === 'open' && exhaust === 'open')) {
+    throw new Error('Both valves cannot open in the same stroke.');
+  }
+  if (strokes.filter(({ stroke }) => stroke === 'power').length !== 1) throw new Error('Expected one power stroke.');
+  if (strokes.some(({ stroke, spark }) => spark !== (stroke === 'power'))) throw new Error('Spark belongs to the power stroke.');
+  if (strokes.reduce((sum, { rotation }) => sum + rotation, 0) !== 720 ||
+      strokes.some(({ rotation }) => rotation !== 180)) throw new Error('Expected 720 degrees in four half-turns.');
+  if (strokes.some(({ direction }, index) => direction === strokes[(index + 1) % 4].direction)) {
+    throw new Error('Piston direction must alternate.');
+  }
+  if (strokes.map(({ stroke }) => stroke).join(',') !== 'intake,compression,power,exhaust') {
+    throw new Error('Strokes must follow the four-stroke cycle.');
+  }
+}
+
+function validateBrakeFrames(version: number, frames: BrakeFrame[]) {
+  const [rest, pull, grip, slow] = frames;
+  if (version < 24 || frames.map(({ label }) => label).join(',') !== 'Rest,Pull lever,Pads grip,Wheel slows') {
+    throw new Error('Brake frames must follow the four-step cycle.');
+  }
+  if (rest.padGap <= 0 || grip.padGap !== 0 || slow.padGap !== 0) {
+    throw new Error('Pad gap must be open at rest and closed once gripping.');
+  }
+  if (grip.rotorSpeed > pull.rotorSpeed || slow.rotorSpeed > grip.rotorSpeed) {
+    throw new Error('Rotor speed must be non-increasing after the lever is pulled.');
+  }
+  if (rest.lever !== 0 || rest.piston !== 0 || pull.lever <= 0 ||
+      frames.some(({ lever, piston }, index) => piston > 0 && (index === 0 || lever <= 0))) {
+    throw new Error('Pistons cannot extend before the lever is pulled.');
   }
 }
 
@@ -120,7 +153,8 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   const partIds = new Set(parts.map((part) => part.id));
   if ((value.layout === 'exploded') !== !!value.exploded) throw new Error('Exploded layout requires exploded data.');
   if (value.exploded) {
-    const { outline, parts: positions, strokes } = value.exploded;
+    const { outline, parts: positions, strokes, brakeFrames } = value.exploded;
+    if (!!strokes === !!brakeFrames) throw new Error('Choose one exploded stepper.');
     if (Object.keys(positions).length !== partIds.size || [...partIds].some((part) => !Object.hasOwn(positions, part))) {
       throw new Error('Exploded positions must match the assembly parts.');
     }
@@ -140,20 +174,13 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
         throw new Error('Exploded ghost slots need a gap.');
       }
     }
-    if (strokes.some(({ intake, exhaust }) => intake === 'open' && exhaust === 'open')) {
-      throw new Error('Both valves cannot open in the same stroke.');
-    }
-    if (strokes.filter(({ stroke }) => stroke === 'power').length !== 1) throw new Error('Expected one power stroke.');
-    if (strokes.some(({ stroke, spark }) => spark !== (stroke === 'power'))) throw new Error('Spark belongs to the power stroke.');
-    if (strokes.reduce((sum, { rotation }) => sum + rotation, 0) !== 720 ||
-        strokes.some(({ rotation }) => rotation !== 180)) throw new Error('Expected 720 degrees in four half-turns.');
-    if (strokes.some(({ direction }, index) => direction === strokes[(index + 1) % 4].direction)) {
-      throw new Error('Piston direction must alternate.');
-    }
-    if (strokes.map(({ stroke }) => stroke).join(',') !== 'intake,compression,power,exhaust') {
-      throw new Error('Strokes must follow the four-stroke cycle.');
+    if (brakeFrames) {
+      validateBrakeFrames(value.schemaVersion, brakeFrames);
+    } else if (strokes) {
+      validateStrokes(strokes);
     }
   }
+
   const ids = [id, ...parts.map((part) => part.id), ...slots.map((slot) => slot.id)];
   if (new Set(ids).size !== ids.length) throw new Error('Assembly, part, and slot IDs must be unique.');
 

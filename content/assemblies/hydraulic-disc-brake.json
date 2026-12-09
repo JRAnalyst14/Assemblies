@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 24,
+  "id": "hydraulic-disc-brake",
+  "title": "Hydraulic Disc Brake",
+  "category": "Machines",
+  "section": "machines",
+  "order": 27,
+  "level": "Beginner",
+  "summary": "Build a simplified bicycle disc brake and see how a pull at the lever slows the wheel.",
+  "keyIdea": "Hydraulic pressure carries the lever’s force to the pads, and friction at the rotor slows the wheel.",
+  "accent": "#795714",
+  "layout": "exploded",
+  "methodTitle": "Parts",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "rotor",
+      "label": "Rotor",
+      "kit": "Bicycle brake",
+      "info": "The rotor turns with the wheel and gives the pads a surface to grip."
+    },
+    {
+      "id": "caliper",
+      "label": "Caliper body",
+      "kit": "Bicycle brake",
+      "info": "The caliper holds the pistons and pads around the rotor."
+    },
+    {
+      "id": "pistons",
+      "label": "Pistons",
+      "kit": "Bicycle brake",
+      "info": "Pressurized fluid moves the pistons toward the rotor."
+    },
+    {
+      "id": "pads",
+      "label": "Brake pads",
+      "kit": "Bicycle brake",
+      "info": "The pads grip opposite sides of the rotor when the pistons press them in."
+    },
+    {
+      "id": "hose",
+      "label": "Brake hose",
+      "kit": "Bicycle brake",
+      "info": "The sealed hose carries hydraulic pressure from the lever to the caliper."
+    },
+    {
+      "id": "lever",
+      "label": "Lever and master cylinder",
+      "kit": "Bicycle brake",
+      "info": "This is a simplified model, not a maintenance or repair guide."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-rotor",
+      "accepts": "rotor",
+      "x": 500,
+      "y": 40,
+      "order": 1,
+      "whyHere": "Start with the rotor.",
+      "recipe": {
+        "instruction": "The rotor turns with the wheel and gives the pads a surface to grip."
+      }
+    },
+    {
+      "id": "slot-caliper",
+      "accepts": "caliper",
+      "x": 500,
+      "y": 130,
+      "order": 2,
+      "whyHere": "Fit the rotor first.",
+      "recipe": {
+        "instruction": "The caliper holds the pistons and pads around the rotor."
+      }
+    },
+    {
+      "id": "slot-pistons",
+      "accepts": "pistons",
+      "x": 500,
+      "y": 220,
+      "order": 3,
+      "whyHere": "Fit the caliper body first.",
+      "recipe": {
+        "instruction": "Pressurized fluid moves the pistons toward the rotor."
+      }
+    },
+    {
+      "id": "slot-pads",
+      "accepts": "pads",
+      "x": 500,
+      "y": 310,
+      "order": 4,
+      "whyHere": "Fit the pistons first.",
+      "recipe": {
+        "instruction": "The pads grip opposite sides of the rotor when the pistons press them in."
+      }
+    },
+    {
+      "id": "slot-hose",
+      "accepts": "hose",
+      "x": 500,
+      "y": 400,
+      "order": 5,
+      "whyHere": "Fit the brake pads first.",
+      "recipe": {
+        "instruction": "The sealed hose carries hydraulic pressure from the lever to the caliper."
+      }
+    },
+    {
+      "id": "slot-lever",
+      "accepts": "lever",
+      "x": 500,
+      "y": 490,
+      "order": 6,
+      "whyHere": "Fit the brake hose first.",
+      "recipe": {
+        "instruction": "Pulling the lever moves the master piston and pressurizes the brake fluid."
+      }
+    }
+  ],
+  "exploded": {
+    "outline": "M110 267H193M154 230V305M220 253V282M192 241H249V286H192",
+    "parts": {
+      "rotor": {
+        "exploded": {
+          "x": 48,
+          "y": 392
+        },
+        "assembled": {
+          "x": 154,
+          "y": 267
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-69 0a69 69 0 1 0 138 0a69 69 0 1 0-138 0M-56 0a56 56 0 1 0 112 0a56 56 0 1 0-112 0M-13 0a13 13 0 1 0 26 0a13 13 0 1 0-26 0M0-13L13-55M12 4L53 17M-7 11L-27 49M-12-5L-50-24"
+      },
+      "caliper": {
+        "exploded": {
+          "x": 312,
+          "y": 229
+        },
+        "assembled": {
+          "x": 220,
+          "y": 264
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-31 16V-13Q-31-23-18-23H18Q31-23 31-13V16H19V-10H-19V16Z"
+      },
+      "pistons": {
+        "exploded": {
+          "x": 312,
+          "y": 319
+        },
+        "assembled": {
+          "x": 220,
+          "y": 267
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-26-8H-19V8H-26ZM19-8H26V8H19Z"
+      },
+      "pads": {
+        "exploded": {
+          "x": 312,
+          "y": 410
+        },
+        "assembled": {
+          "x": 220,
+          "y": 267
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-18-11H-10V11H-18ZM10-11H18V11H10Z"
+      },
+      "hose": {
+        "exploded": {
+          "x": 48,
+          "y": 185
+        },
+        "assembled": {
+          "x": 220,
+          "y": 116
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M0 0C-72 39 -74 85 0 125"
+      },
+      "lever": {
+        "exploded": {
+          "x": 266,
+          "y": 55
+        },
+        "assembled": {
+          "x": 220,
+          "y": 116
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-28-17H12V0H-28ZM3 0Q20 15 43 8L44 13Q17 21 0 6Z"
+      }
+    },
+    "brakeFrames": [
+      {
+        "label": "Rest",
+        "lever": 0,
+        "pressure": 0,
+        "piston": 0,
+        "padGap": 1,
+        "rotorSpeed": 1,
+        "caption": "With the lever released, the pads sit clear of the spinning rotor."
+      },
+      {
+        "label": "Pull lever",
+        "lever": 1,
+        "pressure": 1,
+        "piston": 0,
+        "padGap": 1,
+        "rotorSpeed": 1,
+        "caption": "The master piston pushes on the fluid, sending pressure through the hose to the caliper."
+      },
+      {
+        "label": "Pads grip",
+        "lever": 1,
+        "pressure": 1,
+        "piston": 1,
+        "padGap": 0,
+        "rotorSpeed": 0.6,
+        "caption": "Fluid pressure moves the pistons, which press the pads against the rotor."
+      },
+      {
+        "label": "Wheel slows",
+        "lever": 1,
+        "pressure": 1,
+        "piston": 1,
+        "padGap": 0,
+        "rotorSpeed": 0.12,
+        "caption": "Friction slows the wheel and turns its movement energy into heat."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Shimano: Road & Gravel Hydraulic Disc Brakes",
+      "url": "https://bike.shimano.com/en-NA/stories/article/shimano-road-and-gravel-hydraulic-disc-brakes.html"
+    },
+    {
+      "name": "Bicycling: How Your Hydraulic Disc Brakes Work",
+      "url": "https://www.bicycling.com/repair/a20019608/how-your-hydraulic-disc-brakes-work/"
+    },
+    {
+      "name": "West Virginia University: Science of Bicycle Brakes",
+      "url": "https://sciencebehindthesport.wvu.edu/cycling/brakes"
+    }
+  ]
+}

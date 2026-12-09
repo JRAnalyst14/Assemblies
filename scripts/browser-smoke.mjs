@@ -25,6 +25,7 @@ import tls from '../content/assemblies/https-handshake.json' with { type: 'json'
 import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
 import security from '../content/assemblies/security-layers.json' with { type: 'json' };
 import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
+import brake from '../content/assemblies/hydraulic-disc-brake.json' with { type: 'json' };
 import strings from '../content/assemblies/python-strings.json' with { type: 'json' };
 import lists from '../content/assemblies/python-lists.json' with { type: 'json' };
 import dictionaries from '../content/assemblies/python-dictionaries.json' with { type: 'json' };
@@ -240,7 +241,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine, ...dataLessons]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -260,7 +261,7 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 18);
+      assert.equal(await grid.getByRole('link').count(), 19);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
@@ -268,8 +269,9 @@ try {
         ...systems.map(({ id }) => `#${id}`),
         `#${engine.id}`,
         '#python-data',
+        `#${brake.id}`,
       ]);
-      assert.equal(await grid.locator('svg').count(), 18);
+      assert.equal(await grid.locator('svg').count(), 19);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -1537,8 +1539,8 @@ try {
     for (const reducedMotion of ['reduce', 'no-preference']) {
       const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion }, '#machines');
       await checkRoute(page, 'Machines', 'Machines · Assemblies');
-      assert.equal(await page.locator('#gallery-grid a').count(), 1);
-      await page.locator('#gallery-grid a').click();
+      assert.equal(await page.locator('#gallery-grid a').count(), 2);
+      await page.locator(`#gallery-grid a[href="#${engine.id}"]`).click();
       await checkRoute(page, engine.title, `${engine.title} · Assemblies`);
       const stage = page.locator('.exploded-stage');
       const controls = page.getByRole('region', { name: 'Engine strokes' });
@@ -1593,7 +1595,7 @@ try {
       await page.waitForTimeout(350);
       assert.equal(await stage.getAttribute('data-rotation'), rotation);
       await page.locator('#completion-idea').getByText(engine.keyIdea, { exact: true }).waitFor();
-      assert.equal(await page.locator('#completion-next').isVisible(), false);
+      assert.equal(await page.getByRole('link', { name: 'Next lesson: Hydraulic Disc Brake' }).getAttribute('href'), '#hydraulic-disc-brake');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
       if (screenshotDirectory) await capture(page, `engine-complete-${reducedMotion}.png`);
       if (reducedMotion === 'reduce') {
@@ -1612,6 +1614,62 @@ try {
       }
       await page.close();
       console.log(`390×844 verified the engine build, Continue, stroke states, and ${reducedMotion} playback.`);
+    }
+
+    for (const reducedMotion of ['reduce', 'no-preference']) {
+      const page = await open({
+        viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion,
+      }, `#${brake.id}`, () => localStorage.setItem('assemblies.completed', '["four-stroke-engine"]'));
+      await checkRoute(page, brake.title, `${brake.title} · Assemblies`);
+      await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
+      await page.locator('#continue-strip').getByRole('link', { name: 'Continue: Hydraulic Disc Brake' }).tap();
+      const stage = page.locator('.exploded-stage');
+      const tray = page.getByRole('group', { name: 'Brake parts' });
+      await tray.getByRole('button').first().waitFor();
+      const ghosts = await stage.locator('button').evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON()));
+      assert.equal(ghosts.length, brake.parts.length);
+      for (const [index, slot] of ghosts.entries()) {
+        assert.ok(slot.height >= 44);
+        for (const other of ghosts.slice(index + 1)) {
+          assert.ok(other.left - slot.right >= 8 || slot.left - other.right >= 8 ||
+            other.top - slot.bottom >= 8 || slot.top - other.bottom >= 8);
+        }
+      }
+      for (const slot of brake.slots) {
+        const part = brake.parts.find(({ id }) => id === slot.accepts);
+        await tray.getByRole('button', { name: part.label, exact: true }).tap();
+        await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+      }
+      await page.locator('.exploded-stage[data-assembled="true"]').waitFor();
+      const controls = page.getByRole('region', { name: 'Brake cycle' });
+      if (reducedMotion === 'reduce') assert.equal(await controls.getByRole('button', { name: /Play|Pause/ }).count(), 0);
+      else await controls.getByRole('button', { name: 'Pause' }).tap();
+      for (const frame of brake.exploded.brakeFrames) {
+        await controls.getByRole('button', { name: frame.label, exact: true }).tap();
+        assert.equal(await stage.getAttribute('data-brake-frame'), frame.label);
+        for (const [attr, value] of Object.entries({ lever: frame.lever, pressure: frame.pressure,
+          piston: frame.piston, 'pad-gap': frame.padGap, 'rotor-speed': frame.rotorSpeed })) {
+          assert.equal(await stage.getAttribute(`data-${attr}`), String(value));
+        }
+        assert.equal(await stage.locator('.brake-pressure').evaluate((path) => Number(getComputedStyle(path).opacity)), frame.pressure);
+      }
+      if (reducedMotion === 'no-preference') {
+        const angle = await stage.getAttribute('data-rotation');
+        await controls.getByRole('button', { name: 'Play' }).tap();
+        await page.waitForFunction((before) => document.querySelector('.exploded-stage').dataset.rotation !== before, angle);
+        await controls.getByRole('button', { name: 'Pause' }).tap();
+      }
+      const pausedAngle = await stage.getAttribute('data-rotation');
+      await page.waitForTimeout(350);
+      assert.equal(await stage.getAttribute('data-rotation'), pausedAngle);
+      await page.locator('#completion-idea').getByText(brake.keyIdea, { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+      assert.equal(await page.locator('.exploded-layout button, .stroke-controls p').evaluateAll((nodes) =>
+        nodes.every((node) => parseFloat(getComputedStyle(node).fontSize) >= 12)), true);
+      if (screenshotDirectory) await capture(page, `brake-complete-${reducedMotion}.png`);
+      await page.close();
+      console.log(`390×844 verified brake placement, all frames, and ${reducedMotion} playback.`);
     }
 
     async function exerciseDrink(drink, touch) {

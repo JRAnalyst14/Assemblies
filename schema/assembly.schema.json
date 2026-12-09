@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "enum": [22, 23]
+      "enum": [22, 23, 24]
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -79,8 +79,7 @@
       "type": "object",
       "required": [
         "outline",
-        "parts",
-        "strokes"
+        "parts"
       ],
       "additionalProperties": false,
       "properties": {
@@ -213,6 +212,62 @@
                   "burning",
                   "exhaust"
                 ]
+              },
+              "caption": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "brakeFrames": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "lever",
+              "pressure",
+              "piston",
+              "padGap",
+              "rotorSpeed",
+              "caption"
+            ],
+            "properties": {
+              "label": {
+                "enum": [
+                  "Rest",
+                  "Pull lever",
+                  "Pads grip",
+                  "Wheel slows"
+                ]
+              },
+              "lever": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "pressure": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "piston": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "padGap": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rotorSpeed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               },
               "caption": {
                 "$ref": "#/definitions/text"

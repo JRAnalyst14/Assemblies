@@ -20,10 +20,21 @@ export interface Stroke {
   caption: string;
 }
 
+export interface BrakeFrame {
+  label: 'Rest' | 'Pull lever' | 'Pads grip' | 'Wheel slows';
+  lever: number;
+  pressure: number;
+  piston: number;
+  padGap: number;
+  rotorSpeed: number;
+  caption: string;
+}
+
 export interface Exploded {
   outline: string;
   parts: Record<string, { exploded: Point; assembled: Point; ghost: { width: number; height: number }; shape: string }>;
-  strokes: Stroke[];
+  strokes?: Stroke[];
+  brakeFrames?: BrakeFrame[];
 }
 
 export interface Part {
@@ -63,7 +74,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 22 | 23;
+  schemaVersion: 22 | 23 | 24;
   id: string;
   title: string;
   section: string;

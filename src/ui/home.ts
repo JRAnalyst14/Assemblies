@@ -63,7 +63,8 @@ export function mountHome(
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
   const featured = assemblies.find(({ featured }) => featured);
-  const nextLessons = selectContinuations(groups.values(), completed, assemblies.filter(({ section }) => section === 'systems'));
+  const nextLessons = selectContinuations(groups.values(), completed,
+    assemblies.filter(({ section }) => section === 'systems' || section === 'machines'));
   for (const next of assemblies) {
     if (nextLessons.length === 2) break;
     if (drafts.has(next.id)) nextLessons.push({ next, seriesTitle: sections.find(({ id }) => id === next.section)!.title });
