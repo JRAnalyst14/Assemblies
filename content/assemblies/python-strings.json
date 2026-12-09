@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 22,
+  "id": "python-strings",
+  "title": "Strings",
+  "order": 22,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 6,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-strings",
+  "series": {
+    "id": "python-data",
+    "title": "Python: Working with Data",
+    "position": 1,
+    "mark": "weave",
+    "description": "Clean text, organize collections, and work with files in Python."
+  },
+  "summary": "Turn a messy café name into a clean name tag.",
+  "keyIdea": "Strings are immutable. Formatting and string methods return new text while the original stays the same.",
+  "expectedOutput": "Initial: P\nShort name: Pixel\nTag: PIXEL-CAFE\nOriginal: '  pixel cafe  '",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "raw text",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Start with a name that has extra spaces."
+    },
+    {
+      "id": "part-2",
+      "label": "clean and title",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Strip whitespace from both ends, then put the words in title case."
+    },
+    {
+      "id": "part-3",
+      "label": "pick characters",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Index zero gives the first character. The slice stops before index five."
+    },
+    {
+      "id": "part-4",
+      "label": "split and join",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Split the name into words, join them with a dash, and make the result uppercase."
+    },
+    {
+      "id": "part-5",
+      "label": "show the tag",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "The f-string inserts the tag. The original name still has its spaces."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "raw = \"  pixel cafe  \""
+      ],
+      "reveal": [
+        "step-1"
+      ],
+      "whyHere": "Start by setting up the data.",
+      "recipe": {
+        "instruction": "Start with a name that has extra spaces."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "name = raw.strip().title()"
+      ],
+      "reveal": [
+        "step-2"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Strip whitespace from both ends, then put the words in title case."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "print(f\"Initial: {name[0]}\")",
+        "print(f\"Short name: {name[:5]}\")"
+      ],
+      "reveal": [
+        "step-3"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Index zero gives the first character. The slice stops before index five."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "words = name.split()",
+        "tag = \"-\".join(words).upper()"
+      ],
+      "reveal": [
+        "step-4"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Split the name into words, join them with a dash, and make the result uppercase."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "print(f\"Tag: {tag}\")",
+        "print(f\"Original: {raw!r}\")"
+      ],
+      "reveal": [
+        "step-5"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "The f-string inserts the tag. The original name still has its spaces."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "variants": [
+    {
+      "id": "indie-tag",
+      "label": "Use Indie Studio",
+      "description": "Build a tag for a different name.",
+      "changes": {
+        "slot-1": [
+          "raw = \"  indie studio  \""
+        ]
+      },
+      "expectedOutput": "Initial: I\nShort name: Indie\nTag: INDIE-STUDIO\nOriginal: '  indie studio  '",
+      "show": [],
+      "hide": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python 3.12 · Text",
+      "url": "https://docs.python.org/3.12/tutorial/introduction.html#text"
+    },
+    {
+      "name": "Python 3.12 · String methods",
+      "url": "https://docs.python.org/3.12/library/stdtypes.html#string-methods"
+    },
+    {
+      "name": "Python 3.12 · Formatted string literals",
+      "url": "https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals"
+    }
+  ]
+}

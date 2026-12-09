@@ -102,6 +102,14 @@ it('limits the catalog to one featured assembly', () => {
   expect(() => validateAssembly({ ...chai, featured: 'yes' })).toThrow(/featured/);
 });
 
+it('requires an existing, different assembly for a related lesson', () => {
+  const first = validateAssembly(chai);
+  const related = { ...validateAssembly(web), nextLesson: undefined };
+  expect(() => validateCatalog([{ ...first, relatedLesson: related.id }, related])).not.toThrow();
+  expect(() => validateCatalog([{ ...first, relatedLesson: 'missing' }])).toThrow(/invalid relatedLesson/);
+  expect(() => validateCatalog([{ ...first, relatedLesson: first.id }])).toThrow(/invalid relatedLesson/);
+});
+
 it('rejects duplicate, reserved, and non-ASCII route IDs across the catalog', () => {
   const assembly = validateAssembly(chai);
   const python = validateAssembly(lesson);

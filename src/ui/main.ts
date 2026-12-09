@@ -126,7 +126,7 @@ function fitStage({ width, height }: Assembly['canvas']) {
 }
 
 async function start(assembly: Assembly, complete: () => void, series?: LessonSeries, linkedNext?: Assembly,
-  drafts?: Map<string, SnapState>) {
+  drafts?: Map<string, SnapState>, related?: Assembly) {
   const setProgress = populateHeader(assembly, series);
   setProgress(0);
   const { width, height } = assembly.canvas;
@@ -158,15 +158,16 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const finale = scene ? await createFinale(host, assembly) : undefined;
   const recipePanel = createRecipePanel(method, assembly);
   const codeHost = document.querySelector<HTMLElement>('#code-panel')!;
-  const codePanel = mountCodePanel(codeHost, assembly);
+  const codePanel = mountCodePanel(codeHost, assembly, related);
   const stopFittingStage = scene && fitStage(assembly.canvas);
   const section = findSection(assembly.section)!;
   const next = linkedNext ?? series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
   const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
   nextLink.hidden = !next;
   if (next) {
-    nextLink.href = `#${encodeURIComponent(next.id)}`;
-    nextLink.textContent = `Next lesson: ${next.title}`;
+    const nextSeries = linkedNext?.series && assembly.series?.id !== linkedNext.series.id ? linkedNext.series : undefined;
+    nextLink.href = `#${encodeURIComponent(nextSeries?.id ?? next.id)}`;
+    nextLink.textContent = nextSeries ? `Next series: ${nextSeries.title}` : `Next lesson: ${next.title}`;
   }
   const backLink = document.querySelector<HTMLAnchorElement>('#completion-back')!;
   backLink.href = `#${encodeURIComponent(series?.id ?? section.id)}`;
@@ -646,7 +647,7 @@ function mountRouter() {
           completed.add(assembly.id);
           rememberCompletion(storage, assembly.id);
         }, assembly.series ? groups.get(assembly.series.id) : undefined, assemblies.find(({ id }) => id === assembly.nextLesson),
-        assembly.layout === 'exploded' ? drafts : undefined);
+          assembly.layout === 'exploded' ? drafts : undefined, assemblies.find(({ id }) => id === assembly.relatedLesson));
       } else if (series) {
         const parent = findSection(series.lessons[0].section)!;
         back.href = `#${parent.id}`;

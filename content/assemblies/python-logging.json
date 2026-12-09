@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 21,
+  "schemaVersion": 22,
   "id": "python-logging",
   "title": "Logging",
   "order": 10,
@@ -266,5 +266,6 @@
         "rung-warning"
       ]
     }
-  ]
+  ],
+  "nextLesson": "python-strings"
 }

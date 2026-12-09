@@ -25,11 +25,17 @@ import tls from '../content/assemblies/https-handshake.json' with { type: 'json'
 import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
 import security from '../content/assemblies/security-layers.json' with { type: 'json' };
 import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
+import strings from '../content/assemblies/python-strings.json' with { type: 'json' };
+import lists from '../content/assemblies/python-lists.json' with { type: 'json' };
+import dictionaries from '../content/assemblies/python-dictionaries.json' with { type: 'json' };
+import comprehensions from '../content/assemblies/python-comprehensions.json' with { type: 'json' };
+import fileHandling from '../content/assemblies/python-file-handling.json' with { type: 'json' };
 import thermometer from '../content/artwork/thermometer.json' with { type: 'json' };
 
 const drinks = [haldi, lassi, coffee, nimbu];
 const sessions = [cardio, calisthenics, yoga];
 const systems = [tls, git, security];
+const dataLessons = [strings, lists, dictionaries, comprehensions, fileHandling];
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -234,7 +240,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -254,15 +260,16 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 17);
+      assert.equal(await grid.getByRole('link').count(), 18);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
         ...sessions.map(({ id }) => `#${id}`),
         ...systems.map(({ id }) => `#${id}`),
         `#${engine.id}`,
+        '#python-data',
       ]);
-      assert.equal(await grid.locator('svg').count(), 17);
+      assert.equal(await grid.locator('svg').count(), 18);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -371,7 +378,7 @@ try {
       const continuation = page.locator('#continue-strip').getByRole('link', { name: /Continue: Conditionals/ });
       await continuation.waitFor();
       assert.match(await continuation.textContent(), /Python Fundamentals/);
-      assert.match(await sections.locator('a[href="#code"]').textContent(), /6 lessons/);
+      assert.match(await sections.locator('a[href="#code"]').textContent(), /11 lessons/);
       await continuation.click();
       await checkRoute(page, conditionals.title, `${conditionals.title} · Assemblies`);
       await page.close();
@@ -1197,6 +1204,9 @@ try {
       const nextLink = page.getByRole('link', { name: /^Next lesson/ });
       if (next) assert.equal(await nextLink.getAttribute('href'), `#${next.id}`);
       else assert.equal(await nextLink.count(), 0);
+      if (lesson === logging) {
+        assert.equal(await page.getByRole('link', { name: 'Next series: Python: Working with Data' }).getAttribute('href'), '#python-data');
+      }
       if (lesson.variants?.length) {
         const panel = page.getByRole('region', { name: 'Try changing it' });
         const original = panel.getByRole('button', { name: 'Original', exact: true });
@@ -1259,6 +1269,73 @@ try {
       await exerciseStack(lesson, false, next);
       await exerciseStack(lesson, true, next);
     }
+
+    async function exercisePythonData() {
+      const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#code');
+      await checkRoute(page, 'Code', 'Code · Assemblies');
+      const grid = page.locator('#gallery-grid');
+      assert.deepEqual(await grid.locator('a').evaluateAll((links) => links.map(({ hash }) => hash)),
+        ['#python-fundamentals', '#python-data']);
+      await grid.getByRole('link', { name: 'Python: Working with Data 5 lessons' }).tap();
+      await checkRoute(page, strings.series.title, `${strings.series.title} · Assemblies`);
+      await page.locator('#roadmap-mark .weave-mark').waitFor();
+      assert.deepEqual(await page.locator('#roadmap-lessons a').evaluateAll((links) => links.map(({ hash }) => hash)),
+        dataLessons.map(({ id }) => `#${id}`));
+      await page.locator(`#roadmap-lessons a[href="#${strings.id}"]`).tap();
+      for (const [index, lesson] of dataLessons.entries()) {
+        await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
+        const bench = page.getByRole('group', { name: 'Code blocks on the bench' });
+        for (const slot of lesson.slots) {
+          const part = lesson.parts.find(({ id }) => id === slot.accepts);
+          await bench.getByRole('button', { name: part.label, exact: true }).tap();
+          await page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+        }
+        await page.getByRole('heading', { name: 'Assembly complete' }).waitFor();
+        const output = page.getByRole('region', { name: 'Output' }).locator('pre');
+        assert.equal(await output.textContent(), lesson.expectedOutput);
+        const checkType = async () => {
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+          assert.equal(await page.locator('#assembly-workspace').evaluate((workspace) => {
+            const walker = document.createTreeWalker(workspace, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+              const node = walker.currentNode;
+              const parent = node.parentElement;
+              if (!node.textContent.trim() || parent.closest('svg, .sr-only, [hidden]') || !parent.getClientRects().length) continue;
+              if (parseFloat(getComputedStyle(parent).fontSize) < 12) return false;
+            }
+            return true;
+          }), true);
+          const labels = page.locator('.stack-artwork svg text');
+          assert.ok(await labels.count() > 0);
+          assert.equal(await labels.evaluateAll((nodes) => nodes.every((label) =>
+            label.getBoundingClientRect().height >= 11)), true);
+          assert.equal(await page.locator('.code-line code').evaluateAll((nodes) =>
+            nodes.every((code) => getComputedStyle(code).whiteSpace === 'pre')), true);
+        };
+        await checkType();
+        const variant = lesson.variants[0];
+        await page.getByRole('button', { name: variant.label, exact: true }).tap();
+        assert.equal(await output.textContent(), variant.expectedOutput);
+        assert.ok(await page.locator('.code-edited').count() > 0);
+        await checkType();
+        await page.getByRole('button', { name: 'Original', exact: true }).tap();
+        assert.equal(await output.textContent(), lesson.expectedOutput);
+        assert.equal(await page.locator('.code-edited').count(), 0);
+        if (!index) {
+          await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
+          await page.locator('#continue-strip').getByRole('link', { name: 'Continue: Lists' }).tap();
+        } else if (lesson === fileHandling) {
+          assert.equal(await page.locator('.code-note a').getAttribute('href'), '#python-exceptions');
+          assert.equal(await page.locator('#completion-next').isVisible(), false);
+          assert.ok(await page.locator('.code-lines').evaluate((block) => block.scrollWidth > block.clientWidth));
+        } else {
+          await page.getByRole('link', { name: `Next lesson: ${dataLessons[index + 1].title}` }).tap();
+        }
+        console.log(`390×844 verified ${lesson.title} placement, output, layout and variant.`);
+      }
+      await page.close();
+    }
+    await exercisePythonData();
 
     for (const session of sessions) {
       const page = await open({

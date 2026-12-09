@@ -207,9 +207,12 @@ export function validateCatalog(assemblies: Assembly[], sectionIds = sections.ma
     throw new Error('Only one assembly may be featured.');
   }
   const assemblyIds = new Set(assemblies.map(({ id }) => id));
-  for (const { id, nextLesson } of assemblies) {
+  for (const { id, nextLesson, relatedLesson } of assemblies) {
     if (nextLesson && (nextLesson === id || !assemblyIds.has(nextLesson))) {
       throw new Error(`Assembly "${id}" has an invalid nextLesson "${nextLesson}".`);
+    }
+    if (relatedLesson && (relatedLesson === id || !assemblyIds.has(relatedLesson))) {
+      throw new Error(`Assembly "${id}" has an invalid relatedLesson "${relatedLesson}".`);
     }
   }
   validateSeries(assemblies);

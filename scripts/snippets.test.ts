@@ -37,6 +37,15 @@ it('preserves blank source lines when passing a program to Python', () => {
   expect(() => checkSnippet({ ...assembly, slots, expectedOutput: '3' }, python)).not.toThrow();
 });
 
+it('checks that a successful program cleans up its files', () => {
+  const assembly = validateAssembly(good);
+  const slots = [{ ...assembly.slots[0], order: 1, code: [
+    'with open("leftover.txt", "w") as file:',
+    '    file.write("left behind")',
+  ] }];
+  expect(() => checkSnippet({ ...assembly, slots, expectedOutput: '' }, python)).toThrow(/left files/);
+});
+
 const artworks = new Map([['kolam-diamond', kolam]]);
 
 it('runs the Loops program and preserves the diamond’s leading spaces', () => {

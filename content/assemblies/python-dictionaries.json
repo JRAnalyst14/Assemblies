@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 22,
+  "id": "python-dictionaries",
+  "title": "Dictionaries",
+  "order": 24,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 6,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-dictionaries",
+  "series": {
+    "id": "python-data",
+    "title": "Python: Working with Data",
+    "position": 3
+  },
+  "summary": "Keep track of the prices on a café menu.",
+  "keyIdea": "A dictionary stores values under keys so you can look them up and change them.",
+  "expectedOutput": "Matcha was 4\nCocoa: 0\nmatcha: 5\nchai: 3\nmocha: 6",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "make a menu",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Pair each drink name with its price."
+    },
+    {
+      "id": "part-2",
+      "label": "look up a price",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Look up the current price by its key."
+    },
+    {
+      "id": "part-3",
+      "label": "update and add",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Assign to an existing key to update it and a new key to add it."
+    },
+    {
+      "id": "part-4",
+      "label": "use a default",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Ask for cocoa with get, which returns zero when that key is absent."
+    },
+    {
+      "id": "part-5",
+      "label": "loop over pairs",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Use items to get the drink and price together."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "menu = {\"matcha\": 4, \"chai\": 3}"
+      ],
+      "reveal": [
+        "step-1"
+      ],
+      "whyHere": "Start by setting up the data.",
+      "recipe": {
+        "instruction": "Pair each drink name with its price."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "print(f\"Matcha was {menu['matcha']}\")"
+      ],
+      "reveal": [
+        "step-2"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Look up the current price by its key."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "menu[\"matcha\"] = 5",
+        "menu[\"mocha\"] = 6"
+      ],
+      "reveal": [
+        "step-3"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Assign to an existing key to update it and a new key to add it."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "print(f\"Cocoa: {menu.get('cocoa', 0)}\")"
+      ],
+      "reveal": [
+        "step-4"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Ask for cocoa with get, which returns zero when that key is absent."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "for drink, price in menu.items():",
+        "    print(f\"{drink}: {price}\")"
+      ],
+      "reveal": [
+        "step-5"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Use items to get the drink and price together."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "variants": [
+    {
+      "id": "matcha-six",
+      "label": "Set matcha to 6",
+      "description": "Raise the updated matcha price by one.",
+      "changes": {
+        "slot-3": [
+          "menu[\"matcha\"] = 6",
+          "menu[\"mocha\"] = 6"
+        ]
+      },
+      "expectedOutput": "Matcha was 4\nCocoa: 0\nmatcha: 6\nchai: 3\nmocha: 6",
+      "show": [],
+      "hide": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python 3.12 · Dictionaries",
+      "url": "https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "name": "Python 3.12 · Looping techniques",
+      "url": "https://docs.python.org/3.12/tutorial/datastructures.html#looping-techniques"
+    },
+    {
+      "name": "Python 3.12 · Mapping types",
+      "url": "https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict"
+    }
+  ]
+}

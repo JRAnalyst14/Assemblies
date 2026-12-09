@@ -2,7 +2,7 @@ import type { Assembly, SnapState, Variant } from '../engine/snap';
 import { applyVariant } from '../engine/code';
 import { tokenizePython } from './python';
 
-export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
+export function mountCodePanel(panel: HTMLElement, assembly: Assembly, related?: Assembly) {
   panel.hidden = !assembly.language;
   if (!assembly.language) return;
 
@@ -43,6 +43,12 @@ export function mountCodePanel(panel: HTMLElement, assembly: Assembly) {
     const note = document.createElement('p');
     note.className = 'code-note';
     note.textContent = assembly.codeNote;
+    if (related) {
+      const link = document.createElement('a');
+      link.href = `#${encodeURIComponent(related.id)}`;
+      link.textContent = related.title;
+      note.append(' ', link, '.');
+    }
     panel.append(note);
   }
   panel.append(output, status);

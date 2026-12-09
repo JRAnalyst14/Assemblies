@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 22,
+  "id": "python-comprehensions",
+  "title": "Comprehensions",
+  "order": 25,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 7,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-comprehensions",
+  "series": {
+    "id": "python-data",
+    "title": "Python: Working with Data",
+    "position": 4
+  },
+  "summary": "Plan a study playlist by transforming and filtering short lists.",
+  "keyIdea": "A comprehension builds a new collection from an expression, a loop, and an optional filter.",
+  "expectedOutput": "Loop: [17, 30, 13, 35]\nComprehension: [17, 30, 13, 35]\nLong blocks: [25, 30]\nTitle sizes: {'Pulse': 5, 'Tide': 4, 'Glow Up': 7}",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "set up",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Start with study block lengths and three playlist titles."
+    },
+    {
+      "id": "part-2",
+      "label": "loop and append",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Add five minutes to every block and collect the results."
+    },
+    {
+      "id": "part-3",
+      "label": "write a comprehension",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Use the same addition and loop directly inside a list expression."
+    },
+    {
+      "id": "part-4",
+      "label": "filter blocks",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Include only original blocks that last at least twenty minutes."
+    },
+    {
+      "id": "part-5",
+      "label": "make a dictionary",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Use a dictionary comprehension to pair each title with its character count."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "minutes = [12, 25, 8, 30]",
+        "titles = [\"Pulse\", \"Tide\", \"Glow Up\"]"
+      ],
+      "reveal": [
+        "step-1"
+      ],
+      "whyHere": "Start by setting up the data.",
+      "recipe": {
+        "instruction": "Start with study block lengths and three playlist titles."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "with_break = []",
+        "for length in minutes:",
+        "    with_break.append(length + 5)",
+        "print(f\"Loop: {with_break}\")"
+      ],
+      "reveal": [
+        "step-2"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Add five minutes to every block and collect the results."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "quick = [length + 5 for length in minutes]",
+        "print(f\"Comprehension: {quick}\")"
+      ],
+      "reveal": [
+        "step-3"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Use the same addition and loop directly inside a list expression."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "long_blocks = [length for length in minutes if length >= 20]",
+        "print(f\"Long blocks: {long_blocks}\")"
+      ],
+      "reveal": [
+        "step-4"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Include only original blocks that last at least twenty minutes."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "sizes = {title: len(title) for title in titles}",
+        "print(f\"Title sizes: {sizes}\")"
+      ],
+      "reveal": [
+        "step-5"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Use a dictionary comprehension to pair each title with its character count."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "variants": [
+    {
+      "id": "longer-blocks",
+      "label": "Keep blocks of 30+ minutes",
+      "description": "Raise the filter cutoff from twenty to thirty minutes.",
+      "changes": {
+        "slot-4": [
+          "long_blocks = [length for length in minutes if length >= 30]",
+          "print(f\"Long blocks: {long_blocks}\")"
+        ]
+      },
+      "expectedOutput": "Loop: [17, 30, 13, 35]\nComprehension: [17, 30, 13, 35]\nLong blocks: [30]\nTitle sizes: {'Pulse': 5, 'Tide': 4, 'Glow Up': 7}",
+      "show": [],
+      "hide": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python 3.12 · List comprehensions",
+      "url": "https://docs.python.org/3.12/tutorial/datastructures.html#list-comprehensions"
+    },
+    {
+      "name": "Python 3.12 · Dictionary comprehensions",
+      "url": "https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "name": "Python 3.12 · Built-in len",
+      "url": "https://docs.python.org/3.12/library/functions.html#len"
+    }
+  ]
+}

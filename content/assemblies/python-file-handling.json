@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 22,
+  "id": "python-file-handling",
+  "title": "File Handling",
+  "order": 26,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 8,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-file-handling",
+  "series": {
+    "id": "python-data",
+    "title": "Python: Working with Data",
+    "position": 5
+  },
+  "summary": "Create a temporary to-do file, add a task, and read the list back.",
+  "keyIdea": "Use a with block to close each file automatically, and handle a missing file when opening it can fail.",
+  "codeNote": "The program creates and removes its own temporary directory. The missing-file example uses the same try/except pattern as",
+  "relatedLesson": "python-exceptions",
+  "expectedOutput": "First task: Pack tote\n- Pack tote\n- Charge headphones\nNo extra tasks file.",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "temporary folder",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Make a temporary directory and choose a path for the new file."
+    },
+    {
+      "id": "part-2",
+      "label": "write the first task",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Open in write mode and write one task. The with block closes the file."
+    },
+    {
+      "id": "part-3",
+      "label": "read the file",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Open in read mode and print the text without adding another newline."
+    },
+    {
+      "id": "part-4",
+      "label": "append a task",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Open in append mode, which writes after the text already there."
+    },
+    {
+      "id": "part-5",
+      "label": "read the lines",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Read the file into a list of lines. Print each task without adding a second line break."
+    },
+    {
+      "id": "part-6",
+      "label": "handle missing",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Catch FileNotFoundError when opening a file this program never created."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "from pathlib import Path",
+        "from tempfile import TemporaryDirectory",
+        "",
+        "with TemporaryDirectory() as folder:",
+        "    todo = Path(folder) / \"todo.txt\""
+      ],
+      "reveal": [
+        "step-1"
+      ],
+      "whyHere": "Start by setting up the data.",
+      "recipe": {
+        "instruction": "Make a temporary directory and choose a path for the new file."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 1,
+      "code": [
+        "    with open(todo, \"w\", encoding=\"utf-8\") as file:",
+        "        file.write(\"Pack tote\\n\")"
+      ],
+      "reveal": [
+        "step-2"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Open in write mode and write one task. The with block closes the file."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 1,
+      "code": [
+        "    with open(todo, \"r\", encoding=\"utf-8\") as file:",
+        "        print(f\"First task: {file.read()}\", end=\"\")"
+      ],
+      "reveal": [
+        "step-3"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Open in read mode and print the text without adding another newline."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 1,
+      "code": [
+        "    with open(todo, \"a\", encoding=\"utf-8\") as file:",
+        "        file.write(\"Charge headphones\\n\")"
+      ],
+      "reveal": [
+        "step-4"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Open in append mode, which writes after the text already there."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 1,
+      "code": [
+        "    with open(todo, \"r\", encoding=\"utf-8\") as file:",
+        "        for line in file.readlines():",
+        "            print(f\"- {line}\", end=\"\")"
+      ],
+      "reveal": [
+        "step-5"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Read the file into a list of lines. Print each task without adding a second line break."
+      }
+    },
+    {
+      "id": "slot-6",
+      "accepts": "part-6",
+      "x": 220,
+      "y": 285,
+      "order": 6,
+      "indent": 1,
+      "code": [
+        "    try:",
+        "        with open(Path(folder) / \"missing.txt\", \"r\", encoding=\"utf-8\") as file:",
+        "            print(file.read())",
+        "    except FileNotFoundError:",
+        "        print(\"No extra tasks file.\")"
+      ],
+      "reveal": [
+        "step-6"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Catch FileNotFoundError when opening a file this program never created."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "variants": [
+    {
+      "id": "water-task",
+      "label": "Append Fill water bottle",
+      "description": "Write a different second task to the temporary file.",
+      "changes": {
+        "slot-4": [
+          "    with open(todo, \"a\", encoding=\"utf-8\") as file:",
+          "        file.write(\"Fill water bottle\\n\")"
+        ]
+      },
+      "expectedOutput": "First task: Pack tote\n- Pack tote\n- Fill water bottle\nNo extra tasks file.",
+      "show": [],
+      "hide": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python 3.12 · Reading and writing files",
+      "url": "https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files"
+    },
+    {
+      "name": "Python 3.12 · Handling exceptions",
+      "url": "https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions"
+    },
+    {
+      "name": "Python 3.12 · TemporaryDirectory",
+      "url": "https://docs.python.org/3.12/library/tempfile.html#tempfile.TemporaryDirectory"
+    },
+    {
+      "name": "Python 3.12 · Path objects",
+      "url": "https://docs.python.org/3.12/library/pathlib.html"
+    },
+    {
+      "name": "Python 3.12 · FileNotFoundError",
+      "url": "https://docs.python.org/3.12/library/exceptions.html#FileNotFoundError"
+    }
+  ]
+}

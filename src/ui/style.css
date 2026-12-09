@@ -645,16 +645,16 @@ main[data-layout="stack"] .stage-card { max-width: none; }
   font: 400 var(--type-code) / 1.6 'JetBrains Mono', monospace;
 }
 
-.code-lines { min-height: 1.6em; }
+.code-lines { min-height: 1.6em; overflow-x: auto; }
 .code-placeholder {
   margin: 0;
   color: var(--mutedInk);
   font: 400 var(--type-caption) / 1.5 Manrope, sans-serif;
 }
-.code-line { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: var(--space-8); }
-.code-line code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-line { display: grid; grid-template-columns: 2ch minmax(max-content, 1fr); gap: var(--space-8); }
+.code-line code { font: inherit; white-space: pre; }
 .code-line.code-edited {
-  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  grid-template-columns: 2ch minmax(max-content, 1fr) auto;
   background: color-mix(in srgb, var(--accent) 12%, var(--paper));
 }
 .code-edited-label { color: var(--accent); font-size: var(--type-code); }
@@ -667,7 +667,7 @@ main[data-layout="stack"] .stage-card { max-width: none; }
 }
 .code-number, .code-note, .code-output h3 { color: var(--mutedInk); }
 .code-note, .code-output h3 { margin: var(--space-8) 0 0; font-size: 0.875rem; }
-.code-output pre { margin: var(--space-4) 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-output pre { margin: var(--space-4) 0 0; white-space: pre; overflow-x: auto; }
 .stack-layout button.mono, .code-lines, .code-lines code, .code-output pre {
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;

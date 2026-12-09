@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { Assembly, Variant } from '../src/engine/snap.ts';
 import { applyVariant } from '../src/engine/code.ts';
 
@@ -28,10 +31,22 @@ export function checkSnippet(assembly: Assembly, interpreter: Interpreter): void
 function checkProgram(assembly: Assembly, interpreter: Interpreter, variant?: Variant) {
   const { lines, expectedOutput, expectError } = applyVariant(assembly, variant);
   const program = lines.map(({ text }) => text).join('\n');
-  const result = spawnSync(interpreter.command, [...interpreter.args, '-I', '-X', 'utf8', '-'], {
-    input: program + '\n', encoding: 'utf8', timeout: 5000, maxBuffer: 1024 * 1024, windowsHide: true,
-    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
-  });
+  const scratch = mkdtempSync(join(tmpdir(), 'assemblies-snippet-'));
+  const result = (() => {
+    try {
+      const outcome = spawnSync(interpreter.command, [...interpreter.args, '-I', '-X', 'utf8', '-'], {
+        cwd: scratch, input: program + '\n', encoding: 'utf8',
+        timeout: 5000, maxBuffer: 1024 * 1024, windowsHide: true,
+        env: { ...process.env, TMPDIR: scratch, TMP: scratch, TEMP: scratch, PYTHONIOENCODING: 'utf-8' },
+      });
+      if (!outcome.error && outcome.status === 0 && readdirSync(scratch).length) {
+        throw new Error('Python left files in the temporary directory.');
+      }
+      return outcome;
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  })();
   if (result.error?.code === 'ETIMEDOUT') throw new Error('Python exceeded the 5 second timeout.');
   if (result.error) throw result.error;
   if (expectError) {

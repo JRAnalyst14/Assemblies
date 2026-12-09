@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 22,
+  "id": "python-lists",
+  "title": "Lists",
+  "order": 23,
+  "category": "Python",
+  "section": "code",
+  "layout": "stack",
+  "level": "Beginner",
+  "minutes": 6,
+  "language": "python",
+  "accent": "#403586",
+  "artworkRef": "kolam-lists",
+  "series": {
+    "id": "python-data",
+    "title": "Python: Working with Data",
+    "position": 2
+  },
+  "summary": "Add a track and organize a short playlist.",
+  "keyIdea": "A list keeps items in order and can be changed in place.",
+  "expectedOutput": "First: Orbit\nPreview: ['Orbit', 'Daylight']\nBloom\nDaylight\nOrbit",
+  "methodTitle": "Steps",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "make a list",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Start with two tracks in a list."
+    },
+    {
+      "id": "part-2",
+      "label": "append a track",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Append adds one track to the end."
+    },
+    {
+      "id": "part-3",
+      "label": "preview tracks",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Use index zero for the first track and a slice for the first two."
+    },
+    {
+      "id": "part-4",
+      "label": "sort the list",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "Sort the strings in place before printing them."
+    },
+    {
+      "id": "part-5",
+      "label": "loop over tracks",
+      "kit": "Python",
+      "copies": 1,
+      "mono": true,
+      "info": "The loop prints each track in the new order."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "x": 220,
+      "y": 45,
+      "order": 1,
+      "indent": 0,
+      "code": [
+        "tracks = [\"Orbit\", \"Daylight\"]"
+      ],
+      "reveal": [
+        "step-1"
+      ],
+      "whyHere": "Start by setting up the data.",
+      "recipe": {
+        "instruction": "Start with two tracks in a list."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "x": 220,
+      "y": 93,
+      "order": 2,
+      "indent": 0,
+      "code": [
+        "tracks.append(\"Bloom\")"
+      ],
+      "reveal": [
+        "step-2"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Append adds one track to the end."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "x": 220,
+      "y": 141,
+      "order": 3,
+      "indent": 0,
+      "code": [
+        "print(f\"First: {tracks[0]}\")",
+        "print(f\"Preview: {tracks[:2]}\")"
+      ],
+      "reveal": [
+        "step-3"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Use index zero for the first track and a slice for the first two."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "x": 220,
+      "y": 189,
+      "order": 4,
+      "indent": 0,
+      "code": [
+        "tracks.sort()"
+      ],
+      "reveal": [
+        "step-4"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "Sort the strings in place before printing them."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "x": 220,
+      "y": 237,
+      "order": 5,
+      "indent": 0,
+      "code": [
+        "for track in tracks:",
+        "    print(track)"
+      ],
+      "reveal": [
+        "step-5"
+      ],
+      "whyHere": "Place the preceding code block first.",
+      "recipe": {
+        "instruction": "The loop prints each track in the new order."
+      }
+    }
+  ],
+  "finale": {
+    "type": "draw",
+    "layers": [
+      "rings",
+      "joins"
+    ]
+  },
+  "variants": [
+    {
+      "id": "echo-track",
+      "label": "Append Echo",
+      "description": "Add Echo as the third track instead.",
+      "changes": {
+        "slot-2": [
+          "tracks.append(\"Echo\")"
+        ]
+      },
+      "expectedOutput": "First: Orbit\nPreview: ['Orbit', 'Daylight']\nDaylight\nEcho\nOrbit",
+      "show": [],
+      "hide": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Python 3.12 · Lists",
+      "url": "https://docs.python.org/3.12/tutorial/introduction.html#lists"
+    },
+    {
+      "name": "Python 3.12 · More on lists",
+      "url": "https://docs.python.org/3.12/tutorial/datastructures.html#more-on-lists"
+    },
+    {
+      "name": "Python 3.12 · For statements",
+      "url": "https://docs.python.org/3.12/tutorial/controlflow.html#for-statements"
+    }
+  ]
+}

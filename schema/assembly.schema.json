@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 21
+      "const": 22
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -230,6 +230,7 @@
     },
     "artworkRef": {"type":"string","pattern":"^(content/artwork/)?[A-Za-z0-9-]+(\\.json)?$"},
     "timelineStyle": { "enum": ["session", "intervals"] },
+    "relatedLesson": { "$ref": "#/definitions/text" },
     "nextLesson": { "$ref": "#/definitions/text" },
     "methodTitle": { "$ref": "#/definitions/text" },
     "groups": {
