@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 21,
+  "id": "four-stroke-engine",
+  "title": "Four-Stroke Engine",
+  "order": 21,
+  "section": "machines",
+  "category": "Machines",
+  "level": "Beginner",
+  "summary": "Build a simplified single-cylinder petrol engine and follow its four strokes.",
+  "keyIdea": "In a simplified four-stroke engine, the piston makes four strokes (intake, compression, power, exhaust) for every power stroke, which takes two turns of the crankshaft.",
+  "accent": "#795714",
+  "layout": "exploded",
+  "methodTitle": "Parts",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "crankshaft",
+      "label": "Crankshaft",
+      "info": "The crankshaft converts the piston’s back-and-forth movement into rotation.",
+      "kit": "Engine"
+    },
+    {
+      "id": "rod",
+      "label": "Connecting rod",
+      "info": "The connecting rod links the piston to the crankshaft.",
+      "kit": "Engine"
+    },
+    {
+      "id": "piston",
+      "label": "Piston",
+      "info": "The piston moves inside the cylinder and transfers force to the connecting rod.",
+      "kit": "Engine"
+    },
+    {
+      "id": "intake-valve",
+      "label": "Intake valve",
+      "info": "The intake valve opens to let the air-fuel mixture into the cylinder.",
+      "kit": "Engine"
+    },
+    {
+      "id": "exhaust-valve",
+      "label": "Exhaust valve",
+      "info": "The exhaust valve opens to let burnt gas leave the cylinder.",
+      "kit": "Engine"
+    },
+    {
+      "id": "spark-plug",
+      "label": "Spark plug",
+      "info": "Real engines have more parts, and diesel engines ignite fuel using heat from compression.",
+      "kit": "Engine"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-crankshaft",
+      "accepts": "crankshaft",
+      "x": 500,
+      "y": 40,
+      "order": 1,
+      "whyHere": "Start with the crankshaft.",
+      "recipe": {
+        "instruction": "The crankshaft converts the piston’s back-and-forth movement into rotation."
+      }
+    },
+    {
+      "id": "slot-rod",
+      "accepts": "rod",
+      "x": 500,
+      "y": 130,
+      "order": 2,
+      "whyHere": "Fit the crankshaft first.",
+      "recipe": {
+        "instruction": "The connecting rod links the piston to the crankshaft."
+      }
+    },
+    {
+      "id": "slot-piston",
+      "accepts": "piston",
+      "x": 500,
+      "y": 220,
+      "order": 3,
+      "whyHere": "Fit the connecting rod first.",
+      "recipe": {
+        "instruction": "The piston moves inside the cylinder and transfers force to the connecting rod."
+      }
+    },
+    {
+      "id": "slot-intake-valve",
+      "accepts": "intake-valve",
+      "x": 500,
+      "y": 310,
+      "order": 4,
+      "whyHere": "Fit the piston first.",
+      "recipe": {
+        "instruction": "The intake valve opens to let the air-fuel mixture into the cylinder."
+      }
+    },
+    {
+      "id": "slot-exhaust-valve",
+      "accepts": "exhaust-valve",
+      "x": 500,
+      "y": 400,
+      "order": 5,
+      "whyHere": "Fit the intake valve first.",
+      "recipe": {
+        "instruction": "The exhaust valve opens to let burnt gas leave the cylinder."
+      }
+    },
+    {
+      "id": "slot-spark-plug",
+      "accepts": "spark-plug",
+      "x": 500,
+      "y": 490,
+      "order": 6,
+      "whyHere": "Fit the exhaust valve first.",
+      "recipe": {
+        "instruction": "The spark plug makes the spark that lights the compressed mixture."
+      }
+    }
+  ],
+  "exploded": {
+    "outline": "M122 158V300Q102 326 108 362Q113 393 145 408H215Q247 393 252 362Q258 326 238 300V158M130 158V299M230 158V299M111 99H249V156H111ZM111 128H72M249 128H287M128 148H232M116 106H244",
+    "parts": {
+      "crankshaft": {
+        "exploded": {
+          "x": 48,
+          "y": 100
+        },
+        "assembled": {
+          "x": 180,
+          "y": 350
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0M0 0V-27M-5 -27a5 5 0 1 0 10 0a5 5 0 1 0-10 0"
+      },
+      "rod": {
+        "exploded": {
+          "x": 48,
+          "y": 250
+        },
+        "assembled": {
+          "x": 180,
+          "y": 225
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-4 0H4V98H-4ZM-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M-7 98a7 7 0 1 0 14 0a7 7 0 1 0-14 0"
+      },
+      "piston": {
+        "exploded": {
+          "x": 48,
+          "y": 400
+        },
+        "assembled": {
+          "x": 180,
+          "y": 210
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-48 0H48V21H-48ZM-48 6H48M-48 11H48M-5 15a5 5 0 1 0 10 0a5 5 0 1 0-10 0"
+      },
+      "intake-valve": {
+        "exploded": {
+          "x": 310,
+          "y": 100
+        },
+        "assembled": {
+          "x": 146,
+          "y": 133
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M0 -19V12M-13 12H13L8 17H-8Z"
+      },
+      "exhaust-valve": {
+        "exploded": {
+          "x": 310,
+          "y": 250
+        },
+        "assembled": {
+          "x": 214,
+          "y": 133
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M0 -18V12M-13 12H13L8 17H-8Z"
+      },
+      "spark-plug": {
+        "exploded": {
+          "x": 310,
+          "y": 400
+        },
+        "assembled": {
+          "x": 180,
+          "y": 119
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-7 -18H7V5H-7ZM-10 -8H10M-10 -3H10M-5 5V15H4"
+      }
+    },
+    "strokes": [
+      {
+        "stroke": "intake",
+        "direction": "down",
+        "intake": "open",
+        "exhaust": "closed",
+        "spark": false,
+        "rotation": 180,
+        "gas": "fresh",
+        "caption": "The descending piston draws in an air-fuel mixture through the open intake valve."
+      },
+      {
+        "stroke": "compression",
+        "direction": "up",
+        "intake": "closed",
+        "exhaust": "closed",
+        "spark": false,
+        "rotation": 180,
+        "gas": "compressed",
+        "caption": "The rising piston compresses the mixture with both valves closed."
+      },
+      {
+        "stroke": "power",
+        "direction": "down",
+        "intake": "closed",
+        "exhaust": "closed",
+        "spark": true,
+        "rotation": 180,
+        "gas": "burning",
+        "caption": "A spark ignites the mixture and expanding gas pushes the piston down."
+      },
+      {
+        "stroke": "exhaust",
+        "direction": "up",
+        "intake": "closed",
+        "exhaust": "open",
+        "spark": false,
+        "rotation": 180,
+        "gas": "exhaust",
+        "caption": "The rising piston pushes burnt gas through the open exhaust valve."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA Glenn: Engine Mechanical Operation",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/"
+    },
+    {
+      "name": "NASA Glenn: Engine Parts",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-parts/"
+    },
+    {
+      "name": "U.S. Department of Energy: How Diesel Vehicles Work",
+      "url": "https://afdc.energy.gov/vehicles/how-do-diesel-cars-work"
+    },
+    {
+      "name": "Yale–New Haven Teachers Institute: Transportation",
+      "url": "https://teachersinstitute.yale.edu/curriculum/units/1987/6/87.06.02.x.html"
+    }
+  ]
+}

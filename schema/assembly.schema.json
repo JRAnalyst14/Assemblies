@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": 20
+      "const": 21
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -74,11 +74,158 @@
     "category": {
       "$ref": "#/definitions/text"
     },
+    "exploded": {
+      "type": "object",
+      "required": [
+        "outline",
+        "parts",
+        "strokes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outline": {
+          "$ref": "#/definitions/text"
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "exploded",
+              "assembled",
+              "ghost",
+              "shape"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "exploded": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "assembled": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "ghost": {
+                "type": "object",
+                "required": [
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "minimum": 48
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 48
+                  }
+                }
+              },
+              "shape": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        },
+        "strokes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "stroke",
+              "direction",
+              "intake",
+              "exhaust",
+              "spark",
+              "rotation",
+              "gas",
+              "caption"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "stroke": {
+                "enum": [
+                  "intake",
+                  "compression",
+                  "power",
+                  "exhaust"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              "intake": {
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              },
+              "exhaust": {
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              },
+              "spark": {
+                "type": "boolean"
+              },
+              "rotation": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gas": {
+                "enum": [
+                  "fresh",
+                  "compressed",
+                  "burning",
+                  "exhaust"
+                ]
+              },
+              "caption": {
+                "$ref": "#/definitions/text"
+              }
+            }
+          }
+        }
+      }
+    },
     "diagram": { "type": "object", "required": ["lanes"], "additionalProperties": false, "properties": { "lanes": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/definitions/text" } }, "messages": { "type": "boolean" } } },
     "layout": {
       "enum": [
         "timeline",
-        "stack"
+        "stack", "exploded"
       ]
     },
     "artworkRef": {"type":"string","pattern":"^(content/artwork/)?[A-Za-z0-9-]+(\\.json)?$"},

@@ -105,6 +105,42 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
 
   const { id, parts, slots, canvas } = value;
   const partIds = new Set(parts.map((part) => part.id));
+  if ((value.layout === 'exploded') !== !!value.exploded) throw new Error('Exploded layout requires exploded data.');
+  if (value.exploded) {
+    const { outline, parts: positions, strokes } = value.exploded;
+    if (Object.keys(positions).length !== partIds.size || [...partIds].some((part) => !Object.hasOwn(positions, part))) {
+      throw new Error('Exploded positions must match the assembly parts.');
+    }
+    const ghosts = Object.values(positions);
+    for (const path of [outline, ...ghosts.map(({ shape }) => shape)]) {
+      if (!parsePath(path).some(([command]) => !/[mz]/i.test(command))) throw new Error('Invalid exploded SVG path.');
+    }
+    for (const [index, { exploded, assembled, ghost }] of ghosts.entries()) {
+      if (assembled.x < 0 || assembled.x > 360 || assembled.y < 0 || assembled.y > 520 ||
+          exploded.x - ghost.width / 2 < 0 || exploded.x + ghost.width / 2 > 360 ||
+          exploded.y - ghost.height / 2 < 0 || exploded.y + ghost.height / 2 > 520) {
+        throw new Error('An exploded position is outside the stage.');
+      }
+      if (ghosts.slice(0, index).some((other) =>
+        Math.abs(exploded.x - other.exploded.x) < (ghost.width + other.ghost.width) / 2 + 10 &&
+        Math.abs(exploded.y - other.exploded.y) < (ghost.height + other.ghost.height) / 2 + 10)) {
+        throw new Error('Exploded ghost slots need a gap.');
+      }
+    }
+    if (strokes.some(({ intake, exhaust }) => intake === 'open' && exhaust === 'open')) {
+      throw new Error('Both valves cannot open in the same stroke.');
+    }
+    if (strokes.filter(({ stroke }) => stroke === 'power').length !== 1) throw new Error('Expected one power stroke.');
+    if (strokes.some(({ stroke, spark }) => spark !== (stroke === 'power'))) throw new Error('Spark belongs to the power stroke.');
+    if (strokes.reduce((sum, { rotation }) => sum + rotation, 0) !== 720 ||
+        strokes.some(({ rotation }) => rotation !== 180)) throw new Error('Expected 720 degrees in four half-turns.');
+    if (strokes.some(({ direction }, index) => direction === strokes[(index + 1) % 4].direction)) {
+      throw new Error('Piston direction must alternate.');
+    }
+    if (strokes.map(({ stroke }) => stroke).join(',') !== 'intake,compression,power,exhaust') {
+      throw new Error('Strokes must follow the four-stroke cycle.');
+    }
+  }
   const ids = [id, ...parts.map((part) => part.id), ...slots.map((slot) => slot.id)];
   if (new Set(ids).size !== ids.length) throw new Error('Assembly, part, and slot IDs must be unique.');
 

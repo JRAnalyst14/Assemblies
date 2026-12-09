@@ -39,7 +39,15 @@ export function createPreview(assembly: Assembly, key: string) {
     items.push({ shape, order });
   };
 
-  if (assembly.artworkRef) {
+  if (assembly.exploded) {
+    svg.setAttribute('viewBox', '0 70 360 500');
+    svg.append(svgElement('path', { d: assembly.exploded.outline, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }));
+    for (const slot of assembly.slots) {
+      const { assembled, shape } = assembly.exploded.parts[slot.accepts];
+      add(svg, svgElement('path', { d: shape, transform: `translate(${assembled.x} ${assembled.y})`,
+        fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 3, 'stroke-linejoin': 'round' }), slot.order);
+    }
+  } else if (assembly.artworkRef) {
     const artwork = validateArtwork(artworks.get(artworkId(assembly.artworkRef)));
     const drawing = createArtwork(artwork);
     const alternatives = variantOnlyLayers(assembly);

@@ -4,6 +4,8 @@ import web from '../../content/assemblies/web-page-loads.json';
 import week from '../../content/assemblies/push-pull-legs.json';
 import cardio from '../../content/assemblies/cardio-intervals.json';
 import handshake from '../../content/assemblies/https-handshake.json';
+import engine from '../../content/assemblies/four-stroke-engine.json';
+import brokenStrokes from '../../tests/fixtures/exploded-invalid.json';
 import placeholder from '../../tests/fixtures/placeholder.json';
 import lesson from '../../content/assemblies/python-variables-and-types.json';
 import duplicateLink from '../../tests/fixtures/duplicate-link.json';
@@ -226,4 +228,16 @@ it.each([
   ['empty label', emptyLabel, /label/],
 ])('rejects %s', (_name, fixture, reason) => {
   expect(() => validateAssembly(fixture)).toThrow(reason);
+});
+it('accepts exploded positions and rejects missing or overlapping ghosts', () => {
+  expect(validateAssembly(engine)).toBe(engine);
+  const { rod, ...other } = engine.exploded.parts;
+  expect(() => validateAssembly({ ...engine, exploded: { ...engine.exploded, parts: other } })).toThrow(/match/);
+  const parts = { ...other, rod: { ...rod, exploded: other.piston.exploded } };
+  expect(() => validateAssembly({ ...engine, exploded: { ...engine.exploded, parts } })).toThrow(/gap/);
+});
+
+it.each(brokenStrokes)('rejects an invalid stroke with $error', ({ step, change, error }) => {
+  const strokes = engine.exploded.strokes.map((stroke, index) => step === index ? { ...stroke, ...change } : stroke);
+  expect(() => validateAssembly({ ...engine, exploded: { ...engine.exploded, strokes } })).toThrow(error);
 });

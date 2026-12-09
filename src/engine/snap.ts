@@ -3,6 +3,23 @@ export interface Point {
   y: number;
 }
 
+export interface Stroke {
+  stroke: 'intake' | 'compression' | 'power' | 'exhaust';
+  direction: 'up' | 'down';
+  intake: 'open' | 'closed';
+  exhaust: 'open' | 'closed';
+  spark: boolean;
+  rotation: number;
+  gas: 'fresh' | 'compressed' | 'burning' | 'exhaust';
+  caption: string;
+}
+
+export interface Exploded {
+  outline: string;
+  parts: Record<string, { exploded: Point; assembled: Point; ghost: { width: number; height: number }; shape: string }>;
+  strokes: Stroke[];
+}
+
 export interface Part {
   id: string;
   label: string;
@@ -40,7 +57,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 20;
+  schemaVersion: 21;
   id: string;
   title: string;
   section: string;
@@ -58,7 +75,8 @@ export interface Assembly {
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
-  layout?: 'timeline' | 'stack';
+  layout?: 'timeline' | 'stack' | 'exploded';
+  exploded?: Exploded;
   diagram?: { lanes: string[]; messages?: boolean };
   timelineStyle?: 'session' | 'intervals';
   nextLesson?: string;

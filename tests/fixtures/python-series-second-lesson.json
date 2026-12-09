@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 20,
+  "schemaVersion": 21,
   "id": "test-python-strings",
   "title": "Strings and Text",
   "summary": "Build a text value.",

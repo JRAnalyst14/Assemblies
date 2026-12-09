@@ -1,0 +1,280 @@
+import { gsap } from 'gsap';
+import type { Assembly, Point, Slot } from '../engine/snap';
+
+const namespace = 'http://www.w3.org/2000/svg';
+const width = 360;
+const height = 520;
+
+function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number> = {}) {
+  const element = document.createElementNS(namespace, tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+  return element;
+}
+
+function button(text: string) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = text;
+  return element;
+}
+
+export function createExploded(host: HTMLElement, assembly: Assembly,
+  select: (part: string) => void, placeSelection: (slot: Slot, keyboard: boolean) => void,
+  drop: (part: string, slot?: Slot) => void) {
+  const model = assembly.exploded!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.createElement('div');
+  root.className = 'exploded-layout';
+  const stage = document.createElement('div');
+  stage.className = 'exploded-stage';
+  const drawing = svg('svg', { viewBox: '0 0 360 520', 'aria-hidden': 'true' });
+  const gas = svg('rect', { x: 131, y: 153, width: 98, height: 0 });
+  const guides = svg('g');
+  const shapes = svg('g');
+  const arrow = svg('path', { class: 'engine-outline' });
+  const spark = svg('path', { d: 'M180 138v8m-10-5 5 6m15-6-5 6', class: 'engine-spark' });
+  drawing.append(gas, svg('path', { class: 'engine-outline', d: model.outline }), guides, shapes, arrow, spark);
+  stage.append(drawing);
+  const tray = document.createElement('div');
+  tray.className = 'exploded-tray';
+  tray.setAttribute('role', 'group');
+  tray.setAttribute('aria-label', 'Engine parts');
+  const controls = document.createElement('section');
+  controls.className = 'stroke-controls';
+  controls.setAttribute('aria-label', 'Engine strokes');
+  const strokeButtons = document.createElement('div');
+  strokeButtons.className = 'stroke-buttons';
+  const caption = document.createElement('p');
+  caption.setAttribute('aria-live', 'polite');
+  const states = document.createElement('p');
+  const play = button('Play');
+  strokeButtons.append(play);
+  controls.append(strokeButtons, caption, states);
+  root.append(stage, tray, controls);
+  host.append(root);
+
+  const graphics = new Map(Object.entries(model.parts).map(([id, part]) => {
+    const path = svg('path', { class: 'engine-part', d: part.shape });
+    const group = svg('g');
+    group.append(path);
+    shapes.append(group);
+    const box = path.getBBox();
+    const fit = Math.min(1, (part.ghost.width - 12) / box.width, (part.ghost.height - 12) / box.height);
+    const shift = { x: -box.x - box.width / 2, y: -box.y - box.height / 2 };
+    const ghostTransform = 'translate(' + part.exploded.x + ' ' + part.exploded.y + ') scale(' +
+      fit + ') translate(' + shift.x + ' ' + shift.y + ')';
+    const ghost = svg('path', { class: 'engine-ghost', transform: ghostTransform, d: part.shape });
+    const guide = svg('line', { class: 'engine-leader', x1: part.exploded.x, y1: part.exploded.y,
+      x2: part.assembled.x, y2: part.assembled.y });
+    guides.append(guide, ghost);
+    return [id, { group, ghost, ghostTransform, part, fit, shift, box }];
+  }));
+
+  const targetSlots = new Map<Element, Slot>();
+  const slotButtons = new Map(assembly.slots.map((slot) => {
+    const { part } = graphics.get(slot.accepts)!;
+    const target = button(String(slot.order));
+    target.className = 'exploded-target';
+    const label = assembly.parts.find(({ id }) => id === slot.accepts)!.label;
+    target.setAttribute('aria-label', 'Step ' + slot.order + ' slot for ' + label);
+    const bounds = { left: part.exploded.x / width, top: part.exploded.y / height,
+      width: part.ghost.width / width, height: part.ghost.height / height };
+    for (const [key, ratio] of Object.entries(bounds)) target.style.setProperty(key, ratio * 100 + '%');
+    target.addEventListener('click', (event) => placeSelection(slot, event.detail === 0));
+    stage.append(target);
+    targetSlots.set(target, slot);
+    return [slot.id, target];
+  }));
+
+  const floating = svg('path', { class: 'engine-part', visibility: 'hidden' });
+  drawing.append(floating);
+  const partButtons = new Map(assembly.parts.map(({ id, label }) => {
+    const tile = button(label);
+    const { box, part, fit, shift } = graphics.get(id)!;
+    const icon = svg('svg', {
+      viewBox: [box.x - 4, box.y - 4, box.width + 8, box.height + 8].join(' '), 'aria-hidden': 'true',
+    });
+    icon.append(svg('path', { class: 'engine-part', d: part.shape }));
+    tile.prepend(icon);
+    tray.append(tile);
+
+    let pointer: { id: number; x: number; y: number; moved: boolean } | undefined;
+    let ignoreClick = false;
+    tile.addEventListener('click', () => {
+      if (ignoreClick) ignoreClick = false;
+      else select(id);
+    });
+    tile.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      ignoreClick = false;
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+      tile.setPointerCapture(event.pointerId);
+    });
+    tile.addEventListener('pointermove', (event) => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      if (!pointer.moved && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 8) return;
+      pointer.moved = true;
+      const bounds = drawing.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * width / bounds.width;
+      const y = (event.clientY - bounds.top) * height / bounds.height;
+      floating.setAttribute('d', part.shape);
+      floating.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + fit +
+        ') translate(' + shift.x + ' ' + shift.y + ')');
+      floating.setAttribute('visibility', 'visible');
+    });
+    tile.addEventListener('pointerup', (event) => {
+      if (pointer?.id !== event.pointerId || !pointer.moved) return;
+      ignoreClick = true;
+      const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('button');
+      drop(id, target ? targetSlots.get(target) : undefined);
+    });
+    tile.addEventListener('lostpointercapture', () => {
+      pointer = undefined;
+      floating.setAttribute('visibility', 'hidden');
+    });
+    return [id, tile];
+  }));
+
+  let joining: gsap.core.Timeline | undefined;
+  let cycle: gsap.core.Tween | undefined;
+  let current = -1;
+  let phase = 0;
+  let shown = false;
+
+  function transform(id: string, point: Point, suffix = '') {
+    graphics.get(id)?.group.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') ' + suffix);
+  }
+
+  function draw(index: number, progress: number, still: boolean) {
+    const stroke = model.strokes[index];
+    const degrees = (index + progress) * stroke.rotation;
+    const theta = degrees * Math.PI / 180;
+    const crank = model.parts.crankshaft.assembled;
+    const pin = { x: crank.x + 27 * Math.sin(theta), y: crank.y - 27 * Math.cos(theta) };
+    const piston = { x: crank.x, y: pin.y - Math.sqrt(98 ** 2 - (pin.x - crank.x) ** 2) - 15 };
+    const angle = Math.atan2(piston.x - pin.x, pin.y - piston.y - 15) * 180 / Math.PI;
+    transform('crankshaft', crank, 'rotate(' + degrees + ')');
+    transform('piston', piston);
+    transform('rod', { x: piston.x, y: piston.y + 15 }, 'rotate(' + angle + ')');
+    for (const [id, valve] of [['intake-valve', stroke.intake], ['exhaust-valve', stroke.exhaust]] as const) {
+      const { x, y } = model.parts[id].assembled;
+      transform(id, { x, y: y + (valve === 'open' ? 9 : 0) });
+    }
+    const flash = stroke.spark && (still || progress < 0.22);
+    spark.style.display = flash ? '' : 'none';
+    gas.dataset.gas = stroke.gas;
+    gas.setAttribute('height', String(piston.y - 153));
+    const base = piston.y + 8;
+    const tip = base + (stroke.direction === 'down' ? 19 : -19);
+    const tail = tip + (stroke.direction === 'down' ? -6 : 6);
+    arrow.setAttribute('d', 'M252 ' + base + 'V' + tip + 'M247 ' + tail + 'L252 ' + tip + 'L257 ' + tail);
+    Object.assign(stage.dataset, { stroke: stroke.stroke, piston: stroke.direction, intake: stroke.intake,
+      exhaust: stroke.exhaust, spark: flash ? 'on' : 'off', gas: stroke.gas, rotation: String(Math.round(degrees)) });
+    if (current === index) return;
+    current = index;
+    steps.forEach((step, rank) => step.setAttribute('aria-pressed', String(rank === index)));
+    caption.textContent = stroke.caption;
+    states.textContent = 'Piston ' + stroke.direction + ' · Intake ' + stroke.intake + ' · Exhaust ' +
+      stroke.exhaust + ' · Spark ' + (stroke.spark ? 'at start' : 'off') + ' · Crank +180°';
+  }
+
+  function stop() {
+    cycle?.kill();
+    cycle = undefined;
+    play.textContent = 'Play';
+  }
+  function frame(index: number) {
+    phase = index;
+    draw(index, model.strokes[index].spark ? 0.16 : 0.72, true);
+  }
+  function start() {
+    if (reduce.matches) return;
+    const clock = { phase };
+    play.textContent = 'Pause';
+    cycle = gsap.to(clock, { phase: phase + 4, duration: 5.6, ease: 'none', repeat: -1, onUpdate() {
+      phase = clock.phase % 4;
+      draw(Math.floor(phase), phase % 1, false);
+    } });
+  }
+  const steps = model.strokes.map(({ stroke }, index) => {
+    const step = button(stroke[0].toUpperCase() + stroke.slice(1));
+    strokeButtons.insertBefore(step, play);
+    step.addEventListener('click', () => { stop(); frame(index); });
+    return step;
+  });
+  play.addEventListener('click', () => cycle ? stop() : start());
+  function motionChanged() {
+    play.hidden = reduce.matches;
+    if (reduce.matches && shown) {
+      stop();
+      frame(Math.max(0, current));
+    }
+    if (reduce.matches && joining?.isActive()) joining.progress(1);
+  }
+  reduce.addEventListener('change', motionChanged);
+
+  function reset() {
+    joining?.kill();
+    stop();
+    shown = false;
+    current = -1;
+    phase = 0;
+    controls.hidden = true;
+    tray.hidden = false;
+    guides.style.display = '';
+    spark.style.display = arrow.style.display = gas.style.display = 'none';
+    for (const key of Object.keys(stage.dataset)) delete stage.dataset[key];
+    for (const { group, ghost, ghostTransform } of graphics.values()) {
+      group.style.display = 'none';
+      group.setAttribute('transform', ghostTransform);
+      ghost.style.display = '';
+    }
+    for (const target of slotButtons.values()) {
+      target.disabled = false;
+      target.hidden = false;
+    }
+  }
+  reset();
+
+  return {
+    partButtons, slotButtons, reset,
+    place(slot: Slot) {
+      const { group, ghost } = graphics.get(slot.accepts)!;
+      group.style.display = '';
+      ghost.style.display = 'none';
+      slotButtons.get(slot.id)!.disabled = true;
+    },
+    complete() {
+      tray.hidden = true;
+      guides.style.display = 'none';
+      for (const target of slotButtons.values()) target.hidden = true;
+      function ready() {
+        shown = true;
+        controls.hidden = false;
+        spark.style.display = arrow.style.display = gas.style.display = '';
+        stage.dataset.assembled = 'true';
+        frame(0);
+        motionChanged();
+        if (!reduce.matches) start();
+      }
+      if (reduce.matches) {
+        for (const [id, { part }] of graphics) transform(id, part.assembled);
+        ready();
+        return;
+      }
+      joining = gsap.timeline({ onComplete: ready });
+      for (const [id, { part, fit, shift }] of graphics) {
+        const position = { ...part.exploded, scale: fit, dx: shift.x, dy: shift.y };
+        joining.to(position, { ...part.assembled, scale: 1, dx: 0, dy: 0, duration: 1.2, ease: 'power2.inOut',
+          onUpdate: () => transform(id, position, 'scale(' + position.scale + ') translate(' +
+            position.dx + ' ' + position.dy + ')') }, 0);
+      }
+    },
+    displayVariant() {},
+    destroy() {
+      reset();
+      reduce.removeEventListener('change', motionChanged);
+      root.remove();
+    },
+  };
+}

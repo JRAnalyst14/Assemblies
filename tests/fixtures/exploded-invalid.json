@@ -1,0 +1,7 @@
+[
+  { "step": 0, "change": { "exhaust": "open" }, "error": "Both valves" },
+  { "step": 0, "change": { "stroke": "power" }, "error": "one power stroke" },
+  { "step": 1, "change": { "spark": true }, "error": "Spark belongs" },
+  { "step": 0, "change": { "rotation": 90 }, "error": "720 degrees" },
+  { "step": 0, "change": { "direction": "up" }, "error": "direction must alternate" }
+]

@@ -24,6 +24,7 @@ import yoga from '../content/assemblies/beginner-yoga-sequence.json' with { type
 import tls from '../content/assemblies/https-handshake.json' with { type: 'json' };
 import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
 import security from '../content/assemblies/security-layers.json' with { type: 'json' };
+import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
 import thermometer from '../content/artwork/thermometer.json' with { type: 'json' };
 
 const drinks = [haldi, lassi, coffee, nimbu];
@@ -174,7 +175,7 @@ try {
       const suffix = touch ? '390' : 'desktop';
       const sections = page.locator('#section-cards');
       assert.deepEqual(await sections.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
-        ['#cook', '#move', '#code', '#systems']);
+        ['#cook', '#move', '#code', '#systems', '#machines']);
       assert.equal(await sections.locator('a[href="#code"] .weave-mark').count(), 1);
       assert.equal(await page.locator('#continue-strip').isVisible(), false);
       assert.equal(await sections.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
@@ -233,7 +234,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -253,14 +254,15 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 16);
+      assert.equal(await grid.getByRole('link').count(), 17);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
         ...sessions.map(({ id }) => `#${id}`),
         ...systems.map(({ id }) => `#${id}`),
+        `#${engine.id}`,
       ]);
-      assert.equal(await grid.locator('svg').count(), 16);
+      assert.equal(await grid.locator('svg').count(), 17);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -1369,6 +1371,15 @@ try {
       await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
       const stage = page.locator('#scene');
       await stage.getByRole('button', { name: lesson.parts[0].label, exact: true }).waitFor();
+      const slotBounds = await stage.getByRole('button', { name: /Step \d+ slot for/ }).evaluateAll((buttons) =>
+        buttons.map((button) => button.getBoundingClientRect().toJSON()));
+      for (const [index, slot] of slotBounds.entries()) {
+        assert.ok(slot.height >= 44);
+        for (const other of slotBounds.slice(index + 1)) {
+          assert.ok(other.left - slot.right >= 7.9 || slot.left - other.right >= 7.9 ||
+            other.top - slot.bottom >= 7.9 || slot.top - other.bottom >= 7.9);
+        }
+      }
       const checkText = async () => {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         assert.deepEqual(await stage.locator('button:visible, .diagram-lanes span').evaluateAll((tiles) => tiles.flatMap((tile) => {
@@ -1439,6 +1450,86 @@ try {
       await page.locator('#progress').getByText(/Step 2 of/).waitFor();
       await page.close();
       console.log(`390×844 touch verified ${lesson.title}, including completion, drag, tile fit, sources and Systems discovery.`);
+    }
+
+    for (const reducedMotion of ['reduce', 'no-preference']) {
+      const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion }, '#machines');
+      await checkRoute(page, 'Machines', 'Machines · Assemblies');
+      assert.equal(await page.locator('#gallery-grid a').count(), 1);
+      await page.locator('#gallery-grid a').click();
+      await checkRoute(page, engine.title, `${engine.title} · Assemblies`);
+      const stage = page.locator('.exploded-stage');
+      const controls = page.getByRole('region', { name: 'Engine strokes' });
+      const tray = page.getByRole('group', { name: 'Engine parts' });
+      await tray.getByRole('button').first().waitFor();
+      const targets = await stage.locator('button').evaluateAll((buttons) =>
+        buttons.map((button) => button.getBoundingClientRect().toJSON()));
+      for (const [i, target] of targets.entries()) {
+        assert.ok(target.height >= 44);
+        for (const other of targets.slice(i + 1)) {
+          assert.ok(other.left - target.right >= 8 || target.left - other.right >= 8 ||
+            other.top - target.bottom >= 8 || target.top - other.bottom >= 8);
+        }
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+      assert.equal(await page.locator('.exploded-layout button').evaluateAll((buttons) =>
+        buttons.every((button) => parseFloat(getComputedStyle(button).fontSize) >= 12)), true);
+      await tray.getByRole('button', { name: 'Crankshaft' }).tap();
+      await stage.getByRole('button', { name: /slot for Piston/ }).tap();
+      await page.locator('#reason').getByText(/.+/).waitFor();
+      for (const [index, part] of engine.parts.entries()) {
+        if (await tray.getByRole('button', { name: part.label, exact: true }).getAttribute('aria-pressed') !== 'true') {
+          await tray.getByRole('button', { name: part.label, exact: true }).tap();
+        }
+        await stage.getByRole('button', { name: `Step ${index + 1} slot for ${part.label}` }).tap();
+        if (index === 0) {
+          await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
+          const resume = page.locator('#continue-strip').getByRole('link', { name: /Four-Stroke Engine/ });
+          await resume.click();
+          await tray.getByRole('button', { name: 'Connecting rod' }).waitFor();
+          assert.equal(await stage.getByRole('button', { name: /slot for Crankshaft/ }).isDisabled(), true);
+        }
+      }
+      await stage.locator('svg').waitFor();
+      await page.locator('.exploded-stage[data-assembled="true"]').waitFor();
+      const playback = controls.getByRole('button', { name: /Play|Pause/ });
+      if (reducedMotion === 'reduce') assert.equal(await playback.isVisible(), false);
+      else {
+        await controls.getByRole('button', { name: 'Pause' }).tap();
+        await controls.getByRole('button', { name: 'Play' }).tap();
+        const rotation = await stage.getAttribute('data-rotation');
+        await page.waitForFunction((previous) => document.querySelector('.exploded-stage').dataset.rotation !== previous, rotation);
+        await controls.getByRole('button', { name: 'Pause' }).tap();
+      }
+      for (const { stroke, intake, exhaust, direction, spark, gas } of engine.exploded.strokes) {
+        await controls.getByRole('button', { name: new RegExp(`^${stroke}$`, 'i') }).tap();
+        for (const [name, value] of Object.entries({ stroke, intake, exhaust, piston: direction, spark: spark ? 'on' : 'off', gas })) {
+          assert.equal(await stage.getAttribute(`data-${name}`), value);
+        }
+      }
+      const rotation = await stage.getAttribute('data-rotation');
+      await page.waitForTimeout(350);
+      assert.equal(await stage.getAttribute('data-rotation'), rotation);
+      await page.locator('#completion-idea').getByText(engine.keyIdea, { exact: true }).waitFor();
+      assert.equal(await page.locator('#completion-next').isVisible(), false);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+      if (screenshotDirectory) await capture(page, `engine-complete-${reducedMotion}.png`);
+      if (reducedMotion === 'reduce') {
+        await page.getByRole('button', { name: 'Start over' }).tap();
+        const crank = tray.getByRole('button', { name: 'Crankshaft' });
+        await stage.evaluate((element) => element.scrollIntoView({ block: 'start' }));
+        const from = await center(crank);
+        const to = await center(stage.getByRole('button', { name: /slot for Crankshaft/ }));
+        assert.ok(from.y >= 0 && from.y < 844 && to.y >= 0 && to.y < 844);
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await cdp.detach();
+        await page.locator('#progress').getByText(/Step 2 of/).waitFor();
+      }
+      await page.close();
+      console.log(`390×844 verified the engine build, Continue, stroke states, and ${reducedMotion} playback.`);
     }
 
     async function exerciseDrink(drink, touch) {

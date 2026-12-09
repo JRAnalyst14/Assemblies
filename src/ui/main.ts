@@ -1,12 +1,13 @@
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
-import { createEngine, resetState, type Assembly, type Point, type Slot } from '../engine/snap';
+import { createEngine, resetState, type Assembly, type Point, type Slot, type SnapState } from '../engine/snap';
 import { validateAssembly, validateCatalog } from '../engine/validate';
 import { mountCodePanel } from './code-panel';
 import { findSection, sections } from '../engine/sections';
 import { artworkId, validateArtwork } from '../engine/artwork';
 import { artworks } from './artwork-catalog';
 import { createStack } from '../renderer/stack';
+import { createExploded } from '../renderer/exploded';
 import { createCookTray } from './cook-tray';
 import { mountVariants } from './variants';
 import { mountProgressBar } from './progress';
@@ -124,13 +125,15 @@ function fitStage({ width, height }: Assembly['canvas']) {
   };
 }
 
-async function start(assembly: Assembly, complete: () => void, series?: LessonSeries, linkedNext?: Assembly) {
+async function start(assembly: Assembly, complete: () => void, series?: LessonSeries, linkedNext?: Assembly,
+  drafts?: Map<string, SnapState>) {
   const setProgress = populateHeader(assembly, series);
   setProgress(0);
   const { width, height } = assembly.canvas;
   document.documentElement.style.setProperty('--accent', assembly.accent);
   await document.fonts.load('1rem Manrope');
-  const stack = assembly.layout === 'stack' || assembly.timelineStyle ? createStack(host, assembly,
+  const stack = assembly.layout === 'exploded' ? createExploded(host, assembly, select, placeSelection, attempt) :
+    assembly.layout === 'stack' || assembly.timelineStyle ? createStack(host, assembly,
     assembly.artworkRef ? validateArtwork(artworks.get(artworkId(assembly.artworkRef))) : undefined,
     select, placeSelection, attempt) : undefined;
   const renderer = stack ? undefined : await import('../renderer/scene');
@@ -196,10 +199,15 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(assembly.sources,
-    assembly.language || assembly.section === 'systems' ? 'Learning sources' :
+    assembly.language || assembly.section === 'systems' || assembly.layout === 'exploded' ? 'Learning sources' :
       assembly.layout === 'timeline' ? 'Training sources' : undefined);
   const engine = createEngine(assembly);
-  let state = resetState();
+  let state = drafts?.get(assembly.id) ?? resetState();
+  if (stack && drafts) {
+    for (const slot of assembly.slots) {
+      if (state.placed[slot.id]) stack.place(slot, slot.accepts, state, 0);
+    }
+  }
   const variantPanel = mountVariants(document.querySelector('#variants-panel')!, assembly.variants ?? [], (variant) => {
     if (!engine.isComplete(state)) return;
     completionMessage.hidden = !!variant || !shouldShowFinale(placementInfo, assembly.keyIdea);
@@ -354,6 +362,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       updateProgress();
       codePanel?.update(state, engine.isComplete(state), slot!.id);
       if (engine.isComplete(state)) {
+        drafts?.delete(assembly.id);
         complete();
         feedback.complete();
         stack?.complete();
@@ -363,7 +372,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
           finale.show(reduce);
           scene.fadeSilhouette(reduce);
         });
-      }
+      } else drafts?.set(assembly.id, state);
       if (focusNext) {
         if (engine.isComplete(state)) reset.focus();
         else {
@@ -492,6 +501,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const unbindCanvas = scene && bindCanvasInteractions(scene);
 
   function restart() {
+    drafts?.delete(assembly.id);
     state = resetState();
     placementInfo = '';
     lastSlot = undefined;
@@ -549,6 +559,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
 }
 
 function mountRouter() {
+  const drafts = new Map<string, SnapState>();
   const modules = import.meta.glob<unknown>('../../content/assemblies/*.json', {
     eager: true,
     import: 'default',
@@ -634,7 +645,8 @@ function mountRouter() {
         dispose = await start(assembly, () => {
           completed.add(assembly.id);
           rememberCompletion(storage, assembly.id);
-        }, assembly.series ? groups.get(assembly.series.id) : undefined, assemblies.find(({ id }) => id === assembly.nextLesson));
+        }, assembly.series ? groups.get(assembly.series.id) : undefined, assemblies.find(({ id }) => id === assembly.nextLesson),
+        assembly.layout === 'exploded' ? drafts : undefined);
       } else if (series) {
         const parent = findSection(series.lessons[0].section)!;
         back.href = `#${parent.id}`;
@@ -653,7 +665,7 @@ function mountRouter() {
         dispose = mountGallery(grid, contents, completed, groups);
       } else {
         focusHeading(homeTitle);
-        dispose = mountHome(home, assemblies, groups, completed);
+        dispose = mountHome(home, assemblies, groups, completed, new Set(drafts.keys()));
       }
       current = route;
     }).catch(showLoadError);

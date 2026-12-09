@@ -50,3 +50,10 @@ console.table(await Promise.all([...originals, ...exerciseIcons].map(async (id) 
   if (ratio < 3) process.exitCode = 1;
   return { icon: id, outlineOnTile: `${ratio.toFixed(2)}:1`, result: ratio >= 3 ? 'Pass' : 'FAIL' };
 })));
+
+for (const { id, accent, exploded } of assemblies) {
+  if (!exploded) continue;
+  const ratio = contrast(accent, colors.paper);
+  if (ratio < 3) process.exitCode = 1;
+  console.log(`${id}: ${Object.keys(exploded.parts).length} SVG tile icons, ${ratio.toFixed(2)}:1 against paper`);
+}

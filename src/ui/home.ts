@@ -55,6 +55,7 @@ function mountHero(host: HTMLElement, assembly: Assembly) {
 
 export function mountHome(
   home: HTMLElement, assemblies: Assembly[], groups: ReadonlyMap<string, LessonSeries>, completed: ReadonlySet<string>,
+  drafts: ReadonlySet<string>,
 ) {
   const continuations = home.querySelector<HTMLElement>('#continue-strip')!;
   const continueCards = continuations.querySelector('.continue-cards')!;
@@ -63,6 +64,10 @@ export function mountHome(
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
   const featured = assemblies.find(({ featured }) => featured);
   const nextLessons = selectContinuations(groups.values(), completed, assemblies.filter(({ section }) => section === 'systems'));
+  for (const next of assemblies) {
+    if (nextLessons.length === 2) break;
+    if (drafts.has(next.id)) nextLessons.push({ next, seriesTitle: sections.find(({ id }) => id === next.section)!.title });
+  }
   continuations.hidden = !nextLessons.length;
   for (const { next, seriesTitle } of nextLessons) {
     const link = document.createElement('a');
