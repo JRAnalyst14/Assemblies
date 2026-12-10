@@ -113,7 +113,7 @@ function contactHand(hand: Handshape) {
   return path(outline + ' ' + hole, paper) + path(contact + folds);
 }
 
-function hookInProfile(detailed: boolean) {
+function hookInThreeQuarterView(detailed: boolean) {
   const { width, length } = model.fingers.index;
   const half = width / 2;
   const height = length * .60;
@@ -123,14 +123,14 @@ function hookInProfile(detailed: boolean) {
     Q${reach + half * .63} ${-height + width * 1.58} ${reach - half * .28} ${-height + width * 1.72}
     Q${reach - half * .96} ${-height + width * 1.87} ${reach - half * 1.64} ${-height + width * 1.31}
     L.38 ${-height + width}Q${half} ${-height + width * 1.16} ${half} .12`, paper);
-  const fist = palm('Q-1.88 .06 -1.38 .19Q-1.24 -.08 -.92 .02Q-.69 -.20 -.23 .05Q.20 -.19 .63 .11Q1.67 .22 2 .74');
-  const folds = path('M.85 .3Q1.24 .64 1.17 1.17M.37 1.28Q.85 1.14 1.16 1.42');
+  const fist = palm('Q-1.91 .18 -1.51 .12Q-1.28 -.49 -.81 -.28Q-.53 -.58 -.13 -.30Q.16 -.46 .52 -.13Q1.55 -.03 2 .74');
+  const folds = path('M-1.51 .12q.20 .29 .16 .72M-.81 -.28q.31 .27 .25 .68M.85 .3Q1.24 .64 1.17 1.17');
   const knuckle = detailed ? path(`M.76 ${-height + .48}q.28 .04 .36 .30`) : '';
-  return hook + fist + thumb('under', detailed) + folds + knuckle;
+  return `<g transform="translate(0 .5) rotate(-19) scale(-1 1) translate(0 -.5)">${fist}${thumb('under', detailed)}${folds}${hook}${knuckle}</g>`;
 }
 
 export function naturalHand(hand: Handshape, detailed: boolean) {
-  if (hand.id === 'X') return hookInProfile(detailed);
+  if (hand.id === 'X') return hookInThreeQuarterView(detailed);
   const contact = hand.id === 'F' || hand.id === 'D' || hand.id === 'O';
   const foldedOver = hand.thumb === 'between-ring-little' ? 3 : hand.thumb === 'between-middle-ring' ? 2 : 0;
   const spread = hand.spread;
