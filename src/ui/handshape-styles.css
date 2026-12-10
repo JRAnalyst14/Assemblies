@@ -1,0 +1,12 @@
+.handshape-styles { max-width: 1320px; margin-inline: auto; padding: 24px; }
+.handshape-style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.handshape-style-grid article { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.handshape-style-grid h2 { margin: 0 0 4px; }
+.handshape-style-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.handshape-style-row + .handshape-style-row { border-top: 1px solid var(--line); }
+.handshape-style-row figure { margin: 0; text-align: center; }
+.handshape-style-row figcaption { font-size: 12px; }

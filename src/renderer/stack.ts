@@ -14,6 +14,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const session = !!assembly.timelineStyle;
   const defence = assembly.section === 'systems';
   const communication = assembly.section === 'communication';
+  const revealHandshapeLabels = (import.meta.env.DEV || import.meta.env.MODE === 'preview') &&
+    new URLSearchParams(location.search).get('reveal') === '1';
   const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';
   layout.classList.toggle('session-timeline', session);
@@ -75,10 +77,12 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     if (part.handshape) {
       const hand = aslHandshapes.get(part.handshape)!;
       button.innerHTML = handSvg(hand);
-      const letter = document.createElement('span');
-      letter.className = 'handshape-letter';
-      letter.textContent = part.label;
-      button.append(letter);
+      if (placed || revealHandshapeLabels) {
+        const letter = document.createElement('span');
+        letter.className = 'handshape-letter';
+        letter.textContent = part.label;
+        button.append(letter);
+      }
       if (hand.status === 'draft') {
         const ribbon = document.createElement('span');
         ribbon.className = 'hand-draft-ribbon';

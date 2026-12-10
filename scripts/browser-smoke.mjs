@@ -1744,7 +1744,13 @@ try {
         await checkBounds();
         if (lesson === wild) {
           assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
-          assert.ok((await bench.getByRole('button').allTextContents()).every((text) => text.endsWith('Draft, not reviewed')));
+          assert.deepEqual(await bench.getByRole('button').allTextContents(), Array(4).fill('Draft, not reviewed'));
+          const reviewPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+          await reviewPage.goto(url + '?reveal=1#' + wild.id);
+          const revealed = reviewPage.locator('.stack-bench .handshape-letter');
+          await revealed.last().waitFor();
+          assert.deepEqual(await revealed.allTextContents(), wild.parts.map(({ label }) => label));
+          await reviewPage.close();
         }
         for (const slot of lesson.slots) {
           const part = lesson.parts.find(({ id }) => id === slot.accepts);

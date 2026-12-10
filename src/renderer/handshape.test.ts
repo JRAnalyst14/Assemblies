@@ -8,7 +8,7 @@ import { handSvg } from './handshape';
 
 it('draws each static letter as a distinct SVG', () => {
   expect([...aslHandshapes.keys()].join('')).toBe('ABCDEFGHIKLMNOPQRSTUVWXY');
-  const drawings = [...aslHandshapes.values()].map(handSvg);
+  const drawings = [...aslHandshapes.values()].map((hand) => handSvg(hand));
   expect(new Set(drawings).size).toBe(24);
   for (const drawing of drawings) {
     expect(drawing).toMatch(/^<svg.*<path.*<\/svg>$/);
@@ -49,4 +49,14 @@ it.each([basics, wild])('supplies named lesson sources and an issue form for $id
   expect(url.pathname).toBe('/JRAnalyst14/Assemblies/issues/new');
   expect(url.searchParams.get('template')).toBe('sign-accuracy.yml');
   expect(url.searchParams.get('lesson')).toBe(lesson.title);
+});
+
+it('keeps bold as the default and gives natural drawings a constant thin outline', () => {
+  const d = aslHandshapes.get('D')!;
+  expect(handSvg(d)).toBe(handSvg(d, { style: 'bold' }));
+  const natural = handSvg(d, { style: 'natural' });
+  expect(natural).toContain('vector-effect="non-scaling-stroke"');
+  expect(natural).toContain('stroke-width="2"');
+  const o = aslHandshapes.get('O')!;
+  expect(handSvg(o, { style: 'natural' })).not.toContain('M79 71A7 8');
 });
