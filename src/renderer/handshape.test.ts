@@ -5,6 +5,7 @@ import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
 import basics from '../../content/assemblies/how-sign-languages-work.json';
 import { signIssueUrl } from '../ui/learning-aid';
 import { handSvg } from './handshape';
+import { naturalDigits, naturalHandProportions as model } from './handshape-natural-proportions';
 
 it('draws each static letter as a distinct SVG', () => {
   expect([...aslHandshapes.keys()].join('')).toBe('ABCDEFGHIKLMNOPQRSTUVWXY');
@@ -51,15 +52,11 @@ it.each([basics, flow])('supplies named lesson sources and an issue form for $id
   expect(url.searchParams.get('lesson')).toBe(lesson.title);
 });
 
-it('defaults to a constant natural outline and offers distinct D candidates', () => {
-  const d = aslHandshapes.get('D')!;
-  expect(handSvg(d)).toBe(handSvg(d, { style: 'natural' }));
-  expect(handSvg(d, { dView: 'front' })).not.toEqual(handSvg(d));
-  const natural = handSvg(d, { style: 'natural' });
-  expect(natural).toContain('vector-effect="non-scaling-stroke"');
-  expect(natural).toContain('stroke-width="2"');
-  const o = aslHandshapes.get('O')!;
-  expect(handSvg(o, { style: 'natural' })).not.toContain('M79 71A7 8');
+it('draws the draft D with an outlined round .8-width aperture', () => {
+  const svg = handSvg(aslHandshapes.get('D')!);
+  expect(svg).toContain('vector-effect="non-scaling-stroke"');
+  expect(svg).toContain('stroke-width="2"');
+  expect(svg).toContain('a0.4 0.4 0 1 0 0.8 0');
 });
 
 it('drops minor details below 110px', () => {
@@ -78,4 +75,31 @@ it('blocks D in both preview and production, even with a valid approval record',
 it.each([['M', 3], ['N', 2]] as const)('shows %s with %s folded fingertip pads at 110px', (letter, count) => {
   const svg = handSvg(aslHandshapes.get(letter)!, { size: 110 });
   expect(svg.match(/data-folded-pad/g)).toHaveLength(count);
+});
+
+it('keeps width and length out of natural pose data', () => {
+  for (const hand of aslHandshapes.values()) {
+    const keys = Object.keys(hand);
+    expect(keys.every((key) => ['id', 'description', 'fingers', 'thumb', 'facing', 'tilt',
+      'spread', 'status', 'sources', 'review', 'reviewedBy', 'reviewedOn', 'method', 'lessonUse'].includes(key))).toBe(true);
+    expect(hand.fingers.every((finger) => typeof finger === 'string')).toBe(true);
+    expect(typeof hand.thumb).toBe('string');
+  }
+});
+
+it('renders every extended finger at its shared shaft width and length', () => {
+  for (const hand of aslHandshapes.values()) {
+    const svg = handSvg(hand);
+    for (const [index, name] of naturalDigits.entries()) {
+      const expected = hand.fingers[index] === 'extended' || hand.fingers[index] === 'crossed';
+      const segment = svg.match(new RegExp('data-extended-finger="' + name + '"[^>]*><path d="M(-?[\\d.]+) 0 L(-?[\\d.]+) (-?[\\d.]+)\\s+A([\\d.]+) [\\d.]+ 0 0 1 [\\d.]+ -?[\\d.]+ L([\\d.]+) 0'));
+      expect(Boolean(segment), hand.id + ' ' + name).toBe(expected);
+      if (!segment) continue;
+      const [, left, tipLeft, capY, radius, right] = segment.map(Number);
+      const { width, length } = model.fingers[name];
+      expect(right - left).toBeCloseTo(width);
+      expect(-capY + radius).toBeCloseTo(length);
+      expect(-tipLeft * 2).toBeCloseTo(width * (1 - model.tipTaper));
+    }
+  }
 });

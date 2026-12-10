@@ -20,6 +20,9 @@ try {
     await mkdir('docs/review', { recursive: true });
     await page.screenshot({ path: 'docs/review/handshape-styles.png', fullPage: true });
 
+    await page.locator('#confusable-pairs').screenshot({ path: 'docs/review/handshape-confusable-pairs.png' });
+    await page.locator('#d-candidates').screenshot({ path: 'docs/review/handshape-d-candidates.png' });
+
     await page.setViewportSize({ width: 390, height: 844 });
     for (const query of ['', '?reveal=1']) {
       await page.goto(base + query + '#' + flow.id);

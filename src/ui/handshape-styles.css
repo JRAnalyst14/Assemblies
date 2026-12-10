@@ -14,3 +14,6 @@
 .handshape-review-row { display: flex; flex-wrap: wrap; gap: 16px; }
 .handshape-review-row figure { margin: 0; text-align: center; }
 .handshape-styles section { margin-bottom: 24px; }
+
+.handshape-style-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.handshape-style-row strong { grid-column: 1 / -1; }

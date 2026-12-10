@@ -1,11 +1,12 @@
 import { aslHandshapes } from '../engine/handshapes';
 import { handSvg } from '../renderer/handshape';
+import { rigSvg } from '../renderer/handshape-rig';
 import { pendingRigLetters } from '../renderer/handshape-rig-poses';
 import './handshape-styles.css';
 
-function sketch(letter: string, size: number, caption: string, options: Parameters<typeof handSvg>[1] = {}) {
+function sketch(letter: string, size: number, caption: string, style: 'natural' | 'rig' = 'natural') {
   const figure = document.createElement('figure');
-  figure.innerHTML = handSvg(aslHandshapes.get(letter)!, { ...options, size });
+  figure.innerHTML = style === 'rig' ? rigSvg(letter, size)! : handSvg(aslHandshapes.get(letter)!, { size });
   const drawing = figure.querySelector('svg')!;
   drawing.style.width = drawing.style.height = size + 'px';
   const label = document.createElement('figcaption');
@@ -35,22 +36,24 @@ export function mountHandshapeStyles() {
       const row = document.createElement('div');
       row.className = 'handshape-style-row';
       const name = document.createElement('strong');
-      name.textContent = style === 'natural' ? 'Natural' : pendingRigLetters.has(letter) ? 'Rig: pending' : 'Rig';
+      name.textContent = style === 'natural' ? 'Natural' : pendingRigLetters.has(letter) ? 'Rig (experimental, pending)' : 'Rig (experimental)';
       row.append(name);
       for (const size of [120, 110]) {
-        row.append(sketch(letter, size, size + ' px', { style, rigStudy: true }));
+        row.append(sketch(letter, size, size + ' px', style));
       }
       card.append(row);
     }
     grid.append(card);
   }
   const candidates = document.createElement('section');
-  candidates.innerHTML = '<h2>D candidates</h2><p>Lesson use disabled pending review.</p>';
+  candidates.id = 'd-candidates';
+  candidates.innerHTML = '<h2>D review</h2><p>Lesson use disabled pending review.</p>';
   const dRow = document.createElement('div');
   dRow.className = 'handshape-review-row';
-  dRow.append(sketch('D', 120, 'Three-quarter (primary)'), sketch('D', 120, 'Front', { dView: 'front' }));
+  dRow.append(sketch('D', 120, 'Natural, three-quarter'), sketch('D', 120, 'Rig (experimental)', 'rig'));
   candidates.append(dRow);
   const confusables = document.createElement('section');
+  confusables.id = 'confusable-pairs';
   confusables.innerHTML = '<h2>Confusable pairs</h2>';
   const pairRow = document.createElement('div');
   pairRow.className = 'handshape-review-row';

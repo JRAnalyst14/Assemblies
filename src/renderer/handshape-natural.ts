@@ -1,116 +1,147 @@
 import type { Handshape } from '../engine/handshapes';
+import { naturalDigits, naturalHandProportions as model, type NaturalDigit } from './handshape-natural-proportions';
 
 const paper = 'var(--paper, #F7F3EA)';
 const ink = 'var(--ink, #1F1E24)';
+const path = (d: string, fill = 'none') =>
+  `<path d="${d}" fill="${fill}" fill-rule="evenodd" stroke="${ink}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-function path(d: string, fill = 'none', stroke = ink) {
-  return `<path d="${d}" fill="${fill}" fill-rule="evenodd" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`;
+const thumbTurns: Record<Handshape['thumb'], readonly [number, number]> = {
+  side: [-65, -99], across: [-135, -163], out: [-29, -18],
+  under: [-148, -179], 'between-index-middle': [-112, -118],
+  'between-middle-ring': [-132, -137], 'between-ring-little': [-153, -151],
+  middle: [-101, -125], parallel: [-67, -91], 'over-little': [-161, -149],
+  contact: [-44, -102], curve: [-37, -10],
+};
+
+const center = (index: number) => model.palm.width * (1.5 - index) / 4;
+const halfPalm = model.palm.width / 2;
+const wrist = model.palm.length;
+type Point = readonly [number, number];
+
+function extendedFinger(digit: NaturalDigit, x: number, knuckle: number, lean: number, detail: boolean, back: boolean) {
+  const { width, length } = model.fingers[digit];
+  const half = width / 2;
+  const tipHalf = half * (1 - model.tipTaper);
+  const ux = Math.sin(lean);
+  const uy = -Math.cos(lean);
+  const tipY = -length + tipHalf;
+  const transform = `matrix(${-uy} ${ux} ${-ux} ${-uy} ${x} ${knuckle})`;
+  const outline = path(`M${-half} 0 L${-tipHalf} ${tipY}
+    A${tipHalf} ${tipHalf} 0 0 1 ${tipHalf} ${tipY} L${half} 0`, paper);
+  const crease = back ? `M${-half * .56} ${tipY + .18}q${half * .56} -.19 ${half * 1.12} 0`
+    : `M${-half * .53} ${-length * .53}q${half * .53} -.10 ${half * 1.06} 0`;
+  return `<g data-extended-finger="${digit}" transform="${transform}">${outline}${detail ? path(crease) : ''}</g>`;
 }
 
-export function naturalHand(hand: Handshape, bases: number[], lengths: number[], thumb: string,
-  special: string | undefined, detailed: boolean, dView?: 'front' | 'three-quarter') {
-  if (dView) {
-    const side = dView === 'three-quarter';
-    // A closed aperture sits against the outside contour. The seam joins its
-    // rim to the silhouette where the middle fingertip meets the thumb pad.
-    const contour = side
-      ? 'M44 121Q42 111 35 102C26 91 30 77 41 74Q46 69 54 71Q58 66 64 67C67 59 66 44 67 34C68 25 79 25 80 34L80 64C92 65 99 69 105 78C111 86 110 93 105 98C98 103 92 102 85 109Q79 115 78 121'
-      : 'M41 121Q39 109 33 101C25 90 28 77 39 75Q43 68 52 71Q57 64 64 69L65 36C65 27 77 27 77 36L76 64C87 62 99 66 104 75C111 86 104 95 93 98Q77 105 75 121';
-    const opening = side
-      ? 'M81 74C88 74 94 78 99 85Q104 91 97 92Q88 93 81 101C78 93 76 83 81 74Z'
-      : 'M78 73C85 70 95 72 97 79C99 85 92 90 84 89C75 88 71 79 78 73Z';
-    const folds = side
-      ? 'M41 74Q37 78 40 83M54 71Q49 75 52 80M64 67Q60 71 62 76M99 85Q105 83 108 86'
-      : 'M39 75Q34 80 39 86M52 71Q46 75 50 81M64 69Q58 73 61 79M97 79Q101 76 104 75';
-    return path(contour + ' ' + opening, paper) + path(folds);
-  }
-  if (hand.thumb === 'between-ring-little' || hand.thumb === 'between-middle-ring') {
-    const padCount = hand.thumb === 'between-ring-little' ? 3 : 2;
-    const heel = path('M44 121Q42 110 35 101Q27 91 30 78Q32 69 42 68L80 68Q92 72 90 89Q88 102 79 108Q75 113 75 121', paper);
-    const foldedBeside = Array.from({ length: 4 - padCount }, (_, index) => {
-      const x = 35 + index * 12;
-      return path(`M${x - 4} 80Q${x - 6} 67 ${x + 1} 66Q${x + 8} 66 ${x + 9} 79`, paper);
-    });
-    const thumbX = 39 + (3 - padCount) * 12;
-    const restingThumb = path(`M60 100Q54 91 ${thumbX} 88Q${thumbX - 6} 81 ${thumbX + 2} 79L77 80Q90 83 85 94`, paper);
-    const pads = Array.from({ length: padCount }, (_, index) => {
-      const x = 78 - index * 14;
-      const top = index === 1 ? 59 : 62;
-      const pad = index === 1 ? 88 : 85;
-      const half = index === 2 ? 6 : 6.5;
-      const finger = path(`M${x - half} ${pad}
-        C${x - half} ${pad - 7} ${x - half} ${top + 12} ${x - half} ${top + 7}
-        C${x - half} ${top - 2} ${x + half} ${top - 2} ${x + half} ${top + 7}
-        L${x + half - 0.5} ${pad} A${half} ${half} 0 0 1 ${x - half} ${pad}Z`, paper);
-      const detail = detailed ? path(`M${x - 3.5} ${pad + 1}q3.5-4 7-1`) : '';
-      return `<g data-folded-pad>${finger}${detail}</g>`;
-    });
-    return heel + foldedBeside.join('') + restingThumb + pads.join('');
-  }
-  if (special) {
-    const openWrist = special.replace(/Z(?= M|$)/, '');
-    const creases = hand.thumb === 'curve'
-      ? 'M83 53Q80 57 80 61M83 90Q86 92 88 96'
-      : 'M31 60q3-2 6-1M47 50q3-2 6-1M62 57q3-1 7 0M91 81q3 2 5 0';
-    return path(openWrist, paper) + (detailed ? path(creases) : '');
-  }
-  if (hand.thumb === 'contact' && hand.fingers.every((finger) => finger === 'touching-thumb')) {
-    const ring = 'M43 119C40 109 32 97 34 84C32 70 39 56 54 50C70 43 87 50 94 64C101 76 96 88 86 95Q75 105 76 119';
-    return path(ring + ' M62 63C51 67 48 79 56 85C66 92 81 83 81 74C81 65 71 59 62 63Z', paper) +
-      (detailed ? path('M85 58Q89 63 85 68M94 72Q89 72 83 77M46 62Q48 65 49 69') : '');
-  }
-  const fingers = hand.fingers.map((state, index) => {
-    const x = bases[index];
-    const splay = hand.spread * (1.1 - index) * 7;
-    const tipX = x + (state === 'crossed' ? index === 0 ? -12 : 13 : splay);
-    const tipY = 79 - lengths[index];
-    if (state === 'extended' || state === 'crossed') {
-      const finger = path(`M${x - 6} 81Q${(x + tipX) / 2 - 6} 64 ${tipX - 5.5} ${tipY + 2}
-        C${tipX - 5.5} ${tipY - 5} ${tipX + 5.5} ${tipY - 5} ${tipX + 5.5} ${tipY + 2}
-        Q${(x + tipX) / 2 + 6} 66 ${x + 6} 82`, paper);
-      const detail = hand.facing === 'back'
-        ? path(`M${tipX - 2} ${tipY + 5}q3-3 5 0`)
-        : path(`M${(x + tipX) / 2 - 2} ${(tipY + 79) / 2}q3-1 5 0`);
-      return finger + (detailed ? detail : '');
-    }
-    const knuckle = state === 'curled' ? 58 : state === 'bent' ? 62 : 68;
-    return path(`M${x - 7} 84C${x - 8} 75 ${x - 7} ${knuckle} ${x} ${knuckle}
-      C${x + 7} ${knuckle} ${x + 10} ${knuckle + 7} ${x + 8} ${knuckle + 13}
-      Q${x + 5} ${knuckle + 18} ${x + 1} ${knuckle + 13}L${x - 1} ${knuckle + 9}`, paper) +
-      (detailed ? path(`M${x - 5} ${knuckle + 6}q3-2 6 0`) : '');
+function foldedFinger(digit: NaturalDigit, x: number, deep: boolean, detail: boolean) {
+  const { width, length } = model.fingers[digit];
+  const half = width / 2;
+  const top = -length * (deep ? .30 : .24);
+  const pad = deep ? length * .31 : -.14;
+  return path(`M${x - half} ${pad}V${top + half}
+    A${half} ${half} 0 0 1 ${x + half} ${top + half}V${pad}
+    A${half} ${half} 0 0 1 ${x - half} ${pad}Z`, paper) +
+    (detail ? path(`M${x - width * .26} ${pad + .07}q${width * .26} -.19 ${width * .52} 0`) : '');
+}
+
+function palm(top: string) {
+  return path(`M${-halfPalm * .63} ${wrist}Q${-halfPalm * .67} ${wrist * .83} ${-halfPalm * .82} ${wrist * .75}
+    Q${-halfPalm * 1.06} ${wrist * .52} ${-halfPalm} .65
+    ${top}
+    Q${halfPalm * 1.12} ${wrist * .49} ${halfPalm * .80} ${wrist * .75}
+    Q${halfPalm * .62} ${wrist * .89} ${halfPalm * .62} ${wrist}`, paper);
+}
+
+function thumb(pose: Handshape['thumb'], detail: boolean) {
+  const { width, length, padWidth } = model.thumb;
+  const root: Point = [halfPalm * .57, wrist * .57];
+  const [first, second] = thumbTurns[pose].map((degrees) => degrees * Math.PI / 180);
+  const edge = ([x, y]: Point, angle: number, offset: number): Point =>
+    [x - Math.sin(angle) * offset, y + Math.cos(angle) * offset];
+  const joint: Point = [root[0] + Math.cos(first) * length * .54, root[1] + Math.sin(first) * length * .54];
+  const padRadius = padWidth / 2;
+  const remaining = length * .46 - padRadius;
+  const tip: Point = [joint[0] + Math.cos(second) * remaining, joint[1] + Math.sin(second) * remaining];
+  const near = ([x, y]: Point, [otherX, otherY]: Point) => [x + (otherX - x) * .28, y + (otherY - y) * .28].join(' ');
+  const side = (sign: number) => ({
+    root: edge(root, first, width * .56 * sign),
+    joint: edge(joint, (first + second) / 2, width * .5 * sign),
+    tip: edge(tip, second, padRadius * sign),
   });
-  const palm = path('M44 121Q45 114 40 108Q31 97 32 85Q33 78 38 76Q43 79 48 76Q54 78 60 75Q66 77 72 74Q84 72 87 85Q89 96 81 106Q76 112 76 121', paper);
-  const [, , controlX, controlY, tipX, tipY] = thumb.match(/-?\d+/g)!.map(Number);
-  const rootX = 77;
-  const rootY = 94;
-  const jointX = (rootX + tipX + 2 * controlX) / 4;
-  const jointY = (rootY + tipY + 2 * controlY) / 4;
-  const normal = (x: number, y: number) => {
-    const length = Math.hypot(x, y);
-    return [-y / length, x / length] as const;
-  };
-  const [baseNx, baseNy] = normal(jointX - rootX, jointY - rootY);
-  const [tipNx, tipNy] = normal(tipX - jointX, tipY - jointY);
-  const [jointNx, jointNy] = normal(tipX - rootX, tipY - rootY);
-  const edge = (x: number, y: number, nx: number, ny: number, radius: number) =>
-    [x + nx * radius, y + ny * radius] as const;
-  const near = (from: readonly number[], to: readonly number[]) =>
-    from.map((value, index) => value + (to[index] - value) * 0.28).join(' ');
-  const outline = (sign: number) => {
-    const base = edge(rootX, rootY, baseNx, baseNy, sign * 8.5);
-    const bend = edge(jointX, jointY, jointNx, jointNy, sign * 7);
-    const end = edge(tipX, tipY, tipNx, tipNy, sign * 6.5);
-    const cap = edge(tipX + tipNy * 5, tipY - tipNx * 5, tipNx, tipNy, sign * 6.5);
-    return { base, bend, end, cap };
-  };
-  const outside = outline(1);
-  const inside = outline(-1);
-  const digit = path(`M${outside.base.join(' ')} L${near(outside.bend, outside.base)}
-    Q${outside.bend.join(' ')} ${near(outside.bend, outside.end)} L${outside.end.join(' ')}
-    C${outside.cap.join(' ')} ${inside.cap.join(' ')} ${inside.end.join(' ')}
-    L${near(inside.bend, inside.end)} Q${inside.bend.join(' ')} ${near(inside.bend, inside.base)}
-    L${inside.base.join(' ')}`, paper);
-  const crease = path(`M${jointX + jointNx * 4} ${jointY + jointNy * 4}
-    Q${jointX + 2} ${jointY + 2} ${jointX - jointNx * 3} ${jointY - jointNy * 3}`);
-  return fingers.reverse().join('') + palm + digit + crease;
+  const a = side(1);
+  const b = side(-1);
+  const edgePath = path(`M${a.root.join(' ')} L${near(a.joint, a.root)}
+    Q${a.joint.join(' ')} ${near(a.joint, a.tip)} L${a.tip.join(' ')}
+    A${padRadius} ${padRadius} 0 0 0 ${b.tip.join(' ')}
+    L${near(b.joint, b.tip)} Q${b.joint.join(' ')} ${near(b.joint, b.root)} L${b.root.join(' ')}`, paper);
+  const crease = (sign: number) => edge(joint, (first + second) / 2, width * .24 * sign).join(' ');
+  return edgePath + (detail ? path(`M${crease(1)}Q${joint[0] + .10} ${joint[1] + .07} ${crease(-1)}`) : '');
+}
+
+function contactHand(hand: Handshape) {
+  const type = hand.id;
+  const inner = { F: .6, O: 1, D: .8 }[type as 'F' | 'O' | 'D']! / 2;
+  const outer = model.thumb.width * .8;
+  const ringX = type === 'O' ? .78 : 2.35;
+  const ringY = type === 'D' ? 1.02 : type === 'O' ? .55 : -.03;
+  const hole = `M${ringX - inner} ${ringY}a${inner} ${inner} 0 1 0 ${inner * 2} 0
+    a${inner} ${inner} 0 1 0 ${-inner * 2} 0Z`;
+  const ring = `C${ringX + outer * .56} ${ringY - outer} ${ringX + outer} ${ringY - outer * .49} ${ringX + outer} ${ringY}
+    C${ringX + outer} ${ringY + outer * .74} ${ringX + outer * .51} ${ringY + outer} ${ringX} ${ringY + outer}`;
+  if (type === 'O') {
+    const index = model.fingers.index.width;
+    const thumbPad = model.thumb.padWidth;
+    const contour = `M-1.26 ${wrist}Q-1.25 4.57 -1.67 3.75Q-2.22 2.50 -1.87 .65
+      C-1.72 -.03 -1.19 -.48 -.78 -.38
+      Q-.55 -.91 -.08 -.78Q.24 -1.15 .64 -.92
+      Q1.04 -1.09 ${ringX + index * .68} -.58
+      C1.94 -.13 2.06 .37 ${ringX + thumbPad * .88} .73
+      C2.05 1.32 1.85 1.64 1.45 1.91Q1.66 3.38 1.25 4.33L1.20 ${wrist}`;
+    const seams = 'M-.78 -.38q-.03 .19 .07 .39M-.08 -.78q.01 .21 .14 .42M.64 -.92q.16 .17 .22 .40';
+    const contact = `M${ringX + inner} ${ringY}Q1.59 .75 ${ringX + thumbPad * .88} .73`;
+    return path(contour + ' ' + hole, paper) + path(seams + contact);
+  }
+  const knuckles = type === 'D'
+    ? 'C-1.65 .57 -1.57 .14 -1.20 .13Q-.98 .11 -.86 .31Q-.67 -.12 -.32 -.03Q-.12 -.01 .02 .19Q.56 -.25 .98 -.14'
+    : 'Q-1.92 .20 -1.40 0';
+  const outline = `M${-halfPalm * .63} ${wrist}Q-1.28 4.55 -1.64 4.0Q-2.21 2.84 -2.0 .78
+    ${knuckles} Q1.27 -.25 ${ringX} ${ringY - outer}
+    ${ring} Q${halfPalm * .81} 3.04 1.58 4.31Q1.24 4.91 1.21 ${wrist}`;
+  const folds = type === 'D' ? 'M-.86 .31q-.20 .18 -.13 .43M.02 .19q-.20 .19 -.15 .43' : '';
+  const contact = `M${ringX + inner} ${ringY}Q${ringX + outer * .65} ${ringY + .13} ${ringX + outer} ${ringY + .05}`;
+  return path(outline + ' ' + hole, paper) + path(contact + folds);
+}
+
+export function naturalHand(hand: Handshape, detailed: boolean) {
+  const contact = hand.id === 'F' || hand.id === 'D' || hand.id === 'O';
+  const foldedOver = hand.thumb === 'between-ring-little' ? 3 : hand.thumb === 'between-middle-ring' ? 2 : 0;
+  const spread = hand.spread;
+  const extended = naturalDigits.map((digit, index) => {
+    const state = hand.fingers[index];
+    if (state !== 'extended' && state !== 'crossed') return '';
+    const lean = state === 'crossed' ? (index === 0 ? -.37 : .30) :
+      hand.id === 'D' || hand.id === 'L' ? 0 : spread * (1.05 - index) * .20;
+    return extendedFinger(digit, center(index), 0, lean, detailed, hand.facing === 'back');
+  }).reverse().join('');
+  if (contact) return extended + contactHand(hand);
+  if (hand.id === 'C') {
+    const radius = model.thumb.width * 1.21;
+    const shell = `M-1.22 ${wrist}Q-1.3 4.52 -1.72 3.7C-2.48 2.06 -2.0 .28 -.82 -.49
+      Q.48 -1.33 ${radius} -.49Q2.21 .04 1.93 .48Q1.67 .86 1.16 .48
+      Q.25 -.19 -.42 .58Q-1.03 1.38 -.57 2.17Q-.03 2.85 1.23 1.89
+      Q1.77 1.47 2.03 1.95Q2.28 2.45 1.59 2.96Q1.04 3.59 1.23 ${wrist}`;
+    return path(shell, paper) + (detailed ? path('M1.19 -.66q-.23 .21 -.18 .41M1.34 1.83q.12 .23 .31 .32') : '');
+  }
+  const closed = naturalDigits.map((digit, index) =>
+    hand.fingers[index] === 'extended' || hand.fingers[index] === 'crossed' || index < foldedOver
+      ? '' : foldedFinger(digit, center(index), false, false)).reverse().join('');
+  const handTop = `Q${-halfPalm} .06 ${-halfPalm * .68} .05Q-.93 .16 -.61 .02Q-.23 .13 .07 .0Q.49 .08 .77 -.03Q${halfPalm} -.25 ${halfPalm} .74`;
+  const folds = naturalDigits.slice(0, foldedOver).map((digit, index) =>
+    `<g data-folded-pad>${foldedFinger(digit, center(index), true, detailed)}</g>`).reverse().join('');
+  const bentTips = foldedOver ? '' : naturalDigits.map((digit, index) =>
+    hand.fingers[index] === 'bent' ? foldedFinger(digit, center(index), true, detailed) : '').reverse().join('');
+  return extended + closed + palm(handTop) + (hand.thumb === 'under'
+    ? thumb(hand.thumb, detailed) + bentTips
+    : bentTips + thumb(hand.thumb, detailed)) + folds;
 }

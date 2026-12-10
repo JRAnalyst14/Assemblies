@@ -17,7 +17,6 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const reviewOptions = import.meta.env.DEV || import.meta.env.MODE === 'preview'
     ? new URLSearchParams(location.search) : undefined;
   const revealHandshapeLabels = reviewOptions?.get('reveal') === '1';
-  const handshapeStyle = reviewOptions?.get('style') === 'rig' ? 'rig' : 'natural';
   const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';
   layout.classList.toggle('session-timeline', session);
@@ -80,7 +79,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   function showPart(button: HTMLButtonElement, part: Part, placed = false) {
     if (part.handshape) {
       const hand = aslHandshapes.get(part.handshape)!;
-      button.innerHTML = handSvg(hand, { style: handshapeStyle, size: 110 });
+      button.innerHTML = handSvg(hand, { size: 110 });
       if (placed || revealHandshapeLabels) {
         const letter = document.createElement('span');
         letter.className = 'handshape-letter';
