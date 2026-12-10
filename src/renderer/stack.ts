@@ -3,6 +3,8 @@ import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
 import { renderDataPicture } from './data-picture';
 import { createPartArt } from '../ui/cook-tray';
+import { aslHandshapes } from '../engine/handshapes';
+import { handSvg } from './handshape';
 
 export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
   onSelect: (id: string) => void, onPlace: (slot: Slot, keyboard: boolean) => void,
@@ -11,16 +13,25 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   layout.className = 'stack-layout';
   const session = !!assembly.timelineStyle;
   const defence = assembly.section === 'systems';
+  const communication = assembly.section === 'communication';
+  const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';
   layout.classList.toggle('session-timeline', session);
   layout.classList.toggle('defence-stack', defence);
+  layout.classList.toggle('communication-stack', communication);
+  layout.classList.toggle('handshape-stack', handshape);
   const bench = document.createElement('div');
   bench.className = 'stack-bench';
   bench.setAttribute('role', 'group');
   bench.setAttribute('aria-label', session ? 'Session blocks on the bench' :
-    defence ? 'Security layers on the bench' : 'Code blocks on the bench');
+    defence ? 'Security layers on the bench' : handshape ? 'Handshapes on the bench' :
+      communication ? 'Parts of a sign on the bench' : 'Code blocks on the bench');
   const slots = document.createElement('div');
   slots.className = 'stack-slots';
+  if (communication) {
+    slots.setAttribute('role', 'group');
+    slots.setAttribute('aria-label', handshape ? 'Spell WILD' : 'Sign recipe card');
+  }
   slots.classList.toggle('interval-strip', intervals);
   if (intervals) {
     slots.setAttribute('role', 'group');
@@ -60,8 +71,20 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const targets = new Map<Element, Slot>();
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const copyBadges = new Map<string, HTMLSpanElement>();
-  function showPart(button: HTMLButtonElement, part: Part) {
-    if (!session && !defence) {
+  function showPart(button: HTMLButtonElement, part: Part, placed = false) {
+    if (part.handshape) {
+      const hand = aslHandshapes.get(part.handshape)!;
+      button.innerHTML = handSvg(hand);
+      if (placed) button.append(document.createTextNode(part.label));
+      if (hand.status === 'draft') {
+        const ribbon = document.createElement('span');
+        ribbon.className = 'hand-draft-ribbon';
+        ribbon.textContent = 'Draft, not reviewed';
+        button.append(ribbon);
+      }
+      return;
+    }
+    if (!session && !defence && !communication) {
       button.textContent = part.label;
       return;
     }
@@ -80,7 +103,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     const button = document.createElement('button');
     button.type = 'button';
     showPart(button, part);
-    button.setAttribute('aria-label', part.label);
+    const accessibleLabel = part.handshape ? aslHandshapes.get(part.handshape)!.description : part.label;
+    button.setAttribute('aria-label', accessibleLabel);
     if ((part.copies ?? 1) > 1) {
       const badge = document.createElement('span');
       badge.className = 'stack-copy-count';
@@ -97,10 +121,10 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     button.draggable = true;
     button.addEventListener('dragstart', (event) => {
       draggedPart = part.id;
-      event.dataTransfer?.setData('text/plain', part.label);
+      event.dataTransfer?.setData('text/plain', accessibleLabel);
     });
     button.addEventListener('dragend', () => { draggedPart = undefined; });
-    if (defence) {
+    if (defence || communication) {
       let touch: { id: number; x: number; y: number; moved: boolean } | undefined;
       button.addEventListener('pointerdown', (event) => {
         if (event.pointerType !== 'touch' || !event.isPrimary) return;
@@ -156,9 +180,14 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       draggedPart = undefined;
     });
     slots.append(button);
-    if (defence) targets.set(button, slot);
+    if (defence || communication) targets.set(button, slot);
     return [slot.id, button];
   }));
+  const caption = document.createElement('p');
+  caption.className = 'handshape-caption';
+  caption.textContent = 'Drawn as the viewer sees the hand.';
+  caption.hidden = true;
+  if (handshape) slots.append(caption);
 
   function show(id: string, delay = 0, duration = 200, draw = false) {
     const info = drawing?.groups.get(id);
@@ -198,6 +227,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     if (picture) renderDataPicture(pictureHost, picture, pictureStep);
     draggedPart = undefined;
     bench.hidden = false;
+    caption.hidden = true;
     stopAnimations();
     shown.clear();
     for (const part of parts.values()) updateCopies(part.id, part.copies ?? 1);
@@ -205,9 +235,9 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       delete group.dataset.revealed;
       group.style.opacity = String(alternatives.has(id) ? 0 : opacity * 0.12);
     }
-    for (const { id, order } of assembly.slots) {
+    for (const { id, order, accepts } of assembly.slots) {
       const button = slotButtons.get(id)!;
-      if (!intervals) button.textContent = String(order);
+      if (!intervals) button.textContent = handshape ? parts.get(accepts)!.label : String(order);
       button.disabled = false;
       button.classList.remove('mono');
     }
@@ -221,7 +251,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       const button = slotButtons.get(slot.id)!;
       const part = parts.get(partId)!;
       button.disabled = true;
-      if (!intervals) showPart(button, part);
+      if (!intervals) showPart(button, part, true);
       button.classList.toggle('mono', !!part.mono);
       updateCopies(partId, remaining);
       for (const id of revealedLayers(assembly.slots, state)) {
@@ -230,6 +260,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     },
     complete() {
       bench.hidden = true;
+      if (handshape) caption.hidden = false;
       if (assembly.finale?.type !== 'draw') return;
       const duration = 2500 / assembly.finale.layers.length;
       assembly.finale.layers.forEach((id, index) => show(id, index * duration, duration, true));

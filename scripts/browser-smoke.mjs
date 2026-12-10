@@ -26,6 +26,9 @@ import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
 import security from '../content/assemblies/security-layers.json' with { type: 'json' };
 import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
 import brake from '../content/assemblies/hydraulic-disc-brake.json' with { type: 'json' };
+import signBasics from '../content/assemblies/how-sign-languages-work.json' with { type: 'json' };
+import wild from '../content/assemblies/asl-fingerspelling-wild.json' with { type: 'json' };
+import hands from '../content/handshapes/asl.json' with { type: 'json' };
 import strings from '../content/assemblies/python-strings.json' with { type: 'json' };
 import lists from '../content/assemblies/python-lists.json' with { type: 'json' };
 import dictionaries from '../content/assemblies/python-dictionaries.json' with { type: 'json' };
@@ -182,7 +185,7 @@ try {
       const suffix = touch ? '390' : 'desktop';
       const sections = page.locator('#section-cards');
       assert.deepEqual(await sections.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
-        ['#cook', '#move', '#code', '#systems', '#machines']);
+        ['#cook', '#move', '#code', '#systems', '#machines', '#communication']);
       assert.equal(await sections.locator('a[href="#code"] .weave-mark').count(), 1);
       assert.equal(await page.locator('#continue-strip').isVisible(), false);
       assert.equal(await sections.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
@@ -241,7 +244,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, ...dataLessons]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, signBasics, wild, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -261,7 +264,7 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 19);
+      assert.equal(await grid.getByRole('link').count(), 21);
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
@@ -270,8 +273,9 @@ try {
         `#${engine.id}`,
         '#python-data',
         `#${brake.id}`,
+        `#${signBasics.id}`, `#${wild.id}`,
       ]);
-      assert.equal(await grid.locator('svg').count(), 19);
+      assert.equal(await grid.locator('svg').count(), 21);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -1707,6 +1711,59 @@ try {
       if (screenshotDirectory) await capture(page, `brake-complete-${reducedMotion}.png`);
       await page.close();
       console.log(`390×844 verified brake placement, all frames, and ${reducedMotion} playback.`);
+    }
+
+    {
+      const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#communication');
+      await checkRoute(page, 'Communication', 'Communication · Assemblies');
+      await page.locator('#gallery-grid').getByRole('link', { name: new RegExp(signBasics.title) }).tap();
+      for (const lesson of [signBasics, wild]) {
+        await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
+        const stage = page.locator('.communication-stack');
+        const bench = stage.locator('.stack-bench');
+        await bench.getByRole('button').first().waitFor();
+        const note = page.getByRole('complementary', { name: 'Learning aid' });
+        const issue = new URL(await note.getByRole('link', { name: 'Report a sign error' }).getAttribute('href'));
+        assert.equal(issue.searchParams.get('template'), 'sign-accuracy.yml');
+        assert.equal(issue.searchParams.get('lesson'), lesson.title);
+        await page.getByRole('button', { name: 'Sources', exact: true }).tap();
+        const popover = page.getByRole('dialog', { name: 'Learning sources' });
+        await popover.waitFor();
+        assert.deepEqual(await popover.getByRole('link').evaluateAll((links) =>
+          links.map((link) => [link.getAttribute('href'), link.rel])), lesson.sources.map(({ url }) => [url, 'noopener noreferrer']));
+        await page.keyboard.press('Escape');
+        await popover.waitFor({ state: 'hidden' });
+        const checkBounds = async () => {
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+          assert.equal(await stage.locator('button:visible').evaluateAll((tiles) => tiles.every((tile) =>
+            tile.getBoundingClientRect().height >= 44 && [tile, ...tile.querySelectorAll('span')].every((label) =>
+              parseFloat(getComputedStyle(label).fontSize) >= 12))), true);
+        };
+        await checkBounds();
+        if (lesson === wild) {
+          assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
+          assert.ok((await bench.getByRole('button').allTextContents()).every((text) => text === 'Draft, not reviewed'));
+        }
+        for (const slot of lesson.slots) {
+          const part = lesson.parts.find(({ id }) => id === slot.accepts);
+          const name = part.handshape ? hands.find(({ id }) => id === part.handshape).description : part.label;
+          await bench.getByRole('button', { name, exact: true }).tap();
+          await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
+        }
+        await page.locator('#completion-panel').waitFor();
+        await checkBounds();
+        if (lesson === wild) {
+          const shapes = stage.locator('.stack-slots button');
+          assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'WILD');
+          assert.equal(await shapes.locator('svg').count(), 4);
+          await stage.getByText('Drawn as the viewer sees the hand.').waitFor();
+        } else {
+          await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
+          await page.locator('#continue-strip').getByRole('link', { name: `Continue: ${wild.title}` }).tap();
+        }
+        console.log(`390×844 verified ${lesson.title}, sources, feedback link, and tile sizing.`);
+      }
+      await page.close();
     }
 
     async function exerciseDrink(drink, touch) {

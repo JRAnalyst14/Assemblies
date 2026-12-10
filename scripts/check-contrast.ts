@@ -42,7 +42,7 @@ console.table(colorsToCheck.map(({ item, accent }) => {
 
 const originals = ['turmeric', 'sugar-crystals', 'black-pepper', 'black-salt-cumin', 'coffee-powder', 'yogurt'];
 const exerciseIcons = new Set(assemblies.flatMap(({ parts }) =>
-  parts.flatMap(({ icon }) => icon && /^(pose|move|system)-/.test(icon) ? [icon] : [])));
+  parts.flatMap(({ icon }) => icon && /^(pose|move|system|sign)-/.test(icon) ? [icon] : [])));
 console.table(await Promise.all([...originals, ...exerciseIcons].map(async (id) => {
   const svg = await readFile(new URL(`../src/assets/icons/${id}.svg`, import.meta.url), 'utf8');
   const outline = svg.match(/stroke="(#[\da-f]{6})"/i)?.[1];

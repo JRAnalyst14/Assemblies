@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 25,
+  "section": "communication",
+  "category": "Sign languages",
+  "level": "Beginner",
+  "accent": "#81432F",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "learningAid": [
+    {
+      "name": "National Association of the Deaf: Learning ASL",
+      "url": "https://nad.org/knowledge-hub/american-sign-language/learning-american-sign-language/"
+    },
+    {
+      "name": "Gallaudet University: ASL Connect",
+      "url": "https://gallaudet.edu/asl-connect/"
+    }
+  ],
+  "id": "asl-fingerspelling-wild",
+  "title": "ASL Fingerspelling: WILD",
+  "summary": "Match four handshapes from the American Sign Language manual alphabet.",
+  "keyIdea": "Fingerspelling builds a word letter by letter, often for names or words without their own sign. Manual alphabets can differ across sign languages.",
+  "layout": "handshape",
+  "methodTitle": "Letters",
+  "minutes": 5,
+  "order": 29,
+  "sources": [
+    {
+      "name": "NIDCD: What is ASL?",
+      "url": "https://www.nidcd.nih.gov/health/american-sign-language"
+    },
+    {
+      "name": "National Association of the Deaf: Learning ASL",
+      "url": "https://nad.org/knowledge-hub/american-sign-language/learning-american-sign-language/"
+    },
+    {
+      "name": "Gallaudet University: ASL Connect",
+      "url": "https://gallaudet.edu/asl-connect/"
+    },
+    {
+      "name": "Cleary School for the Deaf alphabet chart (CDC)",
+      "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+    },
+    {
+      "name": "ASL University: American Manual Alphabet",
+      "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+    },
+    {
+      "name": "ASL University: Fingerspelling and handedness",
+      "url": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling-lesson-01.htm"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "W",
+      "info": "Match the handshape to the slot marked W.",
+      "kit": "Communication",
+      "handshape": "W"
+    },
+    {
+      "id": "part-2",
+      "label": "I",
+      "info": "Match the handshape to the slot marked I.",
+      "kit": "Communication",
+      "handshape": "I"
+    },
+    {
+      "id": "part-3",
+      "label": "L",
+      "info": "Match the handshape to the slot marked L.",
+      "kit": "Communication",
+      "handshape": "L"
+    },
+    {
+      "id": "part-4",
+      "label": "D",
+      "info": "Match the handshape to the slot marked D.",
+      "kit": "Communication",
+      "handshape": "D"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "order": 1,
+      "x": 140,
+      "y": 205,
+      "whyHere": "Start with the first slot.",
+      "recipe": {
+        "instruction": "Match the handshape to the slot marked W."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "order": 2,
+      "x": 315,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Match the handshape to the slot marked I."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "order": 3,
+      "x": 490,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Match the handshape to the slot marked L."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "order": 4,
+      "x": 665,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Match the handshape to the slot marked D."
+      }
+    }
+  ]
+}

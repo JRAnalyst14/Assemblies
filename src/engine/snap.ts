@@ -38,6 +38,7 @@ export interface Exploded {
 }
 
 export interface Part {
+  handshape?: string;
   id: string;
   label: string;
   kit: string;
@@ -52,7 +53,8 @@ export interface Part {
     | 'move-walk' | 'move-run' | 'move-recovery' | 'move-stretch' | 'move-march'
     | 'move-mini-squat' | 'move-wall-press' | 'move-side-lift' | 'move-calf-raise'
     | 'system-browser' | 'system-server' | 'system-lock' | 'system-certificate'
-    | 'system-folder' | 'system-stage' | 'system-repo' | 'system-remote' | 'system-shield';
+    | 'system-folder' | 'system-stage' | 'system-repo' | 'system-remote' | 'system-shield'
+    | 'sign-hand' | 'sign-location' | 'sign-movement' | 'sign-orientation' | 'sign-face';
   command?: string;
   color?: string;
   quantity?: string;
@@ -74,7 +76,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 22 | 23 | 24;
+  schemaVersion: 22 | 23 | 24 | 25;
   id: string;
   title: string;
   section: string;
@@ -92,7 +94,8 @@ export interface Assembly {
   category: string;
   accent: string;
   canvas: { width: 1000; height: 600 };
-  layout?: 'timeline' | 'stack' | 'exploded';
+  layout?: 'timeline' | 'stack' | 'exploded' | 'handshape';
+  learningAid?: { name: string; url: string }[];
   exploded?: Exploded;
   diagram?: { lanes: string[]; messages?: boolean };
   timelineStyle?: 'session' | 'intervals';

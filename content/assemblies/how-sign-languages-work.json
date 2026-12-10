@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 25,
+  "section": "communication",
+  "category": "Sign languages",
+  "level": "Beginner",
+  "accent": "#81432F",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "learningAid": [
+    {
+      "name": "National Association of the Deaf: Learning ASL",
+      "url": "https://nad.org/knowledge-hub/american-sign-language/learning-american-sign-language/"
+    },
+    {
+      "name": "Gallaudet University: ASL Connect",
+      "url": "https://gallaudet.edu/asl-connect/"
+    }
+  ],
+  "id": "how-sign-languages-work",
+  "title": "How Sign Languages Work",
+  "summary": "Build a sign recipe card from five commonly described parts of a sign.",
+  "keyIdea": "Sign languages are natural languages with their own grammar. American, British, and Indian Sign Language are different languages. Fingerspelling is one small part of signing, often used for names and words without their own sign.",
+  "layout": "stack",
+  "methodTitle": "Sign recipe",
+  "minutes": 4,
+  "order": 28,
+  "nextLesson": "asl-fingerspelling-wild",
+  "sources": [
+    {
+      "name": "NIDCD: What is ASL?",
+      "url": "https://www.nidcd.nih.gov/health/american-sign-language"
+    },
+    {
+      "name": "Mt. San Antonio College: The five parameters of ASL",
+      "url": "https://www.mtsac.edu/llc/languagepartners/5ParametersofASL.pdf"
+    },
+    {
+      "name": "Indian Sign Language Research and Training Centre",
+      "url": "https://islrtc.nic.in/faq/"
+    },
+    {
+      "name": "National Association of the Deaf: Learning ASL",
+      "url": "https://nad.org/knowledge-hub/american-sign-language/learning-american-sign-language/"
+    },
+    {
+      "name": "Gallaudet University: ASL Connect",
+      "url": "https://gallaudet.edu/asl-connect/"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Handshape",
+      "info": "Handshape is the arrangement of the fingers and thumb.",
+      "kit": "Communication",
+      "icon": "sign-hand"
+    },
+    {
+      "id": "part-2",
+      "label": "Location",
+      "info": "Location is where the sign is made on the body or in the space around it.",
+      "kit": "Communication",
+      "icon": "sign-location"
+    },
+    {
+      "id": "part-3",
+      "label": "Movement",
+      "info": "Movement is how the hands travel or change as the sign is made.",
+      "kit": "Communication",
+      "icon": "sign-movement"
+    },
+    {
+      "id": "part-4",
+      "label": "Palm orientation",
+      "info": "Palm orientation is the direction the palm faces.",
+      "kit": "Communication",
+      "icon": "sign-orientation"
+    },
+    {
+      "id": "part-5",
+      "label": "Face and body",
+      "info": "Facial expressions and body movements can contribute meaning.",
+      "kit": "Communication",
+      "icon": "sign-face"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "order": 1,
+      "x": 140,
+      "y": 205,
+      "whyHere": "Start with the first slot.",
+      "recipe": {
+        "instruction": "Handshape is the arrangement of the fingers and thumb."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "order": 2,
+      "x": 315,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Location is where the sign is made on the body or in the space around it."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "order": 3,
+      "x": 490,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Movement is how the hands travel or change as the sign is made."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "order": 4,
+      "x": 665,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Palm orientation is the direction the palm faces."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "order": 5,
+      "x": 840,
+      "y": 205,
+      "whyHere": "Place the previous step first.",
+      "recipe": {
+        "instruction": "Facial expressions and body movements can contribute meaning."
+      }
+    }
+  ]
+}

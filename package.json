@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./",
+    "build": "npm run validate && tsc --noEmit && vite build --base=./",
+    "build:preview": "npm run validate:preview && tsc --noEmit && vite build --mode preview --base=./",
     "test": "vitest run",
     "test:browser": "node scripts/browser-smoke.mjs",
     "check:snippets": "node scripts/check-snippets.ts",
@@ -16,6 +17,8 @@
     "check:git": "node scripts/check-git.ts",
     "check:contrast": "node scripts/check-contrast.ts",
     "validate": "node scripts/validate.ts",
+    "validate:preview": "node scripts/validate.ts --preview",
+    "review:handshapes": "node scripts/review-handshapes.mjs",
     "generate:kolam": "node scripts/generate-kolam.ts",
     "check:generated": "node scripts/generate-kolam.ts --check"
   },

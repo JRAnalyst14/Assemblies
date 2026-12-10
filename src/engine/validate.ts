@@ -111,6 +111,13 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   if (!findSection(value.section)) throw new Error(`Unknown section "${value.section}".`);
+  if (value.section === 'communication' && !value.learningAid) throw new Error('Communication lessons need learning resources.');
+  if (value.learningAid?.some(({ url }) => !url.startsWith('https://') || !URL.canParse(url))) {
+    throw new Error('Learning resources need HTTPS URLs.');
+  }
+  if (value.layout === 'handshape' ? value.schemaVersion < 25 ||
+      value.parts.some(({ handshape, label }) => !handshape || handshape !== label) :
+      value.parts.some(({ handshape }) => !!handshape)) throw new Error('Handshape parts require the handshape layout.');
   if (value.diagram && (!value.links?.length || value.layout || value.silhouette)) {
     throw new Error('A diagram requires the connector layout.');
   }

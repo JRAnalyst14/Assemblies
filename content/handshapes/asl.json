@@ -1,0 +1,673 @@
+[
+  {
+    "id": "A",
+    "description": "Make a fist and keep the thumb upright beside the index finger.",
+    "fingers": [
+      "closed",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "side",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Thumb contact and fist contour need review."
+  },
+  {
+    "id": "B",
+    "description": "Keep the four fingers straight together and fold the thumb across the palm.",
+    "fingers": [
+      "extended",
+      "extended",
+      "extended",
+      "extended"
+    ],
+    "thumb": "across",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "description": "Curve the four fingers above the thumb and leave a round opening.",
+    "fingers": [
+      "curled",
+      "curled",
+      "curled",
+      "curled"
+    ],
+    "thumb": "curve",
+    "facing": "edge",
+    "tilt": -18,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "D",
+    "description": "Point the index finger up and curve the other fingertips toward the thumb.",
+    "fingers": [
+      "extended",
+      "touching-thumb",
+      "touching-thumb",
+      "touching-thumb"
+    ],
+    "thumb": "contact",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Check that all fingertip contacts read clearly."
+  },
+  {
+    "id": "E",
+    "description": "Bend the fingertips toward the thumb, which lies across the palm.",
+    "fingers": [
+      "bent",
+      "bent",
+      "bent",
+      "bent"
+    ],
+    "thumb": "under",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Sources show variation in which fingertips rest on the thumb."
+  },
+  {
+    "id": "F",
+    "description": "Touch the index fingertip to the thumb and extend the other three fingers.",
+    "fingers": [
+      "touching-thumb",
+      "extended",
+      "extended",
+      "extended"
+    ],
+    "thumb": "contact",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "G",
+    "description": "Aim the index finger and thumb sideways, almost parallel, with the remaining fingers folded.",
+    "fingers": [
+      "extended",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "parallel",
+    "facing": "edge",
+    "tilt": -73,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Side-on thumb depth is simplified."
+  },
+  {
+    "id": "H",
+    "description": "Point the index and middle fingers sideways together and fold the other fingers.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "edge",
+    "tilt": -74,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "I",
+    "description": "Lift only the little finger and fold the other fingers with the thumb across them.",
+    "fingers": [
+      "closed",
+      "closed",
+      "closed",
+      "extended"
+    ],
+    "thumb": "across",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "K",
+    "description": "Raise the index and middle fingers apart, with the thumb against the middle finger.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "middle",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Thumb contact and depth need review."
+  },
+  {
+    "id": "L",
+    "description": "Extend the index finger up and the thumb out at a right angle.",
+    "fingers": [
+      "extended",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "out",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "M",
+    "description": "Fold three fingers over the thumb, with its tip near the ring and little fingers.",
+    "fingers": [
+      "bent",
+      "bent",
+      "bent",
+      "closed"
+    ],
+    "thumb": "between-ring-little",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Chart forms and fluent fingerspelling can differ in how tightly fingers fold."
+  },
+  {
+    "id": "N",
+    "description": "Fold the index and middle fingers over the thumb, with its tip near the middle and ring fingers.",
+    "fingers": [
+      "bent",
+      "bent",
+      "closed",
+      "closed"
+    ],
+    "thumb": "between-middle-ring",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Chart forms and fluent fingerspelling can differ in how tightly fingers fold."
+  },
+  {
+    "id": "O",
+    "description": "Curve all four fingertips toward the thumb to close a rounded opening.",
+    "fingers": [
+      "touching-thumb",
+      "touching-thumb",
+      "touching-thumb",
+      "touching-thumb"
+    ],
+    "thumb": "contact",
+    "facing": "edge",
+    "tilt": -10,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "The illustration simplifies the side-on fingertip contacts."
+  },
+  {
+    "id": "P",
+    "description": "Angle the hand downward with the index and middle fingers separated and the thumb against the middle finger.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "middle",
+    "facing": "down",
+    "tilt": 105,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "The tilt cannot fully show the downward palm orientation."
+  },
+  {
+    "id": "Q",
+    "description": "Aim the index finger and thumb down with the other fingers folded.",
+    "fingers": [
+      "extended",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "parallel",
+    "facing": "down",
+    "tilt": 153,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "The side-on thumb and downward orientation need review."
+  },
+  {
+    "id": "R",
+    "description": "Cross the raised index and middle fingers and fold the other fingers.",
+    "fingers": [
+      "crossed",
+      "crossed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Which finger looks in front depends on the view angle."
+  },
+  {
+    "id": "S",
+    "description": "Close the fingers into a fist and wrap the thumb across the front.",
+    "fingers": [
+      "closed",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "across",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Thumb overlap needs to remain distinct from nearby fist shapes."
+  },
+  {
+    "id": "T",
+    "description": "Close the fingers over the thumb with its tip showing between the index and middle fingers.",
+    "fingers": [
+      "bent",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "between-index-middle",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Chart forms vary in how far the thumb and index overlap."
+  },
+  {
+    "id": "U",
+    "description": "Hold the raised index and middle fingers close together and fold the others.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "V",
+    "description": "Separate the raised index and middle fingers and fold the other fingers.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  },
+  {
+    "id": "W",
+    "description": "Spread the raised index, middle, and ring fingers and hold the little finger down with the thumb.",
+    "fingers": [
+      "extended",
+      "extended",
+      "extended",
+      "closed"
+    ],
+    "thumb": "over-little",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ],
+    "review": "Check that the thumb visibly secures the folded little finger."
+  },
+  {
+    "id": "X",
+    "description": "Hook the index finger while keeping the other fingers folded.",
+    "fingers": [
+      "bent",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "back",
+    "tilt": 0,
+    "spread": 0,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      },
+      {
+        "name": "ASL University: handshape variation",
+        "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm"
+      }
+    ],
+    "review": "Hook profile and palm angle need review."
+  },
+  {
+    "id": "Y",
+    "description": "Extend the thumb and little finger while folding the middle three fingers.",
+    "fingers": [
+      "closed",
+      "closed",
+      "closed",
+      "extended"
+    ],
+    "thumb": "out",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 1,
+    "status": "draft",
+    "sources": [
+      {
+        "name": "Cleary School for the Deaf alphabet chart (CDC)",
+        "url": "https://www.cdc.gov/hearing-loss-children-guide/media/pdfs/fingerspelling.pdf"
+      },
+      {
+        "name": "ASL University: American Manual Alphabet",
+        "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm"
+      }
+    ]
+  }
+]

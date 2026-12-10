@@ -1229,3 +1229,70 @@ button:focus-visible {
   stroke-dasharray: 5 5;
   stroke-linecap: round;
 }
+
+.communication-stack {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "slots" "bench";
+}
+.communication-stack .stack-slots {
+  padding: var(--space-8);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.communication-stack .stack-bench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: visible;
+}
+.communication-stack .stack-bench[hidden] { display: none; }
+.communication-stack .stack-bench button[hidden] { display: none; }
+.communication-stack :is(.stack-slots, .stack-bench) button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.communication-stack .stack-bench button { touch-action: none; }
+.communication-stack .cook-part-art,
+.communication-stack .cook-part-art svg { flex: none; width: 26px; height: 26px; }
+.handshape-stack .stack-slots {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-inline: 0;
+}
+.handshape-stack :is(.stack-slots, .stack-bench) button { flex-direction: column; padding-inline: 0; }
+.handshape-svg { display: block; width: min(100%, 90px); margin-inline: auto; }
+.hand-draft-ribbon {
+  width: 100%;
+  padding: var(--space-4);
+  color: var(--paper);
+  background: var(--accent);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+.handshape-caption { grid-column: 1 / -1; margin: var(--space-4) 0; font-size: 14px; text-align: center; }
+.learning-aid {
+  text-align: start;
+  margin-block: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.learning-aid a { color: var(--accent); }
+.handshape-review { max-width: 1380px; margin: auto; padding: var(--space-16); }
+.handshape-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--space-16);
+}
+.handshape-review article { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-16); }
+.handshape-review article .handshape-svg { width: 115px; }
+.handshape-review article a { color: var(--ink); }

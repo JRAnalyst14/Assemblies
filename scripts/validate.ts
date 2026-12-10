@@ -1,6 +1,7 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import { validateAssembly, validateCatalog } from '../src/engine/validate.ts';
 import { artworks } from './artwork.ts';
+import { validateHandshapeLessons } from '../src/engine/handshapes.ts';
 
 const directory = new URL('../content/assemblies/', import.meta.url);
 const files = (await readdir(directory)).filter((file) => file.endsWith('.json'));
@@ -28,6 +29,7 @@ for (const file of files) {
 
 try {
   validateCatalog(assemblies);
+  validateHandshapeLessons(assemblies, process.argv.includes('--preview'));
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

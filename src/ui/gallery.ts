@@ -22,6 +22,17 @@ function svgElement<Tag extends keyof SVGElementTagNameMap>(
 }
 
 export function createPreview(assembly: Assembly, key: string) {
+  if (assembly.section === 'communication') {
+    const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
+    svg.append(svgElement('path', {
+      d: 'M79 93V62q0-11 9-11t9 11V44q0-11 9-11t9 11v18-11q0-11 9-11t9 11v19-9q0-11 9-11t9 11v40q0 34-31 34-17 0-29-14l-20-23q-8-10 1-17 7-5 15 4l9 9',
+      fill: 'none', stroke: assembly.accent, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    }), svgElement('path', {
+      d: 'M178 43h77q15 0 15 15v33q0 15-15 15h-31l-20 16v-16h-26q-15 0-15-15V58q0-15 15-15ZM188 70h55m-55 17h39',
+      fill: 'none', stroke: assembly.accent, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    }));
+    return { svg, stop() {}, replay() {}, fitLabels() {} };
+  }
   if (assembly.dataPicture) {
     const { svg, stop } = createSeriesMark('data-boxes', assembly.accent)!;
     return { svg, stop, replay() {}, fitLabels() {} };

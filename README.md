@@ -25,3 +25,9 @@ GitHub Pages is available on GitHub Free for public repositories. [GitHub Pages 
 3. Open the site URL shown in the deployment job after it succeeds. The production build uses relative asset paths for repository subpaths.
 
 `public/og-image.png` is a 1200 × 630 placeholder for link previews. The Pages workflow sets absolute sharing URLs from the configured Pages site. For other hosts, set `VITE_SHARE_PAGE_URL` and `VITE_SHARE_IMAGE_URL` before building.
+
+## Review draft ASL handshapes
+
+Run `npm run dev` and open `/dev/handshapes` to check the diagrams, source references, and review notes. Run `npm run review:handshapes` to regenerate `docs/review/handshapes-asl.png`. The review route is only available on the development server.
+
+Use `npm run validate:preview` for draft lessons. Production validation and `npm run build` require every handshape used in a lesson to have `approved` status in `content/handshapes/asl.json`.

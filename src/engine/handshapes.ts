@@ -1,0 +1,56 @@
+import catalog from '../../content/handshapes/asl.json' with { type: 'json' };
+import type { Assembly } from './snap.ts';
+
+const fingers = ['extended', 'curled', 'bent', 'closed', 'crossed', 'touching-thumb'] as const;
+const thumbs = ['side', 'across', 'out', 'under', 'between-index-middle', 'between-middle-ring',
+  'between-ring-little', 'contact', 'curve', 'middle', 'parallel', 'over-little'] as const;
+const faces = ['front', 'edge', 'down', 'back'] as const;
+export interface Handshape {
+  id: string;
+  description: string;
+  fingers: (typeof fingers[number])[];
+  thumb: typeof thumbs[number];
+  facing: typeof faces[number];
+  tilt: number;
+  spread: number;
+  status: 'draft' | 'approved';
+  sources: { name: string; url: string }[];
+  review?: string;
+}
+
+export function validateHandshapeCatalog(value: unknown): Map<string, Handshape> {
+  if (!Array.isArray(value)) throw new Error('Expected a handshape catalog.');
+  const entries = new Map<string, Handshape>();
+  for (const hand of value) {
+    if (!hand || typeof hand.id !== 'string' || !/^[A-Z]$/.test(hand.id) || entries.has(hand.id) ||
+        typeof hand.description !== 'string' || !hand.description.trim() ||
+        !Array.isArray(hand.fingers) || hand.fingers.length !== 4 ||
+        !hand.fingers.every((finger: typeof fingers[number]) => fingers.includes(finger)) ||
+        !thumbs.includes(hand.thumb) || !faces.includes(hand.facing) ||
+        !Number.isFinite(hand.tilt) || Math.abs(hand.tilt) > 180 ||
+        !Number.isFinite(hand.spread) || hand.spread < 0 || hand.spread > 1 ||
+        !['draft', 'approved'].includes(hand.status) || !Array.isArray(hand.sources) ||
+        hand.sources.length < 2 || hand.sources.some((item: Handshape['sources'][number]) =>
+          !item?.name || typeof item.url !== 'string' || !item.url.startsWith('https://') || !URL.canParse(item.url))) {
+      throw new Error('Invalid or duplicated handshape: ' + hand?.id);
+    }
+    entries.set(hand.id, hand);
+  }
+  return entries;
+}
+
+export const aslHandshapes = validateHandshapeCatalog(catalog);
+
+export function validateHandshapeLessons(assemblies: readonly Assembly[], allowDraft = false,
+  entries: ReadonlyMap<string, Handshape> = aslHandshapes) {
+  for (const lesson of assemblies) {
+    for (const part of lesson.parts) {
+      if (!part.handshape) continue;
+      const hand = entries.get(part.handshape);
+      if (!hand) throw new Error(lesson.id + ': unknown handshape ' + part.handshape);
+      if (hand.status !== 'approved' && !allowDraft) {
+        throw new Error(lesson.id + ': handshape ' + hand.id + ' is draft. Production requires approval.');
+      }
+    }
+  }
+}

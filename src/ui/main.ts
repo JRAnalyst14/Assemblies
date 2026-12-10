@@ -2,6 +2,8 @@ import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
 import { createEngine, resetState, type Assembly, type Point, type Slot, type SnapState } from '../engine/snap';
 import { validateAssembly, validateCatalog } from '../engine/validate';
+import { validateHandshapeLessons } from '../engine/handshapes';
+import { mountLearningAid } from './learning-aid';
 import { mountCodePanel } from './code-panel';
 import { findSection, sections } from '../engine/sections';
 import { artworkId, validateArtwork } from '../engine/artwork';
@@ -133,7 +135,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   document.documentElement.style.setProperty('--accent', assembly.accent);
   await document.fonts.load('1rem Manrope');
   const stack = assembly.layout === 'exploded' ? createExploded(host, assembly, select, placeSelection, attempt) :
-    assembly.layout === 'stack' || assembly.timelineStyle ? createStack(host, assembly,
+    assembly.layout === 'stack' || assembly.layout === 'handshape' || assembly.timelineStyle ? createStack(host, assembly,
     assembly.artworkRef ? validateArtwork(artworks.get(artworkId(assembly.artworkRef))) : undefined,
     select, placeSelection, attempt) : undefined;
   const renderer = stack ? undefined : await import('../renderer/scene');
@@ -200,8 +202,9 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(assembly.sources,
-    assembly.language || assembly.section === 'systems' || assembly.layout === 'exploded' ? 'Learning sources' :
+    assembly.language || assembly.learningAid || assembly.section === 'systems' || assembly.layout === 'exploded' ? 'Learning sources' :
       assembly.layout === 'timeline' ? 'Training sources' : undefined);
+  if (assembly.learningAid) mountLearningAid(sourcesHost, assembly);
   const engine = createEngine(assembly);
   let state = drafts?.get(assembly.id) ?? resetState();
   if (stack && drafts) {
@@ -572,6 +575,7 @@ function mountRouter() {
   );
   if (!assemblies.length) throw new Error('No assemblies found.');
   validateCatalog(assemblies);
+  validateHandshapeLessons(assemblies, import.meta.env.DEV || import.meta.env.MODE === 'preview');
   const groups = groupSeries(assemblies);
   const byId = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
   const closeSearch = mountSearch([
@@ -683,7 +687,9 @@ function showLoadError(error: unknown) {
 }
 
 try {
-  mountRouter();
+  if (import.meta.env.DEV && location.pathname === '/dev/handshapes') {
+    void import('./handshape-review').then(({ mountHandshapeReview }) => mountHandshapeReview()).catch(showLoadError);
+  } else mountRouter();
 } catch (error) {
   showLoadError(error);
 }

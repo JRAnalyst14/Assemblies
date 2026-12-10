@@ -34,5 +34,11 @@
     "title": "Create",
     "description": "Plan games, videos and trips.",
     "accent": "#763E73"
+  },
+  {
+    "id": "communication",
+    "title": "Communication",
+    "description": "How people communicate without speech, starting with sign languages.",
+    "accent": "#81432F"
   }
 ]
