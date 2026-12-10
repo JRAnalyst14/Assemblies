@@ -64,7 +64,7 @@
       "curled"
     ],
     "thumb": "curve",
-    "facing": "edge",
+    "facing": "side",
     "tilt": -18,
     "spread": 0,
     "status": "draft",
@@ -174,7 +174,7 @@
       "closed"
     ],
     "thumb": "parallel",
-    "facing": "edge",
+    "facing": "side",
     "tilt": -73,
     "spread": 0,
     "status": "draft",
@@ -204,7 +204,7 @@
       "closed"
     ],
     "thumb": "under",
-    "facing": "edge",
+    "facing": "side",
     "tilt": -74,
     "spread": 0,
     "status": "draft",
@@ -399,7 +399,7 @@
       "closed"
     ],
     "thumb": "middle",
-    "facing": "down",
+    "facing": "side",
     "tilt": 105,
     "spread": 1,
     "status": "draft",
@@ -429,7 +429,7 @@
       "closed"
     ],
     "thumb": "parallel",
-    "facing": "down",
+    "facing": "side",
     "tilt": 153,
     "spread": 0,
     "status": "draft",

@@ -76,7 +76,8 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 22 | 23 | 24 | 25;
+  schemaVersion: 22 | 23 | 24 | 25 | 26;
+  completionText?: string;
   id: string;
   title: string;
   section: string;

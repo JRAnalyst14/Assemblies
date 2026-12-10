@@ -1736,13 +1736,15 @@ try {
         const checkBounds = async () => {
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
           assert.equal(await stage.locator('button:visible').evaluateAll((tiles) => tiles.every((tile) =>
-            tile.getBoundingClientRect().height >= 44 && [tile, ...tile.querySelectorAll('span')].every((label) =>
-              parseFloat(getComputedStyle(label).fontSize) >= 12))), true);
+            tile.getBoundingClientRect().height >= 44 && tile.scrollWidth <= tile.clientWidth &&
+            [tile, ...tile.querySelectorAll('span')].every((label) =>
+              parseFloat(getComputedStyle(label).fontSize) >= 12 &&
+              label.getBoundingClientRect().right <= tile.getBoundingClientRect().right))), true);
         };
         await checkBounds();
         if (lesson === wild) {
           assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
-          assert.ok((await bench.getByRole('button').allTextContents()).every((text) => text === 'Draft, not reviewed'));
+          assert.ok((await bench.getByRole('button').allTextContents()).every((text) => text.endsWith('Draft, not reviewed')));
         }
         for (const slot of lesson.slots) {
           const part = lesson.parts.find(({ id }) => id === slot.accepts);
@@ -1752,12 +1754,27 @@ try {
         }
         await page.locator('#completion-panel').waitFor();
         await checkBounds();
+        const finale = page.locator('#completion-finale');
+        await finale.waitFor();
+        assert.equal(await finale.textContent(), lesson === wild
+          ? 'You spelled WILD in the American Sign Language manual alphabet.'
+          : signBasics.completionText);
         if (lesson === wild) {
           const shapes = stage.locator('.stack-slots button');
           assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'WILD');
           assert.equal(await shapes.locator('svg').count(), 4);
+          assert.ok((await shapes.locator('svg').evaluateAll((drawings) =>
+            drawings.map((drawing) => drawing.getBoundingClientRect().height))).every((height) => height >= 88));
+          assert.ok((await shapes.locator('.handshape-letter').evaluateAll((letters) =>
+            letters.map((letter) => getComputedStyle(letter).fontSize))).every((size) => size === '18px'));
+          for (const id of 'WILD') {
+            const descriptor = hands.find((hand) => hand.id === id).description;
+            await page.getByText(id + ': ' + descriptor, { exact: true }).waitFor();
+          }
           await stage.getByText('Drawn as the viewer sees the hand.').waitFor();
         } else {
+          assert.deepEqual(await stage.locator('.sign-recipe-explanation').allTextContents(),
+            lesson.slots.map(({ accepts }) => lesson.parts.find(({ id }) => id === accepts).info));
           await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
           await page.locator('#continue-strip').getByRole('link', { name: `Continue: ${wild.title}` }).tap();
         }

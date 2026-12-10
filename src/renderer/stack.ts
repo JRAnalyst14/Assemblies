@@ -75,7 +75,10 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     if (part.handshape) {
       const hand = aslHandshapes.get(part.handshape)!;
       button.innerHTML = handSvg(hand);
-      if (placed) button.append(document.createTextNode(part.label));
+      const letter = document.createElement('span');
+      letter.className = 'handshape-letter';
+      letter.textContent = part.label;
+      button.append(letter);
       if (hand.status === 'draft') {
         const ribbon = document.createElement('span');
         ribbon.className = 'hand-draft-ribbon';
@@ -97,6 +100,15 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       name.append(formal);
     }
     button.replaceChildren(name);
+    if (communication && placed) {
+      const explanation = document.createElement('span');
+      explanation.className = 'sign-recipe-explanation';
+      explanation.textContent = part.info;
+      const content = document.createElement('span');
+      content.append(name, explanation);
+      button.classList.add('sign-recipe-row');
+      button.replaceChildren(content);
+    }
     if (part.icon) button.prepend(createPartArt(part.icon));
   }
   const partButtons = new Map(assembly.parts.map((part) => {
@@ -237,7 +249,15 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     }
     for (const { id, order, accepts } of assembly.slots) {
       const button = slotButtons.get(id)!;
-      if (!intervals) button.textContent = handshape ? parts.get(accepts)!.label : String(order);
+      if (handshape) {
+        const letter = document.createElement('span');
+        letter.className = 'handshape-letter';
+        letter.textContent = parts.get(accepts)!.label;
+        button.replaceChildren(letter);
+      } else if (!intervals) {
+        button.textContent = String(order);
+      }
+      button.classList.remove('sign-recipe-row');
       button.disabled = false;
       button.classList.remove('mono');
     }

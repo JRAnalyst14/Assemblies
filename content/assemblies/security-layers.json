@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 26,
+  "completionText": "You assembled the layers of defence in depth.",
   "section": "systems",
   "category": "technology",
   "level": "Beginner",

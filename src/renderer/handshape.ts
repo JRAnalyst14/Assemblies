@@ -11,9 +11,14 @@ const thumbPaths: Record<Handshape['thumb'], string> = {
   'over-little': 'M81 88Q62 84 45 75',
 };
 
+const openCurve = 'M43 116C34 100 29 82 37 64C45 46 64 38 84 47C96 52 102 62 98 68C93 75 88 67 82 63C73 57 62 58 56 68C49 79 53 91 64 94C72 96 83 90 90 85C100 78 107 88 99 95C91 102 83 109 76 117Z';
+const indexContact = 'M41 116C37 108 31 99 31 88L28 52C27 44 37 43 39 51L44 74L44 37C44 29 55 29 56 37L57 72L62 43C63 34 74 36 73 44L70 70C74 60 85 57 93 64C100 70 100 82 94 90L84 101L77 116Z M79 71A7 8 0 1 0 93 71A7 8 0 1 0 79 71Z';
+const curledContact = 'M41 116C37 106 29 96 31 85C29 77 34 71 41 72C42 65 47 63 53 66C55 61 61 60 67 65L69 38C70 29 81 30 81 39L81 67C92 65 99 74 97 83C96 91 87 94 84 100L77 116Z M66 79A9 8 0 1 0 84 79A9 8 0 1 0 66 79Z';
+
 export function handSvg(hand: Handshape) {
-  const palm = 'M35 76Q29 84 34 101L42 118H76L84 97Q89 88 83 76Z';
-  const xs = [77, 64, 51, 38];
+  const side = hand.facing === 'side';
+  const palm = side ? 'M43 75Q38 83 42 101L47 118H75L82 98Q87 86 80 75Z' : 'M35 76Q29 84 34 101L42 118H76L84 97Q89 88 83 76Z';
+  const xs = side ? [77, 66, 55, 45] : [77, 64, 51, 38];
   const lengths = [39, 45, 40, 31];
   const fingers = hand.fingers.map((state, index) => {
     const x = xs[index];
@@ -32,5 +37,14 @@ export function handSvg(hand: Handshape) {
   const tube = (path: string) => `<path d="${path}" fill="none" stroke="var(--ink, #1F1E24)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="var(--paper, #F7F3EA)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   const mirror = hand.facing === 'back' ? -1 : 1;
   const narrow = hand.facing === 'edge' || hand.facing === 'down' ? 0.83 : 1;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="handshape-svg" viewBox="-5 0 130 150" aria-hidden="true"><g transform="translate(60 76) rotate(${hand.tilt}) scale(${mirror * narrow} 1) translate(-60 -76)">${fingers.map(tube).join('')}<path d="${palm}" fill="var(--paper, #F7F3EA)" stroke="var(--ink, #1F1E24)" stroke-width="2"/>${tube(thumbPaths[hand.thumb])}</g></svg>`;
+  const outline = (path: string) => `<path d="${path}" fill="var(--paper, #F7F3EA)" fill-rule="evenodd" stroke="var(--ink, #1F1E24)" stroke-width="2" stroke-linejoin="round"/>`;
+  const special = side && hand.thumb === 'curve' && hand.fingers.every((finger) => finger === 'curled')
+    ? openCurve
+    : hand.thumb === 'contact'
+      ? hand.fingers[0] === 'touching-thumb' ? indexContact
+        : hand.fingers[0] === 'extended' ? curledContact : undefined
+      : undefined;
+  const drawing = special ? outline(special) : fingers.map(tube).join('') + outline(palm) + tube(thumbPaths[hand.thumb]);
+  const viewBox = Math.abs(hand.tilt) <= 20 ? '17 21 98 107' : '0 12 120 125';
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="handshape-svg" viewBox="${viewBox}" aria-hidden="true"><g transform="translate(60 76) rotate(${hand.tilt}) scale(${mirror * narrow} 1) translate(-60 -76)">${drawing}</g></svg>`;
 }

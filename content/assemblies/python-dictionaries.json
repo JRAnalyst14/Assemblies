@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 23,
+  "schemaVersion": 26,
+  "completionText": "You built and updated a menu using a dictionary.",
   "id": "python-dictionaries",
   "title": "Dictionaries",
   "order": 24,

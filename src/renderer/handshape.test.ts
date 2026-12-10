@@ -21,12 +21,23 @@ it('rejects incomplete descriptors', () => {
   expect(() => validateHandshapeCatalog([{ ...hand, fingers: [] }])).toThrow(/Invalid/);
 });
 
+const approval = { reviewedBy: 'Test reviewer', reviewedOn: '2026-02-28', method: 'Compared both charts' };
+
+it.each([
+  { reviewedBy: undefined }, { reviewedOn: undefined }, { method: undefined },
+  { reviewedOn: '2026-02-30' }, { reviewedBy: ' ' },
+])('requires a complete approval record (%j)', (invalid) => {
+  const hand = { ...aslHandshapes.get('W')!, status: 'approved' as const, ...approval };
+  expect(() => validateHandshapeCatalog([hand])).not.toThrow();
+  expect(() => validateHandshapeCatalog([{ ...hand, ...invalid }])).toThrow(/reviewedBy/);
+});
+
 it('blocks a draft or unknown letter in production and permits drafts in a preview', () => {
   const lesson = validateAssembly(wild);
   expect(() => validateHandshapeLessons([lesson])).toThrow(/requires approval/);
   expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
   expect(() => validateHandshapeLessons([lesson], true, new Map())).toThrow(/unknown handshape/);
-  const approved = new Map([...aslHandshapes].map(([id, hand]) => [id, { ...hand, status: 'approved' as const }]));
+  const approved = new Map([...aslHandshapes].map(([id, hand]) => [id, { ...hand, status: 'approved' as const, ...approval }]));
   expect(() => validateHandshapeLessons([lesson], false, approved)).not.toThrow();
 });
 

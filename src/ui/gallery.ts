@@ -22,6 +22,22 @@ function svgElement<Tag extends keyof SVGElementTagNameMap>(
 }
 
 export function createPreview(assembly: Assembly, key: string) {
+  if (assembly.layout === 'handshape') {
+    const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
+    svg.append(svgElement('path', {
+      d: 'M150 48V31q0-7 6-7t6 7v-8q0-7 6-7t6 7v8-4q0-7 6-7t6 7v9-4q0-6 5-6t5 6v18q0 18-18 18h-10q-9 0-16-7l-12-11q-5-5-1-9t9 0l7 6',
+      transform: 'translate(-9 0)', fill: 'none', stroke: assembly.accent,
+      'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    }));
+    for (const [index, slot] of assembly.slots.toSorted((a, b) => a.order - b.order).entries()) {
+      const x = 40 + index * 62;
+      const label = svgElement('text', { x: x + 27, y: 122, 'text-anchor': 'middle', 'font-size': 23, fill: 'var(--ink)' });
+      label.textContent = assembly.parts.find(({ id }) => id === slot.accepts)!.label;
+      svg.append(svgElement('rect', { x, y: 87, width: 54, height: 54, rx: 8, fill: 'var(--paper)',
+        stroke: assembly.accent, 'stroke-width': 2, 'stroke-dasharray': '5 4' }), label);
+    }
+    return { svg, stop() {}, replay() {}, fitLabels() {} };
+  }
   if (assembly.section === 'communication') {
     const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
     svg.append(svgElement('path', {

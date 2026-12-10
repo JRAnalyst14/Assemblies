@@ -29,6 +29,13 @@ it('accepts the chai assembly and its recipe and tutorial metadata', () => {
   expect(validateAssembly(chai)).toBe(chai);
 });
 
+it('requires version 26 and non-blank completion copy for an explicit completion line', () => {
+  const completionText = 'Your chai is ready.';
+  expect(validateAssembly({ ...chai, schemaVersion: 26, completionText }).completionText).toBe(completionText);
+  expect(() => validateAssembly({ ...chai, schemaVersion: 25, completionText })).toThrow(/completionText/);
+  expect(() => validateAssembly({ ...chai, schemaVersion: 26, completionText: ' ' })).toThrow();
+});
+
 it('only allows the session presentation on a timeline', () => {
   expect(validateAssembly({ ...week, timelineStyle: 'session' }).timelineStyle).toBe('session');
   expect(() => validateAssembly({ ...chai, timelineStyle: 'session' })).toThrow(/timeline layout/);

@@ -68,6 +68,9 @@ function validateBrakeFrames(version: number, frames: BrakeFrame[]) {
 
 export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, unknown>): Assembly {
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+  if (value.completionText !== undefined && (value.schemaVersion < 26 || !value.completionText.trim())) {
+    throw new Error('completionText requires schema version 26 and a non-blank sentence.');
+  }
   const draws = value.finale?.type === 'draw' ? value.finale.layers : [];
   const reveals = value.slots.flatMap(({ reveal }) => reveal ?? []);
   const variantLayers = (value.variants ?? []).flatMap(({ show, hide }) => [...show, ...hide]);

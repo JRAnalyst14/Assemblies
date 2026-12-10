@@ -1,3 +1,4 @@
+import { aslHandshapes } from '../engine/handshapes';
 import type { Assembly, SnapState } from '../engine/snap';
 
 function createTimer(minutes: number, label: string, order: number) {
@@ -122,7 +123,10 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
         details.append(label);
       }
       const text = document.createElement('p');
-      text.textContent = recipe?.instruction ?? slot.whyHere;
+      const instruction = recipe?.instruction ?? slot.whyHere;
+      const hand = part.handshape ? aslHandshapes.get(part.handshape) : undefined;
+      const descriptor = hand ? `${part.label}: ${hand.description}` : instruction;
+      text.textContent = instruction;
       details.append(text);
       if (part.command) {
         const command = document.createElement('code');
@@ -152,14 +156,15 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       for (let n = index + 1; parallel && n > 0; n = Math.floor((n - 1) / 26)) {
         letter = String.fromCharCode(97 + (n - 1) % 26) + letter;
       }
-      return { order, slot, row, badge, stateLabel, letter };
+      return { order, slot, row, badge, stateLabel, letter, text, instruction, descriptor };
     });
   });
   container.hidden = entries.length === 0;
 
   return {
     show(state: SnapState, current: number | null) {
-      for (const { order, slot, row, badge, stateLabel, letter } of entries) {
+      for (const { order, slot, row, badge, stateLabel, letter, text, instruction, descriptor } of entries) {
+        text.textContent = current === null ? descriptor : instruction;
         const complete = Object.hasOwn(state.placed, slot.id);
         const active = !complete && order === current;
         row.dataset.state = complete ? 'complete' : active ? 'current' : 'upcoming';

@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 26,
+  "completionText": "Your local branch now includes the change from your teammate.",
   "section": "systems",
   "category": "technology",
   "level": "Beginner",

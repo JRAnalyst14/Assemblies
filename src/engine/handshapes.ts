@@ -4,7 +4,7 @@ import type { Assembly } from './snap.ts';
 const fingers = ['extended', 'curled', 'bent', 'closed', 'crossed', 'touching-thumb'] as const;
 const thumbs = ['side', 'across', 'out', 'under', 'between-index-middle', 'between-middle-ring',
   'between-ring-little', 'contact', 'curve', 'middle', 'parallel', 'over-little'] as const;
-const faces = ['front', 'edge', 'down', 'back'] as const;
+const faces = ['front', 'side', 'edge', 'down', 'back'] as const;
 export interface Handshape {
   id: string;
   description: string;
@@ -16,6 +16,21 @@ export interface Handshape {
   status: 'draft' | 'approved';
   sources: { name: string; url: string }[];
   review?: string;
+  reviewedBy?: string;
+  reviewedOn?: string;
+  method?: string;
+}
+
+function validateApproval(hand: Handshape) {
+  if (hand.status !== 'approved') return;
+  const { reviewedBy, reviewedOn, method } = hand;
+  if (typeof reviewedBy !== 'string' || !reviewedBy.trim() ||
+      typeof method !== 'string' || !method.trim() ||
+      typeof reviewedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(reviewedOn) ||
+      !Number.isFinite(Date.parse(reviewedOn)) ||
+      new Date(reviewedOn).toISOString().slice(0, 10) !== reviewedOn) {
+    throw new Error('Approved handshape ' + hand.id + ' requires reviewedBy, a valid reviewedOn date, and method.');
+  }
 }
 
 export function validateHandshapeCatalog(value: unknown): Map<string, Handshape> {
@@ -34,6 +49,7 @@ export function validateHandshapeCatalog(value: unknown): Map<string, Handshape>
           !item?.name || typeof item.url !== 'string' || !item.url.startsWith('https://') || !URL.canParse(item.url))) {
       throw new Error('Invalid or duplicated handshape: ' + hand?.id);
     }
+    validateApproval(hand);
     entries.set(hand.id, hand);
   }
   return entries;
@@ -48,6 +64,7 @@ export function validateHandshapeLessons(assemblies: readonly Assembly[], allowD
       if (!part.handshape) continue;
       const hand = entries.get(part.handshape);
       if (!hand) throw new Error(lesson.id + ': unknown handshape ' + part.handshape);
+      validateApproval(hand);
       if (hand.status !== 'approved' && !allowDraft) {
         throw new Error(lesson.id + ': handshape ' + hand.id + ' is draft. Production requires approval.');
       }

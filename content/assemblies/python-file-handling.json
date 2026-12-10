@@ -1,5 +1,6 @@
 {
-  "schemaVersion": 23,
+  "schemaVersion": 26,
+  "completionText": "You wrote, read, and appended to a file, then handled a missing file.",
   "id": "python-file-handling",
   "title": "File Handling",
   "order": 26,

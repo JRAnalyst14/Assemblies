@@ -214,7 +214,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
   const variantPanel = mountVariants(document.querySelector('#variants-panel')!, assembly.variants ?? [], (variant) => {
     if (!engine.isComplete(state)) return;
-    completionMessage.hidden = !!variant || !shouldShowFinale(placementInfo, assembly.keyIdea);
+    completionMessage.hidden = !!variant || !shouldShowFinale(assembly.completionText ?? placementInfo, assembly.keyIdea);
     codePanel?.update(state, true, undefined, variant);
     stack?.displayVariant(variant);
   });
@@ -321,8 +321,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     completionPanel.hidden = step !== null;
     variantPanel.show(step === null);
     if (step === null) {
-      completionMessage.textContent = placementInfo;
-      completionMessage.hidden = !shouldShowFinale(placementInfo, assembly.keyIdea);
+      completionMessage.textContent = assembly.completionText ?? placementInfo;
+      completionMessage.hidden = !shouldShowFinale(completionMessage.textContent, assembly.keyIdea);
       for (const button of partButtons.values()) button.hidden = true;
       if (scene && !assembly.diagram) for (const button of slotButtons.values()) button.hidden = true;
       return;

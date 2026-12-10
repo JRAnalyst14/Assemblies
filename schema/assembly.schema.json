@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "enum": [22, 23, 24, 25]
+      "enum": [22, 23, 24, 25, 26]
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -29,6 +29,7 @@
     "summary": { "$ref": "#/definitions/text" },
     "level": { "enum": ["Beginner", "Intermediate", "Advanced"] },
     "minutes": { "type": "integer", "minimum": 1 },
+    "completionText": { "$ref": "#/definitions/text" },
     "keyIdea": { "$ref": "#/definitions/text" },
     "language": { "const": "python" },
     "codeNote": { "$ref": "#/definitions/text" },
