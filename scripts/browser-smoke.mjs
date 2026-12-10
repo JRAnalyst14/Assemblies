@@ -27,7 +27,7 @@ import security from '../content/assemblies/security-layers.json' with { type: '
 import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
 import brake from '../content/assemblies/hydraulic-disc-brake.json' with { type: 'json' };
 import signBasics from '../content/assemblies/how-sign-languages-work.json' with { type: 'json' };
-import wild from '../content/assemblies/asl-fingerspelling-wild.json' with { type: 'json' };
+import flow from '../content/assemblies/asl-fingerspelling-flow.json' with { type: 'json' };
 import hands from '../content/handshapes/asl.json' with { type: 'json' };
 import strings from '../content/assemblies/python-strings.json' with { type: 'json' };
 import lists from '../content/assemblies/python-lists.json' with { type: 'json' };
@@ -244,7 +244,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, signBasics, wild, ...dataLessons]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, signBasics, flow, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -273,7 +273,7 @@ try {
         `#${engine.id}`,
         '#python-data',
         `#${brake.id}`,
-        `#${signBasics.id}`, `#${wild.id}`,
+        `#${signBasics.id}`, `#${flow.id}`,
       ]);
       assert.equal(await grid.locator('svg').count(), 21);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
@@ -1717,7 +1717,7 @@ try {
       const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '#communication');
       await checkRoute(page, 'Communication', 'Communication · Assemblies');
       await page.locator('#gallery-grid').getByRole('link', { name: new RegExp(signBasics.title) }).tap();
-      for (const lesson of [signBasics, wild]) {
+      for (const lesson of [signBasics, flow]) {
         await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
         const stage = page.locator('.communication-stack');
         const bench = stage.locator('.stack-bench');
@@ -1742,14 +1742,27 @@ try {
               label.getBoundingClientRect().right <= tile.getBoundingClientRect().right))), true);
         };
         await checkBounds();
-        if (lesson === wild) {
+        if (lesson === flow) {
           assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
           assert.deepEqual(await bench.getByRole('button').allTextContents(), Array(4).fill('Draft, not reviewed'));
           const reviewPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-          await reviewPage.goto(url + '?reveal=1#' + wild.id);
+          await reviewPage.goto(url + '?reveal=1#' + flow.id);
           const revealed = reviewPage.locator('.stack-bench .handshape-letter');
           await revealed.last().waitFor();
-          assert.deepEqual(await revealed.allTextContents(), wild.parts.map(({ label }) => label));
+          assert.deepEqual(await revealed.allTextContents(), flow.parts.map(({ label }) => label));
+          const oldId = 'asl-fingerspelling-wild';
+          await reviewPage.addInitScript((id) => localStorage.setItem('assemblies.completed', JSON.stringify([id])), oldId);
+          await reviewPage.goto(url + '#' + oldId);
+          await checkRoute(reviewPage, flow.title, flow.title + ' · Assemblies');
+          assert.equal(new URL(reviewPage.url()).hash, '#' + flow.id);
+          await reviewPage.getByRole('link', { name: /Communication/ }).first().click();
+          await reviewPage.locator('#gallery-grid').getByRole('link', { name: /FLOW.*Completed/ }).waitFor();
+          await reviewPage.getByRole('button', { name: 'Search' }).click();
+          const search = reviewPage.getByRole('dialog', { name: 'Search assemblies' });
+          await search.locator('input').fill('WILD');
+          await search.getByRole('option', { name: /FLOW/ }).waitFor();
+          await search.locator('input').press('Enter');
+          await checkRoute(reviewPage, flow.title, flow.title + ' · Assemblies');
           await reviewPage.close();
         }
         for (const slot of lesson.slots) {
@@ -1762,18 +1775,18 @@ try {
         await checkBounds();
         const finale = page.locator('#completion-finale');
         await finale.waitFor();
-        assert.equal(await finale.textContent(), lesson === wild
-          ? 'You spelled WILD in the American Sign Language manual alphabet.'
+        assert.equal(await finale.textContent(), lesson === flow
+          ? 'You spelled FLOW in the American Sign Language manual alphabet.'
           : signBasics.completionText);
-        if (lesson === wild) {
+        if (lesson === flow) {
           const shapes = stage.locator('.stack-slots button');
-          assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'WILD');
+          assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'FLOW');
           assert.equal(await shapes.locator('svg').count(), 4);
           assert.ok((await shapes.locator('svg').evaluateAll((drawings) =>
-            drawings.map((drawing) => drawing.getBoundingClientRect().height))).every((height) => height >= 88));
+            drawings.map((drawing) => drawing.getBoundingClientRect().height))).every((height) => height >= 110));
           assert.ok((await shapes.locator('.handshape-letter').evaluateAll((letters) =>
             letters.map((letter) => getComputedStyle(letter).fontSize))).every((size) => size === '18px'));
-          for (const id of 'WILD') {
+          for (const id of 'FLOW') {
             const descriptor = hands.find((hand) => hand.id === id).description;
             await page.getByText(id + ': ' + descriptor, { exact: true }).waitFor();
           }
@@ -1782,7 +1795,7 @@ try {
           assert.deepEqual(await stage.locator('.sign-recipe-explanation').allTextContents(),
             lesson.slots.map(({ accepts }) => lesson.parts.find(({ id }) => id === accepts).info));
           await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
-          await page.locator('#continue-strip').getByRole('link', { name: `Continue: ${wild.title}` }).tap();
+          await page.locator('#continue-strip').getByRole('link', { name: `Continue: ${flow.title}` }).tap();
         }
         console.log(`390×844 verified ${lesson.title}, sources, feedback link, and tile sizing.`);
       }

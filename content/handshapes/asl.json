@@ -81,6 +81,7 @@
   },
   {
     "id": "D",
+    "lessonUse": false,
     "description": "Point the index finger up and curve the other fingertips toward the thumb.",
     "fingers": [
       "extended",

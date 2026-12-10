@@ -18,7 +18,9 @@ const curledContact = 'M42 119Q42 108 35 99Q28 89 33 80Q36 75 42 76Q43 69 50 69Q
 const dDetails = 'M61 65Q56 68 58 74M50 69Q46 73 49 79M42 76Q39 80 43 85M88 75Q93 73 97 76M69 81Q63 83 58 89';
 export type HandshapeStyle = 'bold' | 'natural';
 
-export function handSvg(hand: Handshape, { style = 'bold' }: { style?: HandshapeStyle } = {}) {
+export function handSvg(hand: Handshape, { style = 'natural', size = 120, dView = 'front' }: {
+  style?: HandshapeStyle; size?: number; dView?: 'front' | 'three-quarter';
+} = {}) {
   const side = hand.facing === 'side';
   const palm = side ? 'M43 75Q38 83 42 101L47 118H75L82 98Q87 86 80 75Z' : 'M35 76Q29 84 34 101L42 118H76L84 97Q89 88 83 76Z';
   const xs = side ? [77, 66, 55, 45] : [77, 64, 51, 38];
@@ -50,7 +52,7 @@ export function handSvg(hand: Handshape, { style = 'bold' }: { style?: Handshape
       : undefined;
   const isO = hand.fingers.every((finger) => finger === 'touching-thumb');
   const drawing = style === 'natural'
-    ? naturalHand(hand, xs, lengths, thumbPaths[hand.thumb], isO ? undefined : special, isD ? dDetails : undefined)
+    ? naturalHand(hand, xs, lengths, thumbPaths[hand.thumb], isO || isD ? undefined : special, size >= 110, isD ? dView : undefined)
     : special ? outline(special) + (isD ? '<path d="' + dDetails + '" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>' : '')
       : fingers.map(tube).join('') + outline(palm) + tube(thumbPaths[hand.thumb]);
   const viewBox = Math.abs(hand.tilt) <= 20 ? '17 21 98 107' : '0 12 120 125';

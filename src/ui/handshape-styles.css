@@ -10,3 +10,7 @@
 .handshape-style-row + .handshape-style-row { border-top: 1px solid var(--line); }
 .handshape-style-row figure { margin: 0; text-align: center; }
 .handshape-style-row figcaption { font-size: 12px; }
+
+.handshape-review-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.handshape-review-row figure { margin: 0; text-align: center; }
+.handshape-styles section { margin-bottom: 24px; }

@@ -32,7 +32,9 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   slots.className = 'stack-slots';
   if (communication) {
     slots.setAttribute('role', 'group');
-    slots.setAttribute('aria-label', handshape ? 'Spell WILD' : 'Sign recipe card');
+    const word = assembly.slots.toSorted((a, b) => a.order - b.order)
+      .map(({ accepts }) => assembly.parts.find(({ id }) => id === accepts)!.label).join('');
+    slots.setAttribute('aria-label', handshape ? 'Spell ' + word : 'Sign recipe card');
   }
   slots.classList.toggle('interval-strip', intervals);
   if (intervals) {

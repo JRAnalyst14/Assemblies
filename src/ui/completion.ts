@@ -1,3 +1,5 @@
+import { canonicalAssemblyId } from './assembly-aliases';
+
 export const completionKey = 'assemblies.completed';
 
 type CompletionStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -6,7 +8,8 @@ export function readCompleted(storage: CompletionStorage | undefined): Set<strin
   try {
     const value: unknown = JSON.parse(storage?.getItem(completionKey) ?? 'null');
     if (Array.isArray(value)) {
-      return new Set(value.filter((id): id is string => typeof id === 'string' && id.trim() !== ''));
+      return new Set(value.filter((id): id is string => typeof id === 'string' && id.trim() !== '')
+        .map(canonicalAssemblyId));
     }
   } catch {
     // A blocked or corrupt store is equivalent to an empty one.
@@ -16,7 +19,7 @@ export function readCompleted(storage: CompletionStorage | undefined): Set<strin
 
 export function rememberCompletion(storage: CompletionStorage | undefined, id: string): void {
   const completed = readCompleted(storage);
-  completed.add(id);
+  completed.add(canonicalAssemblyId(id));
   try {
     storage?.setItem(completionKey, JSON.stringify([...completed]));
   } catch {

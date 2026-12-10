@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { aslHandshapes, validateHandshapeCatalog, validateHandshapeLessons } from '../engine/handshapes';
 import { validateAssembly } from '../engine/validate';
-import wild from '../../content/assemblies/asl-fingerspelling-wild.json';
+import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
 import basics from '../../content/assemblies/how-sign-languages-work.json';
 import { signIssueUrl } from '../ui/learning-aid';
 import { handSvg } from './handshape';
@@ -11,7 +11,7 @@ it('draws each static letter as a distinct SVG', () => {
   const drawings = [...aslHandshapes.values()].map((hand) => handSvg(hand));
   expect(new Set(drawings).size).toBe(24);
   for (const drawing of drawings) {
-    expect(drawing).toMatch(/^<svg.*<path.*<\/svg>$/);
+    expect(drawing).toMatch(/^<svg.*<path.*<\/svg>$/s);
     expect(drawing).not.toMatch(/undefined|NaN/);
   }
 });
@@ -33,7 +33,7 @@ it.each([
 });
 
 it('blocks a draft or unknown letter in production and permits drafts in a preview', () => {
-  const lesson = validateAssembly(wild);
+  const lesson = validateAssembly(flow);
   expect(() => validateHandshapeLessons([lesson])).toThrow(/requires approval/);
   expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
   expect(() => validateHandshapeLessons([lesson], true, new Map())).toThrow(/unknown handshape/);
@@ -41,7 +41,7 @@ it('blocks a draft or unknown letter in production and permits drafts in a previ
   expect(() => validateHandshapeLessons([lesson], false, approved)).not.toThrow();
 });
 
-it.each([basics, wild])('supplies named lesson sources and an issue form for $id', (content) => {
+it.each([basics, flow])('supplies named lesson sources and an issue form for $id', (content) => {
   const lesson = validateAssembly(content);
   expect(lesson.sources!.length).toBeGreaterThanOrEqual(2);
   expect(lesson.learningAid).toHaveLength(2);
@@ -51,12 +51,26 @@ it.each([basics, wild])('supplies named lesson sources and an issue form for $id
   expect(url.searchParams.get('lesson')).toBe(lesson.title);
 });
 
-it('keeps bold as the default and gives natural drawings a constant thin outline', () => {
+it('defaults to a constant natural outline and offers distinct D candidates', () => {
   const d = aslHandshapes.get('D')!;
-  expect(handSvg(d)).toBe(handSvg(d, { style: 'bold' }));
+  expect(handSvg(d)).toBe(handSvg(d, { style: 'natural' }));
+  expect(handSvg(d, { dView: 'three-quarter' })).not.toEqual(handSvg(d));
   const natural = handSvg(d, { style: 'natural' });
   expect(natural).toContain('vector-effect="non-scaling-stroke"');
   expect(natural).toContain('stroke-width="2"');
   const o = aslHandshapes.get('O')!;
   expect(handSvg(o, { style: 'natural' })).not.toContain('M79 71A7 8');
+});
+
+it('drops minor details below 110px', () => {
+  const hand = aslHandshapes.get('W')!;
+  expect(handSvg(hand, { size: 109 }).match(/<path/g)!.length)
+    .toBeLessThan(handSvg(hand, { size: 110 }).match(/<path/g)!.length);
+});
+
+it('blocks D in both preview and production, even with a valid approval record', () => {
+  const lesson = validateAssembly({ ...flow, parts: flow.parts.map((part, i) => i === 0 ? { ...part, label: 'D', handshape: 'D' } : part) });
+  const d = { ...aslHandshapes.get('D')!, status: 'approved' as const, ...approval };
+  expect(() => validateHandshapeLessons([lesson], true)).toThrow(/D is disabled for lesson use/);
+  expect(() => validateHandshapeLessons([lesson], false, new Map([['D', d]]))).toThrow(/D is disabled for lesson use/);
 });

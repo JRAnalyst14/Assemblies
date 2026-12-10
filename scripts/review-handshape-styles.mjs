@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
-import wild from '../content/assemblies/asl-fingerspelling-wild.json' with { type: 'json' };
+import flow from '../content/assemblies/asl-fingerspelling-flow.json' with { type: 'json' };
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -13,7 +13,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 1370, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(new URL('/dev/handshape-styles', base).href);
     await page.getByRole('heading', { name: 'ASL handshape style comparison' }).waitFor();
-    assert.equal(await page.locator('article').count(), 14);
+    assert.equal(await page.locator('article').count(), 24);
     assert.deepEqual(await page.locator('article').first().locator('svg').evaluateAll((drawings) =>
       drawings.map((drawing) => drawing.getBoundingClientRect().height)), [120, 80, 120, 80]);
     await page.evaluate(() => document.fonts.ready);
@@ -22,13 +22,13 @@ try {
 
     await page.setViewportSize({ width: 390, height: 844 });
     for (const query of ['', '?reveal=1']) {
-      await page.goto(base + query + '#' + wild.id);
+      await page.goto(base + query + '#' + flow.id);
       const tray = page.locator('.stack-bench');
       await tray.getByRole('button').last().waitFor();
       assert.deepEqual(await tray.locator('.handshape-letter').allTextContents(),
-        query ? wild.parts.map(({ label }) => label) : []);
+        query ? flow.parts.map(({ label }) => label) : []);
       if (!query) assert.deepEqual(await tray.getByRole('button').allTextContents(),
-        Array(wild.parts.length).fill('Draft, not reviewed'));
+        Array(flow.parts.length).fill('Draft, not reviewed'));
     }
   } finally {
     await browser.close();

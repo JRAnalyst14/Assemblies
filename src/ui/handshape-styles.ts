@@ -1,6 +1,17 @@
 import { aslHandshapes } from '../engine/handshapes';
-import { handSvg, type HandshapeStyle } from '../renderer/handshape';
+import { handSvg } from '../renderer/handshape';
 import './handshape-styles.css';
+
+function sketch(letter: string, size: number, caption: string, options: Parameters<typeof handSvg>[1] = {}) {
+  const figure = document.createElement('figure');
+  figure.innerHTML = handSvg(aslHandshapes.get(letter)!, { ...options, size });
+  const drawing = figure.querySelector('svg')!;
+  drawing.style.width = drawing.style.height = size + 'px';
+  const label = document.createElement('figcaption');
+  label.textContent = caption;
+  figure.append(label);
+  return figure;
+}
 
 export function mountHandshapeStyles() {
   const title = 'ASL handshape style comparison';
@@ -14,32 +25,36 @@ export function mountHandshapeStyles() {
   const grid = document.createElement('div');
   grid.className = 'handshape-style-grid';
 
-  for (const letter of 'WILDAEMNSTCFOY') {
-    const hand = aslHandshapes.get(letter)!;
+  for (const letter of aslHandshapes.keys()) {
     const card = document.createElement('article');
     const label = document.createElement('h2');
-    label.textContent = hand.id;
+    label.textContent = letter;
     card.append(label);
-    for (const style of ['bold', 'natural'] as const satisfies readonly HandshapeStyle[]) {
+    for (const style of ['bold', 'natural'] as const) {
       const row = document.createElement('div');
       row.className = 'handshape-style-row';
       const name = document.createElement('strong');
       name.textContent = style === 'bold' ? 'Bold' : 'Natural';
       row.append(name);
       for (const size of [120, 80]) {
-        const figure = document.createElement('figure');
-        figure.innerHTML = handSvg(hand, { style });
-        const drawing = figure.querySelector('svg')!;
-        drawing.style.width = drawing.style.height = size + 'px';
-        const caption = document.createElement('figcaption');
-        caption.textContent = size + ' px';
-        figure.append(caption);
-        row.append(figure);
+        row.append(sketch(letter, size, size + ' px', { style }));
       }
       card.append(row);
     }
     grid.append(card);
   }
-  main.append(heading, note, grid);
+  const candidates = document.createElement('section');
+  candidates.innerHTML = '<h2>D candidates</h2><p>Lesson use disabled pending review.</p>';
+  const dRow = document.createElement('div');
+  dRow.className = 'handshape-review-row';
+  dRow.append(sketch('D', 120, 'Front'), sketch('D', 120, 'Three-quarter', { dView: 'three-quarter' }));
+  candidates.append(dRow);
+  const confusables = document.createElement('section');
+  confusables.innerHTML = '<h2>Confusable pairs</h2>';
+  const pairRow = document.createElement('div');
+  pairRow.className = 'handshape-review-row';
+  for (const letter of 'AESTMN') pairRow.append(sketch(letter, 120, letter));
+  confusables.append(pairRow);
+  main.append(heading, note, candidates, confusables, grid);
   document.body.replaceChildren(main);
 }

@@ -11,19 +11,19 @@ export function mountHandshapeReview() {
   note.textContent = 'Original draft illustrations. Drawn as the viewer sees the hand.';
   const grid = document.createElement('div');
   grid.className = 'handshape-review-grid';
-  const wild = new URLSearchParams(location.search).get('letters') === 'WILD';
-  const hands = wild ? [...'WILD'].map((letter) => aslHandshapes.get(letter)!) : [...aslHandshapes.values()];
-  main.classList.toggle('handshape-review-closeups', wild);
+  const closeups = new URLSearchParams(location.search).get('letters') === 'FLOW';
+  const hands = closeups ? [...'FLOW'].map((letter) => aslHandshapes.get(letter)!) : [...aslHandshapes.values()];
+  main.classList.toggle('handshape-review-closeups', closeups);
   for (const hand of hands) {
     const card = document.createElement('article');
     const title = document.createElement('h2');
     title.textContent = hand.id;
     const art = document.createElement('div');
-    art.innerHTML = handSvg(hand);
+    art.innerHTML = handSvg(hand, { size: closeups ? 240 : 110 });
     const description = document.createElement('p');
     description.textContent = hand.description;
     const status = document.createElement('strong');
-    status.textContent = hand.status === 'draft' ? 'Draft, not reviewed' : 'Approved';
+    status.textContent = hand.lessonUse === false ? 'Draft, lesson use disabled' : hand.status === 'draft' ? 'Draft, not reviewed' : 'Approved';
     const review = document.createElement('p');
     review.textContent = hand.review ?? '';
     const sources = document.createElement('ul');

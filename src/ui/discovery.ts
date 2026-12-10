@@ -7,6 +7,7 @@ export interface SearchEntry {
   title: string;
   kind: 'Assembly' | 'Series' | 'Section';
   summary?: string;
+  aliases?: readonly string[];
 }
 
 export const minimumSearchLength = 2;
@@ -21,7 +22,9 @@ export function searchCatalog(entries: readonly SearchEntry[], query: string) {
     const title = entry.title.toLowerCase();
     const summary = entry.summary?.toLowerCase() ?? '';
     if (words.every((word) => title.includes(word))) titleMatches.push(entry);
-    else if (words.every((word) => title.includes(word) || summary.includes(word))) summaryMatches.push(entry);
+    else if (words.every((word) => (title + ' ' + summary + ' ' + (entry.aliases?.join(' ') ?? '')).includes(word))) {
+      summaryMatches.push(entry);
+    }
   }
   return [...titleMatches, ...summaryMatches];
 }

@@ -15,6 +15,7 @@ import { mountVariants } from './variants';
 import { mountProgressBar } from './progress';
 import { sharePage } from './share';
 import { groupSeries, mountRoadmap, type LessonSeries } from './series';
+import { assemblyAliases, canonicalAssemblyId } from './assembly-aliases';
 import { readCompleted, rememberCompletion, shouldShowFinale } from './completion';
 import { createFinale } from './finale';
 import { connectFeedback } from './feedback';
@@ -579,7 +580,10 @@ function mountRouter() {
   const groups = groupSeries(assemblies);
   const byId = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
   const closeSearch = mountSearch([
-    ...assemblies.map(({ id, title, summary }) => ({ id, title, summary, kind: 'Assembly' as const })),
+    ...assemblies.map(({ id, title, summary }) => ({
+      id, title, summary, kind: 'Assembly' as const,
+      aliases: [...assemblyAliases].filter(([, target]) => target === id).map(([alias]) => alias.replaceAll('-', ' ')),
+    })),
     ...[...groups.values()].map(({ id, title }) => ({ id, title, kind: 'Series' as const })),
     ...sections.map(({ id, title }) => ({ id, title, kind: 'Section' as const })),
   ]);
@@ -621,7 +625,9 @@ function mountRouter() {
   let pending = Promise.resolve();
   function navigate() {
     pending = pending.then(async () => {
-      const id = location.hash.slice(1);
+      const requestedId = location.hash.slice(1);
+      const id = canonicalAssemblyId(requestedId);
+      if (id !== requestedId) history.replaceState(history.state, '', '#' + id);
       const assembly = byId.get(id);
       const series = groups.get(id);
       const section = findSection(id);

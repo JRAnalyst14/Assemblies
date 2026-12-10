@@ -1263,7 +1263,7 @@ button:focus-visible {
 .communication-stack .cook-part-art,
 .communication-stack .cook-part-art svg { flex: none; width: 26px; height: 26px; }
 .handshape-stack .stack-slots {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   padding-inline: 0;
   border: 0;
@@ -1296,15 +1296,16 @@ button:focus-visible {
   gap: var(--space-16);
 }
 .handshape-review article { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-16); }
-.handshape-review article .handshape-svg { width: 115px; }
+.handshape-review article .handshape-svg { width: 110px; height: 110px; }
 .handshape-review article a { color: var(--ink); }
 
-.handshape-stack .handshape-svg { width: min(100%, 140px); height: 88px; }
+.handshape-stack .handshape-svg { width: 110px; height: 110px; }
 .handshape-stack .handshape-letter { font-size: 18px; font-weight: 700; }
 .communication-stack .stack-slots .sign-recipe-row { justify-content: flex-start; text-align: start; }
 .sign-recipe-row .session-part-name { font-weight: 700; }
 .sign-recipe-explanation { display: block; font-size: 14px; font-weight: 400; }
 .handshape-review-closeups article .handshape-svg { width: min(100%, 240px); height: 240px; }
 @media (min-width: 768px) {
-  .handshape-stack .handshape-svg { height: 120px; }
+  .handshape-stack .stack-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .handshape-stack .handshape-svg { width: 120px; height: 120px; }
 }

@@ -29,6 +29,13 @@ describe('completion memory', () => {
     expect([...readCompleted(store)]).toEqual(['masala-chai']);
   });
 
+  it('maps the former WILD completion to FLOW and writes it once', () => {
+    const store = storage('["asl-fingerspelling-wild","asl-fingerspelling-flow"]');
+    expect([...readCompleted(store)]).toEqual(['asl-fingerspelling-flow']);
+    rememberCompletion(store, 'asl-fingerspelling-wild');
+    expect(store.getItem(completionKey)).toBe('["asl-fingerspelling-flow"]');
+  });
+
   it('keeps valid entries in a partially corrupt array', () => {
     expect([...readCompleted(storage('["masala-chai",42,"",null,"masala-chai"]'))])
       .toEqual(['masala-chai']);

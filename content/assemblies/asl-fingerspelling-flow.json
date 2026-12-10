@@ -1,6 +1,6 @@
 {
   "schemaVersion": 26,
-  "completionText": "You spelled WILD in the American Sign Language manual alphabet.",
+  "completionText": "You spelled FLOW in the American Sign Language manual alphabet.",
   "section": "communication",
   "category": "Sign languages",
   "level": "Beginner",
@@ -19,8 +19,8 @@
       "url": "https://gallaudet.edu/asl-connect/"
     }
   ],
-  "id": "asl-fingerspelling-wild",
-  "title": "ASL Fingerspelling: WILD",
+  "id": "asl-fingerspelling-flow",
+  "title": "ASL Fingerspelling: FLOW",
   "summary": "Match four handshapes from the American Sign Language manual alphabet.",
   "keyIdea": "Fingerspelling builds a word letter by letter, often for names or words without their own sign. Manual alphabets can differ across sign languages.",
   "layout": "handshape",
@@ -56,31 +56,31 @@
   "parts": [
     {
       "id": "part-1",
-      "label": "W",
-      "info": "Match the handshape to the slot marked W.",
+      "label": "F",
+      "info": "Match the handshape to the slot marked F.",
       "kit": "Communication",
-      "handshape": "W"
+      "handshape": "F"
     },
     {
       "id": "part-2",
-      "label": "I",
-      "info": "Match the handshape to the slot marked I.",
-      "kit": "Communication",
-      "handshape": "I"
-    },
-    {
-      "id": "part-3",
       "label": "L",
       "info": "Match the handshape to the slot marked L.",
       "kit": "Communication",
       "handshape": "L"
     },
     {
-      "id": "part-4",
-      "label": "D",
-      "info": "Match the handshape to the slot marked D.",
+      "id": "part-3",
+      "label": "O",
+      "info": "Match the handshape to the slot marked O.",
       "kit": "Communication",
-      "handshape": "D"
+      "handshape": "O"
+    },
+    {
+      "id": "part-4",
+      "label": "W",
+      "info": "Match the handshape to the slot marked W.",
+      "kit": "Communication",
+      "handshape": "W"
     }
   ],
   "slots": [
@@ -92,7 +92,7 @@
       "y": 205,
       "whyHere": "Start with the first slot.",
       "recipe": {
-        "instruction": "Match the handshape to the slot marked W."
+        "instruction": "Match the handshape to the slot marked F."
       }
     },
     {
@@ -103,7 +103,7 @@
       "y": 205,
       "whyHere": "Place the previous step first.",
       "recipe": {
-        "instruction": "Match the handshape to the slot marked I."
+        "instruction": "Match the handshape to the slot marked L."
       }
     },
     {
@@ -114,7 +114,7 @@
       "y": 205,
       "whyHere": "Place the previous step first.",
       "recipe": {
-        "instruction": "Match the handshape to the slot marked L."
+        "instruction": "Match the handshape to the slot marked O."
       }
     },
     {
@@ -125,7 +125,7 @@
       "y": 205,
       "whyHere": "Place the previous step first.",
       "recipe": {
-        "instruction": "Match the handshape to the slot marked D."
+        "instruction": "Match the handshape to the slot marked W."
       }
     }
   ]
