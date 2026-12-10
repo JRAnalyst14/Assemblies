@@ -13,9 +13,9 @@ try {
     const page = await browser.newPage({ viewport: { width: 1370, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(new URL('/dev/handshape-styles', base).href);
     await page.getByRole('heading', { name: 'ASL handshape style comparison' }).waitFor();
-    assert.equal(await page.locator('article').count(), 24);
+    assert.equal(await page.locator('article').count(), 14);
     assert.deepEqual(await page.locator('article').first().locator('svg').evaluateAll((drawings) =>
-      drawings.map((drawing) => drawing.getBoundingClientRect().height)), [120, 80, 120, 80]);
+      drawings.map((drawing) => drawing.getBoundingClientRect().height)), [120, 110, 120, 110]);
     await page.evaluate(() => document.fonts.ready);
     await mkdir('docs/review', { recursive: true });
     await page.screenshot({ path: 'docs/review/handshape-styles.png', fullPage: true });

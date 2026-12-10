@@ -1750,6 +1750,27 @@ try {
           const revealed = reviewPage.locator('.stack-bench .handshape-letter');
           await revealed.last().waitFor();
           assert.deepEqual(await revealed.allTextContents(), flow.parts.map(({ label }) => label));
+          assert.equal(await bench.locator('svg[data-handshape-style="natural"]').count(), 4);
+          const rigPage = await browser.newPage({
+            viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce',
+          });
+          await rigPage.goto(url + '?style=rig#' + flow.id);
+          const rigBench = rigPage.locator('.stack-bench');
+          await rigBench.getByRole('button').last().waitFor();
+          const styles = ['rig', 'rig', 'natural', 'rig'];
+          const renderedStyles = (tiles) => tiles.locator('svg').evaluateAll((drawings) =>
+            drawings.map((drawing) => drawing.dataset.handshapeStyle));
+          assert.deepEqual(await renderedStyles(rigBench), styles);
+          for (const { accepts, order } of flow.slots) {
+            const part = flow.parts.find(({ id }) => id === accepts);
+            const hand = hands.find(({ id }) => id === part.handshape);
+            await rigBench.getByRole('button', { name: hand.description, exact: true }).tap();
+            await rigPage.getByRole('button', { name: 'Step ' + order + ' slot for ' + part.label }).tap();
+          }
+          await rigPage.locator('#completion-finale').waitFor();
+          assert.deepEqual(await renderedStyles(rigPage.locator('.stack-slots')), styles);
+          assert.equal(await rigPage.evaluate(() => document.documentElement.scrollWidth), 390);
+          await rigPage.close();
           const oldId = 'asl-fingerspelling-wild';
           await reviewPage.addInitScript((id) => localStorage.setItem('assemblies.completed', JSON.stringify([id])), oldId);
           await reviewPage.goto(url + '#' + oldId);

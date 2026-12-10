@@ -1,5 +1,6 @@
 import { aslHandshapes } from '../engine/handshapes';
 import { handSvg } from '../renderer/handshape';
+import { pendingRigLetters } from '../renderer/handshape-rig-poses';
 import './handshape-styles.css';
 
 function sketch(letter: string, size: number, caption: string, options: Parameters<typeof handSvg>[1] = {}) {
@@ -25,19 +26,19 @@ export function mountHandshapeStyles() {
   const grid = document.createElement('div');
   grid.className = 'handshape-style-grid';
 
-  for (const letter of aslHandshapes.keys()) {
+  for (const letter of 'WILDFOMNAESTCY') {
     const card = document.createElement('article');
     const label = document.createElement('h2');
     label.textContent = letter;
     card.append(label);
-    for (const style of ['bold', 'natural'] as const) {
+    for (const style of ['natural', 'rig'] as const) {
       const row = document.createElement('div');
       row.className = 'handshape-style-row';
       const name = document.createElement('strong');
-      name.textContent = style === 'bold' ? 'Bold' : 'Natural';
+      name.textContent = style === 'natural' ? 'Natural' : pendingRigLetters.has(letter) ? 'Rig: pending' : 'Rig';
       row.append(name);
-      for (const size of [120, 80]) {
-        row.append(sketch(letter, size, size + ' px', { style }));
+      for (const size of [120, 110]) {
+        row.append(sketch(letter, size, size + ' px', { style, rigStudy: true }));
       }
       card.append(row);
     }
