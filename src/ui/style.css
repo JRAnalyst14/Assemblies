@@ -1077,6 +1077,20 @@ button:focus-visible {
   font-size: 14px;
 }
 .exploded-target:disabled { border-style: solid; color: var(--accent); }
+.exploded-slot-badge {
+  position: absolute;
+  inset: -8px auto auto -8px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
+.brake-frame-outline { stroke-width: 1; opacity: .54; }
 .exploded-target[hidden], .exploded-tray[hidden], .stroke-controls[hidden], .stroke-buttons button[hidden] { display: none; }
 .exploded-tray {
   width: min(100%, 360px);

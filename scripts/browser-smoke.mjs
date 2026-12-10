@@ -1670,6 +1670,11 @@ try {
       }
       for (const slot of brake.slots) {
         const part = brake.parts.find(({ id }) => id === slot.accepts);
+        if (slot.order === 6) {
+          const hint = page.locator('#progress');
+          await hint.getByText(/Fit the lever and master cylinder/).waitFor();
+          assert.doesNotMatch(await hint.textContent(), /brake hose/i);
+        }
         await tray.getByRole('button', { name: part.label, exact: true }).tap();
         await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
       }

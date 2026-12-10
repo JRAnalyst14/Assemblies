@@ -327,6 +327,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     const current = assembly.slots.filter((slot) => slot.order === step);
     const instruction = current.length > 1
       ? assembly.groups?.[step]?.instruction ?? 'Place the parts in any order.'
+      : assembly.exploded
+        ? `Fit the ${assembly.parts.find(({ id }) => id === current[0].accepts)!.label.toLowerCase()}.`
       : current[0].whyHere + (lastSlot?.recipe ? '' : info);
     progress.textContent = `Step ${step} of ${engine.totalSteps} · ${instruction}`;
   }

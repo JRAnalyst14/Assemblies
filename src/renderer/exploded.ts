@@ -36,7 +36,8 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   const shapes = svg('g');
   const arrow = svg('path', { class: 'engine-outline' });
   const spark = svg('path', { d: 'M180 138v8m-10-5 5 6m15-6-5 6', class: 'engine-spark' });
-  drawing.append(gas, svg('path', { class: 'engine-outline', d: model.outline }), guides, shapes, arrow, spark);
+  drawing.append(gas, svg('path', { class: brakeFrames ? 'engine-outline brake-frame-outline' : 'engine-outline',
+    d: model.outline }), guides, shapes, arrow, spark);
   const pressure = brakeFrames && svg('path', { d: model.parts.hose.shape, class: 'brake-pressure',
     transform: 'translate(' + model.parts.hose.assembled.x + ' ' + model.parts.hose.assembled.y + ')' });
   if (pressure) drawing.append(pressure);
@@ -63,6 +64,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     const handleStart = brakeFrames && id === 'lever' ? part.shape.lastIndexOf('M') : -1;
     const fixedShape = handleStart > 0 ? part.shape.slice(0, handleStart) : part.shape;
     const path = svg('path', { class: 'engine-part', d: part.shape });
+    if (brakeFrames && id === 'rotor') path.setAttribute('fill-rule', 'evenodd');
     const group = svg('g');
     group.append(path);
     shapes.append(group);
@@ -86,8 +88,13 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   const targetSlots = new Map<Element, Slot>();
   const slotButtons = new Map(assembly.slots.map((slot) => {
     const { part } = graphics.get(slot.accepts)!;
-    const target = button(String(slot.order));
+    const target = button('');
     target.className = 'exploded-target';
+    const badge = document.createElement('span');
+    badge.className = 'exploded-slot-badge';
+    badge.textContent = String(slot.order);
+    badge.setAttribute('aria-hidden', 'true');
+    target.append(badge);
     const label = assembly.parts.find(({ id }) => id === slot.accepts)!.label;
     target.setAttribute('aria-label', 'Step ' + slot.order + ' slot for ' + label);
     const bounds = { left: part.exploded.x / width, top: part.exploded.y / height,
@@ -199,8 +206,13 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     const angle = mix(previous.lever, frame.lever) * 21;
     const paired = (distance: number, size: number, height: number) =>
       `M${-distance - size} ${-height}h${size}v${height * 2}h${-size}ZM${distance} ${-height}h${size}v${height * 2}h${-size}Z`;
-    graphics.get('pads')!.path.setAttribute('d', paired(3 + gap, 7, 11));
-    graphics.get('pistons')!.path.setAttribute('d', paired(16 - extension, 6, 8));
+    const pad = 3 + gap;
+    const hatch = [-1, 1].flatMap((side) => [-7, 0, 7].map((y) =>
+      `M${side * (pad + 2)} ${y}l${side * 7} 4`)).join('');
+    graphics.get('pads')!.path.setAttribute('d', paired(pad, 11, 12) + hatch);
+    const pistonPosition = 27 - extension;
+    graphics.get('pistons')!.path.setAttribute('d', [-pistonPosition, pistonPosition]
+      .map((x) => `M${x - 6} 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z`).join(''));
     pressure!.style.opacity = String(mix(previous.pressure, frame.pressure));
     pressure!.style.strokeDashoffset = String(still ? 0 : -progress * 36);
     graphics.get('lever')!.handle?.setAttribute('transform', 'rotate(' + angle + ')');
@@ -269,6 +281,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     current = -1;
     phase = 0;
     controls.hidden = true;
+    drawing.setAttribute('viewBox', '0 0 360 520');
     tray.hidden = false;
     guides.style.display = '';
     spark.style.display = arrow.style.display = gas.style.display = 'none';
@@ -302,6 +315,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
       for (const target of slotButtons.values()) target.hidden = true;
       function ready() {
         shown = true;
+        drawing.setAttribute('viewBox', brakeFrames ? '32 62 260 345' : '61 65 238 380');
         controls.hidden = false;
         if (!brakeFrames) spark.style.display = arrow.style.display = gas.style.display = '';
         stage.dataset.assembled = 'true';
