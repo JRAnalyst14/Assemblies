@@ -10,15 +10,38 @@ function path(d: string, fill = 'none', stroke = ink) {
 export function naturalHand(hand: Handshape, bases: number[], lengths: number[], thumb: string,
   special: string | undefined, detailed: boolean, dView?: 'front' | 'three-quarter') {
   if (dView) {
-    // The contact sits at the outer silhouette. The small break is the seam between the fingertips.
-    if (dView === 'front') {
-      return path('M40 121Q39 110 32 100C25 90 28 77 37 75Q40 69 48 70Q54 64 62 68L63 36C63 27 75 27 75 36L75 63C82 61 88 64 94 71Q97 75 94 78Q91 81 87 77C82 72 76 72 72 75C68 78 70 85 76 86Q82 88 87 82Q91 79 94 82Q97 86 92 91C86 97 80 101 76 107Q72 114 73 121', paper) +
-        path('M37 75Q33 81 37 87M48 70Q43 76 48 82M62 68Q56 71 60 78') +
-        (detailed ? path('M68 84Q62 85 57 91') : '');
-    }
-    return path('M45 121Q42 110 35 101C26 91 27 81 35 78Q38 71 47 73Q51 66 59 69L61 37C62 29 73 28 74 36L75 64Q85 62 97 73Q102 77 99 81Q96 85 92 81C86 75 75 74 73 80C70 87 80 93 88 88L93 85Q98 82 100 87Q103 92 97 96Q83 104 77 111L76 121', paper) +
-      path('M35 78Q33 84 39 88M47 73Q44 80 50 84M59 69Q55 74 60 80') +
-      (detailed ? path('M73 85Q66 89 60 96') : '');
+    const side = dView === 'three-quarter';
+    // A closed aperture sits against the outside contour. The seam joins its
+    // rim to the silhouette where the middle fingertip meets the thumb pad.
+    const contour = side
+      ? 'M44 121Q42 110 34 102C25 91 28 76 39 75Q43 68 53 71Q59 63 68 70L69 36C69 27 81 27 81 36L80 65C91 61 105 68 109 78C114 90 103 96 94 98Q78 105 77 121'
+      : 'M41 121Q39 109 33 101C25 90 28 77 39 75Q43 68 52 71Q57 64 64 69L65 36C65 27 77 27 77 36L76 64C87 62 99 66 104 75C111 86 104 95 93 98Q77 105 75 121';
+    const opening = side
+      ? 'M84 72C92 69 101 74 102 80C103 86 95 91 87 89C78 87 77 77 84 72Z'
+      : 'M78 73C85 70 95 72 97 79C99 85 92 90 84 89C75 88 71 79 78 73Z';
+    const folds = side
+      ? 'M39 75Q34 80 39 86M53 71Q47 76 51 82M68 70Q61 73 64 79M102 80Q106 78 109 78'
+      : 'M39 75Q34 80 39 86M52 71Q46 75 50 81M64 69Q58 73 61 79M97 79Q101 76 104 75';
+    return path(contour + ' ' + opening, paper) + path(folds);
+  }
+  if (hand.thumb === 'between-ring-little' || hand.thumb === 'between-middle-ring') {
+    const padCount = hand.thumb === 'between-ring-little' ? 3 : 2;
+    const heel = path('M44 121Q42 110 35 101Q27 91 30 78Q32 69 42 68L80 68Q92 72 90 89Q88 102 79 108Q75 113 75 121', paper);
+    const foldedBeside = Array.from({ length: 4 - padCount }, (_, index) => {
+      const x = 35 + index * 12;
+      return path(`M${x - 4} 80Q${x - 6} 67 ${x + 1} 66Q${x + 8} 66 ${x + 9} 79`, paper);
+    });
+    const thumbX = 39 + (3 - padCount) * 12;
+    const restingThumb = path(`M60 100Q54 91 ${thumbX} 88Q${thumbX - 6} 81 ${thumbX + 2} 79L77 80Q90 83 85 94`, paper);
+    const pads = Array.from({ length: padCount }, (_, index) => {
+      const x = 80 - index * 13;
+      const y = 63 + index;
+      const finger = path(`M${x - 6} ${y + 12}V${y + 6}Q${x - 6} ${y} ${x} ${y}
+        Q${x + 6} ${y} ${x + 6} ${y + 6}V${y + 12}
+        A6 6 0 0 1 ${x - 6} ${y + 12}Z`, paper);
+      return finger + (detailed ? path(`M${x - 3} ${y + 11}q3-3 6 0`) : '');
+    });
+    return heel + foldedBeside.join('') + restingThumb + pads.join('');
   }
   if (special) {
     const openWrist = special.replace(/Z(?= M|$)/, '');

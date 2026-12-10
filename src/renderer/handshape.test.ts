@@ -54,7 +54,7 @@ it.each([basics, flow])('supplies named lesson sources and an issue form for $id
 it('defaults to a constant natural outline and offers distinct D candidates', () => {
   const d = aslHandshapes.get('D')!;
   expect(handSvg(d)).toBe(handSvg(d, { style: 'natural' }));
-  expect(handSvg(d, { dView: 'three-quarter' })).not.toEqual(handSvg(d));
+  expect(handSvg(d, { dView: 'front' })).not.toEqual(handSvg(d));
   const natural = handSvg(d, { style: 'natural' });
   expect(natural).toContain('vector-effect="non-scaling-stroke"');
   expect(natural).toContain('stroke-width="2"');

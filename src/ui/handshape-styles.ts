@@ -47,7 +47,7 @@ export function mountHandshapeStyles() {
   candidates.innerHTML = '<h2>D candidates</h2><p>Lesson use disabled pending review.</p>';
   const dRow = document.createElement('div');
   dRow.className = 'handshape-review-row';
-  dRow.append(sketch('D', 120, 'Front'), sketch('D', 120, 'Three-quarter', { dView: 'three-quarter' }));
+  dRow.append(sketch('D', 120, 'Three-quarter (primary)'), sketch('D', 120, 'Front', { dView: 'front' }));
   candidates.append(dRow);
   const confusables = document.createElement('section');
   confusables.innerHTML = '<h2>Confusable pairs</h2>';

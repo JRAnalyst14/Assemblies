@@ -18,7 +18,7 @@ const curledContact = 'M42 119Q42 108 35 99Q28 89 33 80Q36 75 42 76Q43 69 50 69Q
 const dDetails = 'M61 65Q56 68 58 74M50 69Q46 73 49 79M42 76Q39 80 43 85M88 75Q93 73 97 76M69 81Q63 83 58 89';
 export type HandshapeStyle = 'bold' | 'natural';
 
-export function handSvg(hand: Handshape, { style = 'natural', size = 120, dView = 'front' }: {
+export function handSvg(hand: Handshape, { style = 'natural', size = 120, dView = 'three-quarter' }: {
   style?: HandshapeStyle; size?: number; dView?: 'front' | 'three-quarter';
 } = {}) {
   const side = hand.facing === 'side';
