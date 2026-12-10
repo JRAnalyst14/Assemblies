@@ -113,7 +113,24 @@ function contactHand(hand: Handshape) {
   return path(outline + ' ' + hole, paper) + path(contact + folds);
 }
 
+function hookInProfile(detailed: boolean) {
+  const { width, length } = model.fingers.index;
+  const half = width / 2;
+  const height = length * .60;
+  const reach = width * 1.43;
+  const hook = path(`M${-half} .12V${-height + half}
+    Q${-half} ${-height} .12 ${-height}Q${reach * .61} ${-height} ${reach} ${-height + width}
+    Q${reach + half * .63} ${-height + width * 1.58} ${reach - half * .28} ${-height + width * 1.72}
+    Q${reach - half * .96} ${-height + width * 1.87} ${reach - half * 1.64} ${-height + width * 1.31}
+    L.38 ${-height + width}Q${half} ${-height + width * 1.16} ${half} .12`, paper);
+  const fist = palm('Q-1.88 .06 -1.38 .19Q-1.24 -.08 -.92 .02Q-.69 -.20 -.23 .05Q.20 -.19 .63 .11Q1.67 .22 2 .74');
+  const folds = path('M.85 .3Q1.24 .64 1.17 1.17M.37 1.28Q.85 1.14 1.16 1.42');
+  const knuckle = detailed ? path(`M.76 ${-height + .48}q.28 .04 .36 .30`) : '';
+  return hook + fist + thumb('under', detailed) + folds + knuckle;
+}
+
 export function naturalHand(hand: Handshape, detailed: boolean) {
+  if (hand.id === 'X') return hookInProfile(detailed);
   const contact = hand.id === 'F' || hand.id === 'D' || hand.id === 'O';
   const foldedOver = hand.thumb === 'between-ring-little' ? 3 : hand.thumb === 'between-middle-ring' ? 2 : 0;
   const spread = hand.spread;
