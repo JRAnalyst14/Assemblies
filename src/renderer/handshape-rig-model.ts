@@ -12,7 +12,7 @@ function finger(width: number, relativeLength: number, root: Point) {
 
 export const handModel = {
   palm: { width: 4, length: 4.5 },
-  outline: 0.15,
+  outline: 0.12,
   digits: {
     index: finger(1, 0.93, [1.48, 0]),
     middle: finger(1, 1, [0.47, -0.14]),

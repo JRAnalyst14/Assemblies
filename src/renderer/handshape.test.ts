@@ -74,3 +74,8 @@ it('blocks D in both preview and production, even with a valid approval record',
   expect(() => validateHandshapeLessons([lesson], true)).toThrow(/D is disabled for lesson use/);
   expect(() => validateHandshapeLessons([lesson], false, new Map([['D', d]]))).toThrow(/D is disabled for lesson use/);
 });
+
+it.each([['M', 3], ['N', 2]] as const)('shows %s with %s folded fingertip pads at 110px', (letter, count) => {
+  const svg = handSvg(aslHandshapes.get(letter)!, { size: 110 });
+  expect(svg.match(/data-folded-pad/g)).toHaveLength(count);
+});

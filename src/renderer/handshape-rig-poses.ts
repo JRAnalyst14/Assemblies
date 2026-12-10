@@ -16,6 +16,7 @@ const straight: FingerAngles = [0, 0, 0];
 const folded: FingerAngles = [-10, 160, 30];
 const curled: FingerAngles = [3, 115, 53];
 const tucked: FingerAngles = [-4, 140, 35];
+const foldedPad: FingerAngles = [153, 51, 86];
 const thumbAcross: ThumbAngles = [-65, -34];
 const thumbOut: ThumbAngles = [58, 23];
 const nearThumb = ['little', 'ring', 'middle', 'index', 'thumb'] as const;
@@ -42,8 +43,8 @@ export const rigPoses: Readonly<Record<string, RigPose>> = {
   I: pose([folded, folded, folded, [-8, 0, 0]], thumbAcross),
   K: pose([[3, 0, 0], [-23, 0, 0], folded, tucked], [-18, -25]),
   L: pose([straight, folded, folded, tucked], thumbOut),
-  M: pose([curled, curled, curled, folded], [-68, -31], { zOrder: underFingers, nails: ['index', 'middle', 'ring'] }),
-  N: pose([curled, curled, folded, folded], [-36, -55], { zOrder: underFingers, nails: ['index', 'middle'] }),
+  M: pose([foldedPad, [151, 49, 92], foldedPad, tucked], [-68, -31], { zOrder: underFingers, nails: ['index', 'middle', 'ring'] }),
+  N: pose([foldedPad, [151, 49, 92], tucked, tucked], [-36, -55], { zOrder: underFingers, nails: ['index', 'middle'] }),
   O: pose([[10, 100, 55], [27, 75, 52], [43, 60, 42], [62, 50, 30]], [65, -55], { view: 'three-quarter' }),
   P: pose([[3, 0, 0], [-23, 0, 0], folded, tucked], [-18, -25], { view: 'side', rotation: 108 }),
   Q: pose([[7, 0, 0], folded, tucked, tucked], [22, -17], { view: 'side', rotation: 151 }),

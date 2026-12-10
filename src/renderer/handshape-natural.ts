@@ -14,13 +14,13 @@ export function naturalHand(hand: Handshape, bases: number[], lengths: number[],
     // A closed aperture sits against the outside contour. The seam joins its
     // rim to the silhouette where the middle fingertip meets the thumb pad.
     const contour = side
-      ? 'M44 121Q42 110 34 102C25 91 28 76 39 75Q43 68 53 71Q59 63 68 70L69 36C69 27 81 27 81 36L80 65C91 61 105 68 109 78C114 90 103 96 94 98Q78 105 77 121'
+      ? 'M44 121Q42 111 35 102C26 91 30 77 41 74Q46 69 54 71Q58 66 64 67C67 59 66 44 67 34C68 25 79 25 80 34L80 64C92 65 99 69 105 78C111 86 110 93 105 98C98 103 92 102 85 109Q79 115 78 121'
       : 'M41 121Q39 109 33 101C25 90 28 77 39 75Q43 68 52 71Q57 64 64 69L65 36C65 27 77 27 77 36L76 64C87 62 99 66 104 75C111 86 104 95 93 98Q77 105 75 121';
     const opening = side
-      ? 'M84 72C92 69 101 74 102 80C103 86 95 91 87 89C78 87 77 77 84 72Z'
+      ? 'M81 74C88 74 94 78 99 85Q104 91 97 92Q88 93 81 101C78 93 76 83 81 74Z'
       : 'M78 73C85 70 95 72 97 79C99 85 92 90 84 89C75 88 71 79 78 73Z';
     const folds = side
-      ? 'M39 75Q34 80 39 86M53 71Q47 76 51 82M68 70Q61 73 64 79M102 80Q106 78 109 78'
+      ? 'M41 74Q37 78 40 83M54 71Q49 75 52 80M64 67Q60 71 62 76M99 85Q105 83 108 86'
       : 'M39 75Q34 80 39 86M52 71Q46 75 50 81M64 69Q58 73 61 79M97 79Q101 76 104 75';
     return path(contour + ' ' + opening, paper) + path(folds);
   }
@@ -34,12 +34,16 @@ export function naturalHand(hand: Handshape, bases: number[], lengths: number[],
     const thumbX = 39 + (3 - padCount) * 12;
     const restingThumb = path(`M60 100Q54 91 ${thumbX} 88Q${thumbX - 6} 81 ${thumbX + 2} 79L77 80Q90 83 85 94`, paper);
     const pads = Array.from({ length: padCount }, (_, index) => {
-      const x = 80 - index * 13;
-      const y = 63 + index;
-      const finger = path(`M${x - 6} ${y + 12}V${y + 6}Q${x - 6} ${y} ${x} ${y}
-        Q${x + 6} ${y} ${x + 6} ${y + 6}V${y + 12}
-        A6 6 0 0 1 ${x - 6} ${y + 12}Z`, paper);
-      return finger + (detailed ? path(`M${x - 3} ${y + 11}q3-3 6 0`) : '');
+      const x = 78 - index * 14;
+      const top = index === 1 ? 59 : 62;
+      const pad = index === 1 ? 88 : 85;
+      const half = index === 2 ? 6 : 6.5;
+      const finger = path(`M${x - half} ${pad}
+        C${x - half} ${pad - 7} ${x - half} ${top + 12} ${x - half} ${top + 7}
+        C${x - half} ${top - 2} ${x + half} ${top - 2} ${x + half} ${top + 7}
+        L${x + half - 0.5} ${pad} A${half} ${half} 0 0 1 ${x - half} ${pad}Z`, paper);
+      const detail = detailed ? path(`M${x - 3.5} ${pad + 1}q3.5-4 7-1`) : '';
+      return `<g data-folded-pad>${finger}${detail}</g>`;
     });
     return heel + foldedBeside.join('') + restingThumb + pads.join('');
   }
@@ -61,9 +65,9 @@ export function naturalHand(hand: Handshape, bases: number[], lengths: number[],
     const tipX = x + (state === 'crossed' ? index === 0 ? -12 : 13 : splay);
     const tipY = 79 - lengths[index];
     if (state === 'extended' || state === 'crossed') {
-      const finger = path(`M${x - 6} 81Q${x - 5} 64 ${tipX - 4} ${tipY + 2}
-        C${tipX - 4} ${tipY - 5} ${tipX + 5} ${tipY - 6} ${tipX + 5} ${tipY + 1}
-        Q${x + 6} 66 ${x + 6} 82`, paper);
+      const finger = path(`M${x - 6} 81Q${(x + tipX) / 2 - 6} 64 ${tipX - 5.5} ${tipY + 2}
+        C${tipX - 5.5} ${tipY - 5} ${tipX + 5.5} ${tipY - 5} ${tipX + 5.5} ${tipY + 2}
+        Q${(x + tipX) / 2 + 6} 66 ${x + 6} 82`, paper);
       const detail = hand.facing === 'back'
         ? path(`M${tipX - 2} ${tipY + 5}q3-3 5 0`)
         : path(`M${(x + tipX) / 2 - 2} ${(tipY + 79) / 2}q3-1 5 0`);
@@ -93,10 +97,10 @@ export function naturalHand(hand: Handshape, bases: number[], lengths: number[],
   const near = (from: readonly number[], to: readonly number[]) =>
     from.map((value, index) => value + (to[index] - value) * 0.28).join(' ');
   const outline = (sign: number) => {
-    const base = edge(rootX, rootY, baseNx, baseNy, sign * 10);
+    const base = edge(rootX, rootY, baseNx, baseNy, sign * 8.5);
     const bend = edge(jointX, jointY, jointNx, jointNy, sign * 7);
-    const end = edge(tipX, tipY, tipNx, tipNy, sign * 6);
-    const cap = edge(tipX + tipNy * 5, tipY - tipNx * 5, tipNx, tipNy, sign * 6);
+    const end = edge(tipX, tipY, tipNx, tipNy, sign * 6.5);
+    const cap = edge(tipX + tipNy * 5, tipY - tipNx * 5, tipNx, tipNy, sign * 6.5);
     return { base, bend, end, cap };
   };
   const outside = outline(1);

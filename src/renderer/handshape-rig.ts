@@ -24,7 +24,7 @@ const points = (point: Point) => point.map((value) => value.toFixed(3)).join(' '
 
 function tubePath(joints: Point[]) {
   const toward = (joint: Point, neighbor: Point): Point =>
-    [joint[0] + (neighbor[0] - joint[0]) * 0.18, joint[1] + (neighbor[1] - joint[1]) * 0.18];
+    [joint[0] + (neighbor[0] - joint[0]) * 0.24, joint[1] + (neighbor[1] - joint[1]) * 0.24];
   const curves = joints.slice(1, -1).map((joint, index) =>
     'L' + points(toward(joint, joints[index])) + 'Q' + points(joint) + ' ' +
       points(toward(joint, joints[index + 2])));
