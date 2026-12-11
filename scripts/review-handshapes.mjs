@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -14,6 +15,10 @@ try {
     await page.goto(new URL('/dev/handshapes', server.resolvedUrls.local[0]).href);
     await page.getByRole('heading', { name: 'ASL handshape review' }).waitFor();
     await page.evaluate(() => document.fonts.ready);
+    const height = (letter) => page.locator('article').filter({
+      has: page.getByRole('heading', { name: letter, exact: true }),
+    }).locator('svg').evaluate((svg) => svg.getBBox().height * svg.getScreenCTM().d);
+    assert.ok(await height('O') >= (await height('W')) * .8);
     await mkdir('docs/review', { recursive: true });
     await page.screenshot({ path: 'docs/review/handshapes-asl.png', fullPage: true });
 

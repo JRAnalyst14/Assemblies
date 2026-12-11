@@ -84,23 +84,33 @@ function contactHand(hand: Handshape) {
   const inner = { F: .6, O: 1, D: .8 }[type as 'F' | 'O' | 'D']! / 2;
   const outer = model.thumb.width * .8;
   const ringX = type === 'O' ? .78 : 2.35;
-  const ringY = type === 'D' ? 1.02 : type === 'O' ? .55 : -.03;
+  const ringY = type === 'D' ? 1.02 : type === 'O' ? -.38 : -.03;
   const hole = `M${ringX - inner} ${ringY}a${inner} ${inner} 0 1 0 ${inner * 2} 0
     a${inner} ${inner} 0 1 0 ${-inner * 2} 0Z`;
   const ring = `C${ringX + outer * .56} ${ringY - outer} ${ringX + outer} ${ringY - outer * .49} ${ringX + outer} ${ringY}
     C${ringX + outer} ${ringY + outer * .74} ${ringX + outer * .51} ${ringY + outer} ${ringX} ${ringY + outer}`;
   if (type === 'O') {
-    const index = model.fingers.index.width;
+    const { index, middle, ring: ringFinger, little } = model.fingers;
+    const crest = -middle.length * .65;
     const thumbPad = model.thumb.padWidth;
+    const littleJoin = -halfPalm + little.width * .86;
+    const ringJoin = littleJoin + ringFinger.width * .83;
+    const middleJoin = ringJoin + middle.width * .84;
+    const contactX = ringX + inner + index.width * .72;
+    const contactY = ringY + .10;
     const contour = `M-1.26 ${wrist}Q-1.25 4.57 -1.67 3.75Q-2.22 2.50 -1.87 .65
-      C-1.72 -.03 -1.19 -.48 -.78 -.38
-      Q-.55 -.91 -.08 -.78Q.24 -1.15 .64 -.92
-      Q1.04 -1.09 ${ringX + index * .68} -.58
-      C1.94 -.13 2.06 .37 ${ringX + thumbPad * .88} .73
-      C2.05 1.32 1.85 1.64 1.45 1.91Q1.66 3.38 1.25 4.33L1.20 ${wrist}`;
-    const seams = 'M-.78 -.38q-.03 .19 .07 .39M-.08 -.78q.01 .21 .14 .42M.64 -.92q.16 .17 .22 .40';
-    const contact = `M${ringX + inner} ${ringY}Q1.59 .75 ${ringX + thumbPad * .88} .73`;
-    return path(contour + ' ' + hole, paper) + path(seams + contact);
+      C-1.84 -.08 -2.25 -1.20 ${littleJoin} ${crest + .48}
+      Q${littleJoin + .24} ${crest + .03} ${ringJoin} ${crest + .16}
+      Q${ringJoin + .31} ${crest - .12} ${middleJoin} ${crest}
+      C1.59 ${crest} 2.18 -1.20 ${contactX} ${contactY}
+      C${contactX + thumbPad * .25} .42 1.98 .90 1.60 1.17
+      C1.27 1.48 1.80 2.79 1.25 4.33L1.20 ${wrist}`;
+    const folds = `M${littleJoin} ${crest + .48}q-.13 .52 .12 .93
+      M${ringJoin} ${crest + .16}q.08 .44 .41 .80
+      M${middleJoin} ${crest}q.36 .28 .57 .74`;
+    const contact = `M${ringX + inner} ${ringY}Q${contactX - .28} ${contactY + .16} ${contactX} ${contactY}`;
+    const thumbFold = 'M.12 .57Q.33 .83 .32 1.16';
+    return path(contour + ' ' + hole, paper) + path(folds + contact + thumbFold);
   }
   const knuckles = type === 'D'
     ? 'C-1.65 .57 -1.57 .14 -1.20 .13Q-.98 .11 -.86 .31Q-.67 -.12 -.32 -.03Q-.12 -.01 .02 .19Q.56 -.25 .98 -.14'

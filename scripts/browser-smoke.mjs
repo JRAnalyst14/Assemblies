@@ -1741,8 +1741,15 @@ try {
               parseFloat(getComputedStyle(label).fontSize) >= 12 &&
               label.getBoundingClientRect().right <= tile.getBoundingClientRect().right))), true);
         };
+        const checkOHeight = async (tiles) => {
+          const sizes = await tiles.locator('svg').evaluateAll((drawings) =>
+            drawings.map((svg) => svg.getBBox().height * svg.getScreenCTM().d));
+          const letters = lesson.parts.map(({ label }) => label);
+          assert.ok(sizes[letters.indexOf('O')] >= sizes[letters.indexOf('W')] * .8, JSON.stringify(sizes));
+        };
         await checkBounds();
         if (lesson === flow) {
+          await checkOHeight(bench);
           assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
           assert.deepEqual(await bench.getByRole('button').allTextContents(), Array(4).fill('Draft, not reviewed'));
           const reviewPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -1784,6 +1791,7 @@ try {
           : signBasics.completionText);
         if (lesson === flow) {
           const shapes = stage.locator('.stack-slots button');
+          await checkOHeight(shapes);
           assert.equal(await shapes.locator('svg[data-handshape-version="3"]').count(), 4);
           assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'FLOW');
           assert.equal(await shapes.locator('svg').count(), 4);

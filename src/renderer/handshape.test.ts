@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import parsePath from 'parse-svg-path';
 import { aslHandshapes, validateHandshapeCatalog, validateHandshapeLessons } from '../engine/handshapes';
 import { validateAssembly } from '../engine/validate';
 import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
@@ -102,4 +103,21 @@ it('renders every extended finger at its shared shaft width and length', () => {
       expect(-tipLeft * 2).toBeCloseTo(width * (1 - model.tipTaper));
     }
   }
+});
+
+it('gives O at least 80% of W’s illustrated height in the shared viewport', () => {
+  const o = aslHandshapes.get('O')!;
+  const svg = handSvg(o, { size: 110 });
+  const w = handSvg(aslHandshapes.get('W')!, { size: 110 });
+  expect(svg.match(/viewBox="[^"]+"/)?.[0]).toBe(w.match(/viewBox="[^"]+"/)?.[0]);
+  const outline = svg.match(/<path d="([^"]+)"/)![1];
+  const angle = o.tilt * Math.PI / 180;
+  const endpoints = parsePath(outline).filter(([command]) => /^[MCQL]$/.test(command));
+  // Path endpoints give a lower bound after rotation. The tallest straight
+  // finger plus the palm gives an upper bound for unrotated W.
+  const ys = endpoints.map((segment) => Number(segment.at(-2)) * Math.sin(angle) + Number(segment.at(-1)) * Math.cos(angle));
+  const oHeight = Math.max(...ys) - Math.min(...ys);
+  const wHeight = model.palm.length + Math.max(...naturalDigits.map((digit) => model.fingers[digit].length));
+  expect(oHeight / wHeight).toBeGreaterThanOrEqual(.8);
+  expect(outline).toContain('a0.5 0.5 0 1 0 1 0');
 });
