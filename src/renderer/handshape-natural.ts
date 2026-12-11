@@ -105,10 +105,14 @@ function contactHand(hand: Handshape) {
   const knuckles = type === 'D'
     ? 'C-1.65 .57 -1.57 .14 -1.20 .13Q-.98 .11 -.86 .31Q-.67 -.12 -.32 -.03Q-.12 -.01 .02 .19Q.56 -.25 .98 -.14'
     : 'Q-1.92 .20 -1.40 0';
+  const indexCurve = type === 'F'
+    ? `C-.46 .05 .23 -.04 .86 -.26C1.19 -.38 1.34 -.87 1.72 -1.06Q1.98 -1.21 ${ringX} ${ringY - outer}`
+    : `Q1.27 -.25 ${ringX} ${ringY - outer}`;
   const outline = `M${-halfPalm * .63} ${wrist}Q-1.28 4.55 -1.64 4.0Q-2.21 2.84 -2.0 .78
-    ${knuckles} Q1.27 -.25 ${ringX} ${ringY - outer}
+    ${knuckles} ${indexCurve}
     ${ring} Q${halfPalm * .81} 3.04 1.58 4.31Q1.24 4.91 1.21 ${wrist}`;
-  const folds = type === 'D' ? 'M-.86 .31q-.20 .18 -.13 .43M.02 .19q-.20 .19 -.15 .43' : '';
+  const folds = type === 'D' ? 'M-.86 .31q-.20 .18 -.13 .43M.02 .19q-.20 .19 -.15 .43'
+    : 'M1.55 -.66q.03 .15 .15 .22';
   const contact = `M${ringX + inner} ${ringY}Q${ringX + outer * .65} ${ringY + .13} ${ringX + outer} ${ringY + .05}`;
   return path(outline + ' ' + hole, paper) + path(contact + folds);
 }
