@@ -4,7 +4,7 @@ import { aslHandshapes, validateHandshapeCatalog, validateHandshapeLessons } fro
 import { validateAssembly } from '../engine/validate';
 import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
 import basics from '../../content/assemblies/how-sign-languages-work.json';
-import { signIssueUrl } from '../ui/learning-aid';
+import { handshapeReviewText, signIssueUrl } from '../ui/learning-aid';
 import { handSvg } from './handshape';
 import { naturalDigits, naturalHandProportions as model } from './handshape-natural-proportions';
 
@@ -16,6 +16,19 @@ it('draws each static letter as a distinct SVG', () => {
     expect(drawing).toMatch(/^<svg.*<path.*<\/svg>$/s);
     expect(drawing).not.toMatch(/undefined|NaN/);
   }
+});
+
+it('approves exactly the FLOW letters and renders the wording from the approval record', () => {
+  expect([...aslHandshapes.values()].filter(({ status }) => status === 'approved').map(({ id }) => id))
+    .toEqual(['F', 'L', 'O', 'W']);
+  const hand = aslHandshapes.get('F')!;
+  expect(hand.reviewedOn).toBe('2026-12-11');
+  expect(handshapeReviewText(hand)).toBe('Reviewed by Assembly author against the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet. Not yet reviewed by a Deaf signer.');
+  expect(handshapeReviewText({ ...hand, method: 'Compared with a different chart; checked again.' }))
+    .toBe('Reviewed by Assembly author against a different chart. Checked again.');
+  expect(handshapeReviewText({ ...hand, method: 'Reviewed in person.' }))
+    .toBe('Reviewed by Assembly author. Reviewed in person.');
+  expect(handshapeReviewText(aslHandshapes.get('D')!)).toBeUndefined();
 });
 
 it('rejects incomplete descriptors', () => {
@@ -36,7 +49,10 @@ it.each([
 
 it('blocks a draft or unknown letter in production and permits drafts in a preview', () => {
   const lesson = validateAssembly(flow);
-  expect(() => validateHandshapeLessons([lesson])).toThrow(/requires approval/);
+  expect(() => validateHandshapeLessons([lesson])).not.toThrow();
+  const draft = new Map(aslHandshapes).set('F', { ...aslHandshapes.get('F')!, status: 'draft' });
+  expect(() => validateHandshapeLessons([lesson], false, draft)).toThrow(/requires approval/);
+  expect(() => validateHandshapeLessons([lesson], true, draft)).not.toThrow();
   expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
   expect(() => validateHandshapeLessons([lesson], true, new Map())).toThrow(/unknown handshape/);
   const approved = new Map([...aslHandshapes].map(([id, hand]) => [id, { ...hand, status: 'approved' as const, ...approval }]));

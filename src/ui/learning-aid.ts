@@ -1,9 +1,48 @@
+import type { Handshape } from '../engine/handshapes';
 import type { Assembly } from '../engine/snap';
 
 export function signIssueUrl(title: string) {
   const url = new URL('https://github.com/JRAnalyst14/Assemblies/issues/new');
   url.search = new URLSearchParams({ template: 'sign-accuracy.yml', lesson: title }).toString();
   return url.href;
+}
+
+function signErrorLink(title: string) {
+  const link = document.createElement('a');
+  link.href = signIssueUrl(title);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Report a sign error';
+  return link;
+}
+
+export function handshapeReviewText(hand: Handshape) {
+  if (hand.status !== 'approved' || !hand.reviewedBy || !hand.method) return undefined;
+  const method = hand.method.trim();
+  const comparison = /^Compared with ([^;]+)(?:;\s*(.*))?$/i.exec(method);
+  const reviewer = 'Reviewed by ' + hand.reviewedBy;
+  if (!comparison) return reviewer + '. ' + method;
+  const [, sources, caveat] = comparison;
+  const against = reviewer + ' against ' + sources.replace(/\.$/, '') + '.';
+  return caveat ? against + ' ' + caveat[0].toUpperCase() + caveat.slice(1) : against;
+}
+
+export function createHandshapeReviewNotes(title: string, hands: readonly Handshape[]) {
+  const notes = new Map<string, string[]>();
+  for (const hand of hands) {
+    const text = handshapeReviewText(hand);
+    if (text) notes.set(text, [...(notes.get(text) ?? []), hand.id]);
+  }
+  if (!notes.size) return undefined;
+  const container = document.createElement('div');
+  container.className = 'handshape-review-notes';
+  for (const [text, letters] of notes) {
+    const line = document.createElement('p');
+    line.append((notes.size > 1 || letters.length < hands.length ? letters.join(', ') + ' · ' : '') + text + ' ',
+      signErrorLink(title));
+    container.append(line);
+  }
+  return container;
 }
 
 export function mountLearningAid(host: Element, assembly: Assembly) {
@@ -25,12 +64,7 @@ export function mountLearningAid(host: Element, assembly: Assembly) {
     item.append(link);
     resources.append(item);
   }
-  const report = document.createElement('a');
-  report.href = signIssueUrl(assembly.title);
-  report.target = '_blank';
-  report.rel = 'noopener noreferrer';
-  report.textContent = 'Report a sign error';
-  note.append(heading, text, resources, report);
+  note.append(heading, text, resources, signErrorLink(assembly.title));
   if (assembly.layout === 'handshape') {
     const handedness = document.createElement('p');
     handedness.textContent = 'Either hand can be used. Use your dominant hand for ordinary fingerspelling. Drawn as the viewer sees the hand.';

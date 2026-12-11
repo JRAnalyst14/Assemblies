@@ -5,6 +5,7 @@ import { renderDataPicture } from './data-picture';
 import { createPartArt } from '../ui/cook-tray';
 import { aslHandshapes } from '../engine/handshapes';
 import { handSvg } from './handshape';
+import { createHandshapeReviewNotes } from '../ui/learning-aid';
 
 export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artwork | undefined,
   onSelect: (id: string) => void, onPlace: (slot: Slot, keyboard: boolean) => void,
@@ -67,6 +68,12 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     figure.append(credit);
   }
   layout.append(bench, slots, figure);
+  if (handshape) {
+    const hands = [...new Set(assembly.parts.map(({ handshape: id }) => id!))]
+      .map((id) => aslHandshapes.get(id)!);
+    const notes = createHandshapeReviewNotes(assembly.title, hands);
+    if (notes) layout.append(notes);
+  }
   host.append(layout);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const animations: Animation[] = [];
@@ -86,7 +93,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
         letter.textContent = part.label;
         button.append(letter);
       }
-      if (hand.status === 'draft') {
+      if (hand.status === 'draft' && reviewOptions) {
         const ribbon = document.createElement('span');
         ribbon.className = 'hand-draft-ribbon';
         ribbon.textContent = 'Draft, not reviewed';

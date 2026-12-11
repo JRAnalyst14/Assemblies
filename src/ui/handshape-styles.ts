@@ -23,7 +23,7 @@ export function mountHandshapeStyles() {
   const heading = document.createElement('h1');
   heading.textContent = title;
   const note = document.createElement('p');
-  note.textContent = 'Draft, not reviewed';
+  note.textContent = 'Experimental rig drawings are for comparison.';
   const grid = document.createElement('div');
   grid.className = 'handshape-style-grid';
 

@@ -35,7 +35,7 @@ try {
     });
     await mobile.goto(server.resolvedUrls.local[0] + '#' + flow.id);
     const bench = mobile.locator('.stack-bench');
-    await bench.getByText('Draft, not reviewed').first().waitFor();
+    await bench.locator('svg').first().waitFor();
     await mobile.evaluate(() => document.fonts.ready);
     const first = await mobile.screenshot({ fullPage: true });
     for (const { accepts, order } of flow.slots) {

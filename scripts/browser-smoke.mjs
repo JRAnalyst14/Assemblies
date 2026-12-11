@@ -1750,8 +1750,11 @@ try {
         await checkBounds();
         if (lesson === flow) {
           await checkOHeight(bench);
-          assert.equal(await bench.getByText('Draft, not reviewed', { exact: true }).count(), 4);
-          assert.deepEqual(await bench.getByRole('button').allTextContents(), Array(4).fill('Draft, not reviewed'));
+          assert.equal(await bench.locator('.hand-draft-ribbon').count(), 0);
+          assert.deepEqual(await bench.getByRole('button').allTextContents(), Array(4).fill(''));
+          const approval = stage.locator('.handshape-review-notes');
+          await approval.getByText('Reviewed by Assembly author against the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet. Not yet reviewed by a Deaf signer.').waitFor();
+          assert.equal(await approval.getByRole('link', { name: 'Report a sign error' }).getAttribute('href'), issue.href);
           const reviewPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
           await reviewPage.goto(url + '?reveal=1#' + flow.id);
           const revealed = reviewPage.locator('.stack-bench .handshape-letter');
@@ -1792,6 +1795,8 @@ try {
         if (lesson === flow) {
           const shapes = stage.locator('.stack-slots button');
           await checkOHeight(shapes);
+          assert.equal(await shapes.locator('.hand-draft-ribbon').count(), 0);
+          await stage.locator('.handshape-review-notes').getByRole('link', { name: 'Report a sign error' }).waitFor();
           assert.equal(await shapes.locator('svg[data-handshape-version="3"]').count(), 4);
           assert.equal((await shapes.allTextContents()).map((text) => text[0]).join(''), 'FLOW');
           assert.equal(await shapes.locator('svg').count(), 4);

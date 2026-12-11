@@ -8,7 +8,7 @@ export function mountHandshapeReview() {
   const heading = document.createElement('h1');
   heading.textContent = 'ASL handshape review';
   const note = document.createElement('p');
-  note.textContent = 'Original draft illustrations. Drawn as the viewer sees the hand.';
+  note.textContent = 'Original illustrations. Drawn as the viewer sees the hand.';
   const grid = document.createElement('div');
   grid.className = 'handshape-review-grid';
   const closeups = new URLSearchParams(location.search).get('letters') === 'FLOW';

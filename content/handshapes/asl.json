@@ -153,7 +153,10 @@
     "facing": "front",
     "tilt": 0,
     "spread": 1,
-    "status": "draft",
+    "status": "approved",
+    "reviewedBy": "Assembly author",
+    "reviewedOn": "2026-12-11",
+    "method": "Compared with the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet; not yet reviewed by a Deaf signer.",
     "sources": [
       {
         "name": "Cleary School for the Deaf alphabet chart (CDC)",
@@ -288,7 +291,10 @@
     "facing": "front",
     "tilt": 0,
     "spread": 0,
-    "status": "draft",
+    "status": "approved",
+    "reviewedBy": "Assembly author",
+    "reviewedOn": "2026-12-11",
+    "method": "Compared with the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet; not yet reviewed by a Deaf signer.",
     "sources": [
       {
         "name": "Cleary School for the Deaf alphabet chart (CDC)",
@@ -373,7 +379,10 @@
     "facing": "edge",
     "tilt": -10,
     "spread": 0,
-    "status": "draft",
+    "status": "approved",
+    "reviewedBy": "Assembly author",
+    "reviewedOn": "2026-12-11",
+    "method": "Compared with the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet; not yet reviewed by a Deaf signer.",
     "sources": [
       {
         "name": "Cleary School for the Deaf alphabet chart (CDC)",
@@ -603,7 +612,10 @@
     "facing": "front",
     "tilt": 0,
     "spread": 1,
-    "status": "draft",
+    "status": "approved",
+    "reviewedBy": "Assembly author",
+    "reviewedOn": "2026-12-11",
+    "method": "Compared with the Cleary School for the Deaf chart (CDC) and the ASL University manual alphabet; not yet reviewed by a Deaf signer.",
     "sources": [
       {
         "name": "Cleary School for the Deaf alphabet chart (CDC)",

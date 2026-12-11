@@ -31,7 +31,7 @@ try {
       assert.deepEqual(await tray.locator('.handshape-letter').allTextContents(),
         query ? flow.parts.map(({ label }) => label) : []);
       if (!query) assert.deepEqual(await tray.getByRole('button').allTextContents(),
-        Array(flow.parts.length).fill('Draft, not reviewed'));
+        Array(flow.parts.length).fill(''));
     }
   } finally {
     await browser.close();

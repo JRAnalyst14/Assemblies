@@ -1309,3 +1309,9 @@ button:focus-visible {
   .handshape-stack .stack-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .handshape-stack .handshape-svg { width: 120px; height: 120px; }
 }
+
+.handshape-stack:has(.handshape-review-notes) { grid-template-areas: "slots" "bench" "review"; }
+.handshape-stack:has(.handshape-review-notes):has(.stack-bench[hidden]) { grid-template-areas: "slots" "review"; }
+.handshape-review-notes { grid-area: review; color: var(--mutedInk); font-size: 14px; text-align: start; }
+.handshape-review-notes p { margin: 0; }
+.handshape-review-notes a { color: var(--accent); }
