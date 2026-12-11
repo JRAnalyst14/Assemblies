@@ -30,11 +30,29 @@ export interface BrakeFrame {
   caption: string;
 }
 
+type PressureLevel = 'low' | 'medium' | 'high' | 'peak';
+interface MachineFrame {
+  label: string;
+  caption: string;
+  active: string;
+  indicator: string;
+}
+
+export type MachineCycle =
+  | { kind: 'turbojet'; frames: (MachineFrame & { pressure: PressureLevel; temperature: PressureLevel;
+      shaftTurning: boolean; thrust: boolean })[] }
+  | { kind: 'refrigerator'; inlet: { phase: 'vapour'; pressure: 'low' }; frames: (MachineFrame & {
+      phase: 'vapour' | 'liquid' | 'cold mixture'; pressure: 'low' | 'high';
+      heat: 'none' | 'out' | 'in'; location: string })[] }
+  | { kind: 'motor'; frames: (MachineFrame & { current: 'forward' | 'reverse'; angle: number;
+      force: 'opposed' | 'none'; rotation: 'clockwise' | 'counterclockwise' })[] };
+
 export interface Exploded {
   outline: string;
   parts: Record<string, { exploded: Point; assembled: Point; ghost: { width: number; height: number }; shape: string }>;
   strokes?: Stroke[];
   brakeFrames?: BrakeFrame[];
+  machineCycle?: MachineCycle;
 }
 
 export interface Part {
@@ -76,7 +94,7 @@ export interface Slot extends Point {
 }
 
 export interface Assembly {
-  schemaVersion: 22 | 23 | 24 | 25 | 26;
+  schemaVersion: 22 | 23 | 24 | 25 | 26 | 27;
   completionText?: string;
   id: string;
   title: string;

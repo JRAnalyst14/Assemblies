@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 27,
+  "id": "refrigerator-cycle",
+  "title": "Refrigerator Cycle",
+  "category": "Machines",
+  "section": "machines",
+  "order": 31,
+  "accent": "#795714",
+  "layout": "exploded",
+  "level": "Beginner",
+  "summary": "Build a simplified refrigerator circuit and see how it moves heat.",
+  "keyIdea": "In this simplified cycle, the refrigerant absorbs heat inside the fridge and releases it to the room. This is a simplified model, not a maintenance or repair guide.",
+  "completionText": "You assembled a closed loop that moves heat from the fridge to the room.",
+  "methodTitle": "Parts",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "sources": [
+    {
+      "name": "MIT: Compression refrigeration system",
+      "url": "https://web.mit.edu/2.972/www/reports/compression_refrigeration_system/compression_refrigeration_system.html"
+    },
+    {
+      "name": "Bureau of Indian Standards: Refrigerator cycle",
+      "url": "https://www.bis.gov.in/wp-content/uploads/2023/08/Refrigerator-Final-20.pdf#page=7"
+    },
+    {
+      "name": "U.S. EPA: Refrigerated condensers",
+      "url": "https://www.epa.gov/sites/default/files/2017-12/documents/refrigeratedcondenserschapter_7thedition_final.pdf#page=7"
+    }
+  ],
+  "parts": [
+    {
+      "id": "compressor",
+      "label": "Compressor",
+      "kit": "Refrigerator Cycle",
+      "info": "The compressor raises the pressure of refrigerant vapour."
+    },
+    {
+      "id": "condenser",
+      "label": "Condenser coils",
+      "kit": "Refrigerator Cycle",
+      "info": "The condenser gives off heat to the room as the refrigerant turns to liquid."
+    },
+    {
+      "id": "valve",
+      "label": "Expansion valve",
+      "kit": "Refrigerator Cycle",
+      "info": "The expansion valve drops the pressure and cools the refrigerant."
+    },
+    {
+      "id": "evaporator",
+      "label": "Evaporator",
+      "kit": "Refrigerator Cycle",
+      "info": "The evaporator absorbs heat from inside the fridge as the refrigerant turns back to vapour."
+    },
+    {
+      "id": "tubing",
+      "label": "Refrigerant tubing",
+      "kit": "Refrigerator Cycle",
+      "info": "The tubing carries refrigerant between the parts and back to the compressor."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-compressor",
+      "accepts": "compressor",
+      "x": 158,
+      "y": 464,
+      "order": 1,
+      "whyHere": "Fit the compressor.",
+      "recipe": {
+        "instruction": "The compressor raises the pressure of refrigerant vapour."
+      }
+    },
+    {
+      "id": "slot-condenser",
+      "accepts": "condenser",
+      "x": 853,
+      "y": 344,
+      "order": 2,
+      "whyHere": "Fit the condenser coils.",
+      "recipe": {
+        "instruction": "The condenser gives off heat to the room as the refrigerant turns to liquid."
+      }
+    },
+    {
+      "id": "slot-valve",
+      "accepts": "valve",
+      "x": 844,
+      "y": 150,
+      "order": 3,
+      "whyHere": "Fit the expansion valve.",
+      "recipe": {
+        "instruction": "The expansion valve drops the pressure and cools the refrigerant."
+      }
+    },
+    {
+      "id": "slot-evaporator",
+      "accepts": "evaporator",
+      "x": 158,
+      "y": 225,
+      "order": 4,
+      "whyHere": "Fit the evaporator.",
+      "recipe": {
+        "instruction": "The evaporator absorbs heat from inside the fridge as the refrigerant turns back to vapour."
+      }
+    },
+    {
+      "id": "slot-tubing",
+      "accepts": "tubing",
+      "x": 853,
+      "y": 500,
+      "order": 5,
+      "whyHere": "Fit the refrigerant tubing.",
+      "recipe": {
+        "instruction": "The tubing carries refrigerant between the parts and back to the compressor."
+      }
+    }
+  ],
+  "exploded": {
+    "outline": "M70 55H229Q240 55 240 68V447Q240 461 225 461H70Q60 461 60 449V69Q60 55 70 55ZM84 89H222V352H84ZM76 370H224M201 161v57",
+    "parts": {
+      "compressor": {
+        "exploded": {
+          "x": 57,
+          "y": 402
+        },
+        "assembled": {
+          "x": 128,
+          "y": 391
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-26 16V-7a26 19 0 0 1 52 0v23ZM-14 4a14 7 0 1 0 28 0a14 7 0 1 0-28 0ZM-32 16h64"
+      },
+      "condenser": {
+        "exploded": {
+          "x": 307,
+          "y": 298
+        },
+        "assembled": {
+          "x": 263,
+          "y": 264
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M0-69h15q13 0 13 13t-13 13h-30q-13 0-13 13t13 13h30q13 0 13 13T15 9h-30q-13 0-13 13t13 13h30q13 0 13 13t-13 13H0"
+      },
+      "valve": {
+        "exploded": {
+          "x": 304,
+          "y": 130
+        },
+        "assembled": {
+          "x": 184,
+          "y": 134
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-23-13L23 13V-13L-23 13ZM0 0v-21m-10 0h20"
+      },
+      "evaporator": {
+        "exploded": {
+          "x": 57,
+          "y": 195
+        },
+        "assembled": {
+          "x": 125,
+          "y": 194
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-44 23v-46h14v34h12v-34h13v34H7v-34h13v34h12v-34h13v46"
+      },
+      "tubing": {
+        "exploded": {
+          "x": 307,
+          "y": 433
+        },
+        "assembled": {
+          "x": 176,
+          "y": 188
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-95 29v157q0 10 10 10h11M-7 29v-65q0-18-8-18M31-54h47q9 0 9 9v52M87 137v65q0 23-23 23H-22v-22"
+      }
+    },
+    "machineCycle": {
+      "kind": "refrigerator",
+      "inlet": {
+        "phase": "vapour",
+        "pressure": "low"
+      },
+      "frames": [
+        {
+          "label": "Compress",
+          "active": "compressor",
+          "indicator": "M125 324v45m-7-9 7 9 7-9",
+          "caption": "Low-pressure vapour returns to the compressor, which raises its pressure.",
+          "phase": "vapour",
+          "pressure": "high",
+          "heat": "none",
+          "location": "Compressor"
+        },
+        {
+          "label": "Condense",
+          "active": "condenser",
+          "indicator": "M275 240h47m-10-8 10 8-10 8M275 279h47m-10-8 10 8-10 8",
+          "caption": "The hot refrigerant releases heat to the room and becomes liquid.",
+          "phase": "liquid",
+          "pressure": "high",
+          "heat": "out",
+          "location": "Outside the fridge"
+        },
+        {
+          "label": "Expand",
+          "active": "valve",
+          "indicator": "M236 134h-29m8-7-8 7 8 7",
+          "caption": "Pressure drops at the valve, leaving a cold liquid-vapour mixture.",
+          "phase": "cold mixture",
+          "pressure": "low",
+          "heat": "none",
+          "location": "Expansion valve"
+        },
+        {
+          "label": "Evaporate",
+          "active": "evaporator",
+          "indicator": "M120 270v-43m-8 10 8-10 8 10M151 270v-43m-8 10 8-10 8 10",
+          "caption": "Heat enters the refrigerant from the fridge interior, turning the mixture back into vapour.",
+          "phase": "vapour",
+          "pressure": "low",
+          "heat": "in",
+          "location": "Inside the fridge"
+        }
+      ]
+    }
+  },
+  "nextLesson": "dc-electric-motor"
+}

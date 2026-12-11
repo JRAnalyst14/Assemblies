@@ -1,7 +1,7 @@
 import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
-import type { Assembly, BrakeFrame, Stroke } from './snap.ts';
+import type { Assembly, BrakeFrame, MachineCycle, Stroke } from './snap.ts';
 import { findSection, sections } from './sections.ts';
 import { artworkId, validateArtwork } from './artwork.ts';
 
@@ -63,6 +63,49 @@ function validateBrakeFrames(version: number, frames: BrakeFrame[]) {
   if (rest.lever !== 0 || rest.piston !== 0 || pull.lever <= 0 ||
       frames.some(({ lever, piston }, index) => piston > 0 && (index === 0 || lever <= 0))) {
     throw new Error('Pistons cannot extend before the lever is pulled.');
+  }
+}
+
+function validateMachineCycle(cycle: MachineCycle, parts: ReadonlySet<string>, version: number) {
+  if (version < 27 || cycle.frames.some(({ active, indicator }) =>
+    !parts.has(active) || !parsePath(indicator).some(([command]) => !/[mz]/i.test(command)))) {
+    throw new Error('Invalid machine frame artwork or schema version.');
+  }
+  const labels = {
+    turbojet: 'Intake,Compress,Burn,Expand,Exhaust',
+    refrigerator: 'Compress,Condense,Expand,Evaporate',
+    motor: 'Current flows,Coil turns,Commutator flips,Keeps spinning',
+  } as const;
+  if (cycle.frames.map(({ label }) => label).join(',') !== labels[cycle.kind]) throw new Error('Machine frames are out of order.');
+  if (cycle.kind === 'turbojet') {
+    const [intake, compress, burn, expand, exhaust] = cycle.frames;
+    const level = ['low', 'medium', 'high', 'peak'];
+    if (cycle.frames.filter(({ pressure }) => pressure === 'peak').length !== 1 || compress.pressure !== 'peak' ||
+      level.indexOf(compress.pressure) <= level.indexOf(intake.pressure) ||
+      level.indexOf(expand.pressure) >= level.indexOf(burn.pressure) ||
+      level.indexOf(exhaust.pressure) > level.indexOf(expand.pressure)) throw new Error('Invalid turbojet pressure sequence.');
+    if (burn.temperature !== 'peak' || cycle.frames.filter(({ temperature }) => temperature === 'peak').length !== 1) {
+      throw new Error('Temperature must peak in Burn.');
+    }
+    if (!compress.shaftTurning || !expand.shaftTurning) throw new Error('The shaft must turn during Compress and Expand.');
+    if (cycle.frames.some(({ thrust }, index) => thrust !== (index === 4))) throw new Error('Thrust appears only at Exhaust.');
+  } else if (cycle.kind === 'refrigerator') {
+    if (cycle.frames.map(({ heat }) => heat).join(',') !== 'none,out,none,in') throw new Error('Invalid refrigerator heat direction.');
+    if (cycle.frames.map(({ phase }) => phase).join(',') !== 'vapour,liquid,cold mixture,vapour') {
+      throw new Error('Invalid refrigerator phase sequence.');
+    }
+    const last = cycle.frames.at(-1)!;
+    if (last.phase !== cycle.inlet.phase || last.pressure !== cycle.inlet.pressure ||
+      cycle.frames.map(({ pressure }) => pressure).join(',') !== 'high,high,low,low') {
+      throw new Error('The refrigerator loop must return to its low-pressure inlet state.');
+    }
+  } else {
+    const first = cycle.frames[0];
+    for (const [index, frame] of cycle.frames.entries()) {
+      if (frame.angle !== index * 90) throw new Error('Coil angles must advance by 90 degrees.');
+      if (frame.rotation !== first.rotation) throw new Error('Motor rotation cannot reverse.');
+      if ((frame.current === first.current) !== (index < 2)) throw new Error('Current must reverse only at the half turn.');
+    }
   }
 }
 
@@ -163,8 +206,8 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   const partIds = new Set(parts.map((part) => part.id));
   if ((value.layout === 'exploded') !== !!value.exploded) throw new Error('Exploded layout requires exploded data.');
   if (value.exploded) {
-    const { outline, parts: positions, strokes, brakeFrames } = value.exploded;
-    if (!!strokes === !!brakeFrames) throw new Error('Choose one exploded stepper.');
+    const { outline, parts: positions, strokes, brakeFrames, machineCycle } = value.exploded;
+    if ([strokes, brakeFrames, machineCycle].filter(Boolean).length !== 1) throw new Error('Choose one exploded stepper.');
     if (Object.keys(positions).length !== partIds.size || [...partIds].some((part) => !Object.hasOwn(positions, part))) {
       throw new Error('Exploded positions must match the assembly parts.');
     }
@@ -184,7 +227,9 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
         throw new Error('Exploded ghost slots need a gap.');
       }
     }
-    if (brakeFrames) {
+    if (machineCycle) {
+      validateMachineCycle(machineCycle, partIds, value.schemaVersion);
+    } else if (brakeFrames) {
       validateBrakeFrames(value.schemaVersion, brakeFrames);
     } else if (strokes) {
       validateStrokes(strokes);

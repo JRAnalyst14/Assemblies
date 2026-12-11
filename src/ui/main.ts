@@ -344,7 +344,10 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
         ?? (assembly.language ? assembly.slots.find((candidate) => candidate.accepts === partId) : undefined)
       : undefined;
     const hint = matching?.whyHere;
-    reason.textContent = result.ok ? '' : hint ?? result.reason;
+    const pendingOrder = engine.currentStep(state);
+    const nextMachineHint = assembly.exploded?.machineCycle && slot && pendingOrder !== null && slot.order !== pendingOrder
+      ? assembly.slots.find(({ order }) => order === pendingOrder)?.whyHere : undefined;
+    reason.textContent = result.ok ? '' : nextMachineHint ?? hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;
     if (result.ok) setSelected();

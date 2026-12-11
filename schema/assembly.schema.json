@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "enum": [22, 23, 24, 25, 26]
+      "enum": [22, 23, 24, 25, 26, 27]
     },
     "id": {
       "$ref": "#/definitions/text"
@@ -219,6 +219,233 @@
               }
             }
           }
+        },
+        "machineCycle": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "frames"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "turbojet"
+                },
+                "frames": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "caption",
+                      "active",
+                      "indicator",
+                      "pressure",
+                      "temperature",
+                      "shaftTurning",
+                      "thrust"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "caption": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "active": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "indicator": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "pressure": {
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "peak"
+                        ]
+                      },
+                      "temperature": {
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "peak"
+                        ]
+                      },
+                      "shaftTurning": {
+                        "type": "boolean"
+                      },
+                      "thrust": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "inlet",
+                "frames"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "refrigerator"
+                },
+                "inlet": {
+                  "type": "object",
+                  "required": [
+                    "phase",
+                    "pressure"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "phase": {
+                      "const": "vapour"
+                    },
+                    "pressure": {
+                      "const": "low"
+                    }
+                  }
+                },
+                "frames": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "caption",
+                      "active",
+                      "indicator",
+                      "phase",
+                      "pressure",
+                      "heat",
+                      "location"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "caption": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "active": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "indicator": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "phase": {
+                        "enum": [
+                          "vapour",
+                          "liquid",
+                          "cold mixture"
+                        ]
+                      },
+                      "pressure": {
+                        "enum": [
+                          "low",
+                          "high"
+                        ]
+                      },
+                      "heat": {
+                        "enum": [
+                          "none",
+                          "out",
+                          "in"
+                        ]
+                      },
+                      "location": {
+                        "$ref": "#/definitions/text"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "frames"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "motor"
+                },
+                "frames": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "caption",
+                      "active",
+                      "indicator",
+                      "current",
+                      "angle",
+                      "force",
+                      "rotation"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "caption": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "active": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "indicator": {
+                        "$ref": "#/definitions/text"
+                      },
+                      "current": {
+                        "enum": [
+                          "forward",
+                          "reverse"
+                        ]
+                      },
+                      "angle": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 359
+                      },
+                      "force": {
+                        "enum": [
+                          "opposed",
+                          "none"
+                        ]
+                      },
+                      "rotation": {
+                        "enum": [
+                          "clockwise",
+                          "counterclockwise"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
         },
         "brakeFrames": {
           "type": "array",

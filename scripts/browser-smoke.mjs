@@ -26,6 +26,9 @@ import git from '../content/assemblies/git-workflow.json' with { type: 'json' };
 import security from '../content/assemblies/security-layers.json' with { type: 'json' };
 import engine from '../content/assemblies/four-stroke-engine.json' with { type: 'json' };
 import brake from '../content/assemblies/hydraulic-disc-brake.json' with { type: 'json' };
+import turbojet from '../content/assemblies/turbojet-engine.json' with { type: 'json' };
+import refrigerator from '../content/assemblies/refrigerator-cycle.json' with { type: 'json' };
+import motor from '../content/assemblies/dc-electric-motor.json' with { type: 'json' };
 import signBasics from '../content/assemblies/how-sign-languages-work.json' with { type: 'json' };
 import flow from '../content/assemblies/asl-fingerspelling-flow.json' with { type: 'json' };
 import hands from '../content/handshapes/asl.json' with { type: 'json' };
@@ -244,7 +247,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, signBasics, flow, ...dataLessons]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, turbojet, refrigerator, motor, signBasics, flow, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -264,18 +267,18 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      assert.equal(await grid.getByRole('link').count(), 21);
-      assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), [
+      const galleryOrder = [
         '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
         ...drinks.map(({ id }) => `#${id}`),
         ...sessions.map(({ id }) => `#${id}`),
         ...systems.map(({ id }) => `#${id}`),
         `#${engine.id}`,
         '#python-data',
-        `#${brake.id}`,
-        `#${signBasics.id}`, `#${flow.id}`,
-      ]);
-      assert.equal(await grid.locator('svg').count(), 21);
+        `#${brake.id}`, `#${signBasics.id}`, `#${flow.id}`,
+        `#${turbojet.id}`, `#${refrigerator.id}`, `#${motor.id}`,
+      ];
+      assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), galleryOrder);
+      assert.equal(await grid.locator('svg').count(), galleryOrder.length);
       const heights = await grid.locator('svg').evaluateAll((previews) =>
         previews.map((svg) => getComputedStyle(svg).height));
       assert.equal(new Set(heights).size, 1);
@@ -437,6 +440,10 @@ try {
     for (const slot of assembly.slots) {
       const { label, info, color } = assembly.parts.find(({ id }) => id === slot.accepts);
       await partButton(desktop, label).scrollIntoViewIfNeeded();
+      if (slot.order === assembly.slots.length) {
+        assert.equal(await desktop.locator('.finale-image').isVisible(), false);
+        activeFinale = await desktop.locator('canvas').screenshot();
+      }
       const from = await center(partButton(desktop, label));
       const to = await slotCenter(desktop, slot);
       await desktop.mouse.move(from.x, from.y);
@@ -450,7 +457,6 @@ try {
       assert.equal(await desktop.locator('.recipe-step[data-state="complete"]').count(), slot.order);
       if (next) assert.equal(await desktop.locator('[aria-current="step"]').getAttribute('value'), String(next.order));
       assert.equal(await partButton(desktop, label).isVisible(), false);
-      if (!next) activeFinale = await desktop.locator('canvas').screenshot();
       await checkLayerColor(desktop, slot, color);
       if (slot.order === 1) {
         assert.equal(await desktop.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
@@ -466,7 +472,6 @@ try {
         assert.equal(await desktop.getByRole('timer', { name: 'Tea leaves time remaining' }).textContent(), '3:00');
       }
     }
-    assert.equal(await desktop.locator('.finale-image').isVisible(), false);
     await checkFinale(desktop);
     await verifyCompletion(desktop, assembly);
     await capture(desktop, 'tutorial-chai-complete-desktop.png');
@@ -1575,7 +1580,7 @@ try {
     for (const reducedMotion of ['reduce', 'no-preference']) {
       const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion }, '#machines');
       await checkRoute(page, 'Machines', 'Machines · Assemblies');
-      assert.equal(await page.locator('#gallery-grid a').count(), 2);
+      assert.equal(await page.locator('#gallery-grid a').count(), 5);
       await page.locator(`#gallery-grid a[href="#${engine.id}"]`).click();
       await checkRoute(page, engine.title, `${engine.title} · Assemblies`);
       const stage = page.locator('.exploded-stage');
@@ -1711,6 +1716,63 @@ try {
       if (screenshotDirectory) await capture(page, `brake-complete-${reducedMotion}.png`);
       await page.close();
       console.log(`390×844 verified brake placement, all frames, and ${reducedMotion} playback.`);
+    }
+
+    for (const [index, lesson] of [turbojet, refrigerator, motor].entries()) {
+      for (const reducedMotion of ['reduce', 'no-preference']) {
+        const previous = [brake, turbojet, refrigerator][index];
+        const page = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion },
+          '');
+        await page.evaluate((id) => localStorage.setItem('assemblies.completed', JSON.stringify([id])), previous.id);
+        await page.reload();
+        await page.getByRole('link', { name: 'Continue: ' + lesson.title }).tap();
+        await checkRoute(page, lesson.title, lesson.title + ' · Assemblies');
+        const stage = page.locator('.exploded-stage');
+        const tray = page.getByRole('group', { name: lesson.title + ' parts' });
+        const controls = page.getByRole('region', { name: lesson.title + ' cycle' });
+        await tray.getByRole('button').first().waitFor();
+        const targets = await stage.locator('button').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON()));
+        for (const [position, target] of targets.entries()) {
+          assert.ok(target.height >= 44);
+          for (const other of targets.slice(position + 1)) {
+            assert.ok(other.left >= target.right || target.left >= other.right || other.top >= target.bottom || target.top >= other.bottom);
+          }
+        }
+        const last = lesson.parts.at(-1);
+        await tray.getByRole('button', { name: last.label, exact: true }).tap();
+        await stage.getByRole('button', { name: 'Step ' + lesson.parts.length + ' slot for ' + last.label }).tap();
+        await page.locator('#reason').getByText(lesson.slots[0].whyHere, { exact: true }).waitFor();
+        for (const [position, part] of lesson.parts.entries()) {
+          await page.locator('#progress').getByText('Step ' + (position + 1) + ' of ' + lesson.parts.length + ' · ' + lesson.slots[position].whyHere, { exact: true }).waitFor();
+          await tray.getByRole('button', { name: part.label, exact: true }).tap();
+          await stage.getByRole('button', { name: 'Step ' + (position + 1) + ' slot for ' + part.label }).tap();
+        }
+        await page.locator('#completion-finale').getByText(lesson.completionText, { exact: true }).waitFor();
+        await controls.waitFor();
+        if (reducedMotion === 'reduce') assert.equal(await controls.getByRole('button', { name: /Play|Pause/ }).count(), 0);
+        else {
+          await controls.getByRole('button', { name: 'Pause' }).tap();
+          const current = await stage.getAttribute('data-machine-frame');
+          await controls.getByRole('button', { name: 'Play' }).tap();
+          await page.waitForFunction((label) => document.querySelector('.exploded-stage').dataset.machineFrame !== label, current);
+          await controls.getByRole('button', { name: 'Pause' }).tap();
+        }
+        for (const frame of lesson.exploded.machineCycle.frames) {
+          const step = controls.getByRole('button', { name: frame.label, exact: true });
+          await step.tap();
+          assert.equal(await step.getAttribute('aria-pressed'), 'true');
+          assert.equal(await stage.getAttribute('data-machine-frame'), frame.label);
+          assert.equal(await stage.locator('.machine-indicator').first().getAttribute('d'), frame.indicator);
+          await controls.getByText(frame.caption, { exact: true }).waitFor();
+        }
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+        assert.ok(await page.locator('.exploded-layout button, .stroke-controls p, .exploded-slot-badge').evaluateAll((nodes) =>
+          nodes.every((node) => parseFloat(getComputedStyle(node).fontSize) >= 12)));
+        if (lesson.nextLesson) assert.equal(await page.locator('#completion-next').getAttribute('href'), '#' + lesson.nextLesson);
+        if (screenshotDirectory) await capture(page, lesson.id + '-' + reducedMotion + '.png');
+        await page.close();
+        console.log('390×844 verified ' + lesson.title + ' all frames, hints, and ' + reducedMotion + ' playback.');
+      }
     }
 
     {

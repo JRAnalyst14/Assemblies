@@ -23,7 +23,8 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   drop: (part: string, slot?: Slot) => void) {
   const model = assembly.exploded!;
   const brakeFrames = model.brakeFrames;
-  const labels = brakeFrames?.map(({ label }) => label) ??
+  const machine = model.machineCycle;
+  const labels = machine?.frames.map(({ label }) => label) ?? brakeFrames?.map(({ label }) => label) ??
     model.strokes!.map(({ stroke }) => stroke[0].toUpperCase() + stroke.slice(1));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.createElement('div');
@@ -41,14 +42,17 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   const pressure = brakeFrames && svg('path', { d: model.parts.hose.shape, class: 'brake-pressure',
     transform: 'translate(' + model.parts.hose.assembled.x + ' ' + model.parts.hose.assembled.y + ')' });
   if (pressure) drawing.append(pressure);
+  const machineIndicator = svg('path', { class: 'machine-indicator' });
+  const thrust = svg('path', { d: 'M261 428v-59m-9 12 9-12 9 12', class: 'machine-indicator' });
+  if (machine) drawing.append(machineIndicator, thrust);
   stage.append(drawing);
   const tray = document.createElement('div');
   tray.className = 'exploded-tray';
   tray.setAttribute('role', 'group');
-  tray.setAttribute('aria-label', brakeFrames ? 'Brake parts' : 'Engine parts');
+  tray.setAttribute('aria-label', machine ? assembly.title + ' parts' : brakeFrames ? 'Brake parts' : 'Engine parts');
   const controls = document.createElement('section');
   controls.className = 'stroke-controls';
-  controls.setAttribute('aria-label', brakeFrames ? 'Brake cycle' : 'Engine strokes');
+  controls.setAttribute('aria-label', machine ? assembly.title + ' cycle' : brakeFrames ? 'Brake cycle' : 'Engine strokes');
   const strokeButtons = document.createElement('div');
   strokeButtons.className = 'stroke-buttons';
   const caption = document.createElement('p');
@@ -63,7 +67,10 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   const graphics = new Map(Object.entries(model.parts).map(([id, part]) => {
     const handleStart = brakeFrames && id === 'lever' ? part.shape.lastIndexOf('M') : -1;
     const fixedShape = handleStart > 0 ? part.shape.slice(0, handleStart) : part.shape;
-    const path = svg('path', { class: 'engine-part', d: part.shape });
+    const partClass = machine?.kind === 'turbojet' && id === 'turbine' ? 'engine-part turbine-blades'
+      : machine?.kind === 'refrigerator' && ['condenser', 'evaporator', 'tubing'].includes(id)
+        ? 'engine-part refrigerant-line' : 'engine-part';
+    const path = svg('path', { class: partClass, d: part.shape });
     if (brakeFrames && id === 'rotor') path.setAttribute('fill-rule', 'evenodd');
     const group = svg('g');
     group.append(path);
@@ -82,7 +89,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     const guide = svg('line', { class: 'engine-leader', x1: part.exploded.x, y1: part.exploded.y,
       x2: part.assembled.x, y2: part.assembled.y });
     guides.append(guide, ghost);
-    return [id, { group, path, fixedShape, handle, ghost, ghostTransform, part, fit, shift, box }];
+    return [id, { group, path, fixedShape, handle, ghost, ghostTransform, part, fit, shift, box, partClass }];
   }));
 
   const targetSlots = new Map<Element, Slot>();
@@ -110,11 +117,11 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   drawing.append(floating);
   const partButtons = new Map(assembly.parts.map(({ id, label }) => {
     const tile = button(label);
-    const { box, part, fit, shift } = graphics.get(id)!;
+    const { box, part, fit, shift, partClass } = graphics.get(id)!;
     const icon = svg('svg', {
       viewBox: [box.x - 4, box.y - 4, box.width + 8, box.height + 8].join(' '), 'aria-hidden': 'true',
     });
-    icon.append(svg('path', { class: 'engine-part', d: part.shape }));
+    icon.append(svg('path', { class: partClass, d: part.shape }));
     tile.prepend(icon);
     tray.append(tile);
 
@@ -229,12 +236,43 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
       ' · Rotor ' + (frame.rotorSpeed < 0.5 ? 'slow' : frame.rotorSpeed < 1 ? 'slowing' : 'fast');
   }
 
+  function drawMachine(index: number, progress: number, still: boolean) {
+    if (!machine) return '';
+    const frame = machine.frames[index];
+    if (current !== index) {
+      if (current >= 0) graphics.get(machine.frames[current].active)?.group.classList.remove('machine-active');
+      graphics.get(frame.active)!.group.classList.add('machine-active');
+      machineIndicator.setAttribute('d', frame.indicator);
+      stage.dataset.machineFrame = frame.label;
+    }
+    machineIndicator.style.opacity = String(still ? 1 : .76 + .24 * Math.sin(Math.PI * progress));
+    if (machine.kind === 'turbojet') {
+      const { pressure, temperature, shaftTurning, thrust: showThrust } = machine.frames[index];
+      thrust.style.display = showThrust ? '' : 'none';
+      const scale = still || !shaftTurning ? 1 : .72 + .28 * Math.cos(progress * Math.PI * 2);
+      transform('shaft', model.parts.shaft.assembled, 'scale(' + scale + ' 1)');
+      return 'Pressure ' + pressure + ' · Temperature ' + temperature +
+        ' · Shaft ' + (shaftTurning ? 'turning' : 'still') + (showThrust ? ' · Thrust ↑' : '');
+    }
+    if (machine.kind === 'refrigerator') {
+      const { phase, pressure, heat, location } = machine.frames[index];
+      return location + ' · ' + phase + ' · Pressure ' + pressure +
+        (heat === 'none' ? '' : ' · Heat ' + (heat === 'in' ? 'enters' : 'leaves'));
+    }
+    const { angle, current: currentDirection, force, rotation } = machine.frames[index];
+    const degrees = (angle + (still ? 0 : progress * 90)) * (rotation === 'clockwise' ? 1 : -1);
+    for (const id of ['coil', 'commutator']) transform(id, model.parts[id].assembled, 'rotate(' + degrees + ')');
+    return 'Coil current ' + currentDirection + ' · Angle ' + angle + '° · ' + rotation +
+      (force === 'none' ? ' · At the flip point' : ' · Opposing forces');
+  }
+
   function draw(index: number, progress: number, still: boolean) {
-    const status = brakeFrames ? drawBrake(index, progress, still) : drawEngine(index, progress, still);
+    const status = machine ? drawMachine(index, progress, still)
+      : brakeFrames ? drawBrake(index, progress, still) : drawEngine(index, progress, still);
     if (current === index) return;
     current = index;
     steps.forEach((step, rank) => step.setAttribute('aria-pressed', String(rank === index)));
-    caption.textContent = (brakeFrames ?? model.strokes!)[index].caption;
+    caption.textContent = (machine?.frames ?? brakeFrames ?? model.strokes!)[index].caption;
     states.textContent = status;
   }
 
@@ -252,8 +290,8 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     if (reduce.matches) return;
     const clock = { phase };
     play.textContent = 'Pause';
-    cycle = gsap.to(clock, { phase: phase + 4, duration: 5.6, ease: 'none', repeat: -1, onUpdate() {
-      phase = clock.phase % 4;
+    cycle = gsap.to(clock, { phase: phase + labels.length, duration: labels.length * 1.4, ease: 'none', repeat: -1, onUpdate() {
+      phase = clock.phase % labels.length;
       draw(Math.floor(phase), phase % 1, false);
     } });
   }
@@ -286,9 +324,11 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     guides.style.display = '';
     spark.style.display = arrow.style.display = gas.style.display = 'none';
     if (pressure) pressure.style.opacity = '0';
+    machineIndicator.style.display = thrust.style.display = 'none';
     for (const key of Object.keys(stage.dataset)) delete stage.dataset[key];
     for (const { group, path, fixedShape, handle, ghost, ghostTransform } of graphics.values()) {
       group.style.display = 'none';
+      group.classList.remove('machine-active');
       path.setAttribute('d', fixedShape);
       handle?.removeAttribute('transform');
       group.setAttribute('transform', ghostTransform);
@@ -315,9 +355,10 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
       for (const target of slotButtons.values()) target.hidden = true;
       function ready() {
         shown = true;
-        drawing.setAttribute('viewBox', brakeFrames ? '32 62 260 345' : '61 65 238 380');
+        drawing.setAttribute('viewBox', machine ? '0 0 360 520' : brakeFrames ? '32 62 260 345' : '61 65 238 380');
         controls.hidden = false;
-        if (!brakeFrames) spark.style.display = arrow.style.display = gas.style.display = '';
+        if (machine) machineIndicator.style.display = '';
+        else if (!brakeFrames) spark.style.display = arrow.style.display = gas.style.display = '';
         stage.dataset.assembled = 'true';
         frame(0);
         motionChanged();

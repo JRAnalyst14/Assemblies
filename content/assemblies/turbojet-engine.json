@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 27,
+  "id": "turbojet-engine",
+  "title": "Turbojet Engine",
+  "category": "Machines",
+  "section": "machines",
+  "order": 30,
+  "accent": "#795714",
+  "layout": "exploded",
+  "level": "Beginner",
+  "summary": "Build a simplified turbojet and follow the air through it.",
+  "keyIdea": "In this simplified turbojet, the turbine turns the compressor and fast exhaust produces thrust. A turbofan adds a large fan that moves some air around the engine core. This is a simplified model, not a maintenance or repair guide.",
+  "completionText": "You assembled a turbojet and can now follow its airflow from inlet to nozzle.",
+  "methodTitle": "Parts",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "sources": [
+    {
+      "name": "NASA Glenn: Turbojet engines",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/aturbj.html"
+    },
+    {
+      "name": "NASA Glenn: Turbofan engines",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/Animation/turbtyp/etfr.html"
+    },
+    {
+      "name": "FAA: Airplane Flying Handbook, transition to jet-powered airplanes",
+      "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/17_afh_ch16.pdf"
+    }
+  ],
+  "parts": [
+    {
+      "id": "inlet",
+      "label": "Air inlet",
+      "kit": "Turbojet Engine",
+      "info": "The inlet lets outside air enter the engine."
+    },
+    {
+      "id": "compressor",
+      "label": "Compressor",
+      "kit": "Turbojet Engine",
+      "info": "The compressor squeezes the incoming air to raise its pressure."
+    },
+    {
+      "id": "chamber",
+      "label": "Combustion chamber",
+      "kit": "Turbojet Engine",
+      "info": "Fuel is added to the compressed air and burns inside the chamber."
+    },
+    {
+      "id": "turbine",
+      "label": "Turbine",
+      "kit": "Turbojet Engine",
+      "info": "Hot gas expands through the turbine and turns it."
+    },
+    {
+      "id": "shaft",
+      "label": "Shaft",
+      "kit": "Turbojet Engine",
+      "info": "The shaft carries the turbine’s rotation to the compressor."
+    },
+    {
+      "id": "nozzle",
+      "label": "Exhaust nozzle",
+      "kit": "Turbojet Engine",
+      "info": "Gas speeds out through the nozzle and produces thrust."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-inlet",
+      "accepts": "inlet",
+      "x": 158,
+      "y": 81,
+      "order": 1,
+      "whyHere": "Fit the air inlet.",
+      "recipe": {
+        "instruction": "The inlet lets outside air enter the engine."
+      }
+    },
+    {
+      "id": "slot-compressor",
+      "accepts": "compressor",
+      "x": 158,
+      "y": 179,
+      "order": 2,
+      "whyHere": "Fit the compressor.",
+      "recipe": {
+        "instruction": "The compressor squeezes the incoming air to raise its pressure."
+      }
+    },
+    {
+      "id": "slot-chamber",
+      "accepts": "chamber",
+      "x": 158,
+      "y": 283,
+      "order": 3,
+      "whyHere": "Fit the combustion chamber.",
+      "recipe": {
+        "instruction": "Fuel is added to the compressed air and burns inside the chamber."
+      }
+    },
+    {
+      "id": "slot-turbine",
+      "accepts": "turbine",
+      "x": 158,
+      "y": 388,
+      "order": 4,
+      "whyHere": "Fit the turbine.",
+      "recipe": {
+        "instruction": "Hot gas expands through the turbine and turns it."
+      }
+    },
+    {
+      "id": "slot-shaft",
+      "accepts": "shaft",
+      "x": 844,
+      "y": 283,
+      "order": 5,
+      "whyHere": "Fit the shaft.",
+      "recipe": {
+        "instruction": "The shaft carries the turbine’s rotation to the compressor."
+      }
+    },
+    {
+      "id": "slot-nozzle",
+      "accepts": "nozzle",
+      "x": 158,
+      "y": 497,
+      "order": 6,
+      "whyHere": "Fit the exhaust nozzle.",
+      "recipe": {
+        "instruction": "Gas speeds out through the nozzle and produces thrust."
+      }
+    }
+  ],
+  "exploded": {
+    "outline": "M120 42Q105 58 115 110L122 190Q100 248 119 303L114 366L144 455M240 42Q255 58 245 110L238 190Q260 248 241 303L246 366L216 455",
+    "parts": {
+      "inlet": {
+        "exploded": {
+          "x": 57,
+          "y": 70
+        },
+        "assembled": {
+          "x": 180,
+          "y": 76
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-43-24H43L30 24H-30ZM-35-13H35M-27 2H27"
+      },
+      "compressor": {
+        "exploded": {
+          "x": 57,
+          "y": 155
+        },
+        "assembled": {
+          "x": 180,
+          "y": 155
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-40-31H40L28 31H-28ZM-34-21l68 8m-66 4 62 7m-58 5 54 6m-50 6 46 5"
+      },
+      "chamber": {
+        "exploded": {
+          "x": 57,
+          "y": 245
+        },
+        "assembled": {
+          "x": 180,
+          "y": 245
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-41-35Q-47 0-39 35H39Q47 0 41-35ZM0 21C-24 15-15 0-6-8Q-4 2 1 0Q10-8 7-20Q23-2 13 13Q9 20 0 21Z"
+      },
+      "turbine": {
+        "exploded": {
+          "x": 57,
+          "y": 336
+        },
+        "assembled": {
+          "x": 180,
+          "y": 336
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-36-25H36L42 25H-42ZM-29-15l20 30h-11l-17-27Zm22 0 20 30H2l-17-27Zm22 0 20 30H24L7-12Z"
+      },
+      "shaft": {
+        "exploded": {
+          "x": 304,
+          "y": 245
+        },
+        "assembled": {
+          "x": 180,
+          "y": 245
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-4-95H4V95H-4ZM-9-83H9V-72H-9ZM-9 72H9V83H-9Z"
+      },
+      "nozzle": {
+        "exploded": {
+          "x": 57,
+          "y": 431
+        },
+        "assembled": {
+          "x": 180,
+          "y": 422
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-43-24H43L24 12L20 36H-20L-24 12ZM-25 18H25"
+      }
+    },
+    "machineCycle": {
+      "kind": "turbojet",
+      "frames": [
+        {
+          "label": "Intake",
+          "active": "inlet",
+          "indicator": "M180 31v59m-8-10 8 10 8-10",
+          "caption": "Air enters the inlet.",
+          "pressure": "low",
+          "temperature": "low",
+          "shaftTurning": true,
+          "thrust": false
+        },
+        {
+          "label": "Compress",
+          "active": "compressor",
+          "indicator": "M216 119v66m-8-10 8 10 8-10",
+          "caption": "The compressor raises the air pressure.",
+          "pressure": "peak",
+          "temperature": "medium",
+          "shaftTurning": true,
+          "thrust": false
+        },
+        {
+          "label": "Burn",
+          "active": "chamber",
+          "indicator": "M214 212v64m-8-10 8 10 8-10",
+          "caption": "Added fuel burns, making the gas hottest here.",
+          "pressure": "high",
+          "temperature": "peak",
+          "shaftTurning": true,
+          "thrust": false
+        },
+        {
+          "label": "Expand",
+          "active": "turbine",
+          "indicator": "M217 307v65m-8-10 8 10 8-10",
+          "caption": "The expanding gas turns the turbine, and the shaft drives the compressor.",
+          "pressure": "medium",
+          "temperature": "high",
+          "shaftTurning": true,
+          "thrust": false
+        },
+        {
+          "label": "Exhaust",
+          "active": "nozzle",
+          "indicator": "M180 405v72m-8-10 8 10 8-10",
+          "caption": "Fast exhaust leaves the nozzle and the engine is pushed the other way.",
+          "pressure": "low",
+          "temperature": "medium",
+          "shaftTurning": true,
+          "thrust": true
+        }
+      ]
+    }
+  },
+  "nextLesson": "refrigerator-cycle"
+}

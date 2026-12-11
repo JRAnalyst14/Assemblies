@@ -1315,3 +1315,8 @@ button:focus-visible {
 .handshape-review-notes { grid-area: review; color: var(--mutedInk); font-size: 14px; text-align: start; }
 .handshape-review-notes p { margin: 0; }
 .handshape-review-notes a { color: var(--accent); }
+
+.machine-indicator { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.machine-active .engine-part { fill: color-mix(in srgb, var(--accent) 14%, var(--paper)); stroke-width: 3; }
+.engine-part.turbine-blades { fill: #F8CF88; }
+.engine-part.refrigerant-line { fill: none; }

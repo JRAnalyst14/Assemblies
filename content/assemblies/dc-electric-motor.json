@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 27,
+  "id": "dc-electric-motor",
+  "title": "DC Electric Motor",
+  "category": "Machines",
+  "section": "machines",
+  "order": 32,
+  "accent": "#795714",
+  "layout": "exploded",
+  "level": "Beginner",
+  "summary": "Build a simplified brushed DC motor and see how a coil keeps turning.",
+  "keyIdea": "In this simplified brushed motor, the commutator reverses the coil current every half turn so the turning force keeps the same direction. This is a simplified model, not a maintenance or repair guide.",
+  "completionText": "You assembled a motor that keeps turning as the current in its coil reverses.",
+  "methodTitle": "Parts",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "sources": [
+    {
+      "name": "Northwestern University: Brushed DC motor theory",
+      "url": "https://hades.mech.northwestern.edu/index.php/Brushed_DC_Motor_Theory"
+    },
+    {
+      "name": "OpenStax University Physics: Force and torque on a current loop",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-5-force-and-torque-on-a-current-loop"
+    },
+    {
+      "name": "Georgia State University HyperPhysics: Commutator and brushes",
+      "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/magnetic/comtat.html"
+    }
+  ],
+  "parts": [
+    {
+      "id": "magnets",
+      "label": "Permanent magnets",
+      "kit": "DC Electric Motor",
+      "info": "The magnets supply a field around the coil."
+    },
+    {
+      "id": "coil",
+      "label": "Armature coil",
+      "kit": "DC Electric Motor",
+      "info": "Current in the coil experiences forces in the magnetic field that turn it."
+    },
+    {
+      "id": "commutator",
+      "label": "Commutator",
+      "kit": "DC Electric Motor",
+      "info": "The split commutator reverses the coil current every half turn."
+    },
+    {
+      "id": "brushes",
+      "label": "Brushes",
+      "kit": "DC Electric Motor",
+      "info": "The brushes carry current between the battery circuit and the rotating commutator."
+    },
+    {
+      "id": "battery",
+      "label": "Battery",
+      "kit": "DC Electric Motor",
+      "info": "The battery supplies current to the coil through the brushes and commutator."
+    },
+    {
+      "id": "shaft",
+      "label": "Shaft",
+      "kit": "DC Electric Motor",
+      "info": "The shaft turns with the armature."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-magnets",
+      "accepts": "magnets",
+      "x": 150,
+      "y": 149,
+      "order": 1,
+      "whyHere": "Fit the permanent magnets.",
+      "recipe": {
+        "instruction": "The magnets supply a field around the coil."
+      }
+    },
+    {
+      "id": "slot-coil",
+      "accepts": "coil",
+      "x": 842,
+      "y": 149,
+      "order": 2,
+      "whyHere": "Fit the armature coil.",
+      "recipe": {
+        "instruction": "Current in the coil experiences forces in the magnetic field that turn it."
+      }
+    },
+    {
+      "id": "slot-commutator",
+      "accepts": "commutator",
+      "x": 842,
+      "y": 318,
+      "order": 3,
+      "whyHere": "Fit the commutator.",
+      "recipe": {
+        "instruction": "The split commutator reverses the coil current every half turn."
+      }
+    },
+    {
+      "id": "slot-brushes",
+      "accepts": "brushes",
+      "x": 158,
+      "y": 318,
+      "order": 4,
+      "whyHere": "Fit the brushes.",
+      "recipe": {
+        "instruction": "The brushes carry current between the battery circuit and the rotating commutator."
+      }
+    },
+    {
+      "id": "slot-battery",
+      "accepts": "battery",
+      "x": 158,
+      "y": 495,
+      "order": 5,
+      "whyHere": "Fit the battery.",
+      "recipe": {
+        "instruction": "The battery supplies current to the coil through the brushes and commutator."
+      }
+    },
+    {
+      "id": "slot-shaft",
+      "accepts": "shaft",
+      "x": 842,
+      "y": 470,
+      "order": 6,
+      "whyHere": "Fit the shaft.",
+      "recipe": {
+        "instruction": "The shaft turns with the armature."
+      }
+    }
+  ],
+  "exploded": {
+    "outline": "M60 159V61q0-13 13-13h214q13 0 13 13v98M60 214v108q0 13 13 13h214q13 0 13-13V214M134 317v61h30v23m62-84v61h-30v23M122 466h116",
+    "parts": {
+      "magnets": {
+        "exploded": {
+          "x": 54,
+          "y": 129
+        },
+        "assembled": {
+          "x": 180,
+          "y": 196
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-102-46h40v92h-40ZM62-46h40v92H62ZM-90 17v-34l16 34v-34M90-14q-20-8-17 3 1 6 10 9 14 5 6 15-6 6-16 0"
+      },
+      "coil": {
+        "exploded": {
+          "x": 303,
+          "y": 129
+        },
+        "assembled": {
+          "x": 180,
+          "y": 196
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-43-22H43V22H-43ZM-35-14H35V14H-35ZM-12 22v15m24-15v15"
+      },
+      "commutator": {
+        "exploded": {
+          "x": 303,
+          "y": 276
+        },
+        "assembled": {
+          "x": 180,
+          "y": 286
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-5-23a24 24 0 0 0 0 46ZM5-23a24 24 0 0 1 0 46Z"
+      },
+      "brushes": {
+        "exploded": {
+          "x": 57,
+          "y": 276
+        },
+        "assembled": {
+          "x": 180,
+          "y": 286
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-51-9h25v18h-25ZM26-9h25v18H26ZM-46 10v22m92-22v22"
+      },
+      "battery": {
+        "exploded": {
+          "x": 57,
+          "y": 429
+        },
+        "assembled": {
+          "x": 180,
+          "y": 429
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-40-20h80v40h-80ZM-23-28h12v8m21 0v-8h12v8M-23 0h14m-7-7v14M10 0h14"
+      },
+      "shaft": {
+        "exploded": {
+          "x": 303,
+          "y": 407
+        },
+        "assembled": {
+          "x": 180,
+          "y": 198
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-5-105H5v210H-5ZM-13-95h26v12h-26ZM-13 83h26v12h-26Z"
+      }
+    },
+    "machineCycle": {
+      "kind": "motor",
+      "frames": [
+        {
+          "label": "Current flows",
+          "active": "brushes",
+          "indicator": "M134 367v-39m-7 10 7-10 7 10M226 328v39m-7-10 7 10 7-10",
+          "caption": "Current travels through the brushes and commutator into the coil.",
+          "angle": 0,
+          "current": "forward",
+          "force": "opposed",
+          "rotation": "clockwise"
+        },
+        {
+          "label": "Coil turns",
+          "active": "coil",
+          "indicator": "M127 173v-32m-7 10 7-10 7 10M233 219v32m-7-10 7 10 7-10",
+          "caption": "Opposing forces in the magnetic field turn the coil.",
+          "angle": 90,
+          "current": "forward",
+          "force": "opposed",
+          "rotation": "clockwise"
+        },
+        {
+          "label": "Commutator flips",
+          "active": "commutator",
+          "indicator": "M134 328v39m-7-10 7 10 7-10M226 367v-39m-7 10 7-10 7 10",
+          "caption": "At the half turn, the commutator reverses current through the coil.",
+          "angle": 180,
+          "current": "reverse",
+          "force": "none",
+          "rotation": "clockwise"
+        },
+        {
+          "label": "Keeps spinning",
+          "active": "shaft",
+          "indicator": "M127 219v32m-7-10 7 10 7-10M233 173v-32m-7 10 7-10 7 10",
+          "caption": "The reversed current lets the coil keep turning the same way.",
+          "angle": 270,
+          "current": "reverse",
+          "force": "opposed",
+          "rotation": "clockwise"
+        }
+      ]
+    }
+  }
+}
