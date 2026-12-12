@@ -186,6 +186,13 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   } else if (value.slots.some(({ code }) => code !== undefined)) {
     throw new Error('Slot code requires an assembly language.');
   }
+  for (const part of value.parts) {
+    if (!part.sources) continue;
+    if (new Set(part.sources.map(({ url }) => url)).size !== part.sources.length ||
+        part.sources.some(({ url }) => !url.startsWith('https://') || !URL.canParse(url))) {
+      throw new Error('Part sources need distinct HTTPS URLs: ' + part.id);
+    }
+  }
   for (const source of value.sources ?? []) {
     if (!URL.canParse(source.url)) throw new Error(`Invalid recipe source URL for "${source.name}".`);
   }

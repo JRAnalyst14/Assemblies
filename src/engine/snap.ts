@@ -56,6 +56,7 @@ export interface Exploded {
 }
 
 export interface Part {
+  sources?: { name: string; url: string }[];
   handshape?: string;
   id: string;
   label: string;
@@ -114,6 +115,7 @@ export interface Assembly {
   accent: string;
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline' | 'stack' | 'exploded' | 'handshape';
+  learningAidNote?: string;
   learningAid?: { name: string; url: string }[];
   exploded?: Exploded;
   diagram?: { lanes: string[]; messages?: boolean };

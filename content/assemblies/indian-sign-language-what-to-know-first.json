@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 26,
+  "completionText": "You built a map of Indian Sign Language and found places to keep learning.",
+  "section": "communication",
+  "category": "Sign languages",
+  "level": "Beginner",
+  "accent": "#874432",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "learningAid": [
+    {
+      "name": "ISLRTC dictionary",
+      "url": "https://islrtc.nic.in/"
+    },
+    {
+      "name": "ISLRTC Awareness Material",
+      "url": "https://islrtc.nic.in/document-category/awareness-material/"
+    },
+    {
+      "name": "ISLRTC Deaf teacher diploma",
+      "url": "https://islrtc.nic.in/dtisl/"
+    },
+    {
+      "name": "NAD India",
+      "url": "https://www.nadindia.org/"
+    },
+    {
+      "name": "CIET/NCERT basic ISL course",
+      "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
+    }
+  ],
+  "id": "indian-sign-language-what-to-know-first",
+  "title": "Indian Sign Language: What to Know First",
+  "summary": "Build a map of what ISL is and where to learn more.",
+  "keyIdea": "Start with Deaf ISL teachers and expect to encounter more than one way to sign some things.",
+  "layout": "stack",
+  "methodTitle": "Your ISL map",
+  "minutes": 4,
+  "order": 30,
+  "sources": [
+    {
+      "name": "ISLRTC: Dictionary FAQ",
+      "url": "https://islrtc.nic.in/faq/"
+    },
+    {
+      "name": "Ulrike Zeshan: Sign Language in Indo-Pakistan",
+      "url": "https://www.benjamins.com/catalog/z.101"
+    },
+    {
+      "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
+      "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+    },
+    {
+      "name": "People’s Linguistic Survey of India: Sign-language volume",
+      "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+    },
+    {
+      "name": "World Federation of the Deaf: Deaf leadership in teaching sign languages",
+      "url": "https://wfdeaf.org/wp-content/uploads/2023/03/Position-Paper-on-the-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages.pdf"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Deaf community",
+      "info": "Indian Sign Language (ISL) is a natural language used in Deaf communities in India. Hearing family members and interpreters can use it too.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "Ulrike Zeshan: Sign Language in Indo-Pakistan",
+          "url": "https://www.benjamins.com/catalog/z.101"
+        },
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
+          "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "label": "Its own grammar",
+      "info": "ISL has its own grammar. It is not Hindi or English expressed through signs. Signed languages differ, and ISL and American Sign Language (ASL) are different languages.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "Ulrike Zeshan: Sign Language in Indo-Pakistan",
+          "url": "https://www.benjamins.com/catalog/z.101"
+        },
+        {
+          "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
+          "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+        },
+        {
+          "name": "NIDCD: What Is American Sign Language?",
+          "url": "https://www.nidcd.nih.gov/health/american-sign-language?nav=tw"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "label": "Dictionary",
+      "info": "The Indian Sign Language Research and Training Centre (ISLRTC) publishes a video dictionary you can search in English or Hindi. Some entries show regional alternatives.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "People’s Linguistic Survey of India: Sign-language volume",
+          "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "label": "Regional variation",
+      "info": "Numbers and colours are among the signs that can vary by region. A dictionary entry can show one form without telling you which form people use elsewhere.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "People’s Linguistic Survey of India: Sign-language volume",
+          "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+        },
+        {
+          "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
+          "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "label": "Spelling systems",
+      "info": "A two-handed alphabet for Latin letters is widely described. One-handed spelling has also been reported in some communities.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
+          "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+        },
+        {
+          "name": "ISLRTC Awareness Material",
+          "url": "https://islrtc.nic.in/document-category/awareness-material/"
+        },
+        {
+          "name": "People’s Linguistic Survey of India: Sign-language volume",
+          "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "label": "Deaf teachers",
+      "info": "Look for Deaf ISL teachers and ask Deaf signers to review learning materials. Start with the ISLRTC teaching diploma, NAD India or the CIET/NCERT basic course.",
+      "kit": "Communication",
+      "sources": [
+        {
+          "name": "World Federation of the Deaf: Deaf leadership in teaching sign languages",
+          "url": "https://wfdeaf.org/wp-content/uploads/2023/03/Position-Paper-on-the-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages.pdf"
+        },
+        {
+          "name": "ISLRTC Deaf teacher diploma",
+          "url": "https://islrtc.nic.in/dtisl/"
+        },
+        {
+          "name": "NAD India",
+          "url": "https://www.nadindia.org/"
+        },
+        {
+          "name": "CIET/NCERT basic ISL course",
+          "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "order": 1,
+      "x": 100,
+      "y": 205,
+      "whyHere": "Place Deaf community next.",
+      "recipe": {
+        "instruction": "Indian Sign Language (ISL) is a natural language used in Deaf communities in India. Hearing family members and interpreters can use it too."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "order": 2,
+      "x": 260,
+      "y": 205,
+      "whyHere": "Place Its own grammar next.",
+      "recipe": {
+        "instruction": "ISL has its own grammar. It is not Hindi or English expressed through signs. Signed languages differ, and ISL and American Sign Language (ASL) are different languages."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "order": 3,
+      "x": 420,
+      "y": 205,
+      "whyHere": "Place Dictionary next.",
+      "recipe": {
+        "instruction": "The Indian Sign Language Research and Training Centre (ISLRTC) publishes a video dictionary you can search in English or Hindi. Some entries show regional alternatives."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "order": 4,
+      "x": 580,
+      "y": 205,
+      "whyHere": "Place Regional variation next.",
+      "recipe": {
+        "instruction": "Numbers and colours are among the signs that can vary by region. A dictionary entry can show one form without telling you which form people use elsewhere."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "order": 5,
+      "x": 740,
+      "y": 205,
+      "whyHere": "Place Spelling systems next.",
+      "recipe": {
+        "instruction": "A two-handed alphabet for Latin letters is widely described. One-handed spelling has also been reported in some communities."
+      }
+    },
+    {
+      "id": "slot-6",
+      "accepts": "part-6",
+      "order": 6,
+      "x": 900,
+      "y": 205,
+      "whyHere": "Place Deaf teachers next.",
+      "recipe": {
+        "instruction": "Look for Deaf ISL teachers and ask Deaf signers to review learning materials. Start with the ISLRTC teaching diploma, NAD India or the CIET/NCERT basic course."
+      }
+    }
+  ],
+  "learningAidNote": "This lesson has not yet been reviewed by a Deaf ISL signer."
+}
