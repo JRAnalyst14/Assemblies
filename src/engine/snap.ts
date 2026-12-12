@@ -73,7 +73,8 @@ export interface Part {
     | 'move-mini-squat' | 'move-wall-press' | 'move-side-lift' | 'move-calf-raise'
     | 'system-browser' | 'system-server' | 'system-lock' | 'system-certificate'
     | 'system-folder' | 'system-stage' | 'system-repo' | 'system-remote' | 'system-shield'
-    | 'sign-hand' | 'sign-location' | 'sign-movement' | 'sign-orientation' | 'sign-face';
+    | 'sign-hand' | 'sign-location' | 'sign-movement' | 'sign-orientation' | 'sign-face'
+    | 'isl-community' | 'isl-grammar' | 'isl-dictionary' | 'isl-regions' | 'isl-spelling' | 'isl-teacher';
   command?: string;
   color?: string;
   quantity?: string;

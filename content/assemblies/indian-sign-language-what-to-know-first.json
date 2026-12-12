@@ -80,7 +80,8 @@
           "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
           "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
         }
-      ]
+      ],
+      "icon": "isl-community"
     },
     {
       "id": "part-2",
@@ -100,7 +101,8 @@
           "name": "NIDCD: What Is American Sign Language?",
           "url": "https://www.nidcd.nih.gov/health/american-sign-language?nav=tw"
         }
-      ]
+      ],
+      "icon": "isl-grammar"
     },
     {
       "id": "part-3",
@@ -116,7 +118,8 @@
           "name": "People’s Linguistic Survey of India: Sign-language volume",
           "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
         }
-      ]
+      ],
+      "icon": "isl-dictionary"
     },
     {
       "id": "part-4",
@@ -136,7 +139,8 @@
           "name": "Rehabilitation Council of India: Indian Deaf Community and Culture",
           "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
         }
-      ]
+      ],
+      "icon": "isl-regions"
     },
     {
       "id": "part-5",
@@ -156,7 +160,8 @@
           "name": "People’s Linguistic Survey of India: Sign-language volume",
           "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
         }
-      ]
+      ],
+      "icon": "isl-spelling"
     },
     {
       "id": "part-6",
@@ -180,7 +185,8 @@
           "name": "CIET/NCERT basic ISL course",
           "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
         }
-      ]
+      ],
+      "icon": "isl-teacher"
     }
   ],
   "slots": [

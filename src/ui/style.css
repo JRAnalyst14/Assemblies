@@ -1320,3 +1320,15 @@ button:focus-visible {
 .machine-active .engine-part { fill: color-mix(in srgb, var(--accent) 14%, var(--paper)); stroke-width: 3; }
 .engine-part.turbine-blades { fill: #F8CF88; }
 .engine-part.refrigerant-line { fill: none; }
+
+.isl-orientation .stack-bench button {
+  justify-content: flex-start;
+  text-align: start;
+}
+.isl-orientation .session-part-name { font-size: 14px; }
+.isl-orientation .method-badge { flex: 0 0 auto; }
+.isl-orientation .stack-bench[hidden] + .stack-slots {
+  width: min(100%, max(320px, 80%));
+  margin-inline: auto;
+}
+.recipe-step .sources-button { min-height: 32px; font-size: 12px; }

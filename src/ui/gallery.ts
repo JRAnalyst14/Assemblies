@@ -38,6 +38,18 @@ export function createPreview(assembly: Assembly, key: string) {
     }
     return { svg, stop() {}, replay() {}, fitLabels() {} };
   }
+  if (assembly.id === 'indian-sign-language-what-to-know-first') {
+    const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
+    for (const [index, part] of assembly.parts.entries()) {
+      const x = 63 + index % 3 * 68;
+      const y = 24 + Math.floor(index / 3) * 68;
+      svg.append(svgElement('rect', { x, y, width: 58, height: 54, rx: 8,
+        fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 2 }));
+      if (part.icon) svg.append(svgElement('image', { x: x + 14, y: y + 12, width: 30, height: 30,
+        href: icons['../assets/icons/' + part.icon + '.svg'] }));
+    }
+    return { svg, stop() {}, replay() {}, fitLabels() {} };
+  }
   if (assembly.section === 'communication') {
     const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
     svg.append(svgElement('path', {

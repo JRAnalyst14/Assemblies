@@ -18,6 +18,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const reviewOptions = import.meta.env.DEV || import.meta.env.MODE === 'preview'
     ? new URLSearchParams(location.search) : undefined;
   const revealHandshapeLabels = reviewOptions?.get('reveal') === '1';
+  const orientation = assembly.id === 'indian-sign-language-what-to-know-first';
+  layout.classList.toggle('isl-orientation', orientation);
   const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';
   layout.classList.toggle('session-timeline', session);
@@ -29,14 +31,14 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   bench.setAttribute('role', 'group');
   bench.setAttribute('aria-label', session ? 'Session blocks on the bench' :
     defence ? 'Security layers on the bench' : handshape ? 'Handshapes on the bench' :
-      communication ? 'Parts of a sign on the bench' : 'Code blocks on the bench');
+      orientation ? 'ISL map parts on the bench' : communication ? 'Parts of a sign on the bench' : 'Code blocks on the bench');
   const slots = document.createElement('div');
   slots.className = 'stack-slots';
   if (communication) {
     slots.setAttribute('role', 'group');
     const word = assembly.slots.toSorted((a, b) => a.order - b.order)
       .map(({ accepts }) => assembly.parts.find(({ id }) => id === accepts)!.label).join('');
-    slots.setAttribute('aria-label', handshape ? 'Spell ' + word : 'Sign recipe card');
+    slots.setAttribute('aria-label', handshape ? 'Spell ' + word : orientation ? 'ISL learning map' : 'Sign recipe card');
   }
   slots.classList.toggle('interval-strip', intervals);
   if (intervals) {
@@ -83,6 +85,14 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const targets = new Map<Element, Slot>();
   const parts = new Map(assembly.parts.map((part) => [part.id, part]));
   const copyBadges = new Map<string, HTMLSpanElement>();
+  function addMapBadge(button: HTMLButtonElement, order: number) {
+    const badge = document.createElement('span');
+    badge.className = 'method-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = String(order);
+    button.prepend(badge);
+  }
+
   function showPart(button: HTMLButtonElement, part: Part, placed = false) {
     if (part.handshape) {
       const hand = aslHandshapes.get(part.handshape)!;
@@ -129,6 +139,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     const button = document.createElement('button');
     button.type = 'button';
     showPart(button, part);
+    if (orientation) addMapBadge(button, assembly.slots.find(({ accepts }) => accepts === part.id)!.order);
     const accessibleLabel = part.handshape ? aslHandshapes.get(part.handshape)!.description : part.label;
     button.setAttribute('aria-label', accessibleLabel);
     if ((part.copies ?? 1) > 1) {
@@ -269,7 +280,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
         letter.textContent = parts.get(accepts)!.label;
         button.replaceChildren(letter);
       } else if (!intervals) {
-        button.textContent = String(order);
+        button.textContent = orientation ? '' : String(order);
+        if (orientation) addMapBadge(button, order);
       }
       button.classList.remove('sign-recipe-row');
       button.disabled = false;
@@ -286,6 +298,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       const part = parts.get(partId)!;
       button.disabled = true;
       if (!intervals) showPart(button, part, true);
+      if (orientation) addMapBadge(button, slot.order);
       button.classList.toggle('mono', !!part.mono);
       updateCopies(partId, remaining);
       for (const id of revealedLayers(assembly.slots, state)) {
