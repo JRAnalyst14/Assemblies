@@ -1,3 +1,4 @@
+import { islOrientationId } from '../engine/isl-orientation';
 import { addSources } from './sources';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
@@ -310,9 +311,10 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       : undefined;
     const hint = matching?.whyHere;
     const pendingOrder = engine.currentStep(state);
-    const nextMachineHint = assembly.exploded?.machineCycle && slot && pendingOrder !== null && slot.order !== pendingOrder
+    const nextAssemblyHint = (assembly.exploded?.machineCycle || assembly.id === islOrientationId) &&
+      slot && pendingOrder !== null && slot.order !== pendingOrder
       ? assembly.slots.find(({ order }) => order === pendingOrder)?.whyHere : undefined;
-    reason.textContent = result.ok ? '' : nextMachineHint ?? hint ?? result.reason;
+    reason.textContent = result.ok ? '' : nextAssemblyHint ?? hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;
     if (result.ok) setSelected();

@@ -1,3 +1,4 @@
+import { validateIslOrientation } from './isl-orientation.ts';
 import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
@@ -275,6 +276,7 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   validateConnections(value);
+  validateIslOrientation(value);
   return value;
 }
 

@@ -1,3 +1,4 @@
+import { islOrientationId } from '../engine/isl-orientation';
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import type { LessonSeries } from './series';
@@ -38,7 +39,7 @@ export function createPreview(assembly: Assembly, key: string) {
     }
     return { svg, stop() {}, replay() {}, fitLabels() {} };
   }
-  if (assembly.id === 'indian-sign-language-what-to-know-first') {
+  if (assembly.id === islOrientationId) {
     const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
     for (const [index, part] of assembly.parts.entries()) {
       const x = 63 + index % 3 * 68;

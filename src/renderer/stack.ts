@@ -1,3 +1,4 @@
+import { islOrientationId } from '../engine/isl-orientation';
 import { revealedLayers, variantOnlyLayers, type Artwork } from '../engine/artwork';
 import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
@@ -18,7 +19,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const reviewOptions = import.meta.env.DEV || import.meta.env.MODE === 'preview'
     ? new URLSearchParams(location.search) : undefined;
   const revealHandshapeLabels = reviewOptions?.get('reveal') === '1';
-  const orientation = assembly.id === 'indian-sign-language-what-to-know-first';
+  const orientation = assembly.id === islOrientationId;
   layout.classList.toggle('isl-orientation', orientation);
   const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';

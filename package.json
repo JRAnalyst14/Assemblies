@@ -12,6 +12,8 @@
     "build:preview": "npm run validate:preview && tsc --noEmit && vite build --mode preview --base=./",
     "test": "vitest run",
     "test:browser": "node scripts/browser-smoke.mjs",
+    "test:browser:isl": "node scripts/isl-orientation-browser.mjs",
+    "review:isl": "node scripts/isl-orientation-browser.mjs --review",
     "check:snippets": "node scripts/check-snippets.ts",
     "check:data-pictures": "node scripts/check-snippets.ts --data-pictures",
     "check:git": "node scripts/check-git.ts",

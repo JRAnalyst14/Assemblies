@@ -1,0 +1,22 @@
+import type { Assembly } from './snap';
+
+export const islOrientationId = 'indian-sign-language-what-to-know-first';
+
+export function validateIslOrientation(lesson: Assembly) {
+  if (lesson.id !== islOrientationId) return;
+  const notice = 'This lesson has not yet been reviewed by a Deaf ISL signer.';
+  const claims = [
+    lesson.title, lesson.summary, lesson.keyIdea, lesson.completionText, lesson.methodTitle,
+    lesson.learningAidNote === notice ? undefined : lesson.learningAidNote,
+    ...lesson.parts.flatMap(({ label, info, tagline, quantity }) => [label, info, tagline, quantity]),
+    ...lesson.slots.flatMap(({ label, whyHere, recipe }) => [label, whyHere, recipe?.instruction, recipe?.safety]),
+  ];
+  const banned = /\b(?:universal|official language|eighth schedule|all isl|always two[- ]handed|approved by|reviewed by)\b/i;
+  const nationalForm = /\b(?:one|single|same|only|uniform|standard)\b[^.!?]*\b(?:national|nationwide|pan[- ]indian|across india|throughout india|every sign|all regions)\b|\b(?:national|nationwide|pan[- ]indian)\s+(?:form|version|standard|sign)\b/i;
+  if (claims.some((claim) => claim && (banned.test(claim) || nationalForm.test(claim)))) {
+    throw new Error('ISL orientation contains a prohibited claim.');
+  }
+  if (lesson.parts.some(({ sources }) => new Set(sources?.map(({ url }) => url)).size < 2)) {
+    throw new Error('Each ISL orientation part needs at least two distinct sources.');
+  }
+}
