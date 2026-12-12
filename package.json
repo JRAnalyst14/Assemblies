@@ -18,6 +18,7 @@
     "check:contrast": "node scripts/check-contrast.ts",
     "validate": "node scripts/validate.ts",
     "validate:preview": "node scripts/validate.ts --preview",
+    "review:machines": "node scripts/review-machines.mjs",
     "review:styles": "node scripts/review-handshape-styles.mjs",
     "review:handshapes": "node scripts/review-handshapes.mjs",
     "generate:kolam": "node scripts/generate-kolam.ts",

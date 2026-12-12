@@ -1738,6 +1738,18 @@ try {
             assert.ok(other.left >= target.right || target.left >= other.right || other.top >= target.bottom || target.top >= other.bottom);
           }
         }
+        if (lesson === motor) {
+          const endpoints = await stage.locator('.engine-leader').evaluateAll((lines) =>
+            lines.map((line) => [Number(line.getAttribute('x2')), Number(line.getAttribute('y2'))]));
+          assert.deepEqual(endpoints, Object.values(lesson.exploded.parts).map(({ assembled }) => [assembled.x, assembled.y]));
+          assert.equal(new Set(endpoints.map(String)).size, 7);
+          for (const pole of ['N magnet', 'S magnet']) await tray.getByRole('button', { name: pole, exact: true }).waitFor();
+        }
+        if (lesson === refrigerator) {
+          const tubing = tray.getByRole('button', { name: 'Refrigerant tubing' }).locator('.tubing-preview');
+          assert.match(await tubing.getAttribute('d'), /Z$/);
+          assert.equal(await stage.locator('.engine-ghost.tubing-preview').getAttribute('d'), await tubing.getAttribute('d'));
+        }
         const last = lesson.parts.at(-1);
         await tray.getByRole('button', { name: last.label, exact: true }).tap();
         await stage.getByRole('button', { name: 'Step ' + lesson.parts.length + ' slot for ' + last.label }).tap();
@@ -1764,6 +1776,11 @@ try {
           assert.equal(await stage.getAttribute('data-machine-frame'), frame.label);
           assert.equal(await stage.locator('.machine-indicator').first().getAttribute('d'), frame.indicator);
           await controls.getByText(frame.caption, { exact: true }).waitFor();
+          if (lesson === motor) {
+            const transform = await stage.locator('[data-exploded-part="coil"]').getAttribute('transform');
+            assert.ok(transform.endsWith('rotate(' + frame.angle + ')'));
+            if (frame.angle % 180 === 90) assert.ok(await stage.locator('.motor-current').getAttribute('d'));
+          }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         assert.ok(await page.locator('.exploded-layout button, .stroke-controls p, .exploded-slot-badge').evaluateAll((nodes) =>

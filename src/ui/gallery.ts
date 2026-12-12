@@ -73,10 +73,13 @@ export function createPreview(assembly: Assembly, key: string) {
   if (assembly.exploded) {
     svg.setAttribute('viewBox', '0 32 360 538');
     svg.append(svgElement('path', { d: assembly.exploded.outline, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }));
+    const kind = assembly.exploded.machineCycle?.kind;
     for (const slot of assembly.slots) {
+      const tubing = kind === 'refrigerator' && slot.accepts === 'tubing';
       const { assembled, shape } = assembly.exploded.parts[slot.accepts];
       add(svg, svgElement('path', { d: shape, transform: `translate(${assembled.x} ${assembled.y})`,
-        fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 3, 'stroke-linejoin': 'round' }), slot.order);
+        fill: tubing ? 'none' : 'var(--paper)', stroke: tubing ? 'var(--ink)' : assembly.accent,
+          'fill-rule': kind === 'motor' && slot.accepts === 'coil' ? 'evenodd' : 'nonzero', 'stroke-width': 3, 'stroke-linejoin': 'round' }), slot.order);
     }
   } else if (assembly.artworkRef) {
     const artwork = validateArtwork(artworks.get(artworkId(assembly.artworkRef)));

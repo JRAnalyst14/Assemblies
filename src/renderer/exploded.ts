@@ -44,7 +44,9 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   if (pressure) drawing.append(pressure);
   const machineIndicator = svg('path', { class: 'machine-indicator' });
   const thrust = svg('path', { d: 'M261 428v-59m-9 12 9-12 9 12', class: 'machine-indicator' });
+  const motorCurrent = machine?.kind === 'motor' ? svg('path', { class: 'machine-indicator motor-current' }) : undefined;
   if (machine) drawing.append(machineIndicator, thrust);
+  if (motorCurrent) drawing.append(motorCurrent);
   stage.append(drawing);
   const tray = document.createElement('div');
   tray.className = 'exploded-tray';
@@ -64,6 +66,8 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   root.append(stage, tray, controls);
   host.append(root);
 
+  const pathFillRule = (id: string) => (brakeFrames && id === 'rotor') || (machine?.kind === 'motor' && id === 'coil')
+    ? 'evenodd' : 'nonzero';
   const graphics = new Map(Object.entries(model.parts).map(([id, part]) => {
     const handleStart = brakeFrames && id === 'lever' ? part.shape.lastIndexOf('M') : -1;
     const fixedShape = handleStart > 0 ? part.shape.slice(0, handleStart) : part.shape;
@@ -71,10 +75,12 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
       : machine?.kind === 'refrigerator' && ['condenser', 'evaporator', 'tubing'].includes(id)
         ? 'engine-part refrigerant-line' : 'engine-part';
     const path = svg('path', { class: partClass, d: part.shape });
-    if (brakeFrames && id === 'rotor') path.setAttribute('fill-rule', 'evenodd');
-    const group = svg('g');
+    path.setAttribute('fill-rule', pathFillRule(id));
+    const group = svg('g', { 'data-exploded-part': id });
     group.append(path);
-    shapes.append(group);
+    if ((machine?.kind === 'motor' && id === 'shaft') || (machine?.kind === 'refrigerator' && id === 'tubing')) {
+      shapes.prepend(group);
+    } else shapes.append(group);
     const box = path.getBBox();
     const fit = Math.min(1, (part.ghost.width - 12) / box.width, (part.ghost.height - 12) / box.height);
     const handle = handleStart > 0 ? svg('path', { class: 'engine-part', d: part.shape.slice(handleStart) }) : undefined;
@@ -85,7 +91,10 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     const shift = { x: -box.x - box.width / 2, y: -box.y - box.height / 2 };
     const ghostTransform = 'translate(' + part.exploded.x + ' ' + part.exploded.y + ') scale(' +
       fit + ') translate(' + shift.x + ' ' + shift.y + ')';
-    const ghost = svg('path', { class: 'engine-ghost', transform: ghostTransform, d: part.shape });
+    const ghost = svg('path', {
+      class: machine?.kind === 'refrigerator' && id === 'tubing' ? 'engine-ghost tubing-preview' : 'engine-ghost',
+      transform: ghostTransform, d: part.shape,
+    });
     const guide = svg('line', { class: 'engine-leader', x1: part.exploded.x, y1: part.exploded.y,
       x2: part.assembled.x, y2: part.assembled.y });
     guides.append(guide, ghost);
@@ -121,7 +130,8 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     const icon = svg('svg', {
       viewBox: [box.x - 4, box.y - 4, box.width + 8, box.height + 8].join(' '), 'aria-hidden': 'true',
     });
-    icon.append(svg('path', { class: partClass, d: part.shape }));
+    const iconClass = machine?.kind === 'refrigerator' && id === 'tubing' ? partClass + ' tubing-preview' : partClass;
+    icon.append(svg('path', { class: iconClass, d: part.shape, 'fill-rule': machine?.kind === 'motor' ? pathFillRule(id) : 'nonzero' }));
     tile.prepend(icon);
     tray.append(tile);
 
@@ -260,6 +270,12 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
         (heat === 'none' ? '' : ' · Heat ' + (heat === 'in' ? 'enters' : 'leaves'));
     }
     const { angle, current: currentDirection, force, rotation } = machine.frames[index];
+    if (current !== index && motorCurrent) {
+      // The force frames retain a current-direction cue beside the contact leads.
+      motorCurrent.setAttribute('d', index % 2 === 0 ? ''
+        : currentDirection === 'forward' ? 'M134 372v-44m-6 9 6-9 6 9M226 328v44m-6-9 6 9 6-9'
+          : 'M134 328v44m-6-9 6 9 6-9M226 372v-44m-6 9 6-9 6 9');
+    }
     const degrees = (angle + (still ? 0 : progress * 90)) * (rotation === 'clockwise' ? 1 : -1);
     for (const id of ['coil', 'commutator']) transform(id, model.parts[id].assembled, 'rotate(' + degrees + ')');
     return 'Coil current ' + currentDirection + ' · Angle ' + angle + '° · ' + rotation +
@@ -325,6 +341,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     spark.style.display = arrow.style.display = gas.style.display = 'none';
     if (pressure) pressure.style.opacity = '0';
     machineIndicator.style.display = thrust.style.display = 'none';
+    if (motorCurrent) motorCurrent.setAttribute('d', '');
     for (const key of Object.keys(stage.dataset)) delete stage.dataset[key];
     for (const { group, path, fixedShape, handle, ghost, ghostTransform } of graphics.values()) {
       group.style.display = 'none';

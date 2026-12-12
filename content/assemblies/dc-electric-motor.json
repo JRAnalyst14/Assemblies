@@ -32,10 +32,16 @@
   ],
   "parts": [
     {
-      "id": "magnets",
-      "label": "Permanent magnets",
+      "id": "n-magnet",
+      "label": "N magnet",
       "kit": "DC Electric Motor",
-      "info": "The magnets supply a field around the coil."
+      "info": "The north pole helps supply the magnetic field around the coil."
+    },
+    {
+      "id": "s-magnet",
+      "label": "S magnet",
+      "kit": "DC Electric Motor",
+      "info": "The south pole helps supply the magnetic field around the coil."
     },
     {
       "id": "coil",
@@ -70,22 +76,33 @@
   ],
   "slots": [
     {
-      "id": "slot-magnets",
-      "accepts": "magnets",
-      "x": 150,
-      "y": 149,
+      "id": "slot-n-magnet",
+      "accepts": "n-magnet",
+      "x": 136,
+      "y": 226,
       "order": 1,
-      "whyHere": "Fit the permanent magnets.",
+      "whyHere": "Fit the n magnet.",
       "recipe": {
-        "instruction": "The magnets supply a field around the coil."
+        "instruction": "The north pole helps supply the magnetic field around the coil."
+      }
+    },
+    {
+      "id": "slot-s-magnet",
+      "accepts": "s-magnet",
+      "x": 864,
+      "y": 226,
+      "order": 2,
+      "whyHere": "Fit the s magnet.",
+      "recipe": {
+        "instruction": "The south pole helps supply the magnetic field around the coil."
       }
     },
     {
       "id": "slot-coil",
       "accepts": "coil",
-      "x": 842,
-      "y": 149,
-      "order": 2,
+      "x": 850,
+      "y": 100,
+      "order": 3,
       "whyHere": "Fit the armature coil.",
       "recipe": {
         "instruction": "Current in the coil experiences forces in the magnetic field that turn it."
@@ -94,9 +111,9 @@
     {
       "id": "slot-commutator",
       "accepts": "commutator",
-      "x": 842,
-      "y": 318,
-      "order": 3,
+      "x": 850,
+      "y": 327,
+      "order": 4,
       "whyHere": "Fit the commutator.",
       "recipe": {
         "instruction": "The split commutator reverses the coil current every half turn."
@@ -105,9 +122,9 @@
     {
       "id": "slot-brushes",
       "accepts": "brushes",
-      "x": 158,
-      "y": 318,
-      "order": 4,
+      "x": 150,
+      "y": 327,
+      "order": 5,
       "whyHere": "Fit the brushes.",
       "recipe": {
         "instruction": "The brushes carry current between the battery circuit and the rotating commutator."
@@ -116,9 +133,9 @@
     {
       "id": "slot-battery",
       "accepts": "battery",
-      "x": 158,
-      "y": 495,
-      "order": 5,
+      "x": 500,
+      "y": 562,
+      "order": 6,
       "whyHere": "Fit the battery.",
       "recipe": {
         "instruction": "The battery supplies current to the coil through the brushes and commutator."
@@ -127,9 +144,9 @@
     {
       "id": "slot-shaft",
       "accepts": "shaft",
-      "x": 842,
-      "y": 470,
-      "order": 6,
+      "x": 150,
+      "y": 100,
+      "order": 7,
       "whyHere": "Fit the shaft.",
       "recipe": {
         "instruction": "The shaft turns with the armature."
@@ -137,27 +154,12 @@
     }
   ],
   "exploded": {
-    "outline": "M60 159V61q0-13 13-13h214q13 0 13 13v98M60 214v108q0 13 13 13h214q13 0 13-13V214M134 317v61h30v23m62-84v61h-30v23M122 466h116",
+    "outline": "M60 159V116M60 71v-10q0-13 13-13h214q13 0 13 13v10m0 45v43M60 235v25m0 49v13q0 13 13 13h214q13 0 13-13v-13m0-49v-25M134 317v61h30v23m62-84v61h-30v23",
     "parts": {
-      "magnets": {
-        "exploded": {
-          "x": 54,
-          "y": 129
-        },
-        "assembled": {
-          "x": 180,
-          "y": 196
-        },
-        "ghost": {
-          "width": 76,
-          "height": 58
-        },
-        "shape": "M-102-46h40v92h-40ZM62-46h40v92H62ZM-90 17v-34l16 34v-34M90-14q-20-8-17 3 1 6 10 9 14 5 6 15-6 6-16 0"
-      },
       "coil": {
         "exploded": {
-          "x": 303,
-          "y": 129
+          "x": 306,
+          "y": 87
         },
         "assembled": {
           "x": 180,
@@ -167,12 +169,12 @@
           "width": 76,
           "height": 58
         },
-        "shape": "M-43-22H43V22H-43ZM-35-14H35V14H-35ZM-12 22v15m24-15v15"
+        "shape": "M-43-22h86v44h-86ZM-35-14h70v28h-70Z"
       },
       "commutator": {
         "exploded": {
-          "x": 303,
-          "y": 276
+          "x": 306,
+          "y": 283
         },
         "assembled": {
           "x": 180,
@@ -186,23 +188,23 @@
       },
       "brushes": {
         "exploded": {
-          "x": 57,
-          "y": 276
+          "x": 54,
+          "y": 283
         },
         "assembled": {
-          "x": 180,
+          "x": 134,
           "y": 286
         },
         "ghost": {
           "width": 76,
           "height": 58
         },
-        "shape": "M-51-9h25v18h-25ZM26-9h25v18H26ZM-46 10v22m92-22v22"
+        "shape": "M-5-9h27v18H-5ZM70-9h27v18H70ZM0 10v22m92-22v22"
       },
       "battery": {
         "exploded": {
-          "x": 57,
-          "y": 429
+          "x": 180,
+          "y": 487
         },
         "assembled": {
           "x": 180,
@@ -216,18 +218,48 @@
       },
       "shaft": {
         "exploded": {
-          "x": 303,
-          "y": 407
+          "x": 54,
+          "y": 87
         },
         "assembled": {
           "x": 180,
-          "y": 198
+          "y": 96
         },
         "ghost": {
           "width": 76,
           "height": 58
         },
-        "shape": "M-5-105H5v210H-5ZM-13-95h26v12h-26ZM-13 83h26v12h-26Z"
+        "shape": "M-5-14H5v220H-5ZM-13-11h26v12h-26Z"
+      },
+      "n-magnet": {
+        "exploded": {
+          "x": 49,
+          "y": 196
+        },
+        "assembled": {
+          "x": 98,
+          "y": 196
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-20-46h40v92h-40ZM-8 15v-30l16 30v-30"
+      },
+      "s-magnet": {
+        "exploded": {
+          "x": 311,
+          "y": 196
+        },
+        "assembled": {
+          "x": 262,
+          "y": 196
+        },
+        "ghost": {
+          "width": 76,
+          "height": 58
+        },
+        "shape": "M-20-46h40v92h-40ZM9-13q-14-6-17 2-2 6 8 11 12 5 8 11-5 7-17 1"
       }
     },
     "machineCycle": {

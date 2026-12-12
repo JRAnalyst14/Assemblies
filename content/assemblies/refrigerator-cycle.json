@@ -67,7 +67,7 @@
       "id": "slot-compressor",
       "accepts": "compressor",
       "x": 158,
-      "y": 464,
+      "y": 451,
       "order": 1,
       "whyHere": "Fit the compressor.",
       "recipe": {
@@ -78,7 +78,7 @@
       "id": "slot-condenser",
       "accepts": "condenser",
       "x": 853,
-      "y": 344,
+      "y": 305,
       "order": 2,
       "whyHere": "Fit the condenser coils.",
       "recipe": {
@@ -88,8 +88,8 @@
     {
       "id": "slot-valve",
       "accepts": "valve",
-      "x": 844,
-      "y": 150,
+      "x": 742,
+      "y": 155,
       "order": 3,
       "whyHere": "Fit the expansion valve.",
       "recipe": {
@@ -111,7 +111,7 @@
       "id": "slot-tubing",
       "accepts": "tubing",
       "x": 853,
-      "y": 500,
+      "y": 422,
       "order": 5,
       "whyHere": "Fit the refrigerant tubing.",
       "recipe": {
@@ -125,7 +125,7 @@
       "compressor": {
         "exploded": {
           "x": 57,
-          "y": 402
+          "y": 391
         },
         "assembled": {
           "x": 128,
@@ -140,7 +140,7 @@
       "condenser": {
         "exploded": {
           "x": 307,
-          "y": 298
+          "y": 264
         },
         "assembled": {
           "x": 263,
@@ -154,8 +154,8 @@
       },
       "valve": {
         "exploded": {
-          "x": 304,
-          "y": 130
+          "x": 267,
+          "y": 134
         },
         "assembled": {
           "x": 184,
@@ -185,17 +185,17 @@
       "tubing": {
         "exploded": {
           "x": 307,
-          "y": 433
+          "y": 366
         },
         "assembled": {
-          "x": 176,
-          "y": 188
+          "x": 263,
+          "y": 366
         },
         "ghost": {
           "width": 76,
           "height": 58
         },
-        "shape": "M-95 29v157q0 10 10 10h11M-7 29v-65q0-18-8-18M31-54h47q9 0 9 9v52M87 137v65q0 23-23 23H-22v-22"
+        "shape": "M0 0v-222Q0-232-10-232H-84Q-94-232-94-222V-160Q-94-149-105-149H-170Q-182-149-182-137V11Q-182 30-163 30H-23Q0 30 0 7Z"
       }
     },
     "machineCycle": {

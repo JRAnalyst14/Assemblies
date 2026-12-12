@@ -1320,3 +1320,6 @@ button:focus-visible {
 .machine-active .engine-part { fill: color-mix(in srgb, var(--accent) 14%, var(--paper)); stroke-width: 3; }
 .engine-part.turbine-blades { fill: #F8CF88; }
 .engine-part.refrigerant-line { fill: none; }
+.motor-current { stroke: var(--accent); }
+.engine-part.refrigerant-line { stroke: var(--ink); }
+.tubing-preview { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
