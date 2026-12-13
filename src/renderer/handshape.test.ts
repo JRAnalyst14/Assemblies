@@ -1,7 +1,29 @@
 import { expect, it } from 'vitest';
 import parsePath from 'parse-svg-path';
-import { aslHandshapes, validateHandshapeCatalog, validateHandshapeLessons } from '../engine/handshapes';
+import { aslHandshapes, handshapesFor, islHandshapes, validateHandshapeCatalog, validateHandshapeLessons } from '../engine/handshapes';
+import cool from '../../content/assemblies/isl-fingerspelling-cool.json';
 import { validateAssembly } from '../engine/validate';
+
+it('resolves the shared letters in the lesson language and never falls back across catalogs', () => {
+  const lesson = validateAssembly(cool);
+  expect([...islHandshapes.keys()]).toEqual(['C', 'L', 'O']);
+  for (const letter of ['C', 'L', 'O']) {
+    expect(handshapesFor(lesson).get(letter)).toBe(islHandshapes.get(letter));
+    expect(handshapesFor({}).get(letter)).toBe(aslHandshapes.get(letter));
+    expect(islHandshapes.get(letter)).not.toBe(aslHandshapes.get(letter));
+  }
+  expect(() => validateAssembly({ ...cool, handshapeLanguage: 'asl' })).toThrow(/must use the ISL catalog/);
+  const unknown = { ...lesson, parts: [{ ...lesson.parts[0], handshape: 'W' }] };
+  expect(() => validateHandshapeLessons([unknown], true)).toThrow(/unknown handshape W/);
+});
+
+it('allows draft COOL in preview and blocks it in production', () => {
+  const lesson = validateAssembly(cool);
+  expect([...islHandshapes.values()].every((hand) => hand.status === 'draft' && hand.lessonUse &&
+    hand.reviewedBy === '' && hand.reviewedOn === '' && hand.method === '')).toBe(true);
+  expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
+  expect(() => validateHandshapeLessons([lesson])).toThrow(/C is draft/);
+});
 import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
 import basics from '../../content/assemblies/how-sign-languages-work.json';
 import { handshapeReviewText, signIssueUrl } from '../ui/learning-aid';

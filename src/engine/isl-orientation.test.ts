@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import lesson from '../../content/assemblies/indian-sign-language-what-to-know-first.json';
 import lookup from '../../content/assemblies/indian-sign-language-try-a-lookup.json';
+import cool from '../../content/assemblies/isl-fingerspelling-cool.json';
 import { validateAssembly } from './validate';
 
 it('validates the orientation with named sources for every part', () => {
@@ -19,6 +20,13 @@ it.each([
   const changed = structuredClone(lesson);
   changed.parts[0].info = info;
   expect(() => validateAssembly(changed)).toThrow('prohibited claim');
+});
+
+it.each([
+  'universal', 'official', 'the correct sign', 'approved', 'reviewed by', 'used everywhere',
+  'This is how signers spell COOL', 'You can spell COOL naturally',
+])('rejects the COOL claim %s', (summary) => {
+  expect(() => validateAssembly({ ...cool, summary })).toThrow('prohibited claim');
 });
 
 it('rejects a claim part without sources', () => {
