@@ -1,7 +1,7 @@
 {
   "schemaVersion": 26,
-  "id": "isl-fingerspelling-not",
-  "title": "ISL Fingerspelling: NOT",
+  "id": "isl-fingerspelling-note",
+  "title": "ISL Fingerspelling: NOTE",
   "section": "communication",
   "category": "Sign languages",
   "level": "Beginner",
@@ -21,9 +21,9 @@
   },
   "nextLesson": "indian-sign-language-try-a-lookup",
   "methodTitle": "Letters",
-  "summary": "Most letters in the widely described ISL alphabet use two hands. In this activity, N and T use both hands and O uses one. Match the letters one at a time, then ask a Deaf ISL teacher to show you the transitions.",
-  "completionText": "You matched the three individual letter tiles in NOT.",
-  "keyIdea": "Match each still handshape on its own. A Deaf ISL teacher can show you how the letters flow together.",
+  "summary": "Most letters in the widely described ISL alphabet use two hands. Here N, T and E use both hands, and O uses one. Match each letter on its own, then ask a Deaf ISL teacher to show you the transitions.",
+  "completionText": "You matched the four individual letter tiles in NOTE.",
+  "keyIdea": "This activity matches single letters. A Deaf ISL teacher can show you how to move between these one-hand and two-hand forms.",
   "learningAid": [
     {
       "name": "ISLRTC dictionary",
@@ -82,6 +82,13 @@
       "kit": "Communication",
       "handshape": "T",
       "info": "Match the handshape to the slot marked T."
+    },
+    {
+      "id": "part-e",
+      "label": "E",
+      "kit": "Communication",
+      "handshape": "E",
+      "info": "Match the handshape to the slot marked E."
     }
   ],
   "slots": [
@@ -116,6 +123,17 @@
       "whyHere": "Match T next.",
       "recipe": {
         "instruction": "Match the handshape to the slot marked T."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-e",
+      "order": 4,
+      "x": 665,
+      "y": 205,
+      "whyHere": "Match E next.",
+      "recipe": {
+        "instruction": "Match the handshape to the slot marked E."
       }
     }
   ]

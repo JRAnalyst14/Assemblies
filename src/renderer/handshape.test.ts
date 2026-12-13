@@ -1,24 +1,24 @@
 import { expect, it } from 'vitest';
 import parsePath from 'parse-svg-path';
 import { aslHandshapes, handshapesFor, islHandshapes, validateHandshapeCatalog, validateHandshapeLessons } from '../engine/handshapes';
-import notLesson from '../../content/assemblies/isl-fingerspelling-not.json';
+import noteLesson from '../../content/assemblies/isl-fingerspelling-note.json';
 import { validateAssembly } from '../engine/validate';
 
 it('resolves the shared letters in the lesson language and never falls back across catalogs', () => {
-  const lesson = validateAssembly(notLesson);
-  expect([...islHandshapes.keys()]).toEqual(['C', 'L', 'M', 'N', 'O', 'T']);
+  const lesson = validateAssembly(noteLesson);
+  expect([...islHandshapes.keys()]).toEqual(['C', 'E', 'L', 'M', 'N', 'O', 'T']);
   for (const letter of ['C', 'L', 'O']) {
     expect(handshapesFor(lesson).get(letter)).toBe(islHandshapes.get(letter));
     expect(handshapesFor({}).get(letter)).toBe(aslHandshapes.get(letter));
     expect(islHandshapes.get(letter)).not.toBe(aslHandshapes.get(letter));
   }
-  expect(() => validateAssembly({ ...notLesson, handshapeLanguage: 'asl' })).toThrow(/must use the ISL catalog/);
+  expect(() => validateAssembly({ ...noteLesson, handshapeLanguage: 'asl' })).toThrow(/must use the ISL catalog/);
   const unknown = { ...lesson, parts: [{ ...lesson.parts[0], handshape: 'W' }] };
   expect(() => validateHandshapeLessons([unknown], true)).toThrow(/unknown handshape W/);
 });
 
-it('allows draft NOT in preview and blocks it in production', () => {
-  const lesson = validateAssembly(notLesson);
+it('allows draft NOTE in preview and blocks it in production', () => {
+  const lesson = validateAssembly(noteLesson);
   expect([...islHandshapes.values()].every((hand) => hand.status === 'draft' &&
     hand.reviewedBy === '' && hand.reviewedOn === '' && hand.method === '')).toBe(true);
   expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
@@ -40,13 +40,13 @@ it.each(['M', 'N'])('validates %s roles and contact landmarks', (id) => {
   expect(handSvg(hand, { size: 140, leftHanded: true })).toContain('scale(-1 1)');
 });
 
-it('gives NOT one tile per letter and keeps M out of the lesson', () => {
-  const lesson = validateAssembly(notLesson);
+it('gives NOTE one tile per letter and keeps M out of the lesson', () => {
+  const lesson = validateAssembly(noteLesson);
   expect(lesson.parts.map(({ handshape, copies }) => [handshape, copies ?? 1])).toEqual([
-    ['N', 1], ['O', 1], ['T', 1],
+    ['N', 1], ['O', 1], ['T', 1], ['E', 1],
   ]);
   expect(lesson.slots.map(({ accepts }) => lesson.parts.find(({ id }) => id === accepts)?.handshape))
-    .toEqual(['N', 'O', 'T']);
+    .toEqual(['N', 'O', 'T', 'E']);
   expect(islHandshapes.get('M')?.lessonUse).toBe(true);
 });
 
@@ -58,6 +58,17 @@ it('validates the T side-edge contact and its drawing bounds', () => {
   const invalid = structuredClone(hand);
   invalid.twoHand!.viewBox![2] = 0;
   expect(() => validateHandshapeCatalog([invalid])).toThrow(/Invalid two-hand descriptor/);
+});
+
+it('draws E with one extended index on each hand and records the two index pads touching', () => {
+  const hand = islHandshapes.get('E')!;
+  expect(hand.twoHand?.contacts).toEqual([{ producing: 'index-pad', supporting: 'index-pad', kind: 'touch' }]);
+  for (const pose of hand.twoHand!.hands) {
+    expect(pose.fingers).toEqual(['extended', 'closed', 'closed', 'closed']);
+  }
+  const drawing = handSvg(hand, { size: 140 });
+  expect([...drawing.matchAll(/data-extended-finger="index"/g)]).toHaveLength(2);
+  expect(validateHandshapeCatalog([hand]).get('E')).toEqual(hand);
 });
 import flow from '../../content/assemblies/asl-fingerspelling-flow.json';
 import basics from '../../content/assemblies/how-sign-languages-work.json';

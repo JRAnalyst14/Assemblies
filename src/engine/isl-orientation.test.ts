@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import lesson from '../../content/assemblies/indian-sign-language-what-to-know-first.json';
 import lookup from '../../content/assemblies/indian-sign-language-try-a-lookup.json';
-import notLesson from '../../content/assemblies/isl-fingerspelling-not.json';
+import noteLesson from '../../content/assemblies/isl-fingerspelling-note.json';
 import { validateAssembly } from './validate';
 
 it('validates the orientation with named sources for every part', () => {
@@ -24,9 +24,9 @@ it.each([
 
 it.each([
   'universal', 'official', 'the correct sign', 'approved', 'reviewed by', 'used everywhere',
-  'This is how signers spell NOT', 'You can spell NOT naturally',
-])('rejects the NOT claim %s', (summary) => {
-  expect(() => validateAssembly({ ...notLesson, summary })).toThrow('prohibited claim');
+  'This is how signers spell NOTE', 'You can spell NOTE naturally',
+])('rejects the NOTE claim %s', (summary) => {
+  expect(() => validateAssembly({ ...noteLesson, summary })).toThrow('prohibited claim');
 });
 
 it('rejects a claim part without sources', () => {

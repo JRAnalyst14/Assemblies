@@ -1318,6 +1318,23 @@ button:focus-visible {
 }
 
 .isl-handshape-stack .handshape-svg { width: 140px; height: 140px; }
+@media (min-width: 768px) {
+  .isl-handshape-stack :is(.stack-slots, .stack-bench):not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8);
+  }
+  .isl-handshape-stack :is(.stack-slots, .stack-bench) button {
+    flex: 1 1 0;
+    max-width: calc((100% - 2 * var(--space-8)) / 3);
+  }
+  .isl-handshape-stack .handshape-svg {
+    width: min(100%, clamp(148px, 17vw, 240px));
+    height: clamp(148px, 17vw, 240px);
+  }
+  .isl-handshape-stack .handshape-caption { flex: 0 0 100%; }
+}
 .handshape-stack:has(.handshape-review-notes) { grid-template-areas: "slots" "bench" "review"; }
 .handshape-stack:has(.handshape-review-notes):has(.stack-bench[hidden]) { grid-template-areas: "slots" "review"; }
 .handshape-review-notes { grid-area: review; color: var(--mutedInk); font-size: 14px; text-align: start; }

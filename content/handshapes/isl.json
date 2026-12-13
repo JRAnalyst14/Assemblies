@@ -37,6 +37,114 @@
     "method": ""
   },
   {
+    "id": "E",
+    "description": "Extend one index finger on each hand. Point the producing index towards the supporting index until their tips meet. Fold the remaining fingers away.",
+    "fingers": [
+      "extended",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "back",
+    "tilt": 0,
+    "spread": 0,
+    "twoHand": {
+      "hands": [
+        {
+          "role": "supporting",
+          "fingers": [
+            "extended",
+            "closed",
+            "closed",
+            "closed"
+          ],
+          "thumb": "under",
+          "facing": "front",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "producing",
+          "fingers": [
+            "extended",
+            "closed",
+            "closed",
+            "closed"
+          ],
+          "thumb": "under",
+          "facing": "back",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            -1
+          ],
+          "fingertipDirection": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "producingTransform": {
+        "x": 5.27,
+        "y": -2.3,
+        "rotation": 0
+      },
+      "contacts": [
+        {
+          "producing": "index-pad",
+          "supporting": "index-pad",
+          "kind": "touch"
+        }
+      ],
+      "depthOrder": [
+        "supporting",
+        "producing"
+      ],
+      "camera": "reader-front",
+      "viewBox": [
+        -3,
+        -5.1,
+        15.2,
+        12
+      ],
+      "mirrorLeft": true
+    },
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": "",
+    "sources": [
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+        "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+      },
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      }
+    ],
+    "review": "Check thumb placement on both hands, each palm’s exact orientation, and which side the index tips meet from. RCI (4) records multiple forms. ISLAN (25) records a held sample, and dataset (31) distinguishes two E forms. This draft targets only the ISLRTC variant described in writing."
+  },
+  {
     "id": "L",
     "description": "Point the index finger up and extend the thumb sideways, with the other fingers curled.",
     "fingers": [
