@@ -42,6 +42,9 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
   const pressure = brakeFrames && svg('path', { d: model.parts.hose.shape, class: 'brake-pressure',
     transform: 'translate(' + model.parts.hose.assembled.x + ' ' + model.parts.hose.assembled.y + ')' });
   if (pressure) drawing.append(pressure);
+  const brakeSpeed = brakeFrames && svg('path', { class: 'machine-indicator brake-speed' });
+  const brakeHeat = brakeFrames && svg('path', { class: 'machine-indicator brake-heat' });
+  if (brakeSpeed && brakeHeat) drawing.append(brakeSpeed, brakeHeat);
   const machineIndicator = svg('path', { class: 'machine-indicator' });
   const thrust = svg('path', { d: 'M261 428v-59m-9 12 9-12 9 12', class: 'machine-indicator' });
   const motorCurrent = machine?.kind === 'motor' ? svg('path', { class: 'machine-indicator motor-current' }) : undefined;
@@ -238,6 +241,11 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     else if (lastPhase !== undefined) rotorAngle += ((nextPhase - lastPhase + 4) % 4) * speed * 320;
     lastPhase = still ? undefined : nextPhase;
     transform('rotor', model.parts.rotor.assembled, 'rotate(' + rotorAngle + ')');
+    brakeSpeed!.setAttribute('d', index < 2 ? '' : frame.rotorSpeed < .5
+      ? 'M104 304q7 11 15 16'
+      : 'M93 289q6 24 26 36M102 291q6 17 20 27M112 293q4 11 14 19');
+    brakeHeat!.setAttribute('d', frame.rotorSpeed < .5
+      ? 'M208 249q-4-4 0-8t0-8M220 249q-4-4 0-8t0-8M232 249q-4-4 0-8t0-8' : '');
     Object.assign(stage.dataset, { brakeFrame: frame.label, lever: String(frame.lever), pressure: String(frame.pressure),
       piston: String(frame.piston), padGap: String(frame.padGap), rotorSpeed: String(frame.rotorSpeed),
       rotation: String(Math.round(rotorAngle)) });
@@ -344,6 +352,10 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     if (pressure) pressure.style.opacity = '0';
     machineIndicator.style.display = thrust.style.display = 'none';
     if (motorCurrent) motorCurrent.setAttribute('d', '');
+    if (brakeSpeed && brakeHeat) {
+      brakeSpeed.setAttribute('d', '');
+      brakeHeat.setAttribute('d', '');
+    }
     for (const key of Object.keys(stage.dataset)) delete stage.dataset[key];
     for (const { group, path, fixedShape, handle, ghost, ghostTransform } of graphics.values()) {
       group.style.display = 'none';

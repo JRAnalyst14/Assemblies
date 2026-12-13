@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 24,
+  "schemaVersion": 26,
   "id": "hydraulic-disc-brake",
   "title": "Hydraulic Disc Brake",
   "category": "Machines",
@@ -7,7 +7,7 @@
   "order": 27,
   "level": "Beginner",
   "summary": "Build a simplified bicycle disc brake and see how a pull at the lever slows the wheel.",
-  "keyIdea": "Hydraulic pressure carries the lever’s force to the pads, and friction at the rotor slows the wheel.",
+  "keyIdea": "Hydraulic pressure carries the lever’s force to the pads, and friction at the rotor slows the wheel. This is a simplified model, not a maintenance or repair guide.",
   "accent": "#795714",
   "layout": "exploded",
   "methodTitle": "Parts",
@@ -186,8 +186,8 @@
       },
       "hose": {
         "exploded": {
-          "x": 48,
-          "y": 185
+          "x": 294,
+          "y": 125
         },
         "assembled": {
           "x": 220,
@@ -268,5 +268,6 @@
       "url": "https://sciencebehindthesport.wvu.edu/cycling/brakes"
     }
   ],
-  "nextLesson": "turbojet-engine"
+  "nextLesson": "turbojet-engine",
+  "completionText": "You assembled a brake that turns a lever pull into friction at the rotor."
 }
