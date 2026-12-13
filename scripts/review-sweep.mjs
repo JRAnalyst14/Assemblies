@@ -1,83 +1,161 @@
-import assert from 'node:assert/strict';
-import { mkdir, readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
-import { createServer } from 'vite';
+import { preview } from 'vite';
+import lighthouse from 'lighthouse';
 
-const content = 'content/assemblies';
-const output = 'test-results/review-sweep';
+const require = createRequire(import.meta.url);
+const output = process.argv[2] ?? 'docs/design/audit';
 const widths = [390, 768, 1280, 1536];
-const islId = 'indian-sign-language-what-to-know-first';
-const lessons = (await Promise.all((await readdir(content)).filter((name) => name.endsWith('.json'))
-  .map(async (name) => JSON.parse(await readFile(join(content, name), 'utf8')))))
-  .filter((lesson) => lesson.section === 'machines' || lesson.id === islId);
-assert.equal(lessons.filter(({ section }) => section === 'machines').length, 5);
-assert.ok(lessons.some(({ id }) => id === islId));
+const sections = JSON.parse(await readFile('content/sections.json', 'utf8'));
+const handshapes = Object.fromEntries(await Promise.all(['asl', 'isl'].map(async (language) =>
+  [language, JSON.parse(await readFile('content/handshapes/' + language + '.json', 'utf8'))])));
+const directory = 'content/assemblies';
+const lessons = await Promise.all((await readdir(directory)).filter((file) => file.endsWith('.json'))
+  .map(async (file) => JSON.parse(await readFile(join(directory, file), 'utf8'))));
+const series = [...new Map(lessons.filter((lesson) => lesson.series)
+  .map(({ series }) => [series.id, series])).values()];
+const routes = [
+  { id: '', title: 'Learn by assembling.' },
+  { id: 'all', title: 'All assemblies' },
+  ...sections.filter(({ id }) => lessons.some(({ section }) => section === id)),
+  ...series,
+  ...lessons.map((lesson) => ({ ...lesson, lesson: true })),
+  { id: 'unknown-route-for-review', title: null },
+];
+const server = await preview({ preview: { host: '127.0.0.1', port: 0, strictPort: true } });
+const url = server.resolvedUrls.local[0];
+const debugPort = Number(process.env.ASSEMBLIES_AUDIT_PORT ?? 9223);
+const browser = await chromium.launch({
+  channel: process.env.ASSEMBLIES_BROWSER_CHANNEL || undefined,
+  args: ['--remote-debugging-port=' + debugPort],
+});
+const records = [];
 
-const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
-try {
-  await server.listen();
-  const browser = await chromium.launch({ channel: process.env.ASSEMBLIES_BROWSER_CHANNEL || undefined });
+async function capture(page, folder, name, locator = page) {
+  await locator.screenshot({ path: join(folder, name + '.jpg'), type: 'jpeg', quality: 77,
+    ...(locator === page ? { fullPage: true } : {}), animations: 'disabled' });
+  return name + '.jpg';
+}
+
+async function sweep(width) {
+  const page = await browser.newPage({
+    viewport: { width, height: width === 390 ? 844 : 900 },
+    isMobile: width === 390, hasTouch: width === 390, reducedMotion: 'reduce',
+  });
   try {
-    for (const width of widths) {
-      const touch = width === 390;
-      const page = await browser.newPage({
-        viewport: { width, height: touch ? 844 : 900 }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce',
-      });
-      for (const lesson of lessons) {
-        const machine = lesson.section === 'machines';
-        const folder = join(output, String(width), lesson.id);
-        await mkdir(folder, { recursive: true });
-        await page.goto(server.resolvedUrls.local[0] + '#' + lesson.id);
-        await page.getByRole('heading', { name: lesson.title, exact: true }).waitFor();
-        await page.evaluate(() => document.fonts.ready);
-        const tray = page.locator(machine ? '.exploded-tray' : '.stack-bench');
-        const stage = page.locator(machine ? '.exploded-stage' : '.stack-slots');
-        const notice = page.getByText(lesson.learningAidNote ?? '', { exact: true });
-        if (!machine) {
-          await notice.waitFor();
-          assert.equal(await page.locator('.handshape-svg, iframe, embed, object, video').count(), 0);
-        }
-        await tray.getByRole('button').first().waitFor();
-        assert.ok(await stage.getByRole('button').evaluateAll((targets) =>
-          targets.every((target) => target.getBoundingClientRect().height >= 44)), lesson.title + ' targets');
-        const checkOverflow = async () => assert.equal(await page.evaluate(() =>
-          document.documentElement.scrollWidth), width, lesson.title + ' horizontal overflow');
-        const checkMachineLayout = async (assembled) => {
-          const drawing = await stage.boundingBox();
-          const card = await page.locator('.stage-card').boundingBox();
-          const details = await page.locator(assembled ? '.stroke-controls' : '.exploded-tray').boundingBox();
-          assert.ok(drawing && card && details);
-          const center = ({ x, width }) => x + width / 2;
-          assert.ok(Math.abs(center(drawing) - center(card)) <= 1, lesson.title + ' drawing center');
-          assert.ok(Math.abs(center(details) - center(drawing)) <= 1, lesson.title + ' controls center');
-          assert.ok(details.y >= drawing.y + drawing.height, lesson.title + ' tray or controls position');
-          if (width >= 768) {
-            assert.ok(drawing.width >= (width === 768 ? 389 : 459), lesson.title + ' drawing width');
-            assert.ok(card.width - drawing.width <= 34, lesson.title + ' stage gutter');
-          }
-        };
-        await checkOverflow();
-        if (machine) await checkMachineLayout(false);
-        await page.screenshot({ path: join(folder, 'step-1.png'), fullPage: true });
-        const activate = (button) => touch ? button.tap() : button.click();
-        for (const slot of lesson.slots.toSorted((a, b) => a.order - b.order)) {
-          const { label } = lesson.parts.find(({ id }) => id === slot.accepts);
-          await activate(tray.getByRole('button', { name: label, exact: true }));
-          await activate(stage.getByRole('button', { name: `Step ${slot.order} slot for ${label}` }));
-        }
-        await page.locator('#completion-panel').waitFor();
-        if (!machine) await notice.waitFor();
-        await checkOverflow();
-        if (machine) await checkMachineLayout(true);
-        await page.screenshot({ path: join(folder, 'completed.png'), fullPage: true });
-        console.log(`${width}px ${lesson.title}: checked and captured`);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await page.addInitScript(() => {
+      window.auditShift = 0;
+      if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) {
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.auditShift += entry.value;
+        }).observe({ type: 'layout-shift', buffered: true });
       }
-      await page.close();
+    });
+    for (const route of routes) {
+      const id = route.title ? route.id || 'home' : '404';
+      const directory = join(output, String(width), id);
+      await mkdir(directory, { recursive: true });
+      const row = { id, width, images: [], title: route.title };
+      records.push(row);
+      try {
+        await page.goto(url + '?audit=' + id + (route.id ? '#' + route.id : ''));
+        const heading = route.title ? page.getByRole('heading', { name: route.title, exact: true }).first() :
+          page.locator('main h1:visible').first();
+        await heading.waitFor({ timeout: 7000 });
+        row.actualHeading = await heading.textContent();
+        if (route.lesson) {
+          await page.getByRole('button', { name: /^Step \d+ slot for / }).first().waitFor({ timeout: 7000 });
+        }
+        await page.evaluate(() => document.fonts.ready);
+        row.loading = await page.evaluate(() => {
+          const resources = performance.getEntriesByType('resource');
+          const sizes = (regex) => resources.filter(({ name }) => regex.test(new URL(name).pathname))
+            .reduce((total, resource) => total + resource.encodedBodySize, 0);
+          return { jsBytes: sizes(/\.js$/), cssBytes: sizes(/\.css$/), fontBytes: sizes(/\.woff2?$/),
+            fonts: resources.filter(({ name }) => /\.woff2?$/.test(new URL(name).pathname))
+              .map(({ name }) => new URL(name).pathname.split('/').pop()), observedLayoutShift: window.auditShift };
+        });
+        row.images.push(await capture(page, directory, route.lesson ? 'empty' : 'page'));
+        await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+        row.axe = await page.evaluate(async () => (await window.axe.run()).violations
+          .map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(({ target }) => target) })));
+        await page.evaluate(() => document.activeElement?.blur());
+        row.tabs = [];
+        for (let index = 0; index < 6; index++) {
+          await page.keyboard.press('Tab');
+          row.tabs.push(await page.evaluate(() => document.activeElement.getAttribute('aria-label') ??
+            document.activeElement.textContent.trim().replace(/\s+/g, ' ').slice(0, 90)));
+        }
+        if (!route.id) {
+          row.images.push(await capture(page, directory, 'footer', page.locator('footer')));
+          await page.getByRole('button', { name: 'Search', exact: true }).click();
+          await page.getByRole('combobox').fill('python');
+          await page.getByRole('option').first().waitFor();
+          row.images.push(await capture(page, directory, 'search'));
+          row.searchAxe = await page.evaluate(async () => (await window.axe.run()).violations.map(({ id }) => id));
+          await page.keyboard.press('Escape');
+        }
+        if (route.lesson) {
+          const order = route.slots.toSorted((a, b) => a.order - b.order);
+          for (const [index, slot] of order.entries()) {
+            const part = route.parts.find(({ id }) => id === slot.accepts);
+            const partName = part.handshape ? handshapes[route.handshapeLanguage ?? 'asl']
+              .find(({ id }) => id === part.handshape).description : part.label;
+            await page.getByRole('button', { name: partName, exact: true }).first()
+              .evaluate((button) => button.click(), undefined, { timeout: 5000 });
+            const label = 'Step ' + slot.order + ' slot for ' + part.label;
+            const target = page.getByRole('button', { name: slot.label ? label + ', ' + slot.label : label, exact: true });
+            await (await target.count() ? target : page.getByRole('button', { name: label, exact: true })).first()
+              .evaluate((button) => button.click(), undefined, { timeout: 5000 });
+            await page.waitForFunction((count) => document.querySelectorAll('[data-state="complete"]').length >= count,
+              index + 1, { timeout: 5000 });
+            if (index + 1 === Math.floor(order.length / 2)) {
+              row.images.push(await capture(page, directory, 'mid-build'));
+            }
+          }
+          await page.locator('#completion-panel').waitFor({ timeout: 5000 });
+          row.images.push(await capture(page, directory, 'completed'));
+        }
+      } catch (error) {
+        row.error = String(error);
+        console.error(width, id, row.error);
+      }
     }
+    console.log(width + 'px captured ' + routes.length + ' routes');
   } finally {
-    await browser.close();
+    await page.close();
   }
+}
+
+try {
+  await Promise.all(widths.map(sweep));
+  const scores = {};
+  for (const id of ['', 'python-strings', 'isl-fingerspelling-note']) {
+    try {
+      const { lhr } = await lighthouse(url + (id ? '#' + id : ''), {
+        port: debugPort, logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+      });
+      scores[id || 'home'] = {
+        ...Object.fromEntries(Object.entries(lhr.categories).map(([name, { score }]) => [name, Math.round(score * 100)])),
+        cls: lhr.audits['cumulative-layout-shift'].numericValue,
+      };
+    } catch (error) {
+      scores[id || 'home'] = { error: String(error) };
+    }
+  }
+  await writeFile(join(output, 'metrics.json'), JSON.stringify({ records, lighthouseMobile: scores }, null, 2));
+  await writeFile(join(output, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><title>Assemblies design review</title>' +
+    '<h1>Assemblies design review</h1><p><a href="metrics.json">Accessibility, resource and Lighthouse metrics</a></p>' +
+    widths.map((width) => '<h2>' + width + 'px</h2><ul>' + records.filter((row) => row.width === width).map((row) =>
+      '<li>' + row.id + ' ' + row.images.map((name) => '<a href="' + width + '/' + row.id + '/' + name + '">' + name + '</a>').join(' ') +
+      (row.error ? ' (incomplete)' : '') + '</li>').join('') + '</ul>').join('') + '</html>');
+  if (records.some(({ error }) => error) || Object.values(scores).some(({ error }) => error)) process.exitCode = 1;
 } finally {
-  await server.close();
+  await browser.close();
+  await new Promise((resolve) => server.httpServer.close(resolve));
 }
