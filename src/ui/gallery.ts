@@ -1,29 +1,20 @@
 import { lessonMeta } from './lesson-meta';
 import { isIslLesson } from '../engine/isl-orientation';
-import type { Assembly } from '../engine/snap';
-import { layerRegions } from '../renderer/layers';
+import type { PreviewAssembly } from './catalogue-data';
+import { addSilhouette, svgElement } from './preview-svg';
 import type { LessonSeries } from './series';
 import { createSeriesMark } from './marks/series-mark';
 import { artworkId, validateArtwork, variantOnlyLayers } from '../engine/artwork';
 import { createArtwork } from '../renderer/artwork';
 import { artworks } from './artwork-catalog';
 
-const namespace = 'http://www.w3.org/2000/svg';
 const previewDuration = 1200;
 const minimumLabelPixels = 9;
 const icons = import.meta.glob<string>('../assets/icons/*.{svg,png}', {
   eager: true, query: '?inline', import: 'default',
 });
 
-function svgElement<Tag extends keyof SVGElementTagNameMap>(
-  tag: Tag, attributes: Record<string, string | number>,
-): SVGElementTagNameMap[Tag] {
-  const element = document.createElementNS(namespace, tag);
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
-  return element;
-}
-
-export function createPreview(assembly: Assembly, key: string) {
+export function createPreview(assembly: PreviewAssembly, key: string) {
   if (assembly.layout === 'handshape') {
     const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
     if (assembly.handshapeLanguage !== 'isl') svg.append(svgElement('path', {
@@ -112,31 +103,7 @@ export function createPreview(assembly: Assembly, key: string) {
       add(svg, group, orders.get(id) ?? 1);
     }
   } else if (assembly.silhouette) {
-    const clipId = `preview-outline-${key}`;
-    const defs = svgElement('defs', {});
-    const clip = svgElement('clipPath', { id: clipId });
-    const outline = svgElement('path', { d: assembly.silhouette });
-    clip.append(outline);
-    defs.append(clip);
-    const fills = svgElement('g', { 'clip-path': `url(#${clipId})` });
-    for (const region of layerRegions(assembly.slots, { x: 0, y: 0, width, height: stageHeight })) {
-      const { slot, ...bounds } = region;
-      const fill = parts.get(slot.accepts)?.color ?? assembly.accent;
-      add(fills, svgElement('rect', { ...bounds, fill }), slot.order);
-    }
-    svg.append(defs, fills, svgElement('path', {
-      d: assembly.silhouette,
-      fill: 'none',
-      stroke: 'var(--ink)',
-      'stroke-width': 6,
-      'stroke-opacity': 0.72,
-    }));
-    if (assembly.silhouetteDetails) {
-      svg.append(svgElement('path', {
-        d: assembly.silhouetteDetails, fill: 'none', stroke: 'var(--ink)',
-        'stroke-width': 6, 'stroke-opacity': 0.72, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-      }));
-    }
+    addSilhouette(svg, assembly, key, add);
   } else {
     const messages = assembly.diagram?.messages;
     const defence = assembly.section === 'systems' && assembly.layout === 'stack';
@@ -179,7 +146,7 @@ export function createPreview(assembly: Assembly, key: string) {
         visibility: 'hidden',
       }) : undefined;
       if (icon) group.append(icon);
-      labels.push({ text: label, maxWidth: size - 28, icon });
+      labels.push({ text: label, maxWidth: size - 40, icon });
       if (timeline && slot.label) {
         const day = svgElement('text', {
           x: slot.x, y: slot.y - size / 2 - 22, 'text-anchor': 'middle',
@@ -232,8 +199,8 @@ export function createPreview(assembly: Assembly, key: string) {
 }
 
 export function mountGallery(
-  grid: HTMLElement, assemblies: Assembly[], completed: ReadonlySet<string>,
-  series: ReadonlyMap<string, LessonSeries>,
+  grid: HTMLElement, assemblies: PreviewAssembly[], completed: ReadonlySet<string>,
+  series: ReadonlyMap<string, LessonSeries<PreviewAssembly>>,
   heading: 'h2' | 'h3' = 'h2',
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

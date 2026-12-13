@@ -1,6 +1,6 @@
 import type { Slot } from '../engine/snap';
 
-export function layerRegions(slots: Slot[], { x, y, width, height }: {
+export function layerRegions<T extends Pick<Slot, 'x' | 'y'>>(slots: T[], { x, y, width, height }: {
   x: number; y: number; width: number; height: number;
 }) {
   const rows = [...new Set(slots.map((slot) => slot.y))].sort((a, b) => a - b);

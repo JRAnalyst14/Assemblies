@@ -1,41 +1,19 @@
 import { lessonMeta } from './lesson-meta';
-import type { Assembly } from '../engine/snap';
+import type { LessonListing, PreviewAssembly } from './catalogue-data';
+import type { LessonSeries } from './series-grouping';
 import { findSection } from '../engine/sections';
 import { createPreview } from './gallery';
 import { createSeriesMark } from './marks/series-mark';
 import { mountProgressBar } from './progress';
 import { renderDataPicture } from '../renderer/data-picture';
 
-export interface LessonSeries {
-  id: string;
-  title: string;
-  description?: string;
-  mark?: 'weave' | 'data-boxes';
-  lessons: Assembly[];
-}
+export { groupSeries, type LessonSeries } from './series-grouping';
 
-export function groupSeries(assemblies: Assembly[]) {
-  const series = new Map<string, LessonSeries>();
-  for (const lesson of assemblies) {
-    if (!lesson.series) continue;
-    const { id, title } = lesson.series;
-    const group = series.get(id) ?? { id, title, lessons: [] };
-    group.lessons.push(lesson);
-    series.set(id, group);
-  }
-  for (const group of series.values()) {
-    group.lessons.sort((a, b) => a.series!.position - b.series!.position);
-    group.description = group.lessons.find(({ series }) => series?.description !== undefined)?.series?.description;
-    group.mark = group.lessons.find(({ series }) => series?.mark)?.series?.mark;
-  }
-  return series;
-}
-
-export function roadmapEntries(lessons: readonly Assembly[]) {
+export function roadmapEntries<T extends LessonListing>(lessons: readonly T[]) {
   return lessons.map((lesson, index) => ({ lesson, ordinal: index + 1 }));
 }
 
-export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed: ReadonlySet<string>) {
+export function mountRoadmap(page: HTMLElement, series: LessonSeries<PreviewAssembly>, completed: ReadonlySet<string>) {
   const list = page.querySelector<HTMLOListElement>('#roadmap-lessons')!;
   const first = series.lessons[0];
   page.style.setProperty('--series-accent', first.accent);

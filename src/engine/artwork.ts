@@ -85,7 +85,11 @@ export function revealedLayers(slots: readonly Slot[], state: SnapState) {
   return new Set(slots.flatMap(({ id, reveal }) => Object.hasOwn(state.placed, id) ? reveal ?? [] : []));
 }
 
-export function variantOnlyLayers(assembly: Assembly) {
+export function variantOnlyLayers(assembly: {
+  slots: Pick<Slot, 'reveal'>[];
+  finale?: Assembly['finale'];
+  variants?: Pick<NonNullable<Assembly['variants']>[number], 'show'>[];
+}) {
   const original = new Set(assembly.slots.flatMap(({ reveal }) => reveal ?? []));
   if (assembly.finale?.type === 'draw') {
     for (const id of assembly.finale.layers) original.add(id);

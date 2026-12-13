@@ -193,7 +193,7 @@ try {
       const sections = page.locator('#section-cards');
       assert.deepEqual(await sections.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
         ['#cook', '#move', '#code', '#systems', '#machines', '#communication']);
-      assert.equal(await sections.locator('a[href="#code"] .weave-mark').count(), 1);
+      assert.equal(await sections.locator('a[href="#code"] .section-icon svg').count(), 1);
       assert.equal(await page.locator('#continue-strip').isVisible(), false);
       assert.equal(await sections.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
         touch ? 1 : 3);
@@ -405,26 +405,28 @@ try {
       const touch = viewport.width === 390;
       const page = await open({ viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
       await page.waitForFunction(() => {
-        const canvas = document.querySelector('#scene canvas').getBoundingClientRect();
-        return canvas.top >= 0 && canvas.bottom <= innerHeight + 1;
+        const canvas = document.querySelector('#scene canvas')?.getBoundingClientRect();
+        return canvas && canvas.top >= 0 && canvas.top + canvas.height * 0.7 <= innerHeight + 1;
       });
       const canvas = await page.locator('#scene canvas').boundingBox();
       assert.ok(Math.abs(canvas.width / canvas.height - 5 / 3) < 0.01);
-      assert.ok(Math.abs(canvas.x + canvas.width / 2 - viewport.width / 2) < 1);
       if (touch) {
+        assert.ok(Math.abs(canvas.x + canvas.width / 2 - viewport.width / 2) < 1);
         const card = await page.locator('.stage-card').boundingBox();
         const workspace = await page.locator('.assembly-stage').boundingBox();
         assert.ok(Math.abs(card.width - workspace.width) < 1);
       }
       for (const { label } of assembly.parts) {
         const bench = await partButton(page, label).boundingBox();
-        assert.ok(bench.y >= canvas.y + canvas.height * 0.7 && bench.y + bench.height <= viewport.height);
+        assert.ok(bench.y + bench.height <= viewport.height);
+        if (touch) assert.ok(bench.y >= canvas.y + canvas.height * 0.7);
+        else assert.ok(bench.x >= canvas.x + canvas.width);
       }
       if (screenshotDirectory) await page.screenshot({
         path: join(screenshotDirectory, `stage-${viewport.width}x${viewport.height}.png`),
       });
       await page.close();
-      console.log(`${viewport.width}×${viewport.height} verified centered, proportional canvas and a fully visible bench.`);
+      console.log(`${viewport.width}×${viewport.height} verified a proportional canvas and a fully visible bench.`);
     }
 
     // Complete the assembly by dragging every part from the bench.
@@ -435,8 +437,8 @@ try {
     const stage = await desktop.locator('canvas').boundingBox();
     for (const part of assembly.parts) {
       const tile = await partButton(desktop, part.label).boundingBox();
-      assert.ok(tile.y >= stage.y + stage.height * 0.7);
-      assert.ok(tile.y + tile.height <= stage.y + stage.height);
+      assert.ok(tile.x >= stage.x + stage.width);
+      assert.ok(tile.y + tile.height <= 800);
     }
     const reset = desktop.getByRole('button', { name: 'Start over', exact: true });
     assert.equal(await reset.isVisible(), false);
@@ -481,7 +483,9 @@ try {
     await capture(desktop, 'tutorial-chai-complete-desktop.png');
     assert.notDeepEqual(await desktop.locator('canvas').screenshot(), activeFinale);
     const finished = await desktop.locator('#scene').boundingBox();
-    assert.ok(Math.abs(finished.height - stage.height * 0.7) < 1);
+    const finishedCanvas = await desktop.locator('#scene canvas').boundingBox();
+    assert.ok(Math.abs(finished.height - finishedCanvas.height * 0.7) < 1);
+    assert.ok(Math.abs(finishedCanvas.x + finishedCanvas.width / 2 - 640) < 1);
     assert.equal(await desktop.getByRole('timer').count(), 3);
     const sources = desktop.getByRole('button', { name: 'Sources', exact: true });
     const dialog = desktop.getByRole('dialog', { name: 'Recipe sources' });
@@ -762,6 +766,7 @@ try {
     await desktop.getByRole('heading', { name: 'Masala Chai' }).waitFor();
     await checkProgress(desktop, 1);
     assert.equal(await desktop.locator('canvas').count(), 1);
+    await Promise.all([desktop.close(), mobile.close(), keyboard.close(), webMobile.close()]);
 
     async function exerciseWeek(plan, touch) {
       const dimensions = touch ? { width: 390, height: 844 } : { width: 1280, height: 800 };
@@ -841,6 +846,7 @@ try {
       for (const part of plan.parts) remaining.set(part.id, part.copies ?? 1);
       await checkBench();
       console.log(`${dimensions.width}px verified ${plan.title}, out-of-order rejection, badge counts, and reset.`);
+      await page.close();
     }
 
     for (const plan of [week, fullBody, broSplit]) {

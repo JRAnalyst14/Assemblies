@@ -1,5 +1,5 @@
 import type { LessonSeries } from './series';
-import type { Assembly } from '../engine/snap';
+import type { LessonListing } from './catalogue-data';
 import { findSection } from '../engine/sections';
 
 export interface SearchEntry {
@@ -30,7 +30,7 @@ export function searchCatalog(entries: readonly SearchEntry[], query: string) {
 }
 
 export function selectContinuations(series: Iterable<LessonSeries>, completed: ReadonlySet<string>,
-  assemblies: readonly Assembly[] = []) {
+  assemblies: readonly LessonListing[] = []) {
   const result = [];
   for (const group of series) {
     if (!group.lessons.some(({ id }) => completed.has(id))) continue;

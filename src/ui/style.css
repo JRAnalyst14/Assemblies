@@ -1,24 +1,48 @@
 @import "./design-tokens.css";
 
 @font-face {
+  font-family: Manrope;
+  src: url("@fontsource/manrope/files/manrope-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource/manrope/files/manrope-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: optional;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   font-feature-settings: "liga" 0, "calt" 0;
+}
+
+@font-face {
+  font-family: "Manrope fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 var(--type-body) / 1.5 Manrope, sans-serif;
+  font: 400 var(--type-body) / 1.5 Manrope, "Manrope fallback", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 main {
   max-width: var(--container);
+  min-block-size: calc(100svh - 8rem);
   margin: 0 auto;
   padding: var(--space-32) var(--space-16);
 }
@@ -33,6 +57,10 @@ h1 {
 
 h1[tabindex="-1"]:focus {
   outline: none;
+}
+h1[tabindex="-1"].route-keyboard-focus:focus {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-4);
 }
 
 .page-header {
@@ -1379,12 +1407,18 @@ canvas {
 #search-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
 
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); }
-.hero-actions a, .home-catalogue a, .home-trust a {
+.hero-actions a, .home-catalogue a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--ink);
 }
+.page-header :is(a, button), .gallery-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.page-header #feedback { min-width: 44px; }
 .hero-actions .home-primary {
   padding-inline: var(--space-16);
   border: var(--border-thin) solid var(--ink);
@@ -1430,9 +1464,12 @@ canvas {
   background: var(--paper-2);
 }
 .section-icon svg { width: var(--space-32); height: var(--space-32); }
+.section-icon :is(path, circle):not([fill]) { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .home-catalogue ul { list-style: none; padding: 0; margin: 0; columns: 16rem; }
 .home-catalogue li { break-inside: avoid; }
-.home-trust { padding-block: var(--space-8); border-block-start: var(--border-thin) solid var(--hairline); }
+.gallery-footer { align-items: center; }
+.footer-trust, main[data-route="home"] + .gallery-footer .footer-license { display: none; }
+main[data-route="home"] + .gallery-footer .footer-trust { display: inline; }
 @media (prefers-reduced-motion: no-preference) {
   .home-primary { transition: transform var(--motion-fast) var(--motion-ease); }
   .home-primary:hover { transform: translateY(-2px); }
@@ -1440,6 +1477,12 @@ canvas {
 }
 /* Keep the workbench bounded by the drawing it contains. */
 #assembly-page { --lesson-gap: var(--space-16); }
+#assembly-page .stage-card { box-sizing: border-box; }
+#assembly-page[data-loading] .stage-card { min-block-size: min(56vw, 32rem); }
+#assembly-page[data-loading] :is(#progress, #assembly-sources, #recipe, #code-panel) { visibility: hidden; }
+main:is([data-layout="stack"], [data-layout="handshape"], [data-layout="exploded"]) #assembly-page[data-loading] .stage-card {
+  min-block-size: min(70vw, 30rem);
+}
 #assembly-page > :is(#recipe, #completion-panel, #variants-panel, #assembly-sources) {
   margin-block-start: var(--lesson-gap);
 }
@@ -1448,7 +1491,7 @@ main[data-layout="timeline"] .stage-card { width: min(100%, 62rem); }
 .stack-layout:not(.session-timeline) .stack-artwork { min-width: 0; }
 @media (min-width: 64rem) {
   main[data-external-tray="true"] .stage-card { width: min(100%, 62rem); max-width: none; }
-  .cook-scene:not(.diagram-scene):not(.scene-complete) {
+  #scene.cook-scene:not(.diagram-scene):not(.scene-complete) {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr);
     align-items: center;
@@ -1466,10 +1509,16 @@ main[data-layout="timeline"] .stage-card { width: min(100%, 62rem); }
     grid-row: 1;
     align-self: start;
   }
-  .cook-scene:not(.diagram-scene).scene-complete > canvas { width: min(100%, 48rem); margin-inline: auto; }
-  main[data-layout="exploded"] .stage-card { width: min(100%, 58rem); --machine-stage-width: 34rem; }
+  main[data-external-tray="true"] .stage-card:has(.cook-scene:not(.diagram-scene).scene-complete) {
+    width: min(100%, 50rem);
+  }
+  main[data-layout="exploded"] .stage-card {
+    --machine-stage-width: clamp(25rem, calc((100svh - 12rem) * .7), 34rem);
+    width: min(100%, calc(var(--machine-stage-width) + 20rem));
+  }
+  main[data-layout="exploded"] .stage-card:has(.exploded-tray[hidden]) { width: min(100%, 42rem); }
   .exploded-layout:has(.exploded-tray:not([hidden])) {
-    grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr);
+    grid-template-columns: minmax(0, var(--machine-stage-width)) minmax(14rem, 1fr);
     align-items: center;
   }
   .exploded-layout .exploded-tray { align-self: center; }

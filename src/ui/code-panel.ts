@@ -2,7 +2,7 @@ import type { Assembly, SnapState, Variant } from '../engine/snap';
 import { applyVariant } from '../engine/code';
 import { tokenizePython } from './python';
 
-export function mountCodePanel(panel: HTMLElement, assembly: Assembly, related?: Assembly) {
+export function mountCodePanel(panel: HTMLElement, assembly: Assembly, related?: Pick<Assembly, 'id' | 'title'>) {
   panel.hidden = !assembly.language;
   if (!assembly.language) return;
 

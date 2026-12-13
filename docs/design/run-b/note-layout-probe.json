@@ -1,0 +1,28 @@
+{
+  "before": [
+    {
+      "value": 0.06398104265402843,
+      "time": 3037,
+      "sources": [
+        {
+          "node": "gallery-footer",
+          "beforeY": 113,
+          "afterY": 0
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "value": 0.022511848341232227,
+      "time": 2021,
+      "sources": [
+        {
+          "node": "gallery-footer",
+          "beforeY": 825,
+          "afterY": 0
+        }
+      ]
+    }
+  ]
+}

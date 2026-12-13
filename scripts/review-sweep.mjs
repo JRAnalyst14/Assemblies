@@ -26,6 +26,12 @@ const routes = [
   ...lessons.map((lesson) => ({ ...lesson, lesson: true })),
   { id: 'unknown-route-for-review', title: null },
 ];
+const selectedRoutes = process.env.ASSEMBLIES_REVIEW_ROUTES?.split(',');
+const selectedWidths = process.env.ASSEMBLIES_REVIEW_WIDTHS?.split(',').map(Number);
+const captureRoutes = routes.filter(({ id }) => !selectedRoutes || selectedRoutes.includes(id));
+const captureWidths = widths.filter((width) => !selectedWidths || selectedWidths.includes(width));
+const partial = !!(selectedRoutes || selectedWidths);
+const previous = partial ? JSON.parse(await readFile(join(output, 'metrics.json'), 'utf8')) : undefined;
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, strictPort: true } });
 const url = server.resolvedUrls.local[0];
 const debugPort = Number(process.env.ASSEMBLIES_AUDIT_PORT ?? 9223);
@@ -33,7 +39,8 @@ const browser = await chromium.launch({
   channel: process.env.ASSEMBLIES_BROWSER_CHANNEL || undefined,
   args: ['--remote-debugging-port=' + debugPort],
 });
-const records = [];
+const records = (previous?.records ?? []).filter(({ id, width }) =>
+  !captureWidths.includes(width) || !captureRoutes.some((route) => (route.title ? route.id || 'home' : '404') === id));
 
 async function capture(page, folder, name, locator = page) {
   await locator.screenshot({ path: join(folder, name + '.jpg'), type: 'jpeg', quality: 77,
@@ -58,7 +65,7 @@ async function sweep(width) {
         }).observe({ type: 'layout-shift', buffered: true });
       }
     });
-    for (const route of routes) {
+    for (const route of captureRoutes) {
       const id = route.title ? route.id || 'home' : '404';
       const directory = join(output, String(width), id);
       await mkdir(directory, { recursive: true });
@@ -76,6 +83,13 @@ async function sweep(width) {
           await page.getByRole('button', { name: /^Step \d+ slot for / }).first().waitFor({ timeout: 7000 });
         }
         await page.evaluate(() => document.fonts.ready);
+        row.layout = await page.evaluate(() => {
+          const card = document.querySelector('.stage-card');
+          const stage = card?.querySelector('.exploded-stage, .stack-layout, .diagram-surface, canvas');
+          return { scrollWidth: document.documentElement.scrollWidth, stageCardWidth: card?.getBoundingClientRect().width,
+            stageWidth: stage?.getBoundingClientRect().width };
+        });
+        if (width === 390 && row.layout.scrollWidth > width) throw new Error('Horizontal overflow at 390px');
         row.loading = await page.evaluate(() => {
           const resources = performance.getEntriesByType('resource');
           const sizes = (regex) => resources.filter(({ name }) => regex.test(new URL(name).pathname))
@@ -132,16 +146,16 @@ async function sweep(width) {
         console.error(width, id, row.error);
       }
     }
-    console.log(width + 'px captured ' + routes.length + ' routes');
+    console.log(width + 'px captured ' + captureRoutes.length + ' routes');
   } finally {
     await page.close();
   }
 }
 
 try {
-  await Promise.all(widths.map(sweep));
-  const scores = {};
-  for (const id of ['', 'python-strings', 'isl-fingerspelling-note']) {
+  await Promise.all(captureWidths.map(sweep));
+  const scores = previous?.lighthouseMobile ?? {};
+  for (const id of partial ? [] : ['', 'python-strings', 'isl-fingerspelling-note']) {
     try {
       const { lhr } = await lighthouse(url + (id ? hasErrorPage ? id + '/' : '#' + id : ''), {
         port: debugPort, logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],

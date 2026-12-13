@@ -1,4 +1,4 @@
-import type { Assembly } from '../engine/snap.ts';
+import type { LessonListing } from './catalogue-data.ts';
 import { sections } from '../engine/sections.ts';
 
 export const homeDescription = 'Step-by-step tutorials you build with your hands.';
@@ -11,7 +11,7 @@ interface RouteMetadata {
   accent: string;
 }
 
-export function routeMetadata(assemblies: readonly Assembly[]) {
+export function routeMetadata(assemblies: readonly LessonListing[]) {
   const routes = new Map<string, RouteMetadata>([
     ['', { id: '', title: 'Assemblies', description: homeDescription, image: 'home', accent: '#AD4938' }],
     ['all', { id: 'all', title: 'All assemblies · Assemblies',

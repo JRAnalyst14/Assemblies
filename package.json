@@ -30,7 +30,9 @@
     "review:handshapes": "node scripts/review-handshapes.mjs",
     "generate:kolam": "node scripts/generate-kolam.ts",
     "check:generated": "node scripts/generate-kolam.ts --check",
-    "test:browser:labels": "node scripts/test-recipe-labels.mjs"
+    "test:browser:labels": "node scripts/test-recipe-labels.mjs",
+    "test:browser:foundation": "node scripts/test-design-foundation.mjs",
+    "review:design-highlights": "node scripts/review-design-highlights.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
