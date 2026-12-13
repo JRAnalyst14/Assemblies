@@ -29,7 +29,8 @@
     "review:alphabets": "node scripts/review-alphabets.mjs",
     "review:handshapes": "node scripts/review-handshapes.mjs",
     "generate:kolam": "node scripts/generate-kolam.ts",
-    "check:generated": "node scripts/generate-kolam.ts --check"
+    "check:generated": "node scripts/generate-kolam.ts --check",
+    "test:browser:labels": "node scripts/test-recipe-labels.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

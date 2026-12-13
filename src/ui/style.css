@@ -1438,3 +1438,40 @@ canvas {
   .home-primary:hover { transform: translateY(-2px); }
   :is(.home-primary, .section-card):active { transform: translateY(1px); }
 }
+/* Keep the workbench bounded by the drawing it contains. */
+#assembly-page { --lesson-gap: var(--space-16); }
+#assembly-page > :is(#recipe, #completion-panel, #variants-panel, #assembly-sources) {
+  margin-block-start: var(--lesson-gap);
+}
+main[data-layout="handshape"] .stage-card { width: min(100%, 56rem); }
+main[data-layout="timeline"] .stage-card { width: min(100%, 62rem); }
+.stack-layout:not(.session-timeline) .stack-artwork { min-width: 0; }
+@media (min-width: 64rem) {
+  main[data-external-tray="true"] .stage-card { width: min(100%, 62rem); max-width: none; }
+  .cook-scene:not(.diagram-scene):not(.scene-complete) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr);
+    align-items: center;
+    gap: var(--space-16);
+  }
+  .cook-scene:not(.diagram-scene):not(.scene-complete) .cook-tray {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: var(--border-thin) solid var(--hairline);
+    border-radius: var(--radius);
+  }
+  .cook-scene:not(.diagram-scene):not(.scene-complete) > canvas {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .cook-scene:not(.diagram-scene).scene-complete > canvas { width: min(100%, 48rem); margin-inline: auto; }
+  main[data-layout="exploded"] .stage-card { width: min(100%, 58rem); --machine-stage-width: 34rem; }
+  .exploded-layout:has(.exploded-tray:not([hidden])) {
+    grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr);
+    align-items: center;
+  }
+  .exploded-layout .exploded-tray { align-self: center; }
+  main[data-layout="stack"] .stage-card { width: min(100%, 62rem); }
+}

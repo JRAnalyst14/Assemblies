@@ -134,6 +134,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   }
   const scene = await renderer?.createScene(surface, assembly);
   const externalTray = !!scene && (!!assembly.diagram || (assembly.section === 'cook' && !!assembly.silhouette));
+  document.querySelector('main')!.dataset.externalTray = String(externalTray);
   host.classList.toggle('cook-scene', externalTray);
   host.classList.toggle('diagram-scene', !!assembly.diagram);
   const finale = scene ? await createFinale(host, assembly) : undefined;
@@ -536,6 +537,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   return () => {
     unbindCanvas?.();
     host.classList.remove('cook-scene', 'diagram-scene');
+    delete document.querySelector('main')!.dataset.externalTray;
     variantPanel.destroy();
     practice?.remove();
     stopFittingStage?.();

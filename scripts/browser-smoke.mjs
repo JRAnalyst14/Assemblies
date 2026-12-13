@@ -1,3 +1,4 @@
+import { partName } from './part-name.mjs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -89,7 +90,7 @@ try {
     }
 
     function partButton(page, label) {
-      return page.getByRole('button', { name: label, exact: true });
+      return page.getByRole('button', { name: partName(label) });
     }
 
     async function slotCenter(page, slot) {
@@ -1120,7 +1121,7 @@ try {
       assert.deepEqual(await revealed(), []);
       await shot('.stage-card', 'empty');
       const activate = (button) => touch ? button.tap() : button.click();
-      const part = (label) => bench.getByRole('button', { name: label, exact: true });
+      const part = (label) => bench.getByRole('button', { name: partName(label) });
       const target = (label, order) => stack.getByRole('button', { name: `Step ${order} slot for ${label}` });
       async function assertNoLigatures(locator) {
         const style = await locator.evaluate((element) => {
@@ -1312,7 +1313,7 @@ try {
         const picture = page.getByRole('group', { name: 'Data picture' });
         for (const slot of lesson.slots) {
           const part = lesson.parts.find(({ id }) => id === slot.accepts);
-          await activate(bench.getByRole('button', { name: part.label, exact: true }));
+          await activate(bench.getByRole('button', { name: partName(part.label) }));
           await activate(page.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }));
           assert.equal(await picture.getAttribute('data-picture-step'), String(slot.order));
           assert.deepEqual(JSON.parse(await picture.getAttribute('data-picture-value')), lesson.dataPicture.frames[slot.order - 1].value);
@@ -1481,7 +1482,7 @@ try {
       assert.equal(await timer.textContent(), initialTime);
       for (const slot of session.slots) {
         const part = session.parts.find(({ id }) => id === slot.accepts);
-        await bench.getByRole('button', { name: part.label, exact: true }).tap();
+        await bench.getByRole('button', { name: partName(part.label) }).tap();
         await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
       }
       await page.locator('#completion-panel').waitFor();
@@ -1542,7 +1543,7 @@ try {
       await page.keyboard.press('Escape');
       for (const [index, slot] of lesson.slots.entries()) {
         const part = lesson.parts.find(({ id }) => id === slot.accepts);
-        await stage.getByRole('button', { name: part.label, exact: true }).tap();
+        await stage.getByRole('button', { name: partName(part.label) }).tap();
         const target = stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` });
         if (lesson.diagram) {
           await target.scrollIntoViewIfNeeded();
@@ -1609,8 +1610,8 @@ try {
       await stage.getByRole('button', { name: /slot for Piston/ }).tap();
       await page.locator('#reason').getByText(/.+/).waitFor();
       for (const [index, part] of engine.parts.entries()) {
-        if (await tray.getByRole('button', { name: part.label, exact: true }).getAttribute('aria-pressed') !== 'true') {
-          await tray.getByRole('button', { name: part.label, exact: true }).tap();
+        if (await tray.getByRole('button', { name: partName(part.label) }).getAttribute('aria-pressed') !== 'true') {
+          await tray.getByRole('button', { name: partName(part.label) }).tap();
         }
         await stage.getByRole('button', { name: `Step ${index + 1} slot for ${part.label}` }).tap();
         if (index === 0) {
@@ -1690,7 +1691,7 @@ try {
           await hint.getByText(/Fit the lever and master cylinder/).waitFor();
           assert.doesNotMatch(await hint.textContent(), /brake hose/i);
         }
-        await tray.getByRole('button', { name: part.label, exact: true }).tap();
+        await tray.getByRole('button', { name: partName(part.label) }).tap();
         await stage.getByRole('button', { name: `Step ${slot.order} slot for ${part.label}` }).tap();
       }
       await page.locator('.exploded-stage[data-assembled="true"]').waitFor();
@@ -1762,7 +1763,7 @@ try {
         await page.locator('#reason').getByText(lesson.slots[0].whyHere, { exact: true }).waitFor();
         for (const [position, part] of lesson.parts.entries()) {
           await page.locator('#progress').getByText('Step ' + (position + 1) + ' of ' + lesson.parts.length + ' · ' + lesson.slots[position].whyHere, { exact: true }).waitFor();
-          await tray.getByRole('button', { name: part.label, exact: true }).tap();
+          await tray.getByRole('button', { name: partName(part.label) }).tap();
           await stage.getByRole('button', { name: 'Step ' + (position + 1) + ' slot for ' + part.label }).tap();
         }
         await page.locator('#completion-finale').getByText(lesson.completionText, { exact: true }).waitFor();

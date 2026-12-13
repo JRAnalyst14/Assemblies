@@ -4,6 +4,7 @@ import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
 import { renderDataPicture } from './data-picture';
 import { createPartArt } from '../ui/cook-tray';
+import { motion as timing } from '../ui/tokens';
 import { handshapesFor } from '../engine/handshapes';
 import { handSvg } from './handshape';
 import { createHandshapeReviewNotes } from '../ui/learning-aid';
@@ -144,9 +145,11 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     const button = document.createElement('button');
     button.type = 'button';
     showPart(button, part);
-    if (orientation) addMapBadge(button, assembly.slots.find(({ accepts }) => accepts === part.id)!.order);
-    const accessibleLabel = part.handshape ? lessonHands.get(part.handshape)!.description : part.label;
-    button.setAttribute('aria-label', accessibleLabel);
+    const order = orientation ? assembly.slots.find(({ accepts }) => accepts === part.id)!.order : undefined;
+    if (order !== undefined) addMapBadge(button, order);
+    const accessibleLabel = part.handshape ? lessonHands.get(part.handshape)!.description :
+      [order, part.label, defence ? part.tagline : undefined].filter(Boolean).join(' ');
+    if (part.handshape) button.setAttribute('aria-label', accessibleLabel);
     if (!handshape && (part.copies ?? 1) > 1) {
       const badge = document.createElement('span');
       badge.className = 'stack-copy-count';
@@ -216,6 +219,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
         const duration = document.createElement('span');
         duration.className = 'interval-duration';
         duration.textContent = `${minutes} min`;
+        button.setAttribute('aria-label', `Step ${slot.order} slot for ${part.label}, ${minutes} min`);
         button.append(duration);
       }
     }
@@ -237,7 +241,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   caption.hidden = true;
   if (handshape) slots.append(caption);
 
-  function show(id: string, delay = 0, duration = 200, draw = false) {
+  function show(id: string, delay = 0, duration = timing.crossfade * 1000, draw = false) {
     const info = drawing?.groups.get(id);
     if (!info) return;
     shown.add(id);
@@ -326,7 +330,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       bench.hidden = true;
       if (handshape) caption.hidden = false;
       if (assembly.finale?.type !== 'draw') return;
-      const duration = 2500 / assembly.finale.layers.length;
+      const duration = timing.drawFinale * 1000 / assembly.finale.layers.length;
       assembly.finale.layers.forEach((id, index) => show(id, index * duration, duration, true));
     },
     displayVariant(variant?: Variant) {
@@ -340,7 +344,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
         group.style.opacity = String(end);
         const start = starts.get(id)!;
         if (start !== end && !motion.matches) {
-          animations.push(group.animate([{ opacity: start }, { opacity: end }], { duration: 220, easing: 'ease-in-out' }));
+          animations.push(group.animate([{ opacity: start }, { opacity: end }], { duration: timing.crossfade * 1000, easing: 'ease-in-out' }));
         }
       }
     },

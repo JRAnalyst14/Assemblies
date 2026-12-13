@@ -28,7 +28,6 @@ export function createCookTray(host: HTMLElement, parts: Part[], select: (id: st
     button.className = 'cook-part';
     button.type = 'button';
     button.dataset.cookPart = part.id;
-    button.setAttribute('aria-label', part.label);
     if (part.icon) button.append(createPartArt(part.icon));
     const name = document.createElement('span');
     name.className = 'cook-part-name';
@@ -44,7 +43,6 @@ export function createCookTray(host: HTMLElement, parts: Part[], select: (id: st
       const quantity = document.createElement('span');
       quantity.className = 'cook-part-quantity';
       quantity.textContent = part.quantity;
-      button.setAttribute('aria-description', part.quantity);
       button.append(quantity);
     }
     button.addEventListener('click', (event) => { if (event.detail === 0) select(part.id); });

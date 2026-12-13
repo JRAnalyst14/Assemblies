@@ -1,3 +1,4 @@
+import { partName } from './part-name.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -126,12 +127,12 @@ try {
       if (done) break;
       if (index === 0) {
         const second = lesson.parts[1].label;
-        await bench.getByRole('button', { name: second, exact: true }).tap();
+        await bench.getByRole('button', { name: partName(second) }).tap();
         await slots.getByRole('button', { name: 'Step 2 slot for ' + second }).tap();
         await page.locator('#reason').getByText(lesson.slots[0].whyHere, { exact: true }).waitFor();
       }
       const { label } = lesson.parts[index];
-      await bench.getByRole('button', { name: label, exact: true }).tap();
+      await bench.getByRole('button', { name: partName(label) }).tap();
       const slot = slots.getByRole('button', { name: 'Step ' + (index + 1) + ' slot for ' + label });
       await slot.tap();
       await slot.getByText(label, { exact: true }).waitFor();

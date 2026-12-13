@@ -1,3 +1,4 @@
+import { partName } from './part-name.mjs';
 import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -109,13 +110,13 @@ async function sweep(width) {
           const order = route.slots.toSorted((a, b) => a.order - b.order);
           for (const [index, slot] of order.entries()) {
             const part = route.parts.find(({ id }) => id === slot.accepts);
-            const partName = part.handshape ? handshapes[route.handshapeLanguage ?? 'asl']
+            const partLabel = part.handshape ? handshapes[route.handshapeLanguage ?? 'asl']
               .find(({ id }) => id === part.handshape).description : part.label;
-            await page.getByRole('button', { name: partName, exact: true }).first()
+            await page.getByRole('button', { name: partName(partLabel) }).first()
               .evaluate((button) => button.click(), undefined, { timeout: 5000 });
             const label = 'Step ' + slot.order + ' slot for ' + part.label;
-            const target = page.getByRole('button', { name: slot.label ? label + ', ' + slot.label : label, exact: true });
-            await (await target.count() ? target : page.getByRole('button', { name: label, exact: true })).first()
+            const target = page.getByRole('button', { name: partName(slot.label ? label + ', ' + slot.label : label) });
+            await (await target.count() ? target : page.getByRole('button', { name: partName(label) })).first()
               .evaluate((button) => button.click(), undefined, { timeout: 5000 });
             await page.waitForFunction((count) => document.querySelectorAll('[data-state="complete"]').length >= count,
               index + 1, { timeout: 5000 });

@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import type { Assembly, Point, Slot } from '../engine/snap';
+import { motion as timing } from '../ui/tokens';
 
 const namespace = 'http://www.w3.org/2000/svg';
 const width = 360;
@@ -316,7 +317,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
     if (reduce.matches) return;
     const clock = { phase };
     play.textContent = 'Pause';
-    cycle = gsap.to(clock, { phase: phase + labels.length, duration: labels.length * 1.4, ease: 'none', repeat: -1, onUpdate() {
+    cycle = gsap.to(clock, { phase: phase + labels.length, duration: labels.length * timing.machineFrame, ease: 'none', repeat: -1, onUpdate() {
       phase = clock.phase % labels.length;
       draw(Math.floor(phase), phase % 1, false);
     } });
@@ -403,7 +404,7 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
       joining = gsap.timeline({ onComplete: ready });
       for (const [id, { part, fit, shift }] of graphics) {
         const position = { ...part.exploded, scale: fit, dx: shift.x, dy: shift.y };
-        joining.to(position, { ...part.assembled, scale: 1, dx: 0, dy: 0, duration: 1.2, ease: 'power2.inOut',
+        joining.to(position, { ...part.assembled, scale: 1, dx: 0, dy: 0, duration: timing.machineJoin, ease: 'power2.inOut',
           onUpdate: () => transform(id, position, 'scale(' + position.scale + ') translate(' +
             position.dx + ' ' + position.dy + ')') }, 0);
       }
