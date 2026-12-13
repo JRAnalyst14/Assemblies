@@ -4,13 +4,16 @@ export const islOrientationId = 'indian-sign-language-what-to-know-first';
 
 export const islPracticeId = 'indian-sign-language-try-a-lookup';
 
+export const islCoolId = 'isl-fingerspelling-cool';
+
 export function isIslLesson(id: string) {
-  return id === islOrientationId || id === islPracticeId;
+  return id === islOrientationId || id === islPracticeId || id === islCoolId;
 }
 
 export function validateIslOrientation(lesson: Assembly) {
   if (!isIslLesson(lesson.id)) return;
   const practice = lesson.id === islPracticeId;
+  const cool = lesson.id === islCoolId;
   const notice = 'This lesson has not yet been reviewed by a Deaf ISL signer.';
   const claims = [
     lesson.title, lesson.summary, lesson.keyIdea, lesson.completionText, lesson.methodTitle,
@@ -20,11 +23,13 @@ export function validateIslOrientation(lesson: Assembly) {
   ];
   const banned = /\b(?:universal|official language|eighth schedule|all isl|always two[- ]handed|approved by|reviewed by)\b/i;
   const practiceBanned = /\b(?:approved|the correct sign|official sign|one sign for)\b/i;
+  const coolBanned = /\b(?:official|used everywhere|spell cool naturally|how signers spell cool)\b/i;
   const nationalForm = /\b(?:one|single|same|only|uniform|standard)\b[^.!?]*\b(?:national|nationwide|pan[- ]indian|across india|throughout india|every sign|all regions)\b|\b(?:national|nationwide|pan[- ]indian)\s+(?:form|version|standard|sign)\b/i;
   if (claims.some((claim) => claim && (banned.test(claim) || nationalForm.test(claim) ||
-      (practice && practiceBanned.test(claim))))) {
+      ((practice || cool) && practiceBanned.test(claim)) || (cool && coolBanned.test(claim))))) {
     throw new Error('ISL lesson contains a prohibited claim.');
   }
+  if (cool) return;
   if (practice) {
     const advice = new Set(lesson.slots.filter(({ order }) => order === 1 || order === 5).map(({ accepts }) => accepts));
     for (const { id, sources } of lesson.parts) {

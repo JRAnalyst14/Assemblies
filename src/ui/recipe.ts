@@ -1,6 +1,6 @@
 import { islPracticeId } from '../engine/isl-orientation';
 import { addSources } from './sources';
-import { aslHandshapes } from '../engine/handshapes';
+import { handshapesFor } from '../engine/handshapes';
 import type { Assembly, SnapState } from '../engine/snap';
 
 function createTimer(minutes: number, label: string, order: number) {
@@ -80,6 +80,7 @@ function createTimer(minutes: number, label: string, order: number) {
 
 export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
   container.querySelector('h2')!.textContent = assembly.methodTitle ?? 'Method';
+  const lessonHands = handshapesFor(assembly);
   const list = container.querySelector('ol')!;
   const orders = [...new Set(assembly.slots.map(({ order }) => order))].sort((a, b) => a - b);
   const timers: ReturnType<typeof createTimer>[] = [];
@@ -126,7 +127,7 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       }
       const text = document.createElement('p');
       const instruction = recipe?.instruction ?? slot.whyHere;
-      const hand = part.handshape ? aslHandshapes.get(part.handshape) : undefined;
+      const hand = part.handshape ? lessonHands.get(part.handshape) : undefined;
       const descriptor = hand ? `${part.label}: ${hand.description}` : instruction;
       text.textContent = instruction;
       details.append(text);

@@ -25,7 +25,7 @@ function svgElement<Tag extends keyof SVGElementTagNameMap>(
 export function createPreview(assembly: Assembly, key: string) {
   if (assembly.layout === 'handshape') {
     const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
-    svg.append(svgElement('path', {
+    if (assembly.handshapeLanguage !== 'isl') svg.append(svgElement('path', {
       d: 'M150 48V31q0-7 6-7t6 7v-8q0-7 6-7t6 7v8-4q0-7 6-7t6 7v9-4q0-6 5-6t5 6v18q0 18-18 18h-10q-9 0-16-7l-12-11q-5-5-1-9t9 0l7 6',
       transform: 'translate(-9 0)', fill: 'none', stroke: assembly.accent,
       'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',

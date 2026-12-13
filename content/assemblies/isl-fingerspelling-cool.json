@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 26,
+  "id": "isl-fingerspelling-cool",
+  "title": "ISL Fingerspelling: COOL",
+  "section": "communication",
+  "category": "Sign languages",
+  "level": "Beginner",
+  "minutes": 4,
+  "order": 31,
+  "accent": "#874432",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "layout": "handshape",
+  "handshapeLanguage": "isl",
+  "series": {
+    "id": "indian-sign-language",
+    "title": "Indian Sign Language",
+    "position": 2
+  },
+  "nextLesson": "indian-sign-language-try-a-lookup",
+  "methodTitle": "Letters",
+  "summary": "A widely described ISL alphabet uses two hands for most letters. Start with the one-hand forms C, O and L. Here you match one letter at a time. Ask a Deaf ISL teacher to show how the letters flow together.",
+  "completionText": "You matched the individual letters in COOL.",
+  "keyIdea": "This activity matches still handshapes. Ask a Deaf ISL teacher to show you the transitions between letters.",
+  "learningAid": [
+    {
+      "name": "ISLRTC dictionary",
+      "url": "https://islrtc.nic.in/"
+    },
+    {
+      "name": "See the rest of the alphabet (ISLRTC Awareness Material)",
+      "url": "https://islrtc.nic.in/document-category/awareness-material/"
+    },
+    {
+      "name": "ISLRTC Deaf teacher diploma",
+      "url": "https://islrtc.nic.in/dtisl/"
+    }
+  ],
+  "learningAidNote": "This lesson has not yet been reviewed by a Deaf ISL signer.",
+  "sources": [
+    {
+      "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+      "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+    },
+    {
+      "name": "ISLRTC Awareness Material (5)",
+      "url": "https://islrtc.nic.in/document-category/awareness-material/"
+    },
+    {
+      "name": "SASTRA School of Computing: ISLAN (25)",
+      "url": "https://data.mendeley.com/datasets/rc349j45m5/1"
+    },
+    {
+      "name": "Kakoty and Sharma: Hand kinematics study (27)",
+      "url": "https://doi.org/10.1016/j.procs.2018.07.008"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-c",
+      "label": "C",
+      "kit": "Communication",
+      "info": "Match the handshape to a slot marked C.",
+      "handshape": "C"
+    },
+    {
+      "id": "part-o",
+      "label": "O",
+      "kit": "Communication",
+      "info": "Match the handshape to a slot marked O.",
+      "handshape": "O",
+      "copies": 2
+    },
+    {
+      "id": "part-l",
+      "label": "L",
+      "kit": "Communication",
+      "info": "Match the handshape to a slot marked L.",
+      "handshape": "L"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-c",
+      "order": 1,
+      "x": 140,
+      "y": 205,
+      "whyHere": "Match C next.",
+      "recipe": {
+        "instruction": "Match the handshape to C."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-o",
+      "order": 2,
+      "x": 315,
+      "y": 205,
+      "whyHere": "Match the first O next.",
+      "recipe": {
+        "instruction": "Match the handshape to the first O."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-o",
+      "order": 3,
+      "x": 490,
+      "y": 205,
+      "whyHere": "Match the second O next.",
+      "recipe": {
+        "instruction": "Match the handshape to the second O."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-l",
+      "order": 4,
+      "x": 665,
+      "y": 205,
+      "whyHere": "Match L next.",
+      "recipe": {
+        "instruction": "Match the handshape to L."
+      }
+    }
+  ]
+}

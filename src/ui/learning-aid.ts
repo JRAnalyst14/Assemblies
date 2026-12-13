@@ -61,7 +61,7 @@ export function mountLearningAid(host: Element, assembly: Assembly) {
     resources.append(item);
   }
   note.append(heading, text, resources, signErrorLink(assembly.title,
-    assembly.learningAidNote ? 'Report an error' : undefined));
+    assembly.learningAidNote && assembly.layout !== 'handshape' ? 'Report an error' : undefined));
   if (assembly.layout === 'handshape') {
     const handedness = document.createElement('p');
     handedness.textContent = 'Either hand can be used. Use your dominant hand for ordinary fingerspelling. Drawn as the viewer sees the hand.';

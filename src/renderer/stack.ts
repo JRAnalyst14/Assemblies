@@ -4,7 +4,7 @@ import type { Assembly, Part, Slot, SnapState, Variant } from '../engine/snap';
 import { createArtwork } from './artwork';
 import { renderDataPicture } from './data-picture';
 import { createPartArt } from '../ui/cook-tray';
-import { aslHandshapes } from '../engine/handshapes';
+import { handshapesFor } from '../engine/handshapes';
 import { handSvg } from './handshape';
 import { createHandshapeReviewNotes } from '../ui/learning-aid';
 
@@ -19,7 +19,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   const reviewOptions = import.meta.env.DEV || import.meta.env.MODE === 'preview'
     ? new URLSearchParams(location.search) : undefined;
   const revealHandshapeLabels = reviewOptions?.get('reveal') === '1';
-  const orientation = isIslLesson(assembly.id);
+  const orientation = isIslLesson(assembly.id) && assembly.layout !== 'handshape';
+  const lessonHands = handshapesFor(assembly);
   layout.classList.toggle('isl-orientation', orientation);
   const handshape = assembly.layout === 'handshape';
   const intervals = assembly.timelineStyle === 'intervals';
@@ -73,7 +74,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   layout.append(bench, slots, figure);
   if (handshape) {
     const hands = [...new Set(assembly.parts.map(({ handshape: id }) => id!))]
-      .map((id) => aslHandshapes.get(id)!);
+      .map((id) => lessonHands.get(id)!);
     const notes = createHandshapeReviewNotes(assembly.title, hands);
     if (notes) layout.append(notes);
   }
@@ -96,7 +97,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
 
   function showPart(button: HTMLButtonElement, part: Part, placed = false) {
     if (part.handshape) {
-      const hand = aslHandshapes.get(part.handshape)!;
+      const hand = lessonHands.get(part.handshape)!;
       button.innerHTML = handSvg(hand, { size: 110 });
       if (placed || revealHandshapeLabels) {
         const letter = document.createElement('span');
@@ -137,14 +138,15 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
     }
     if (part.icon) button.prepend(createPartArt(part.icon));
   }
-  const partButtons = new Map(assembly.parts.map((part) => {
+  const repeatedHands = new Map<string, HTMLButtonElement[]>();
+  function trayButton(part: Part) {
     const button = document.createElement('button');
     button.type = 'button';
     showPart(button, part);
     if (orientation) addMapBadge(button, assembly.slots.find(({ accepts }) => accepts === part.id)!.order);
-    const accessibleLabel = part.handshape ? aslHandshapes.get(part.handshape)!.description : part.label;
+    const accessibleLabel = part.handshape ? lessonHands.get(part.handshape)!.description : part.label;
     button.setAttribute('aria-label', accessibleLabel);
-    if ((part.copies ?? 1) > 1) {
+    if (!handshape && (part.copies ?? 1) > 1) {
       const badge = document.createElement('span');
       badge.className = 'stack-copy-count';
       badge.setAttribute('aria-hidden', 'true');
@@ -186,6 +188,12 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       });
     }
     bench.append(button);
+    return button;
+  }
+  const partButtons = new Map(assembly.parts.map((part) => {
+    const button = trayButton(part);
+    const count = handshape ? (part.copies ?? 1) - 1 : 0;
+    if (count) repeatedHands.set(part.id, Array.from({ length: count }, () => trayButton(part)));
     return [part.id, button];
   }));
   const orderedSlots = session ? assembly.slots.toSorted((a, b) => a.order - b.order) : assembly.slots;
@@ -255,6 +263,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   motion.addEventListener('change', stopAnimations);
 
   function updateCopies(id: string, remaining: number) {
+    repeatedHands.get(id)?.forEach((button, index) => { button.hidden = index + 1 >= remaining; });
     const badge = copyBadges.get(id);
     if (!badge) return;
     badge.textContent = `x${remaining}`;
@@ -293,6 +302,11 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   reset();
   return {
     partButtons, slotButtons, reset,
+    selectCopies(selected?: string) {
+      for (const [id, buttons] of repeatedHands) {
+        for (const button of buttons) button.setAttribute('aria-pressed', String(selected === id));
+      }
+    },
     place(slot: Slot, partId: string, state: SnapState, remaining: number) {
       pictureStep = slot.order;
       if (picture) renderDataPicture(pictureHost, picture, pictureStep);

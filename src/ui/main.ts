@@ -1,4 +1,4 @@
-import { islPracticeId, isIslLesson } from '../engine/isl-orientation';
+import { islCoolId, islPracticeId, isIslLesson } from '../engine/isl-orientation';
 import { createPracticeChecklist } from './practice-checklist';
 import { addSources } from './sources';
 import '@fontsource/manrope/latin-400.css';
@@ -133,11 +133,16 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const section = findSection(assembly.section)!;
   const next = linkedNext ?? series?.lessons[series.lessons.findIndex(({ id }) => id === assembly.id) + 1];
   const nextLink = document.querySelector<HTMLAnchorElement>('#completion-next')!;
-  nextLink.hidden = !next;
+  const nextSection = assembly.id === islPracticeId ? section : undefined;
+  nextLink.hidden = !next && !nextSection;
   if (next) {
     const nextSeries = linkedNext?.series && assembly.series?.id !== linkedNext.series.id ? linkedNext.series : undefined;
     nextLink.href = `#${encodeURIComponent(nextSeries?.id ?? next.id)}`;
     nextLink.textContent = nextSeries ? `Next series: ${nextSeries.title}` : `Next lesson: ${next.title}`;
+  }
+  if (!next && nextSection) {
+    nextLink.href = `#${encodeURIComponent(nextSection.id)}`;
+    nextLink.textContent = 'Back to ' + nextSection.title;
   }
   const backLink = document.querySelector<HTMLAnchorElement>('#completion-back')!;
   backLink.href = `#${encodeURIComponent(series?.id ?? section.id)}`;
@@ -173,7 +178,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(sourcesHost, assembly.sources,
     assembly.language || assembly.learningAid || assembly.section === 'systems' || assembly.layout === 'exploded' ? 'Learning sources' :
-      assembly.layout === 'timeline' ? 'Training sources' : undefined);
+      assembly.layout === 'timeline' ? 'Training sources' : undefined, assembly.id === islCoolId);
   if (assembly.learningAid) mountLearningAid(sourcesHost, assembly);
   const engine = createEngine(assembly);
   let state = drafts?.get(assembly.id) ?? resetState();
@@ -274,6 +279,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   function setSelected(partId?: string) {
     selected = partId;
     for (const [id, button] of partButtons) button.setAttribute('aria-pressed', String(id === selected));
+    if (stack && 'selectCopies' in stack) stack.selectCopies(selected);
   }
 
   function select(partId: string) {
