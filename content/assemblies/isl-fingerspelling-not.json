@@ -1,7 +1,7 @@
 {
   "schemaVersion": 26,
-  "id": "isl-fingerspelling-moon",
-  "title": "ISL Fingerspelling: MOON",
+  "id": "isl-fingerspelling-not",
+  "title": "ISL Fingerspelling: NOT",
   "section": "communication",
   "category": "Sign languages",
   "level": "Beginner",
@@ -21,9 +21,9 @@
   },
   "nextLesson": "indian-sign-language-try-a-lookup",
   "methodTitle": "Letters",
-  "summary": "Most letters in the widely described ISL alphabet use two hands. M and N look alike, so count the fingers on the open palm. This activity matches single letters. Ask a Deaf ISL teacher to show you how to move between them.",
-  "completionText": "You matched the four individual letter tiles in MOON.",
-  "keyIdea": "Count three fingers on the palm for M and two for N. Look for the round opening in O.",
+  "summary": "Most letters in the widely described ISL alphabet use two hands. In this activity, N and T use both hands and O uses one. Match the letters one at a time, then ask a Deaf ISL teacher to show you the transitions.",
+  "completionText": "You matched the three individual letter tiles in NOT.",
+  "keyIdea": "Match each still handshape on its own. A Deaf ISL teacher can show you how the letters flow together.",
   "learningAid": [
     {
       "name": "ISLRTC dictionary",
@@ -63,38 +63,37 @@
   ],
   "parts": [
     {
-      "id": "part-m",
-      "label": "M",
+      "id": "part-n",
+      "label": "N",
       "kit": "Communication",
-      "handshape": "M",
-      "info": "Match the handshape to a slot marked M."
+      "handshape": "N",
+      "info": "Match the handshape to the slot marked N."
     },
     {
       "id": "part-o",
       "label": "O",
       "kit": "Communication",
       "handshape": "O",
-      "info": "Match the handshape to a slot marked O.",
-      "copies": 2
+      "info": "Match the handshape to the slot marked O."
     },
     {
-      "id": "part-n",
-      "label": "N",
+      "id": "part-t",
+      "label": "T",
       "kit": "Communication",
-      "handshape": "N",
-      "info": "Match the handshape to a slot marked N."
+      "handshape": "T",
+      "info": "Match the handshape to the slot marked T."
     }
   ],
   "slots": [
     {
       "id": "slot-1",
-      "accepts": "part-m",
+      "accepts": "part-n",
       "order": 1,
       "x": 140,
       "y": 205,
-      "whyHere": "Match M next.",
+      "whyHere": "Match N next.",
       "recipe": {
-        "instruction": "Match the handshape to M."
+        "instruction": "Match the handshape to the slot marked N."
       }
     },
     {
@@ -103,31 +102,20 @@
       "order": 2,
       "x": 315,
       "y": 205,
-      "whyHere": "Match the first O next.",
+      "whyHere": "Match O next.",
       "recipe": {
-        "instruction": "Match the handshape to the first O."
+        "instruction": "Match the handshape to the slot marked O."
       }
     },
     {
       "id": "slot-3",
-      "accepts": "part-o",
+      "accepts": "part-t",
       "order": 3,
       "x": 490,
       "y": 205,
-      "whyHere": "Match the second O next.",
+      "whyHere": "Match T next.",
       "recipe": {
-        "instruction": "Match the handshape to the second O."
-      }
-    },
-    {
-      "id": "slot-4",
-      "accepts": "part-n",
-      "order": 4,
-      "x": 665,
-      "y": 205,
-      "whyHere": "Match N next.",
-      "recipe": {
-        "instruction": "Match the handshape to N."
+        "instruction": "Match the handshape to the slot marked T."
       }
     }
   ]

@@ -16,9 +16,12 @@ export function handSvg(hand: Handshape, { size = 120, leftHanded = false }: { s
       }, size >= 110, role === 'producing')}</g>`;
     }).join('');
     const camera = pose.camera === 'reader-oblique' ? 'skewY(-8)' : '';
-    const mirror = leftHanded && pose.mirrorLeft ? 'translate(2.4 0) scale(-1 1)' : 'scale(1 1)';
+    const viewBox = pose.viewBox ?? [-5.8, -5.1, 14, 12.2];
+    const [left, , width] = viewBox;
+    const mirrorOffset = pose.viewBox ? 2 * left + width : 2.4;
+    const mirror = leftHanded && pose.mirrorLeft ? `translate(${mirrorOffset} 0) scale(-1 1)` : 'scale(1 1)';
     return `<svg xmlns="http://www.w3.org/2000/svg" class="handshape-svg" data-handshape-style="natural"
-      data-handshape-version="3" data-handshape-hands="2" viewBox="-5.8 -5.1 14 12.2" aria-hidden="true"><g transform="${mirror} ${camera}">${layers}</g></svg>`;
+      data-handshape-version="3" data-handshape-hands="2" viewBox="${viewBox.join(' ')}" aria-hidden="true"><g transform="${mirror} ${camera}">${layers}</g></svg>`;
   }
   const mirror = hand.facing === 'back' ? -1 : 1;
   return `<svg xmlns="http://www.w3.org/2000/svg" class="handshape-svg" data-handshape-style="natural"

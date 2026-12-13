@@ -334,5 +334,113 @@
     "method": "",
     "profile": "round-opening",
     "review": "Check the exact fingertip pads that meet the thumb and where the thumb sits. The drawn contact is provisional."
+  },
+  {
+    "id": "T",
+    "description": "Hold the supporting hand sideways with the fingers together. Raise only the producing index finger from below until its tip meets the underside of the supporting hand’s side edge.",
+    "fingers": [
+      "extended",
+      "closed",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "twoHand": {
+      "hands": [
+        {
+          "role": "supporting",
+          "fingers": [
+            "extended",
+            "extended",
+            "extended",
+            "extended"
+          ],
+          "thumb": "parallel",
+          "facing": "front",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            1
+          ],
+          "fingertipDirection": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "role": "producing",
+          "fingers": [
+            "extended",
+            "closed",
+            "closed",
+            "closed"
+          ],
+          "thumb": "under",
+          "facing": "front",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ],
+      "producingTransform": {
+        "x": -0.65,
+        "y": 5.72,
+        "rotation": 0
+      },
+      "contacts": [
+        {
+          "producing": "index-pad",
+          "supporting": "side-edge",
+          "kind": "touch"
+        }
+      ],
+      "depthOrder": [
+        "producing",
+        "supporting"
+      ],
+      "camera": "reader-front",
+      "viewBox": [
+        -6.6,
+        -3.4,
+        15.8,
+        15.8
+      ],
+      "mirrorLeft": true
+    },
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": "",
+    "sources": [
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+        "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+      },
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      }
+    ],
+    "review": "Check which edge or surface touches the producing index tip, whether the supporting fingers are flat or slightly bent, and where both thumbs sit. The RCI text reports two forms of T. This draft targets the ISLRTC chart variant from the written description."
   }
 ]

@@ -16,7 +16,7 @@ export interface HandPose {
 
 type Role = 'producing' | 'supporting';
 type Vector = [number, number, number];
-type Landmark = 'palm' | 'wrist' | 'thumb-tip' | 'index-pad' | 'middle-pad' | 'ring-pad' | 'little-pad';
+type Landmark = 'palm' | 'wrist' | 'side-edge' | 'thumb-tip' | 'index-pad' | 'middle-pad' | 'ring-pad' | 'little-pad';
 export interface TwoHandPose {
   hands: [HandPose & { role: Role; palmNormal: Vector; fingertipDirection: Vector },
     HandPose & { role: Role; palmNormal: Vector; fingertipDirection: Vector }];
@@ -24,6 +24,7 @@ export interface TwoHandPose {
   contacts: { producing: Landmark; supporting: Landmark; kind: 'touch' | 'cross' | 'stack' | 'gap' }[];
   depthOrder: [Role, Role];
   camera: 'reader-front' | 'reader-oblique';
+  viewBox?: [number, number, number, number];
   mirrorLeft: boolean;
 }
 
@@ -55,7 +56,7 @@ function validTwoHand(pose: TwoHandPose) {
     roles.every((role) => values.includes(role));
   const vector = (value: unknown) => Array.isArray(value) && value.length === 3 &&
     value.every(Number.isFinite) && Math.hypot(...value) > 0;
-  const landmarks = ['palm', 'wrist', 'thumb-tip', 'index-pad', 'middle-pad', 'ring-pad', 'little-pad'];
+  const landmarks = ['palm', 'wrist', 'side-edge', 'thumb-tip', 'index-pad', 'middle-pad', 'ring-pad', 'little-pad'];
   return !!pose && Array.isArray(pose.hands) && validRoles(pose.hands.map((hand) => hand?.role)) &&
     pose.hands.every((hand) => !!hand && validPose(hand) && vector(hand.palmNormal) && vector(hand.fingertipDirection)) &&
     !!pose.producingTransform && [pose.producingTransform.x, pose.producingTransform.y,
@@ -64,6 +65,8 @@ function validTwoHand(pose: TwoHandPose) {
       !!contact && landmarks.includes(contact.producing) && landmarks.includes(contact.supporting) &&
       ['touch', 'cross', 'stack', 'gap'].includes(contact.kind)) &&
     validRoles(pose.depthOrder) && ['reader-front', 'reader-oblique'].includes(pose.camera) &&
+    (pose.viewBox === undefined || (Array.isArray(pose.viewBox) && pose.viewBox.length === 4 &&
+      pose.viewBox.every(Number.isFinite) && pose.viewBox[2] > 0 && pose.viewBox[3] > 0)) &&
     typeof pose.mirrorLeft === 'boolean';
 }
 
