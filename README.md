@@ -24,7 +24,9 @@ GitHub Pages is available on GitHub Free for public repositories. [GitHub Pages 
 2. Push to `main` or run **Deploy to GitHub Pages** from the repository’s **Actions** tab.
 3. Open the site URL shown in the deployment job after it succeeds. The production build uses relative asset paths for repository subpaths.
 
-`public/og-image.png` is a 1200 × 630 placeholder for link previews. The Pages workflow sets absolute sharing URLs from the configured Pages site. For other hosts, set `VITE_SHARE_PAGE_URL` and `VITE_SHARE_IMAGE_URL` before building.
+The build generates a canonical HTML entry and 1200 × 630 sharing card for each built route, plus the sitemap, robots file, and app icons. The Pages workflow supplies the configured site URL. For another host, set `VITE_SHARE_PAGE_URL` to the deployment root before building. Existing hash URLs continue to open their lessons. The Share button uses the canonical entry so link unfurlers can identify the lesson.
+
+To reproduce the design audit, run `npm run build` followed by `npm run review:sweep`. Pass a destination as `npm run review:sweep -- docs/design/run-a/after` to preserve the baseline. See [the audit](docs/design/audit.md) for the measurements and capture index.
 
 ## Review draft ASL handshapes
 

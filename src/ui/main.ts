@@ -26,7 +26,8 @@ import { mountGallery } from './gallery';
 import { lessonCount, mountHome } from './home';
 import { mountSearch } from './search';
 import { createRecipePanel } from './recipe';
-import { applyTokens } from './tokens';
+import { lessonMeta } from './lesson-meta';
+import { applyMetadata, routeMetadata, routeUrl } from './metadata';
 import './style.css';
 
 const host = document.querySelector<HTMLDivElement>('#scene')!;
@@ -38,8 +39,8 @@ const breadcrumb = document.querySelector<HTMLElement>('#tutorial-breadcrumb')!;
 const completionPanel = document.querySelector<HTMLElement>('#completion-panel')!;
 const sourcesHost = document.querySelector('#assembly-sources')!;
 const method = document.querySelector<HTMLElement>('#recipe')!;
-applyTokens(document.documentElement.style);
 const feedback = connectFeedback(document.querySelector<HTMLButtonElement>('#feedback')!);
+const publishedSite = document.querySelector<HTMLMetaElement>('meta[name="assemblies:site-url"]')?.content;
 
 function tutorialLink(id: string, label: string) {
   const link = document.createElement('a');
@@ -48,21 +49,31 @@ function tutorialLink(id: string, label: string) {
   return link;
 }
 
+function renderBreadcrumbs(links: [string, string][]) {
+  breadcrumb.replaceChildren();
+  breadcrumb.hidden = !links.length;
+  for (const [id, label] of links) {
+    if (breadcrumb.childElementCount) {
+      const separator = document.createElement('span');
+      separator.textContent = ' › ';
+      separator.setAttribute('aria-hidden', 'true');
+      breadcrumb.append(separator);
+    }
+    breadcrumb.append(tutorialLink(id, label));
+  }
+}
+
 function populateHeader(assembly: Assembly, series?: LessonSeries) {
   const section = findSection(assembly.section)!;
-  breadcrumb.replaceChildren(tutorialLink(section.id, section.title));
-  if (series) {
-    const separator = document.createElement('span');
-    separator.textContent = ' › ';
-    separator.setAttribute('aria-hidden', 'true');
-    breadcrumb.append(separator, tutorialLink(series.id, series.title));
-  }
+  const links: [string, string][] = [['', '← All sections'], [section.id, section.title]];
+  if (series) links.push([series.id, series.title]);
+  renderBreadcrumbs(links);
   const summary = document.querySelector<HTMLElement>('#tutorial-summary')!;
   summary.textContent = assembly.summary ?? '';
   summary.hidden = !assembly.summary;
   const steps = new Set(assembly.slots.map(({ order }) => order)).size;
   const parts = assembly.slots.length;
-  const labels = [assembly.level, assembly.minutes ? `${assembly.minutes} min` : '', `${parts} ${parts === 1 ? 'part' : 'parts'}`];
+  const labels = [...lessonMeta(assembly), `${parts} ${parts === 1 ? 'part' : 'parts'}`];
   document.querySelector('#tutorial-chips')!.replaceChildren(...labels.filter(Boolean).map((label) => {
     const chip = document.createElement('span');
     chip.textContent = label!;
@@ -167,7 +178,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     const revision = shareRevision;
     let message = '';
     try {
-      if (await sharePage(location.href, assembly.title, navigator) === 'copied') message = 'Link copied';
+      const url = publishedSite ? routeUrl(new URL(publishedSite), assembly.id).href : location.href;
+      if (await sharePage(url, assembly.title, navigator) === 'copied') message = 'Link copied';
     } catch {
       message = 'Could not copy the link.';
     }
@@ -559,6 +571,8 @@ function mountRouter() {
   validateCatalog(assemblies);
   validateHandshapeLessons(assemblies, import.meta.env.DEV || import.meta.env.MODE === 'preview');
   const groups = groupSeries(assemblies);
+  const metadata = routeMetadata(assemblies);
+  const site = new URL(publishedSite ?? './', location.href);
   const byId = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
   const closeSearch = mountSearch([
     ...assemblies.map(({ id, title, summary }) => ({
@@ -566,7 +580,7 @@ function mountRouter() {
       aliases: [...assemblyAliases].filter(([, target]) => target === id).map(([alias]) => alias.replaceAll('-', ' ')),
     })),
     ...[...groups.values()].map(({ id, title }) => ({ id, title, kind: 'Series' as const })),
-    ...sections.map(({ id, title }) => ({ id, title, kind: 'Section' as const })),
+    ...sections.filter(({ id }) => metadata.has(id)).map(({ id, title }) => ({ id, title, kind: 'Section' as const })),
   ]);
   let storage: Storage | undefined;
   try {
@@ -590,10 +604,7 @@ function mountRouter() {
   const assemblyPage = document.querySelector<HTMLElement>('#assembly-page')!;
   const roadmap = document.querySelector<HTMLElement>('#roadmap')!;
   const roadmapTitle = document.querySelector<HTMLHeadingElement>('#roadmap-title')!;
-  const back = document.querySelector<HTMLAnchorElement>('#gallery-back')!;
   const announcement = document.querySelector<HTMLElement>('#route-announcement')!;
-  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
-  const homeDescription = description.content;
 
   function focusHeading(heading: HTMLHeadingElement) {
     window.scrollTo(0, 0);
@@ -611,7 +622,7 @@ function mountRouter() {
       if (id !== requestedId) history.replaceState(history.state, '', '#' + id);
       const assembly = byId.get(id);
       const series = groups.get(id);
-      const section = findSection(id);
+      const section = metadata.has(id) ? findSection(id) : undefined;
       const all = id === 'all';
       const route = assembly || series || section || all ? id : '';
       if (route === current) return;
@@ -620,9 +631,7 @@ function mountRouter() {
       dispose = undefined;
       current = undefined;
       const routeTitle = (assembly ?? series ?? section)?.title ?? (all ? 'All assemblies' : '');
-      document.title = routeTitle ? `${routeTitle} · Assemblies` : 'Assemblies';
-      description.content = assembly?.summary ?? series?.description ?? section?.description ??
-        (routeTitle ? `Explore ${routeTitle} on Assemblies.` : homeDescription);
+      applyMetadata(metadata.get(route)!, site);
       main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : 'home';
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';
@@ -630,7 +639,7 @@ function mountRouter() {
       gallery.hidden = !section && !all;
       assemblyPage.hidden = !assembly;
       roadmap.hidden = !series;
-      breadcrumb.hidden = !assembly;
+      renderBreadcrumbs(route ? [['', '← All sections']] : []);
       if (assembly) {
         progress.hidden = false;
         progress.textContent = 'Loading assembly…';
@@ -643,8 +652,7 @@ function mountRouter() {
           assembly.layout === 'exploded' ? drafts : undefined, assemblies.find(({ id }) => id === assembly.relatedLesson));
       } else if (series) {
         const parent = findSection(series.lessons[0].section)!;
-        back.href = `#${parent.id}`;
-        back.textContent = `← ${parent.title}`;
+        renderBreadcrumbs([['', '← All sections'], [parent.id, `← ${parent.title}`]]);
         roadmapTitle.textContent = series.title;
         focusHeading(roadmapTitle);
         dispose = mountRoadmap(roadmap, series, completed);
@@ -654,7 +662,7 @@ function mountRouter() {
         galleryDescription.textContent = section?.description ?? '';
         galleryDescription.hidden = !section;
         galleryCount.textContent = lessonCount(contents.length);
-        gallery.style.setProperty('--section-accent', section?.accent ?? 'var(--ink)');
+        gallery.style.setProperty('--section-accent', section ? `var(--accent-${section.id})` : 'var(--ink)');
         focusHeading(galleryTitle);
         dispose = mountGallery(grid, contents, completed, groups);
       } else {

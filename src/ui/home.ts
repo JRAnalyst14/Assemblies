@@ -92,7 +92,8 @@ export function mountHome(
     const link = document.createElement('a');
     link.href = `#${section.id}`;
     link.className = 'section-card';
-    link.style.setProperty('--tile-accent', section.accent);
+    link.style.setProperty('--tile-accent', `var(--accent-${section.id})`);
+    link.style.setProperty('--tile-accent-text', `var(--accent-${section.id}-text)`);
     const first = lessons[0];
     const series = first.series && groups.get(first.series.id);
     const asset = series?.mark === 'weave'

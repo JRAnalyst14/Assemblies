@@ -25,6 +25,16 @@ const colorsToCheck = [
   ...assemblies.map(({ id, accent }) => ({ item: `assembly:${id}`, accent })),
 ];
 const paper = luminance(colors.paper);
+const design = await readFile(new URL('../src/ui/design-tokens.css', import.meta.url), 'utf8');
+const hexToken = (name: string) => design.match(new RegExp(`--${name}:\\s*(#[\\da-f]{6})`, 'i'))?.[1];
+const paper2 = hexToken('paper-2');
+console.table(sections.map(({ id, accent }) => {
+  const text = hexToken(`accent-${id}-text`);
+  const onPaper = text ? contrast(text, colors.paper) : 0;
+  const onPaper2 = text && paper2 ? contrast(text, paper2) : 0;
+  if (hexToken(`accent-${id}`) !== accent || Math.min(onPaper, onPaper2) < 4.5) process.exitCode = 1;
+  return { section: id, accent, text, onPaper: onPaper.toFixed(2), onPaper2: onPaper2.toFixed(2) };
+}));
 console.table(colorsToCheck.map(({ item, accent }) => {
   if (!/^#[\da-f]{6}$/i.test(accent)) {
     process.exitCode = 1;

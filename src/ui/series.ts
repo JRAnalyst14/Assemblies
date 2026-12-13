@@ -1,3 +1,4 @@
+import { lessonMeta } from './lesson-meta';
 import type { Assembly } from '../engine/snap';
 import { findSection } from '../engine/sections';
 import { createPreview } from './gallery';
@@ -98,8 +99,7 @@ export function mountRoadmap(page: HTMLElement, series: LessonSeries, completed:
     }
     const chips = document.createElement('div');
     chips.className = 'tutorial-chips';
-    for (const label of [lesson.level, lesson.minutes && `${lesson.minutes} min`]) {
-      if (!label) continue;
+    for (const label of lessonMeta(lesson)) {
       const chip = document.createElement('span');
       chip.textContent = label;
       chips.append(chip);

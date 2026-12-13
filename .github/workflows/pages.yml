@@ -42,7 +42,6 @@ jobs:
       - run: npm run build
         env:
           VITE_SHARE_PAGE_URL: ${{ steps.pages.outputs.base_url }}/
-          VITE_SHARE_IMAGE_URL: ${{ steps.pages.outputs.base_url }}/og-image.png
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

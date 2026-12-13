@@ -1,3 +1,4 @@
+import { lessonMeta } from './lesson-meta';
 import { isIslLesson } from '../engine/isl-orientation';
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
@@ -264,7 +265,7 @@ export function mountGallery(
     category.className = 'gallery-category';
     category.textContent = group
       ? `${group.lessons.length} ${group.lessons.length === 1 ? 'lesson' : 'lessons'}`
-      : [assembly.level, assembly.minutes ? `${assembly.minutes} min` : ''].filter(Boolean).join(' - ');
+      : lessonMeta(assembly).join(' · ');
     details.append(title);
     if (category.textContent) details.append(category);
     const summary = group ? group.description : assembly.summary;

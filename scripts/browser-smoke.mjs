@@ -47,7 +47,7 @@ const sessions = [cardio, calisthenics, yoga];
 const systems = [tls, git, security];
 const dataLessons = [strings, lists, dictionaries, comprehensions, fileHandling];
 
-const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
+const server = await createServer({ server: { host: '127.0.0.1', port: 0, watch: { ignored: ['**/docs/**'] } } });
 try {
   await server.listen();
   const url = server.resolvedUrls.local[0];
@@ -70,7 +70,7 @@ try {
           externalRequests.push(request.url());
         }
       });
-      await page.goto(url + hash);
+      await page.goto(url + hash, { waitUntil: 'domcontentloaded' });
       if (hash === '#masala-chai' || hash === '#web-page-loads') await checkProgress(page, 1);
       return page;
     }
@@ -587,9 +587,12 @@ try {
     assert.equal(await keyboard.locator('main').evaluate((element) => element === document.activeElement), true);
     await feedback.focus();
     await keyboard.keyboard.press('Tab');
-    assert.equal(await keyboard.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link')
-      .evaluate((link) => link === document.activeElement), true);
-    await keyboard.keyboard.press('Tab');
+    const trail = keyboard.getByRole('navigation', { name: 'Breadcrumb' });
+    for (const label of ['← All sections', 'Cook']) {
+      assert.equal(await trail.getByRole('link', { name: label, exact: true })
+        .evaluate((link) => link === document.activeElement), true);
+      await keyboard.keyboard.press('Tab');
+    }
     assert.equal(await partButton(keyboard, 'Water').evaluate((button) => button === document.activeElement), true);
     await keyboard.keyboard.press('Enter');
     for (let index = 0; index < assembly.parts.length; index++) await keyboard.keyboard.press('Tab');

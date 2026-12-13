@@ -1,0 +1,6823 @@
+{
+  "records": [
+    {
+      "id": "home",
+      "width": 390,
+      "images": [
+        "page.jpg",
+        "footer.jpg",
+        "search.jpg"
+      ],
+      "title": "Learn by assembling.",
+      "actualHeading": "Learn by assembling.",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "All assemblies",
+        "CookReal recipes with real timings, built step by step.5 lessons",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunMoveWorkout plans and routines you can as",
+        "CodeProgramming fundamentals, one concept at a time.11 lessons",
+        "BrowserDNSServerDatabaseSystemsHow the technology around you fits together.4 lessons",
+        "MachinesEngines and mechanisms, part by part.5 lessons"
+      ],
+      "searchAxe": []
+    },
+    {
+      "id": "home",
+      "width": 768,
+      "images": [
+        "page.jpg",
+        "footer.jpg",
+        "search.jpg"
+      ],
+      "title": "Learn by assembling.",
+      "actualHeading": "Learn by assembling.",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "All assemblies",
+        "CookReal recipes with real timings, built step by step.5 lessons",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunMoveWorkout plans and routines you can as",
+        "CodeProgramming fundamentals, one concept at a time.11 lessons",
+        "BrowserDNSServerDatabaseSystemsHow the technology around you fits together.4 lessons",
+        "MachinesEngines and mechanisms, part by part.5 lessons"
+      ],
+      "searchAxe": []
+    },
+    {
+      "id": "home",
+      "width": 1280,
+      "images": [
+        "page.jpg",
+        "footer.jpg",
+        "search.jpg"
+      ],
+      "title": "Learn by assembling.",
+      "actualHeading": "Learn by assembling.",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.049691326565212676,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "All assemblies",
+        "CookReal recipes with real timings, built step by step.5 lessons",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunMoveWorkout plans and routines you can as",
+        "CodeProgramming fundamentals, one concept at a time.11 lessons",
+        "BrowserDNSServerDatabaseSystemsHow the technology around you fits together.4 lessons",
+        "MachinesEngines and mechanisms, part by part.5 lessons"
+      ],
+      "searchAxe": []
+    },
+    {
+      "id": "home",
+      "width": 1536,
+      "images": [
+        "page.jpg",
+        "footer.jpg",
+        "search.jpg"
+      ],
+      "title": "Learn by assembling.",
+      "actualHeading": "Learn by assembling.",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.034507865670286575,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "All assemblies",
+        "CookReal recipes with real timings, built step by step.5 lessons",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunMoveWorkout plans and routines you can as",
+        "CodeProgramming fundamentals, one concept at a time.11 lessons",
+        "BrowserDNSServerDatabaseSystemsHow the technology around you fits together.4 lessons",
+        "MachinesEngines and mechanisms, part by part.5 lessons"
+      ],
+      "searchAxe": []
+    },
+    {
+      "id": "all",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "All assemblies",
+      "actualHeading": "All assemblies",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time."
+      ]
+    },
+    {
+      "id": "all",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "All assemblies",
+      "actualHeading": "All assemblies",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time."
+      ]
+    },
+    {
+      "id": "all",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "All assemblies",
+      "actualHeading": "All assemblies",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time."
+      ]
+    },
+    {
+      "id": "all",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "All assemblies",
+      "actualHeading": "All assemblies",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.044564970510977284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time."
+      ]
+    },
+    {
+      "id": "cook",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Cook",
+      "actualHeading": "Cook",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "Haldi DoodhBeginner · 8 minBuild a warm mug of turmeric milk.",
+        "Mango LassiBeginner · 5 minBlend mango and yogurt into a cool, smooth drink.",
+        "South Indian Filter CoffeeBeginner · 20 minBuild a tumbler of filter coffee, from the firs",
+        "Nimbu PaniBeginner · 4 minMake a chilled lemon drink with black salt and cumin.",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "cook",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Cook",
+      "actualHeading": "Cook",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.058983112907409666,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "Haldi DoodhBeginner · 8 minBuild a warm mug of turmeric milk.",
+        "Mango LassiBeginner · 5 minBlend mango and yogurt into a cool, smooth drink.",
+        "South Indian Filter CoffeeBeginner · 20 minBuild a tumbler of filter coffee, from the firs",
+        "Nimbu PaniBeginner · 4 minMake a chilled lemon drink with black salt and cumin.",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "cook",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Cook",
+      "actualHeading": "Cook",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "Haldi DoodhBeginner · 8 minBuild a warm mug of turmeric milk.",
+        "Mango LassiBeginner · 5 minBlend mango and yogurt into a cool, smooth drink.",
+        "South Indian Filter CoffeeBeginner · 20 minBuild a tumbler of filter coffee, from the firs",
+        "Nimbu PaniBeginner · 4 minMake a chilled lemon drink with black salt and cumin.",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "cook",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Cook",
+      "actualHeading": "Cook",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03876676135592991,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Masala ChaiBeginner · 10 minBuild a cup of masala chai step by step, with real timings.",
+        "Haldi DoodhBeginner · 8 minBuild a warm mug of turmeric milk.",
+        "Mango LassiBeginner · 5 minBlend mango and yogurt into a cool, smooth drink.",
+        "South Indian Filter CoffeeBeginner · 20 minBuild a tumbler of filter coffee, from the firs",
+        "Nimbu PaniBeginner · 4 minMake a chilled lemon drink with black salt and cumin.",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "move",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Move",
+      "actualHeading": "Move",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Warm-upEasy runRecovery walkEasy runRecovery walkEasy runRecovery walkEasy runRecovery wal",
+        "Warm-upMini squatWall press-upSide leg liftCalf raiseCool-downCalisthenics SessionBeginner",
+        "Cat–cowChild’s poseDownward dogKneeling lungeSeated forward bendSeated twistReclined bound"
+      ]
+    },
+    {
+      "id": "move",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Move",
+      "actualHeading": "Move",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Warm-upEasy runRecovery walkEasy runRecovery walkEasy runRecovery walkEasy runRecovery wal",
+        "Warm-upMini squatWall press-upSide leg liftCalf raiseCool-downCalisthenics SessionBeginner",
+        "Cat–cowChild’s poseDownward dogKneeling lungeSeated forward bendSeated twistReclined bound"
+      ]
+    },
+    {
+      "id": "move",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Move",
+      "actualHeading": "Move",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05729161987304687,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Warm-upEasy runRecovery walkEasy runRecovery walkEasy runRecovery walkEasy runRecovery wal",
+        "Warm-upMini squatWall press-upSide leg liftCalf raiseCool-downCalisthenics SessionBeginner",
+        "Cat–cowChild’s poseDownward dogKneeling lungeSeated forward bendSeated twistReclined bound"
+      ]
+    },
+    {
+      "id": "move",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Move",
+      "actualHeading": "Move",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03876676135592991,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "PushMonPullTueLegsWedPushThuPullFriLegsSatRestSunPush, Pull, LegsIntermediate · 5 minPlan ",
+        "Full BodyMonRestTueFull BodyWedRestThuFull BodyFriRestSatRestSunFull Body, Alternate DaysB",
+        "ChestMonBackTueShouldersWedArmsThuLegsFriRestSatRestSunBro SplitIntermediate · 5 minPlan a",
+        "Warm-upEasy runRecovery walkEasy runRecovery walkEasy runRecovery walkEasy runRecovery wal",
+        "Warm-upMini squatWall press-upSide leg liftCalf raiseCool-downCalisthenics SessionBeginner",
+        "Cat–cowChild’s poseDownward dogKneeling lungeSeated forward bendSeated twistReclined bound"
+      ]
+    },
+    {
+      "id": "code",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Code",
+      "actualHeading": "Code",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time.",
+        "A2✓Python: Working with Data5 lessonsClean text, organize collections, and work with files",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Code ← All sections Learn by assembling. Step-by-st",
+        "Skip to main content",
+        "Assemblies"
+      ]
+    },
+    {
+      "id": "code",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Code",
+      "actualHeading": "Code",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03844429931640625,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time.",
+        "A2✓Python: Working with Data5 lessonsClean text, organize collections, and work with files",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Code ← All sections Learn by assembling. Step-by-st",
+        "Skip to main content",
+        "Assemblies"
+      ]
+    },
+    {
+      "id": "code",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Code",
+      "actualHeading": "Code",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06040027006172839,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time.",
+        "A2✓Python: Working with Data5 lessonsClean text, organize collections, and work with files",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Code ← All sections Learn by assembling. Step-by-st",
+        "Skip to main content",
+        "Assemblies"
+      ]
+    },
+    {
+      "id": "systems",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Systems",
+      "actualHeading": "Systems",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "Client helloServer helloServer certificateServer finishedClient finishedApplication dataHT",
+        "Edit notes.txt in your editorGit addGit commitGit pushGit pullGit WorkflowBeginner · 4 min",
+        "Plan for riskSecure designPhysical securityNetwork designNetwork perimeterDevice securityS",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Systems ← All sections Learn by assembling. Step-by"
+      ]
+    },
+    {
+      "id": "code",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Code",
+      "actualHeading": "Code",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.026866671950728803,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Python Fundamentals6 lessonsThe core ideas of Python, one concept at a time.",
+        "A2✓Python: Working with Data5 lessonsClean text, organize collections, and work with files",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Code ← All sections Learn by assembling. Step-by-st",
+        "Skip to main content",
+        "Assemblies"
+      ]
+    },
+    {
+      "id": "systems",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Systems",
+      "actualHeading": "Systems",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.09858622685185185,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "Client helloServer helloServer certificateServer finishedClient finishedApplication dataHT",
+        "Edit notes.txt in your editorGit addGit commitGit pushGit pullGit WorkflowBeginner · 4 min",
+        "Plan for riskSecure designPhysical securityNetwork designNetwork perimeterDevice securityS",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Systems ← All sections Learn by assembling. Step-by"
+      ]
+    },
+    {
+      "id": "systems",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Systems",
+      "actualHeading": "Systems",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05729161987304687,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "Client helloServer helloServer certificateServer finishedClient finishedApplication dataHT",
+        "Edit notes.txt in your editorGit addGit commitGit pushGit pullGit WorkflowBeginner · 4 min",
+        "Plan for riskSecure designPhysical securityNetwork designNetwork perimeterDevice securityS",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Systems ← All sections Learn by assembling. Step-by"
+      ]
+    },
+    {
+      "id": "systems",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Systems",
+      "actualHeading": "Systems",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03876676135592991,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "BrowserDNSServerDatabaseHow a Web Page LoadsBeginner · 5 minFollow a web request from your",
+        "Client helloServer helloServer certificateServer finishedClient finishedApplication dataHT",
+        "Edit notes.txt in your editorGit addGit commitGit pushGit pullGit WorkflowBeginner · 4 min",
+        "Plan for riskSecure designPhysical securityNetwork designNetwork perimeterDevice securityS",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Systems ← All sections Learn by assembling. Step-by"
+      ]
+    },
+    {
+      "id": "machines",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Machines",
+      "actualHeading": "Machines",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Four-Stroke EngineBeginner · 6 minBuild a simplified single-cylinder petrol engine and fol",
+        "Hydraulic Disc BrakeBeginner · 5 minBuild a simplified bicycle disc brake and see how a pu",
+        "Turbojet EngineBeginner · 6 minBuild a simplified turbojet and follow the air through it.",
+        "Refrigerator CycleBeginner · 5 minBuild a simplified refrigerator circuit and see how it m",
+        "DC Electric MotorBeginner · 6 minBuild a simplified brushed DC motor and see how a coil ke",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "machines",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Machines",
+      "actualHeading": "Machines",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Four-Stroke EngineBeginner · 6 minBuild a simplified single-cylinder petrol engine and fol",
+        "Hydraulic Disc BrakeBeginner · 5 minBuild a simplified bicycle disc brake and see how a pu",
+        "Turbojet EngineBeginner · 6 minBuild a simplified turbojet and follow the air through it.",
+        "Refrigerator CycleBeginner · 5 minBuild a simplified refrigerator circuit and see how it m",
+        "DC Electric MotorBeginner · 6 minBuild a simplified brushed DC motor and see how a coil ke",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "machines",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Machines",
+      "actualHeading": "Machines",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05729161987304687,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Four-Stroke EngineBeginner · 6 minBuild a simplified single-cylinder petrol engine and fol",
+        "Hydraulic Disc BrakeBeginner · 5 minBuild a simplified bicycle disc brake and see how a pu",
+        "Turbojet EngineBeginner · 6 minBuild a simplified turbojet and follow the air through it.",
+        "Refrigerator CycleBeginner · 5 minBuild a simplified refrigerator circuit and see how it m",
+        "DC Electric MotorBeginner · 6 minBuild a simplified brushed DC motor and see how a coil ke",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "communication",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Communication",
+      "actualHeading": "Communication",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "How Sign Languages WorkBeginner · 4 minBuild a sign recipe card from five commonly describ",
+        "FLOWASL Fingerspelling: FLOWBeginner · 5 minMatch four handshapes from the American Sign L",
+        "Indian Sign Language3 lessons",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Communication ← All sections Learn by assembling. S",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "communication",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Communication",
+      "actualHeading": "Communication",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.09858622685185185,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "How Sign Languages WorkBeginner · 4 minBuild a sign recipe card from five commonly describ",
+        "FLOWASL Fingerspelling: FLOWBeginner · 5 minMatch four handshapes from the American Sign L",
+        "Indian Sign Language3 lessons",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Communication ← All sections Learn by assembling. S",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "machines",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Machines",
+      "actualHeading": "Machines",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03876676135592991,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Four-Stroke EngineBeginner · 6 minBuild a simplified single-cylinder petrol engine and fol",
+        "Hydraulic Disc BrakeBeginner · 5 minBuild a simplified bicycle disc brake and see how a pu",
+        "Turbojet EngineBeginner · 6 minBuild a simplified turbojet and follow the air through it.",
+        "Refrigerator CycleBeginner · 5 minBuild a simplified refrigerator circuit and see how it m",
+        "DC Electric MotorBeginner · 6 minBuild a simplified brushed DC motor and see how a coil ke",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "communication",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Communication",
+      "actualHeading": "Communication",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03844429931640625,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "How Sign Languages WorkBeginner · 4 minBuild a sign recipe card from five commonly describ",
+        "FLOWASL Fingerspelling: FLOWBeginner · 5 minMatch four handshapes from the American Sign L",
+        "Indian Sign Language3 lessons",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Communication ← All sections Learn by assembling. S",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "indian-sign-language",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Indian Sign Language",
+      "actualHeading": "Indian Sign Language",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05660947145061728,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Indian Sign Language: What to Know FirstBuild a map of what ISL is and where to learn more",
+        "NOTEISL Fingerspelling: NOTEMost letters in the widely described ISL alphabet use two hand",
+        "Indian Sign Language: Try a LookupAssemble a practice routine for looking up a word in Ind",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Indian Sign Language ← All sections › ← Communicati",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "indian-sign-language",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Indian Sign Language",
+      "actualHeading": "Indian Sign Language",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Indian Sign Language: What to Know FirstBuild a map of what ISL is and where to learn more",
+        "NOTEISL Fingerspelling: NOTEMost letters in the widely described ISL alphabet use two hand",
+        "Indian Sign Language: Try a LookupAssemble a practice routine for looking up a word in Ind",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Indian Sign Language ← All sections › ← Communicati",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "communication",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Communication",
+      "actualHeading": "Communication",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2"
+        ],
+        "observedLayoutShift": 0.026866671950728803,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "How Sign Languages WorkBeginner · 4 minBuild a sign recipe card from five commonly describ",
+        "FLOWASL Fingerspelling: FLOWBeginner · 5 minMatch four handshapes from the American Sign L",
+        "Indian Sign Language3 lessons",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Communication ← All sections Learn by assembling. S",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "indian-sign-language",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Indian Sign Language",
+      "actualHeading": "Indian Sign Language",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03508875596788194,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Indian Sign Language: What to Know FirstBuild a map of what ISL is and where to learn more",
+        "NOTEISL Fingerspelling: NOTEMost letters in the widely described ISL alphabet use two hand",
+        "Indian Sign Language: Try a LookupAssemble a practice routine for looking up a word in Ind",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Indian Sign Language ← All sections › ← Communicati",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "python-data",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python: Working with Data",
+      "actualHeading": "Python: Working with Data",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Raw text: “ pixel cafe ”Name tag0P1I2X3E4L5-6C7A8F9EStringsTurn a messy café name into a c",
+        "Loop order↓0Bloom↓1Daylight↓2OrbitListsAdd a track and organize a short playlist.Beginner6",
+        "Loop over the pairs↓ matcha → 5↓ chai → 3↓ mocha → 6DictionariesKeep track of the prices o",
+        "Title → lengthPulse → 5Tide → 4Glow Up → 7Filtered blocks: 25, 30ComprehensionsPlan a stud",
+        "Temporary foldertodo.txtPack toteCharge headphonesmissing.txt → exceptFile HandlingCreate ",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "python-data",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python: Working with Data",
+      "actualHeading": "Python: Working with Data",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Raw text: “ pixel cafe ”Name tag0P1I2X3E4L5-6C7A8F9EStringsTurn a messy café name into a c",
+        "Loop order↓0Bloom↓1Daylight↓2OrbitListsAdd a track and organize a short playlist.Beginner6",
+        "Loop over the pairs↓ matcha → 5↓ chai → 3↓ mocha → 6DictionariesKeep track of the prices o",
+        "Title → lengthPulse → 5Tide → 4Glow Up → 7Filtered blocks: 25, 30ComprehensionsPlan a stud",
+        "Temporary foldertodo.txtPack toteCharge headphonesmissing.txt → exceptFile HandlingCreate ",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "indian-sign-language",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Indian Sign Language",
+      "actualHeading": "Indian Sign Language",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.02321380850709515,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Indian Sign Language: What to Know FirstBuild a map of what ISL is and where to learn more",
+        "NOTEISL Fingerspelling: NOTEMost letters in the widely described ISL alphabet use two hand",
+        "Indian Sign Language: Try a LookupAssemble a practice routine for looking up a word in Ind",
+        "GitHub repository",
+        "Skip to main content Assemblies Search Indian Sign Language ← All sections › ← Communicati",
+        "Skip to main content"
+      ]
+    },
+    {
+      "id": "python-data",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python: Working with Data",
+      "actualHeading": "Python: Working with Data",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.048295075141059025,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Raw text: “ pixel cafe ”Name tag0P1I2X3E4L5-6C7A8F9EStringsTurn a messy café name into a c",
+        "Loop order↓0Bloom↓1Daylight↓2OrbitListsAdd a track and organize a short playlist.Beginner6",
+        "Loop over the pairs↓ matcha → 5↓ chai → 3↓ mocha → 6DictionariesKeep track of the prices o",
+        "Title → lengthPulse → 5Tide → 4Glow Up → 7Filtered blocks: 25, 30ComprehensionsPlan a stud",
+        "Temporary foldertodo.txtPack toteCharge headphonesmissing.txt → exceptFile HandlingCreate ",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "python-fundamentals",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python Fundamentals",
+      "actualHeading": "Python Fundamentals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Ashaname25age1.62heightTrueis_studentprint()outputVariables and TypesStore values in varia",
+        "HotWarmCool30ConditionalsMake a program choose between branches with if, elif and else.Beg",
+        "LoopsBuild a nested loop that prints a diamond of dots.Beginner8 min",
+        "FunctionsWrite a function once and call it again and again.Beginner8 min",
+        "!elsefinallyExceptionsCatch errors so a program can recover instead of crashing.Intermedia",
+        "level=WARNINGCRITICAL 50ERROR 40WARNING 30INFO 20DEBUG 10printedLoggingRecord what a progr"
+      ]
+    },
+    {
+      "id": "python-fundamentals",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python Fundamentals",
+      "actualHeading": "Python Fundamentals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Ashaname25age1.62heightTrueis_studentprint()outputVariables and TypesStore values in varia",
+        "HotWarmCool30ConditionalsMake a program choose between branches with if, elif and else.Beg",
+        "LoopsBuild a nested loop that prints a diamond of dots.Beginner8 min",
+        "FunctionsWrite a function once and call it again and again.Beginner8 min",
+        "!elsefinallyExceptionsCatch errors so a program can recover instead of crashing.Intermedia",
+        "level=WARNINGCRITICAL 50ERROR 40WARNING 30INFO 20DEBUG 10printedLoggingRecord what a progr"
+      ]
+    },
+    {
+      "id": "python-data",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python: Working with Data",
+      "actualHeading": "Python: Working with Data",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03362210520991572,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Raw text: “ pixel cafe ”Name tag0P1I2X3E4L5-6C7A8F9EStringsTurn a messy café name into a c",
+        "Loop order↓0Bloom↓1Daylight↓2OrbitListsAdd a track and organize a short playlist.Beginner6",
+        "Loop over the pairs↓ matcha → 5↓ chai → 3↓ mocha → 6DictionariesKeep track of the prices o",
+        "Title → lengthPulse → 5Tide → 4Glow Up → 7Filtered blocks: 25, 30ComprehensionsPlan a stud",
+        "Temporary foldertodo.txtPack toteCharge headphonesmissing.txt → exceptFile HandlingCreate ",
+        "GitHub repository"
+      ]
+    },
+    {
+      "id": "python-fundamentals",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python Fundamentals",
+      "actualHeading": "Python Fundamentals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Ashaname25age1.62heightTrueis_studentprint()outputVariables and TypesStore values in varia",
+        "HotWarmCool30ConditionalsMake a program choose between branches with if, elif and else.Beg",
+        "LoopsBuild a nested loop that prints a diamond of dots.Beginner8 min",
+        "FunctionsWrite a function once and call it again and again.Beginner8 min",
+        "!elsefinallyExceptionsCatch errors so a program can recover instead of crashing.Intermedia",
+        "level=WARNINGCRITICAL 50ERROR 40WARNING 30INFO 20DEBUG 10printedLoggingRecord what a progr"
+      ]
+    },
+    {
+      "id": "asl-fingerspelling-flow",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ASL Fingerspelling: FLOW",
+      "actualHeading": "ASL Fingerspelling: FLOW",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Touch the index fingertip to the thumb and extend the other three fingers.",
+        "Extend the index finger up and the thumb out at a right angle.",
+        "Curve all four fingertips toward the thumb to close a rounded opening.",
+        "Spread the raised index, middle, and ring fingers and hold the little finger down with the thumb.",
+        "Step 1 slot for F",
+        "Step 2 slot for L"
+      ]
+    },
+    {
+      "id": "asl-fingerspelling-flow",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ASL Fingerspelling: FLOW",
+      "actualHeading": "ASL Fingerspelling: FLOW",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Touch the index fingertip to the thumb and extend the other three fingers.",
+        "Extend the index finger up and the thumb out at a right angle.",
+        "Curve all four fingertips toward the thumb to close a rounded opening.",
+        "Spread the raised index, middle, and ring fingers and hold the little finger down with the thumb.",
+        "Step 1 slot for F",
+        "Step 2 slot for L"
+      ]
+    },
+    {
+      "id": "python-fundamentals",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": "Python Fundamentals",
+      "actualHeading": "Python Fundamentals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.044564970510977284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Ashaname25age1.62heightTrueis_studentprint()outputVariables and TypesStore values in varia",
+        "HotWarmCool30ConditionalsMake a program choose between branches with if, elif and else.Beg",
+        "LoopsBuild a nested loop that prints a diamond of dots.Beginner8 min",
+        "FunctionsWrite a function once and call it again and again.Beginner8 min",
+        "!elsefinallyExceptionsCatch errors so a program can recover instead of crashing.Intermedia",
+        "level=WARNINGCRITICAL 50ERROR 40WARNING 30INFO 20DEBUG 10printedLoggingRecord what a progr"
+      ]
+    },
+    {
+      "id": "asl-fingerspelling-flow",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ASL Fingerspelling: FLOW",
+      "actualHeading": "ASL Fingerspelling: FLOW",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1294575119866265,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Touch the index fingertip to the thumb and extend the other three fingers.",
+        "Extend the index finger up and the thumb out at a right angle.",
+        "Curve all four fingertips toward the thumb to close a rounded opening.",
+        "Spread the raised index, middle, and ring fingers and hold the little finger down with the thumb.",
+        "Step 1 slot for F",
+        "Step 2 slot for L"
+      ]
+    },
+    {
+      "id": "beginner-yoga-sequence",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Beginner Yoga Sequence",
+      "actualHeading": "Beginner Yoga Sequence",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Cat–cow",
+        "Child’s pose",
+        "Downward dog",
+        "Kneeling lunge",
+        "Seated forward bend",
+        "Seated twist"
+      ]
+    },
+    {
+      "id": "beginner-yoga-sequence",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Beginner Yoga Sequence",
+      "actualHeading": "Beginner Yoga Sequence",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Cat–cow",
+        "Child’s pose",
+        "Downward dog",
+        "Kneeling lunge",
+        "Seated forward bend",
+        "Seated twist"
+      ]
+    },
+    {
+      "id": "asl-fingerspelling-flow",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ASL Fingerspelling: FLOW",
+      "actualHeading": "ASL Fingerspelling: FLOW",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03672623269351912,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Touch the index fingertip to the thumb and extend the other three fingers.",
+        "Extend the index finger up and the thumb out at a right angle.",
+        "Curve all four fingertips toward the thumb to close a rounded opening.",
+        "Spread the raised index, middle, and ring fingers and hold the little finger down with the thumb.",
+        "Step 1 slot for F",
+        "Step 2 slot for L"
+      ]
+    },
+    {
+      "id": "beginner-yoga-sequence",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Beginner Yoga Sequence",
+      "actualHeading": "Beginner Yoga Sequence",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Cat–cow",
+        "Child’s pose",
+        "Downward dog",
+        "Kneeling lunge",
+        "Seated forward bend",
+        "Seated twist"
+      ]
+    },
+    {
+      "id": "beginner-yoga-sequence",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Beginner Yoga Sequence",
+      "actualHeading": "Beginner Yoga Sequence",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.0393661915814435,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Cat–cow",
+        "Child’s pose",
+        "Downward dog",
+        "Kneeling lunge",
+        "Seated forward bend",
+        "Seated twist"
+      ]
+    },
+    {
+      "id": "bro-split",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Bro Split",
+      "actualHeading": "Bro Split",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Arms",
+        "Legs",
+        "Rest"
+      ]
+    },
+    {
+      "id": "bro-split",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Bro Split",
+      "actualHeading": "Bro Split",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.11618665694495078,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Arms",
+        "Legs",
+        "Rest"
+      ]
+    },
+    {
+      "id": "bro-split",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Bro Split",
+      "actualHeading": "Bro Split",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.6400868774414062,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Arms",
+        "Legs",
+        "Rest"
+      ]
+    },
+    {
+      "id": "bro-split",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Bro Split",
+      "actualHeading": "Bro Split",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.47869946373833555,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Arms",
+        "Legs",
+        "Rest"
+      ]
+    },
+    {
+      "id": "calisthenics-session",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Calisthenics Session",
+      "actualHeading": "Calisthenics Session",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Warm-up",
+        "Mini squat",
+        "Wall press-up",
+        "Side leg lift",
+        "Calf raise",
+        "Cool-down"
+      ]
+    },
+    {
+      "id": "calisthenics-session",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Calisthenics Session",
+      "actualHeading": "Calisthenics Session",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Warm-up",
+        "Mini squat",
+        "Wall press-up",
+        "Side leg lift",
+        "Calf raise",
+        "Cool-down"
+      ]
+    },
+    {
+      "id": "calisthenics-session",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Calisthenics Session",
+      "actualHeading": "Calisthenics Session",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.04449353434244791,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Warm-up",
+        "Mini squat",
+        "Wall press-up",
+        "Side leg lift",
+        "Calf raise",
+        "Cool-down"
+      ]
+    },
+    {
+      "id": "cardio-intervals",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Cardio Intervals",
+      "actualHeading": "Cardio Intervals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Easy run\"]"
+            ],
+            [
+              "button[aria-label=\"Recovery walk\"]"
+            ],
+            [
+              "button[aria-label=\"Step 1 slot for Warm-up\"]"
+            ],
+            [
+              "button[aria-label=\"Step 17 slot for Cool-down\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Warm-up",
+        "Easy run",
+        "Recovery walk",
+        "Cool-down",
+        "Step 1 slot for Warm-up",
+        "Step 2 slot for Easy run"
+      ]
+    },
+    {
+      "id": "calisthenics-session",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Calisthenics Session",
+      "actualHeading": "Calisthenics Session",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.030982146321991345,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Warm-up",
+        "Mini squat",
+        "Wall press-up",
+        "Side leg lift",
+        "Calf raise",
+        "Cool-down"
+      ]
+    },
+    {
+      "id": "cardio-intervals",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Cardio Intervals",
+      "actualHeading": "Cardio Intervals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.12261740550994873,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Easy run\"]"
+            ],
+            [
+              "button[aria-label=\"Recovery walk\"]"
+            ],
+            [
+              "button[aria-label=\"Step 1 slot for Warm-up\"]"
+            ],
+            [
+              "button[aria-label=\"Step 17 slot for Cool-down\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Warm-up",
+        "Easy run",
+        "Recovery walk",
+        "Cool-down",
+        "Step 1 slot for Warm-up",
+        "Step 2 slot for Easy run"
+      ]
+    },
+    {
+      "id": "cardio-intervals",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Cardio Intervals",
+      "actualHeading": "Cardio Intervals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06398104265402843,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Easy run\"]"
+            ],
+            [
+              "button[aria-label=\"Recovery walk\"]"
+            ],
+            [
+              "button[aria-label=\"Step 1 slot for Warm-up\"]"
+            ],
+            [
+              "button[aria-label=\"Step 17 slot for Cool-down\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Warm-up",
+        "Easy run",
+        "Recovery walk",
+        "Cool-down",
+        "Step 1 slot for Warm-up",
+        "Step 2 slot for Easy run"
+      ]
+    },
+    {
+      "id": "cardio-intervals",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Cardio Intervals",
+      "actualHeading": "Cardio Intervals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.09930368235081802,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Easy run\"]"
+            ],
+            [
+              "button[aria-label=\"Recovery walk\"]"
+            ],
+            [
+              "button[aria-label=\"Step 1 slot for Warm-up\"]"
+            ],
+            [
+              "button[aria-label=\"Step 17 slot for Cool-down\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Warm-up",
+        "Easy run",
+        "Recovery walk",
+        "Cool-down",
+        "Step 1 slot for Warm-up",
+        "Step 2 slot for Easy run"
+      ]
+    },
+    {
+      "id": "dc-electric-motor",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "DC Electric Motor",
+      "actualHeading": "DC Electric Motor",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.11823649691358025,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for N magnet",
+        "Step 2 slot for S magnet",
+        "Step 3 slot for Armature coil",
+        "Step 4 slot for Commutator",
+        "Step 5 slot for Brushes",
+        "Step 6 slot for Battery"
+      ]
+    },
+    {
+      "id": "four-stroke-engine",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Four-Stroke Engine",
+      "actualHeading": "Four-Stroke Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.11823649691358025,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Crankshaft",
+        "Step 2 slot for Connecting rod",
+        "Step 3 slot for Piston",
+        "Step 4 slot for Intake valve",
+        "Step 5 slot for Exhaust valve",
+        "Step 6 slot for Spark plug"
+      ]
+    },
+    {
+      "id": "dc-electric-motor",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "DC Electric Motor",
+      "actualHeading": "DC Electric Motor",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for N magnet",
+        "Step 2 slot for S magnet",
+        "Step 3 slot for Armature coil",
+        "Step 4 slot for Commutator",
+        "Step 5 slot for Brushes",
+        "Step 6 slot for Battery"
+      ]
+    },
+    {
+      "id": "dc-electric-motor",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "DC Electric Motor",
+      "actualHeading": "DC Electric Motor",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for N magnet",
+        "Step 2 slot for S magnet",
+        "Step 3 slot for Armature coil",
+        "Step 4 slot for Commutator",
+        "Step 5 slot for Brushes",
+        "Step 6 slot for Battery"
+      ]
+    },
+    {
+      "id": "dc-electric-motor",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "DC Electric Motor",
+      "actualHeading": "DC Electric Motor",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.044564970510977284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for N magnet",
+        "Step 2 slot for S magnet",
+        "Step 3 slot for Armature coil",
+        "Step 4 slot for Commutator",
+        "Step 5 slot for Brushes",
+        "Step 6 slot for Battery"
+      ]
+    },
+    {
+      "id": "full-body-alternate-days",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Full Body, Alternate Days",
+      "actualHeading": "Full Body, Alternate Days",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Full Body",
+        "Rest",
+        "Step 1 slot for Full Body, Mon",
+        "Step 2 slot for Rest, Tue",
+        "Step 3 slot for Full Body, Wed",
+        "Step 4 slot for Rest, Thu"
+      ]
+    },
+    {
+      "id": "four-stroke-engine",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Four-Stroke Engine",
+      "actualHeading": "Four-Stroke Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Crankshaft",
+        "Step 2 slot for Connecting rod",
+        "Step 3 slot for Piston",
+        "Step 4 slot for Intake valve",
+        "Step 5 slot for Exhaust valve",
+        "Step 6 slot for Spark plug"
+      ]
+    },
+    {
+      "id": "four-stroke-engine",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Four-Stroke Engine",
+      "actualHeading": "Four-Stroke Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Crankshaft",
+        "Step 2 slot for Connecting rod",
+        "Step 3 slot for Piston",
+        "Step 4 slot for Intake valve",
+        "Step 5 slot for Exhaust valve",
+        "Step 6 slot for Spark plug"
+      ]
+    },
+    {
+      "id": "four-stroke-engine",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Four-Stroke Engine",
+      "actualHeading": "Four-Stroke Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.042671579667079594,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Crankshaft",
+        "Step 2 slot for Connecting rod",
+        "Step 3 slot for Piston",
+        "Step 4 slot for Intake valve",
+        "Step 5 slot for Exhaust valve",
+        "Step 6 slot for Spark plug"
+      ]
+    },
+    {
+      "id": "full-body-alternate-days",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Full Body, Alternate Days",
+      "actualHeading": "Full Body, Alternate Days",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14228946409041196,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Full Body",
+        "Rest",
+        "Step 1 slot for Full Body, Mon",
+        "Step 2 slot for Rest, Tue",
+        "Step 3 slot for Full Body, Wed",
+        "Step 4 slot for Rest, Thu"
+      ]
+    },
+    {
+      "id": "full-body-alternate-days",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Full Body, Alternate Days",
+      "actualHeading": "Full Body, Alternate Days",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.6400868774414062,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Full Body",
+        "Rest",
+        "Step 1 slot for Full Body, Mon",
+        "Step 2 slot for Rest, Tue",
+        "Step 3 slot for Full Body, Wed",
+        "Step 4 slot for Rest, Thu"
+      ]
+    },
+    {
+      "id": "git-workflow",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Git Workflow",
+      "actualHeading": "Git Workflow",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.15504900977366257,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"part-2\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-3\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-4\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-5\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Step 1 slot for Edit notes.txt in your editor",
+        "Step 2 slot for Git add",
+        "Step 3 slot for Git commit",
+        "Step 4 slot for Git push",
+        "Step 5 slot for Git pull",
+        "Edit notes.txt in your editor"
+      ]
+    },
+    {
+      "id": "full-body-alternate-days",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Full Body, Alternate Days",
+      "actualHeading": "Full Body, Alternate Days",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.4780326584239065,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Full Body",
+        "Rest",
+        "Step 1 slot for Full Body, Mon",
+        "Step 2 slot for Rest, Tue",
+        "Step 3 slot for Full Body, Wed",
+        "Step 4 slot for Rest, Thu"
+      ]
+    },
+    {
+      "id": "git-workflow",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Git Workflow",
+      "actualHeading": "Git Workflow",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.1007701925740604,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"part-2\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-3\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-4\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-5\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Step 1 slot for Edit notes.txt in your editor",
+        "Step 2 slot for Git add",
+        "Step 3 slot for Git commit",
+        "Step 4 slot for Git push",
+        "Step 5 slot for Git pull",
+        "Edit notes.txt in your editor"
+      ]
+    },
+    {
+      "id": "git-workflow",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Git Workflow",
+      "actualHeading": "Git Workflow",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.5376272863176133,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"part-2\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-3\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-4\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-5\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Step 1 slot for Edit notes.txt in your editor",
+        "Step 2 slot for Git add",
+        "Step 3 slot for Git commit",
+        "Step 4 slot for Git push",
+        "Step 5 slot for Git pull",
+        "Edit notes.txt in your editor"
+      ]
+    },
+    {
+      "id": "haldi-doodh",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Haldi Doodh",
+      "actualHeading": "Haldi Doodh",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"turmeric\"]"
+            ],
+            [
+              "button[data-cook-part=\"pepper\"]"
+            ],
+            [
+              "button[data-cook-part=\"honey\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Milk",
+        "Turmeric",
+        "Black pepper",
+        "Honey",
+        "Step 1 slot for Milk",
+        "Step 2 slot for Turmeric"
+      ]
+    },
+    {
+      "id": "git-workflow",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Git Workflow",
+      "actualHeading": "Git Workflow",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.3704752062573845,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"part-2\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-3\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-4\"]"
+            ],
+            [
+              "button[data-cook-part=\"part-5\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Step 1 slot for Edit notes.txt in your editor",
+        "Step 2 slot for Git add",
+        "Step 3 slot for Git commit",
+        "Step 4 slot for Git push",
+        "Step 5 slot for Git pull",
+        "Edit notes.txt in your editor"
+      ]
+    },
+    {
+      "id": "haldi-doodh",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Haldi Doodh",
+      "actualHeading": "Haldi Doodh",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.5060620848761664,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"turmeric\"]"
+            ],
+            [
+              "button[data-cook-part=\"pepper\"]"
+            ],
+            [
+              "button[data-cook-part=\"honey\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Milk",
+        "Turmeric",
+        "Black pepper",
+        "Honey",
+        "Step 1 slot for Milk",
+        "Step 2 slot for Turmeric"
+      ]
+    },
+    {
+      "id": "haldi-doodh",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Haldi Doodh",
+      "actualHeading": "Haldi Doodh",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14228946409041196,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"turmeric\"]"
+            ],
+            [
+              "button[data-cook-part=\"pepper\"]"
+            ],
+            [
+              "button[data-cook-part=\"honey\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Milk",
+        "Turmeric",
+        "Black pepper",
+        "Honey",
+        "Step 1 slot for Milk",
+        "Step 2 slot for Turmeric"
+      ]
+    },
+    {
+      "id": "how-sign-languages-work",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How Sign Languages Work",
+      "actualHeading": "How Sign Languages Work",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Handshape",
+        "Location",
+        "Movement",
+        "Palm orientation",
+        "Face and body",
+        "Step 1 slot for Handshape"
+      ]
+    },
+    {
+      "id": "haldi-doodh",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Haldi Doodh",
+      "actualHeading": "Haldi Doodh",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.348660664735017,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"turmeric\"]"
+            ],
+            [
+              "button[data-cook-part=\"pepper\"]"
+            ],
+            [
+              "button[data-cook-part=\"honey\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Milk",
+        "Turmeric",
+        "Black pepper",
+        "Honey",
+        "Step 1 slot for Milk",
+        "Step 2 slot for Turmeric"
+      ]
+    },
+    {
+      "id": "https-handshake",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "HTTPS Handshake",
+      "actualHeading": "HTTPS Handshake",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1302920524691358,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Client hello",
+        "Step 2 slot for Server hello",
+        "Step 3 slot for Server certificate",
+        "Step 4 slot for Server finished",
+        "Step 5 slot for Client finished",
+        "Step 6 slot for Application data"
+      ]
+    },
+    {
+      "id": "how-sign-languages-work",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How Sign Languages Work",
+      "actualHeading": "How Sign Languages Work",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Handshape",
+        "Location",
+        "Movement",
+        "Palm orientation",
+        "Face and body",
+        "Step 1 slot for Handshape"
+      ]
+    },
+    {
+      "id": "how-sign-languages-work",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How Sign Languages Work",
+      "actualHeading": "How Sign Languages Work",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Handshape",
+        "Location",
+        "Movement",
+        "Palm orientation",
+        "Face and body",
+        "Step 1 slot for Handshape"
+      ]
+    },
+    {
+      "id": "https-handshake",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "HTTPS Handshake",
+      "actualHeading": "HTTPS Handshake",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.0963871846129657,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Client hello",
+        "Step 2 slot for Server hello",
+        "Step 3 slot for Server certificate",
+        "Step 4 slot for Server finished",
+        "Step 5 slot for Client finished",
+        "Step 6 slot for Application data"
+      ]
+    },
+    {
+      "id": "how-sign-languages-work",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How Sign Languages Work",
+      "actualHeading": "How Sign Languages Work",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.037364464512577765,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Handshape",
+        "Location",
+        "Movement",
+        "Palm orientation",
+        "Face and body",
+        "Step 1 slot for Handshape"
+      ]
+    },
+    {
+      "id": "https-handshake",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "HTTPS Handshake",
+      "actualHeading": "HTTPS Handshake",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.4734656916088528,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Client hello",
+        "Step 2 slot for Server hello",
+        "Step 3 slot for Server certificate",
+        "Step 4 slot for Server finished",
+        "Step 5 slot for Client finished",
+        "Step 6 slot for Application data"
+      ]
+    },
+    {
+      "id": "hydraulic-disc-brake",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Hydraulic Disc Brake",
+      "actualHeading": "Hydraulic Disc Brake",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Rotor",
+        "Step 2 slot for Caliper body",
+        "Step 3 slot for Pistons",
+        "Step 4 slot for Brake pads",
+        "Step 5 slot for Brake hose",
+        "Step 6 slot for Lever and master cylinder"
+      ]
+    },
+    {
+      "id": "https-handshake",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "HTTPS Handshake",
+      "actualHeading": "HTTPS Handshake",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.325405396355523,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Client hello",
+        "Step 2 slot for Server hello",
+        "Step 3 slot for Server certificate",
+        "Step 4 slot for Server finished",
+        "Step 5 slot for Client finished",
+        "Step 6 slot for Application data"
+      ]
+    },
+    {
+      "id": "indian-sign-language-try-a-lookup",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: Try a Lookup",
+      "actualHeading": "Indian Sign Language: Try a Lookup",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Pick a word\"]"
+            ],
+            [
+              "button[aria-label=\"Search the dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Watch the video\"]"
+            ],
+            [
+              "button[aria-label=\"Compare variants\"]"
+            ],
+            [
+              "button[aria-label=\"Practise slowly\"]"
+            ],
+            [
+              "button[aria-label=\"Check with a Deaf teacher\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Pick a word",
+        "Search the dictionary",
+        "Watch the video",
+        "Compare variants",
+        "Practise slowly",
+        "Check with a Deaf teacher"
+      ]
+    },
+    {
+      "id": "hydraulic-disc-brake",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Hydraulic Disc Brake",
+      "actualHeading": "Hydraulic Disc Brake",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Rotor",
+        "Step 2 slot for Caliper body",
+        "Step 3 slot for Pistons",
+        "Step 4 slot for Brake pads",
+        "Step 5 slot for Brake hose",
+        "Step 6 slot for Lever and master cylinder"
+      ]
+    },
+    {
+      "id": "hydraulic-disc-brake",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Hydraulic Disc Brake",
+      "actualHeading": "Hydraulic Disc Brake",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Rotor",
+        "Step 2 slot for Caliper body",
+        "Step 3 slot for Pistons",
+        "Step 4 slot for Brake pads",
+        "Step 5 slot for Brake hose",
+        "Step 6 slot for Lever and master cylinder"
+      ]
+    },
+    {
+      "id": "indian-sign-language-try-a-lookup",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: Try a Lookup",
+      "actualHeading": "Indian Sign Language: Try a Lookup",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Pick a word\"]"
+            ],
+            [
+              "button[aria-label=\"Search the dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Watch the video\"]"
+            ],
+            [
+              "button[aria-label=\"Compare variants\"]"
+            ],
+            [
+              "button[aria-label=\"Practise slowly\"]"
+            ],
+            [
+              "button[aria-label=\"Check with a Deaf teacher\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Pick a word",
+        "Search the dictionary",
+        "Watch the video",
+        "Compare variants",
+        "Practise slowly",
+        "Check with a Deaf teacher"
+      ]
+    },
+    {
+      "id": "indian-sign-language-what-to-know-first",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: What to Know First",
+      "actualHeading": "Indian Sign Language: What to Know First",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Deaf community\"]"
+            ],
+            [
+              "button[aria-label=\"Its own grammar\"]"
+            ],
+            [
+              "button[aria-label=\"Dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Regional variation\"]"
+            ],
+            [
+              "button[aria-label=\"Spelling systems\"]"
+            ],
+            [
+              "button[aria-label=\"Deaf teachers\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Deaf community",
+        "Its own grammar",
+        "Dictionary",
+        "Regional variation",
+        "Spelling systems",
+        "Deaf teachers"
+      ]
+    },
+    {
+      "id": "hydraulic-disc-brake",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Hydraulic Disc Brake",
+      "actualHeading": "Hydraulic Disc Brake",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.0432808009489083,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Rotor",
+        "Step 2 slot for Caliper body",
+        "Step 3 slot for Pistons",
+        "Step 4 slot for Brake pads",
+        "Step 5 slot for Brake hose",
+        "Step 6 slot for Lever and master cylinder"
+      ]
+    },
+    {
+      "id": "indian-sign-language-try-a-lookup",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: Try a Lookup",
+      "actualHeading": "Indian Sign Language: Try a Lookup",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Pick a word\"]"
+            ],
+            [
+              "button[aria-label=\"Search the dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Watch the video\"]"
+            ],
+            [
+              "button[aria-label=\"Compare variants\"]"
+            ],
+            [
+              "button[aria-label=\"Practise slowly\"]"
+            ],
+            [
+              "button[aria-label=\"Check with a Deaf teacher\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Pick a word",
+        "Search the dictionary",
+        "Watch the video",
+        "Compare variants",
+        "Practise slowly",
+        "Check with a Deaf teacher"
+      ]
+    },
+    {
+      "id": "indian-sign-language-what-to-know-first",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: What to Know First",
+      "actualHeading": "Indian Sign Language: What to Know First",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Deaf community\"]"
+            ],
+            [
+              "button[aria-label=\"Its own grammar\"]"
+            ],
+            [
+              "button[aria-label=\"Dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Regional variation\"]"
+            ],
+            [
+              "button[aria-label=\"Spelling systems\"]"
+            ],
+            [
+              "button[aria-label=\"Deaf teachers\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Deaf community",
+        "Its own grammar",
+        "Dictionary",
+        "Regional variation",
+        "Spelling systems",
+        "Deaf teachers"
+      ]
+    },
+    {
+      "id": "isl-fingerspelling-note",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ISL Fingerspelling: NOTE",
+      "actualHeading": "ISL Fingerspelling: NOTE",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Lay the index and middle fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+        "From the side, curve the gathered fingertips to meet the thumb, leaving a round opening between them.",
+        "Hold the supporting hand sideways with the fingers together. Raise only the producing index finger from below until its tip meets the underside of the supporting hand’s side edge.",
+        "Extend one index finger on each hand. Point the producing index towards the supporting index until their tips meet. Fold the remaining fingers away.",
+        "Step 1 slot for N",
+        "Step 2 slot for O"
+      ]
+    },
+    {
+      "id": "indian-sign-language-try-a-lookup",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: Try a Lookup",
+      "actualHeading": "Indian Sign Language: Try a Lookup",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.09572205461837628,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Pick a word\"]"
+            ],
+            [
+              "button[aria-label=\"Search the dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Watch the video\"]"
+            ],
+            [
+              "button[aria-label=\"Compare variants\"]"
+            ],
+            [
+              "button[aria-label=\"Practise slowly\"]"
+            ],
+            [
+              "button[aria-label=\"Check with a Deaf teacher\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Pick a word",
+        "Search the dictionary",
+        "Watch the video",
+        "Compare variants",
+        "Practise slowly",
+        "Check with a Deaf teacher"
+      ]
+    },
+    {
+      "id": "isl-fingerspelling-note",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ISL Fingerspelling: NOTE",
+      "actualHeading": "ISL Fingerspelling: NOTE",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Lay the index and middle fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+        "From the side, curve the gathered fingertips to meet the thumb, leaving a round opening between them.",
+        "Hold the supporting hand sideways with the fingers together. Raise only the producing index finger from below until its tip meets the underside of the supporting hand’s side edge.",
+        "Extend one index finger on each hand. Point the producing index towards the supporting index until their tips meet. Fold the remaining fingers away.",
+        "Step 1 slot for N",
+        "Step 2 slot for O"
+      ]
+    },
+    {
+      "id": "indian-sign-language-what-to-know-first",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: What to Know First",
+      "actualHeading": "Indian Sign Language: What to Know First",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Deaf community\"]"
+            ],
+            [
+              "button[aria-label=\"Its own grammar\"]"
+            ],
+            [
+              "button[aria-label=\"Dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Regional variation\"]"
+            ],
+            [
+              "button[aria-label=\"Spelling systems\"]"
+            ],
+            [
+              "button[aria-label=\"Deaf teachers\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Deaf community",
+        "Its own grammar",
+        "Dictionary",
+        "Regional variation",
+        "Spelling systems",
+        "Deaf teachers"
+      ]
+    },
+    {
+      "id": "mango-lassi",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Mango Lassi",
+      "actualHeading": "Mango Lassi",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1426245619534465,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"mango\"]"
+            ],
+            [
+              "button[data-cook-part=\"yogurt\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sweetener\"]"
+            ],
+            [
+              "button[data-cook-part=\"blend\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Mango",
+        "Yogurt",
+        "Milk",
+        "Sweetener",
+        "Blend",
+        "Step 1 slot for Mango"
+      ]
+    },
+    {
+      "id": "indian-sign-language-what-to-know-first",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Indian Sign Language: What to Know First",
+      "actualHeading": "Indian Sign Language: What to Know First",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.09944519914962628,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Deaf community\"]"
+            ],
+            [
+              "button[aria-label=\"Its own grammar\"]"
+            ],
+            [
+              "button[aria-label=\"Dictionary\"]"
+            ],
+            [
+              "button[aria-label=\"Regional variation\"]"
+            ],
+            [
+              "button[aria-label=\"Spelling systems\"]"
+            ],
+            [
+              "button[aria-label=\"Deaf teachers\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Deaf community",
+        "Its own grammar",
+        "Dictionary",
+        "Regional variation",
+        "Spelling systems",
+        "Deaf teachers"
+      ]
+    },
+    {
+      "id": "mango-lassi",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Mango Lassi",
+      "actualHeading": "Mango Lassi",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1096609551585855,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"mango\"]"
+            ],
+            [
+              "button[data-cook-part=\"yogurt\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sweetener\"]"
+            ],
+            [
+              "button[data-cook-part=\"blend\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Mango",
+        "Yogurt",
+        "Milk",
+        "Sweetener",
+        "Blend",
+        "Step 1 slot for Mango"
+      ]
+    },
+    {
+      "id": "isl-fingerspelling-note",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ISL Fingerspelling: NOTE",
+      "actualHeading": "ISL Fingerspelling: NOTE",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05407650349934896,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Lay the index and middle fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+        "From the side, curve the gathered fingertips to meet the thumb, leaving a round opening between them.",
+        "Hold the supporting hand sideways with the fingers together. Raise only the producing index finger from below until its tip meets the underside of the supporting hand’s side edge.",
+        "Extend one index finger on each hand. Point the producing index towards the supporting index until their tips meet. Fold the remaining fingers away.",
+        "Step 1 slot for N",
+        "Step 2 slot for O"
+      ]
+    },
+    {
+      "id": "mango-lassi",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Mango Lassi",
+      "actualHeading": "Mango Lassi",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.4752363778644138,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"mango\"]"
+            ],
+            [
+              "button[data-cook-part=\"yogurt\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sweetener\"]"
+            ],
+            [
+              "button[data-cook-part=\"blend\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Mango",
+        "Yogurt",
+        "Milk",
+        "Sweetener",
+        "Blend",
+        "Step 1 slot for Mango"
+      ]
+    },
+    {
+      "id": "isl-fingerspelling-note",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "ISL Fingerspelling: NOTE",
+      "actualHeading": "ISL Fingerspelling: NOTE",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03633459044091496,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Lay the index and middle fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+        "From the side, curve the gathered fingertips to meet the thumb, leaving a round opening between them.",
+        "Hold the supporting hand sideways with the fingers together. Raise only the producing index finger from below until its tip meets the underside of the supporting hand’s side edge.",
+        "Extend one index finger on each hand. Point the producing index towards the supporting index until their tips meet. Fold the remaining fingers away.",
+        "Step 1 slot for N",
+        "Step 2 slot for O"
+      ]
+    },
+    {
+      "id": "masala-chai",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Masala Chai",
+      "actualHeading": "Masala Chai",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1514913621683285,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"spices\"]"
+            ],
+            [
+              "button[data-cook-part=\"tea\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Water",
+        "Spices",
+        "Tea leaves",
+        "Milk",
+        "Step 1 slot for Water",
+        "Step 2 slot for Spices"
+      ]
+    },
+    {
+      "id": "masala-chai",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Masala Chai",
+      "actualHeading": "Masala Chai",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"spices\"]"
+            ],
+            [
+              "button[data-cook-part=\"tea\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Water",
+        "Spices",
+        "Tea leaves",
+        "Milk",
+        "Step 1 slot for Water",
+        "Step 2 slot for Spices"
+      ]
+    },
+    {
+      "id": "mango-lassi",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Mango Lassi",
+      "actualHeading": "Mango Lassi",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.3270200774110394,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"mango\"]"
+            ],
+            [
+              "button[data-cook-part=\"yogurt\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sweetener\"]"
+            ],
+            [
+              "button[data-cook-part=\"blend\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Mango",
+        "Yogurt",
+        "Milk",
+        "Sweetener",
+        "Blend",
+        "Step 1 slot for Mango"
+      ]
+    },
+    {
+      "id": "nimbu-pani",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Nimbu Pani",
+      "actualHeading": "Nimbu Pani",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14337708105480618,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ],
+            [
+              "button[data-cook-part=\"lemon\"]"
+            ],
+            [
+              "button[data-cook-part=\"seasoning\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Sugar",
+        "Lemon juice",
+        "Black salt + cumin",
+        "Chilled water",
+        "Step 1 slot for Sugar",
+        "Step 2 slot for Lemon juice"
+      ]
+    },
+    {
+      "id": "masala-chai",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Masala Chai",
+      "actualHeading": "Masala Chai",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.5227798650953505,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"spices\"]"
+            ],
+            [
+              "button[data-cook-part=\"tea\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Water",
+        "Spices",
+        "Tea leaves",
+        "Milk",
+        "Step 1 slot for Water",
+        "Step 2 slot for Spices"
+      ]
+    },
+    {
+      "id": "nimbu-pani",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Nimbu Pani",
+      "actualHeading": "Nimbu Pani",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.13162627877443417,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ],
+            [
+              "button[data-cook-part=\"lemon\"]"
+            ],
+            [
+              "button[data-cook-part=\"seasoning\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Sugar",
+        "Lemon juice",
+        "Black salt + cumin",
+        "Chilled water",
+        "Step 1 slot for Sugar",
+        "Step 2 slot for Lemon juice"
+      ]
+    },
+    {
+      "id": "masala-chai",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Masala Chai",
+      "actualHeading": "Masala Chai",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.36019178060837737,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"spices\"]"
+            ],
+            [
+              "button[data-cook-part=\"tea\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Water",
+        "Spices",
+        "Tea leaves",
+        "Milk",
+        "Step 1 slot for Water",
+        "Step 2 slot for Spices"
+      ]
+    },
+    {
+      "id": "push-pull-legs",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Push, Pull, Legs",
+      "actualHeading": "Push, Pull, Legs",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Push",
+        "Pull",
+        "Legs",
+        "Rest",
+        "Step 1 slot for Push, Mon",
+        "Step 2 slot for Pull, Tue"
+      ]
+    },
+    {
+      "id": "push-pull-legs",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Push, Pull, Legs",
+      "actualHeading": "Push, Pull, Legs",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14228946409041196,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Push",
+        "Pull",
+        "Legs",
+        "Rest",
+        "Step 1 slot for Push, Mon",
+        "Step 2 slot for Pull, Tue"
+      ]
+    },
+    {
+      "id": "nimbu-pani",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Nimbu Pani",
+      "actualHeading": "Nimbu Pani",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.45293160527547205,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ],
+            [
+              "button[data-cook-part=\"lemon\"]"
+            ],
+            [
+              "button[data-cook-part=\"seasoning\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Sugar",
+        "Lemon juice",
+        "Black salt + cumin",
+        "Chilled water",
+        "Step 1 slot for Sugar",
+        "Step 2 slot for Lemon juice"
+      ]
+    },
+    {
+      "id": "nimbu-pani",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Nimbu Pani",
+      "actualHeading": "Nimbu Pani",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.31201383072652933,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ],
+            [
+              "button[data-cook-part=\"lemon\"]"
+            ],
+            [
+              "button[data-cook-part=\"seasoning\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Sugar",
+        "Lemon juice",
+        "Black salt + cumin",
+        "Chilled water",
+        "Step 1 slot for Sugar",
+        "Step 2 slot for Lemon juice"
+      ]
+    },
+    {
+      "id": "push-pull-legs",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Push, Pull, Legs",
+      "actualHeading": "Push, Pull, Legs",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.6400868774414062,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Push",
+        "Pull",
+        "Legs",
+        "Rest",
+        "Step 1 slot for Push, Mon",
+        "Step 2 slot for Pull, Tue"
+      ]
+    },
+    {
+      "id": "python-comprehensions",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Comprehensions",
+      "actualHeading": "Comprehensions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06218761398252636,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "loop and append",
+        "write a comprehension",
+        "filter blocks",
+        "make a dictionary",
+        "Step 1 slot for set up"
+      ]
+    },
+    {
+      "id": "python-comprehensions",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Comprehensions",
+      "actualHeading": "Comprehensions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0005244441509595875,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "loop and append",
+        "write a comprehension",
+        "filter blocks",
+        "make a dictionary",
+        "Step 1 slot for set up"
+      ]
+    },
+    {
+      "id": "python-conditionals",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Conditionals",
+      "actualHeading": "Conditionals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set temperature",
+        "if > 35",
+        "print Hot",
+        "elif > 20",
+        "print Warm",
+        "else"
+      ]
+    },
+    {
+      "id": "python-conditionals",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Conditionals",
+      "actualHeading": "Conditionals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set temperature",
+        "if > 35",
+        "print Hot",
+        "elif > 20",
+        "print Warm",
+        "else"
+      ]
+    },
+    {
+      "id": "push-pull-legs",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Push, Pull, Legs",
+      "actualHeading": "Push, Pull, Legs",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.5215417051903996,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Push",
+        "Pull",
+        "Legs",
+        "Rest",
+        "Step 1 slot for Push, Mon",
+        "Step 2 slot for Pull, Tue"
+      ]
+    },
+    {
+      "id": "python-comprehensions",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Comprehensions",
+      "actualHeading": "Comprehensions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.04497958685557047,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "loop and append",
+        "write a comprehension",
+        "filter blocks",
+        "make a dictionary",
+        "Step 1 slot for set up"
+      ]
+    },
+    {
+      "id": "python-dictionaries",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Dictionaries",
+      "actualHeading": "Dictionaries",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06201739758150077,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a menu",
+        "look up a price",
+        "update and add",
+        "use a default",
+        "loop over pairs",
+        "Step 1 slot for make a menu"
+      ]
+    },
+    {
+      "id": "python-dictionaries",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Dictionaries",
+      "actualHeading": "Dictionaries",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0005359502856689928,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a menu",
+        "look up a price",
+        "update and add",
+        "use a default",
+        "loop over pairs",
+        "Step 1 slot for make a menu"
+      ]
+    },
+    {
+      "id": "python-exceptions",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Exceptions",
+      "actualHeading": "Exceptions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0002822182998019085,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "try",
+        "risky line",
+        "except",
+        "handle it",
+        "else",
+        "success path"
+      ]
+    },
+    {
+      "id": "python-exceptions",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Exceptions",
+      "actualHeading": "Exceptions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06216454085989744,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "try",
+        "risky line",
+        "except",
+        "handle it",
+        "else",
+        "success path"
+      ]
+    },
+    {
+      "id": "python-conditionals",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Conditionals",
+      "actualHeading": "Conditionals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.11206739798651802,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set temperature",
+        "if > 35",
+        "print Hot",
+        "elif > 20",
+        "print Warm",
+        "else"
+      ]
+    },
+    {
+      "id": "python-comprehensions",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Comprehensions",
+      "actualHeading": "Comprehensions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0307210514869219,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "loop and append",
+        "write a comprehension",
+        "filter blocks",
+        "make a dictionary",
+        "Step 1 slot for set up"
+      ]
+    },
+    {
+      "id": "python-file-handling",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "File Handling",
+      "actualHeading": "File Handling",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0002606234169095656,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "temporary folder",
+        "write the first task",
+        "read the file",
+        "append a task",
+        "read the lines",
+        "handle missing"
+      ]
+    },
+    {
+      "id": "python-conditionals",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Conditionals",
+      "actualHeading": "Conditionals",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.040335134988949625,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set temperature",
+        "if > 35",
+        "print Hot",
+        "elif > 20",
+        "print Warm",
+        "else"
+      ]
+    },
+    {
+      "id": "python-dictionaries",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Dictionaries",
+      "actualHeading": "Dictionaries",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.044854920005798334,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a menu",
+        "look up a price",
+        "update and add",
+        "use a default",
+        "loop over pairs",
+        "Step 1 slot for make a menu"
+      ]
+    },
+    {
+      "id": "python-file-handling",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "File Handling",
+      "actualHeading": "File Handling",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.08884564359688464,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "temporary folder",
+        "write the first task",
+        "read the file",
+        "append a task",
+        "read the lines",
+        "handle missing"
+      ]
+    },
+    {
+      "id": "python-exceptions",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Exceptions",
+      "actualHeading": "Exceptions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.053089566273159444,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "try",
+        "risky line",
+        "except",
+        "handle it",
+        "else",
+        "success path"
+      ]
+    },
+    {
+      "id": "python-functions",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Functions",
+      "actualHeading": "Functions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"dots(1)\"]"
+            ],
+            [
+              "button[aria-label=\"dots(3)\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "def dots(n)",
+        "build the row",
+        "print centred",
+        "dots(1)",
+        "dots(3)",
+        "dots(5)"
+      ]
+    },
+    {
+      "id": "python-dictionaries",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Dictionaries",
+      "actualHeading": "Dictionaries",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.060164795554714434,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a menu",
+        "look up a price",
+        "update and add",
+        "use a default",
+        "loop over pairs",
+        "Step 1 slot for make a menu"
+      ]
+    },
+    {
+      "id": "python-functions",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Functions",
+      "actualHeading": "Functions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"dots(1)\"]"
+            ],
+            [
+              "button[aria-label=\"dots(3)\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "def dots(n)",
+        "build the row",
+        "print centred",
+        "dots(1)",
+        "dots(3)",
+        "dots(5)"
+      ]
+    },
+    {
+      "id": "python-file-handling",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "File Handling",
+      "actualHeading": "File Handling",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.22269374864366315,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "temporary folder",
+        "write the first task",
+        "read the file",
+        "append a task",
+        "read the lines",
+        "handle missing"
+      ]
+    },
+    {
+      "id": "python-lists",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Lists",
+      "actualHeading": "Lists",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a list",
+        "append a track",
+        "preview tracks",
+        "sort the list",
+        "loop over tracks",
+        "Step 1 slot for make a list"
+      ]
+    },
+    {
+      "id": "python-exceptions",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Exceptions",
+      "actualHeading": "Exceptions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.036951612940541015,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "try",
+        "risky line",
+        "except",
+        "handle it",
+        "else",
+        "success path"
+      ]
+    },
+    {
+      "id": "python-lists",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Lists",
+      "actualHeading": "Lists",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.061977111464763375,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a list",
+        "append a track",
+        "preview tracks",
+        "sort the list",
+        "loop over tracks",
+        "Step 1 slot for make a list"
+      ]
+    },
+    {
+      "id": "python-logging",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Logging",
+      "actualHeading": "Logging",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0005491181838921881,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    {
+      "id": "python-functions",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Functions",
+      "actualHeading": "Functions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.054242942894829636,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"dots(1)\"]"
+            ],
+            [
+              "button[aria-label=\"dots(3)\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "def dots(n)",
+        "build the row",
+        "print centred",
+        "dots(1)",
+        "dots(3)",
+        "dots(5)"
+      ]
+    },
+    {
+      "id": "python-file-handling",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "File Handling",
+      "actualHeading": "File Handling",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.15344048606024846,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "temporary folder",
+        "write the first task",
+        "read the file",
+        "append a task",
+        "read the lines",
+        "handle missing"
+      ]
+    },
+    {
+      "id": "python-logging",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Logging",
+      "actualHeading": "Logging",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.061621455439814815,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    {
+      "id": "python-loops",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Loops",
+      "actualHeading": "Loops",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "for row",
+        "empty line",
+        "for col",
+        "diamond rule",
+        "add a dot",
+        "else gap"
+      ]
+    },
+    {
+      "id": "python-lists",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Lists",
+      "actualHeading": "Lists",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.044841161346435544,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a list",
+        "append a track",
+        "preview tracks",
+        "sort the list",
+        "loop over tracks",
+        "Step 1 slot for make a list"
+      ]
+    },
+    {
+      "id": "python-loops",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Loops",
+      "actualHeading": "Loops",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06234645714779449,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "for row",
+        "empty line",
+        "for col",
+        "diamond rule",
+        "add a dot",
+        "else gap"
+      ]
+    },
+    {
+      "id": "python-functions",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Functions",
+      "actualHeading": "Functions",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0391776230894489,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"dots(1)\"]"
+            ],
+            [
+              "button[aria-label=\"dots(3)\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "def dots(n)",
+        "build the row",
+        "print centred",
+        "dots(1)",
+        "dots(3)",
+        "dots(5)"
+      ]
+    },
+    {
+      "id": "python-logging",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Logging",
+      "actualHeading": "Logging",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.04702240916358099,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    {
+      "id": "python-strings",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Strings",
+      "actualHeading": "Strings",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0005334184388424592,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "raw text",
+        "clean and title",
+        "pick characters",
+        "split and join",
+        "show the tag",
+        "Step 1 slot for raw text"
+      ]
+    },
+    {
+      "id": "python-strings",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Strings",
+      "actualHeading": "Strings",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "raw text",
+        "clean and title",
+        "pick characters",
+        "split and join",
+        "show the tag",
+        "Step 1 slot for raw text"
+      ]
+    },
+    {
+      "id": "python-lists",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Lists",
+      "actualHeading": "Lists",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.0307210514869219,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "make a list",
+        "append a track",
+        "preview tracks",
+        "sort the list",
+        "loop over tracks",
+        "Step 1 slot for make a list"
+      ]
+    },
+    {
+      "id": "python-variables-and-types",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Variables and Types",
+      "actualHeading": "Variables and Types",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1448568672839506,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Asha",
+        "25",
+        "1.62",
+        "True",
+        "print()",
+        "Step 1 slot for Asha, name"
+      ]
+    },
+    {
+      "id": "python-loops",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Loops",
+      "actualHeading": "Loops",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.054268454064263234,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "for row",
+        "empty line",
+        "for col",
+        "diamond rule",
+        "add a dot",
+        "else gap"
+      ]
+    },
+    {
+      "id": "python-logging",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Logging",
+      "actualHeading": "Logging",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.06376190005261222,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "set up",
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "critical"
+      ]
+    },
+    {
+      "id": "python-variables-and-types",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Variables and Types",
+      "actualHeading": "Variables and Types",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14228946409041196,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Asha",
+        "25",
+        "1.62",
+        "True",
+        "print()",
+        "Step 1 slot for Asha, name"
+      ]
+    },
+    {
+      "id": "python-loops",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Loops",
+      "actualHeading": "Loops",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.03834777602442988,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "for row",
+        "empty line",
+        "for col",
+        "diamond rule",
+        "add a dot",
+        "else gap"
+      ]
+    },
+    {
+      "id": "python-strings",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Strings",
+      "actualHeading": "Strings",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.04482746870252821,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "raw text",
+        "clean and title",
+        "pick characters",
+        "split and join",
+        "show the tag",
+        "Step 1 slot for raw text"
+      ]
+    },
+    {
+      "id": "refrigerator-cycle",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Refrigerator Cycle",
+      "actualHeading": "Refrigerator Cycle",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Compressor",
+        "Step 2 slot for Condenser coils",
+        "Step 3 slot for Expansion valve",
+        "Step 4 slot for Evaporator",
+        "Step 5 slot for Refrigerant tubing",
+        "Compressor"
+      ]
+    },
+    {
+      "id": "refrigerator-cycle",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Refrigerator Cycle",
+      "actualHeading": "Refrigerator Cycle",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Compressor",
+        "Step 2 slot for Condenser coils",
+        "Step 3 slot for Expansion valve",
+        "Step 4 slot for Evaporator",
+        "Step 5 slot for Refrigerant tubing",
+        "Compressor"
+      ]
+    },
+    {
+      "id": "python-variables-and-types",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Variables and Types",
+      "actualHeading": "Variables and Types",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.08562929755316842,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Asha",
+        "25",
+        "1.62",
+        "True",
+        "print()",
+        "Step 1 slot for Asha, name"
+      ]
+    },
+    {
+      "id": "python-strings",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Strings",
+      "actualHeading": "Strings",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 49488,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2",
+          "jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+        ],
+        "observedLayoutShift": 0.031214045183158217,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "raw text",
+        "clean and title",
+        "pick characters",
+        "split and join",
+        "show the tag",
+        "Step 1 slot for raw text"
+      ]
+    },
+    {
+      "id": "security-layers",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Security Layers",
+      "actualHeading": "Security Layers",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Plan for risk\"]"
+            ],
+            [
+              "button[aria-label=\"Secure design\"]"
+            ],
+            [
+              "button[aria-label=\"Physical security\"]"
+            ],
+            [
+              "button[aria-label=\"Network design\"]"
+            ],
+            [
+              "button[aria-label=\"Network perimeter\"]"
+            ],
+            [
+              "button[aria-label=\"Device security\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Plan for risk",
+        "Secure design",
+        "Physical security",
+        "Network design",
+        "Network perimeter",
+        "Device security"
+      ]
+    },
+    {
+      "id": "security-layers",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Security Layers",
+      "actualHeading": "Security Layers",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Plan for risk\"]"
+            ],
+            [
+              "button[aria-label=\"Secure design\"]"
+            ],
+            [
+              "button[aria-label=\"Physical security\"]"
+            ],
+            [
+              "button[aria-label=\"Network design\"]"
+            ],
+            [
+              "button[aria-label=\"Network perimeter\"]"
+            ],
+            [
+              "button[aria-label=\"Device security\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Plan for risk",
+        "Secure design",
+        "Physical security",
+        "Network design",
+        "Network perimeter",
+        "Device security"
+      ]
+    },
+    {
+      "id": "south-indian-filter-coffee",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "South Indian Filter Coffee",
+      "actualHeading": "South Indian Filter Coffee",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.14228946409041196,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"coffee\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Coffee powder",
+        "Hot water",
+        "Milk",
+        "Sugar",
+        "Step 1 slot for Coffee powder",
+        "Step 2 slot for Hot water"
+      ]
+    },
+    {
+      "id": "python-variables-and-types",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Variables and Types",
+      "actualHeading": "Variables and Types",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05963403183736919,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Asha",
+        "25",
+        "1.62",
+        "True",
+        "print()",
+        "Step 1 slot for Asha, name"
+      ]
+    },
+    {
+      "id": "south-indian-filter-coffee",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "South Indian Filter Coffee",
+      "actualHeading": "South Indian Filter Coffee",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.1443789375964506,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"coffee\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Coffee powder",
+        "Hot water",
+        "Milk",
+        "Sugar",
+        "Step 1 slot for Coffee powder",
+        "Step 2 slot for Hot water"
+      ]
+    },
+    {
+      "id": "refrigerator-cycle",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Refrigerator Cycle",
+      "actualHeading": "Refrigerator Cycle",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Compressor",
+        "Step 2 slot for Condenser coils",
+        "Step 3 slot for Expansion valve",
+        "Step 4 slot for Evaporator",
+        "Step 5 slot for Refrigerant tubing",
+        "Compressor"
+      ]
+    },
+    {
+      "id": "security-layers",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Security Layers",
+      "actualHeading": "Security Layers",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.043177616373697915,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Plan for risk\"]"
+            ],
+            [
+              "button[aria-label=\"Secure design\"]"
+            ],
+            [
+              "button[aria-label=\"Physical security\"]"
+            ],
+            [
+              "button[aria-label=\"Network design\"]"
+            ],
+            [
+              "button[aria-label=\"Network perimeter\"]"
+            ],
+            [
+              "button[aria-label=\"Device security\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Plan for risk",
+        "Secure design",
+        "Physical security",
+        "Network design",
+        "Network perimeter",
+        "Device security"
+      ]
+    },
+    {
+      "id": "turbojet-engine",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Turbojet Engine",
+      "actualHeading": "Turbojet Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.06111111111111111,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Air inlet",
+        "Step 2 slot for Compressor",
+        "Step 3 slot for Combustion chamber",
+        "Step 4 slot for Turbine",
+        "Step 5 slot for Shaft",
+        "Step 6 slot for Exhaust nozzle"
+      ]
+    },
+    {
+      "id": "turbojet-engine",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Turbojet Engine",
+      "actualHeading": "Turbojet Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Air inlet",
+        "Step 2 slot for Compressor",
+        "Step 3 slot for Combustion chamber",
+        "Step 4 slot for Turbine",
+        "Step 5 slot for Shaft",
+        "Step 6 slot for Exhaust nozzle"
+      ]
+    },
+    {
+      "id": "refrigerator-cycle",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Refrigerator Cycle",
+      "actualHeading": "Refrigerator Cycle",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.04129357914865753,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Compressor",
+        "Step 2 slot for Condenser coils",
+        "Step 3 slot for Expansion valve",
+        "Step 4 slot for Evaporator",
+        "Step 5 slot for Refrigerant tubing",
+        "Compressor"
+      ]
+    },
+    {
+      "id": "south-indian-filter-coffee",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "South Indian Filter Coffee",
+      "actualHeading": "South Indian Filter Coffee",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.47720673819647896,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"coffee\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Coffee powder",
+        "Hot water",
+        "Milk",
+        "Sugar",
+        "Step 1 slot for Coffee powder",
+        "Step 2 slot for Hot water"
+      ]
+    },
+    {
+      "id": "web-page-loads",
+      "width": 768,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How a Web Page Loads",
+      "actualHeading": "How a Web Page Loads",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.12120033114711934,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Browser",
+        "DNS",
+        "Server",
+        "Database",
+        "Step 1 slot for Browser",
+        "Step 2 slot for DNS"
+      ]
+    },
+    {
+      "id": "web-page-loads",
+      "width": 390,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How a Web Page Loads",
+      "actualHeading": "How a Web Page Loads",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.10419352530050642,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Browser",
+        "DNS",
+        "Server",
+        "Database",
+        "Step 1 slot for Browser",
+        "Step 2 slot for DNS"
+      ]
+    },
+    {
+      "id": "security-layers",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Security Layers",
+      "actualHeading": "Security Layers",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.03006831439924829,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[aria-label=\"Plan for risk\"]"
+            ],
+            [
+              "button[aria-label=\"Secure design\"]"
+            ],
+            [
+              "button[aria-label=\"Physical security\"]"
+            ],
+            [
+              "button[aria-label=\"Network design\"]"
+            ],
+            [
+              "button[aria-label=\"Network perimeter\"]"
+            ],
+            [
+              "button[aria-label=\"Device security\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Plan for risk",
+        "Secure design",
+        "Physical security",
+        "Network design",
+        "Network perimeter",
+        "Device security"
+      ]
+    },
+    {
+      "id": "404",
+      "width": 768,
+      "images": [
+        "page.jpg"
+      ],
+      "title": null,
+      "actualHeading": "Page not found",
+      "loading": {
+        "jsBytes": 0,
+        "cssBytes": 0,
+        "fontBytes": 0,
+        "fonts": [],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Back to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies"
+      ]
+    },
+    {
+      "id": "404",
+      "width": 390,
+      "images": [
+        "page.jpg"
+      ],
+      "title": null,
+      "actualHeading": "Page not found",
+      "loading": {
+        "jsBytes": 0,
+        "cssBytes": 0,
+        "fontBytes": 0,
+        "fonts": [],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Back to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies"
+      ]
+    },
+    {
+      "id": "turbojet-engine",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Turbojet Engine",
+      "actualHeading": "Turbojet Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.05347911309136284,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Air inlet",
+        "Step 2 slot for Compressor",
+        "Step 3 slot for Combustion chamber",
+        "Step 4 slot for Turbine",
+        "Step 5 slot for Shaft",
+        "Step 6 slot for Exhaust nozzle"
+      ]
+    },
+    {
+      "id": "south-indian-filter-coffee",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "South Indian Filter Coffee",
+      "actualHeading": "South Indian Filter Coffee",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.31442035816333913,
+        "externalRequests": []
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "targets": [
+            [
+              "button[data-cook-part=\"coffee\"]"
+            ],
+            [
+              "button[data-cook-part=\"water\"]"
+            ],
+            [
+              "button[data-cook-part=\"milk\"]"
+            ],
+            [
+              "button[data-cook-part=\"sugar\"]"
+            ]
+          ]
+        }
+      ],
+      "tabs": [
+        "Coffee powder",
+        "Hot water",
+        "Milk",
+        "Sugar",
+        "Step 1 slot for Coffee powder",
+        "Step 2 slot for Hot water"
+      ]
+    },
+    {
+      "id": "web-page-loads",
+      "width": 1280,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How a Web Page Loads",
+      "actualHeading": "How a Web Page Loads",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.4540830700238546,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Browser",
+        "DNS",
+        "Server",
+        "Database",
+        "Step 1 slot for Browser",
+        "Step 2 slot for DNS"
+      ]
+    },
+    {
+      "id": "turbojet-engine",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "Turbojet Engine",
+      "actualHeading": "Turbojet Engine",
+      "loading": {
+        "jsBytes": 231936,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.0432808009489083,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Step 1 slot for Air inlet",
+        "Step 2 slot for Compressor",
+        "Step 3 slot for Combustion chamber",
+        "Step 4 slot for Turbine",
+        "Step 5 slot for Shaft",
+        "Step 6 slot for Exhaust nozzle"
+      ]
+    },
+    {
+      "id": "web-page-loads",
+      "width": 1536,
+      "images": [
+        "empty.jpg",
+        "mid-build.jpg",
+        "completed.jpg"
+      ],
+      "title": "How a Web Page Loads",
+      "actualHeading": "How a Web Page Loads",
+      "loading": {
+        "jsBytes": 389918,
+        "cssBytes": 7441,
+        "fontBytes": 28320,
+        "fonts": [
+          "manrope-latin-400-normal-PaqtzbVb.woff2",
+          "manrope-latin-700-normal-BZp_XxE4.woff2"
+        ],
+        "observedLayoutShift": 0.31199813513108243,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Browser",
+        "DNS",
+        "Server",
+        "Database",
+        "Step 1 slot for Browser",
+        "Step 2 slot for DNS"
+      ]
+    },
+    {
+      "id": "404",
+      "width": 1280,
+      "images": [
+        "page.jpg"
+      ],
+      "title": null,
+      "actualHeading": "Page not found",
+      "loading": {
+        "jsBytes": 0,
+        "cssBytes": 0,
+        "fontBytes": 0,
+        "fonts": [],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Back to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies"
+      ]
+    },
+    {
+      "id": "404",
+      "width": 1536,
+      "images": [
+        "page.jpg"
+      ],
+      "title": null,
+      "actualHeading": "Page not found",
+      "loading": {
+        "jsBytes": 0,
+        "cssBytes": 0,
+        "fontBytes": 0,
+        "fonts": [],
+        "observedLayoutShift": 0,
+        "externalRequests": []
+      },
+      "axe": [],
+      "tabs": [
+        "Back to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies",
+        "Page not foundBack to Assemblies",
+        "Back to Assemblies"
+      ]
+    }
+  ],
+  "lighthouseMobile": {
+    "home": {
+      "performance": 72,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "cls": 0
+    },
+    "python-strings": {
+      "performance": 87,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "cls": 0.06619484356435638
+    },
+    "isl-fingerspelling-note": {
+      "performance": 88,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "cls": 0.06561360874848117
+    }
+  }
+}

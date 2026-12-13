@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
@@ -7,6 +7,7 @@ import lighthouse from 'lighthouse';
 
 const require = createRequire(import.meta.url);
 const output = process.argv[2] ?? 'docs/design/audit';
+const hasErrorPage = await access('dist/404.html').then(() => true, () => false);
 const widths = [390, 768, 1280, 1536];
 const sections = JSON.parse(await readFile('content/sections.json', 'utf8'));
 const handshapes = Object.fromEntries(await Promise.all(['asl', 'isl'].map(async (language) =>
@@ -63,7 +64,9 @@ async function sweep(width) {
       const row = { id, width, images: [], title: route.title };
       records.push(row);
       try {
-        await page.goto(url + '?audit=' + id + (route.id ? '#' + route.id : ''));
+        const destination = hasErrorPage && id === '404' ? '404.html' :
+          hasErrorPage && route.id ? route.id + '/' : '?audit=' + id + (route.id ? '#' + route.id : '');
+        await page.goto(url + destination);
         const heading = route.title ? page.getByRole('heading', { name: route.title, exact: true }).first() :
           page.locator('main h1:visible').first();
         await heading.waitFor({ timeout: 7000 });
@@ -78,7 +81,9 @@ async function sweep(width) {
             .reduce((total, resource) => total + resource.encodedBodySize, 0);
           return { jsBytes: sizes(/\.js$/), cssBytes: sizes(/\.css$/), fontBytes: sizes(/\.woff2?$/),
             fonts: resources.filter(({ name }) => /\.woff2?$/.test(new URL(name).pathname))
-              .map(({ name }) => new URL(name).pathname.split('/').pop()), observedLayoutShift: window.auditShift };
+              .map(({ name }) => new URL(name).pathname.split('/').pop()), observedLayoutShift: window.auditShift,
+            externalRequests: resources.filter(({ name }) => /^https?:/.test(name) && new URL(name).origin !== location.origin)
+              .map(({ name }) => name) };
         });
         row.images.push(await capture(page, directory, route.lesson ? 'empty' : 'page'));
         await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
@@ -137,7 +142,7 @@ try {
   const scores = {};
   for (const id of ['', 'python-strings', 'isl-fingerspelling-note']) {
     try {
-      const { lhr } = await lighthouse(url + (id ? '#' + id : ''), {
+      const { lhr } = await lighthouse(url + (id ? hasErrorPage ? id + '/' : '#' + id : ''), {
         port: debugPort, logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
       });
       scores[id || 'home'] = {

@@ -1,0 +1,91 @@
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
+import { Resvg } from '@resvg/resvg-js';
+import { routeMetadata, routeImage, routeUrl } from '../src/ui/metadata.ts';
+
+const dist = resolve(process.argv[2] ?? 'dist');
+const base = new URL(process.env.VITE_SHARE_PAGE_URL ?? 'https://jranalyst14.github.io/Assemblies/');
+if (!base.pathname.endsWith('/')) base.pathname += '/';
+const content = 'content/assemblies';
+const assemblies = await Promise.all((await readdir(content)).filter((path) => path.endsWith('.json'))
+  .map(async (path) => JSON.parse(await readFile(join(content, path), 'utf8'))));
+const routes = routeMetadata(assemblies);
+const shell = await readFile(join(dist, 'index.html'), 'utf8');
+const tokens = await readFile('src/ui/design-tokens.css', 'utf8');
+const color = (name) => tokens.match(new RegExp('--' + name + ':\\s*(#[\\da-f]{6})', 'i'))?.[1];
+const paper = color('paper');
+const paper2 = color('paper-2');
+const ink = color('ink');
+const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+function metadata(route) {
+  const image = routeImage(base, route.image).href;
+  const canonical = routeUrl(base, route.id).href;
+  const social = { title: route.title, description: route.description, image, 'image:alt': route.title };
+  return '<title>' + escape(route.title) + '</title>\n' +
+    '<link rel="canonical" href="' + escape(canonical) + '">\n' +
+    '<meta name="assemblies:site-url" content="' + escape(base.href) + '">\n' +
+    '<meta name="description" content="' + escape(route.description) + '">\n' +
+    '<meta property="og:type" content="website"><meta property="og:url" content="' + escape(canonical) + '">\n' +
+    '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    Object.entries(social).flatMap(([key, value]) => [
+      '<meta property="og:' + key + '" content="' + escape(value) + '">',
+      '<meta name="twitter:' + key + '" content="' + escape(value) + '">',
+    ]).join('\n');
+}
+
+function ogImage(route) {
+  const words = route.title.replace(/ · Assemblies$/, '').split(' ');
+  const lines = [];
+  for (const word of words) {
+    if (!lines.length || (lines.at(-1).length + word.length > 25 && lines.length < 3)) lines.push(word);
+    else lines[lines.length - 1] += ' ' + word;
+  }
+  const size = Math.min(72, Math.floor(970 / (Math.max(...lines.map((line) => line.length)) * .68)));
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">' +
+    '<rect width="1200" height="630" fill="' + paper + '"/>' +
+    '<rect x="92" y="93" width="1030" height="456" rx="28" fill="' + route.accent + '"/>' +
+    '<rect x="78" y="78" width="1030" height="456" rx="28" fill="' + paper2 + '" stroke="' + ink + '" stroke-width="4"/>' +
+    '<text x="130" y="175" fill="' + ink + '" font-family="sans-serif" font-weight="bold" font-size="32">Assemblies</text>' +
+    '<path d="M130 207h112" stroke="' + route.accent + '" stroke-width="8"/>' +
+    lines.map((line, i) => '<text x="130" y="' + (300 + i * (size + 8)) + '" fill="' + ink +
+      '" font-family="sans-serif" font-weight="bold" font-size="' + size + '">' + escape(line) + '</text>').join('') + '</svg>';
+}
+
+await mkdir(join(dist, 'og'), { recursive: true });
+await Promise.all([...routes.values()].map(async (route) => {
+  const folder = join(dist, route.id);
+  await mkdir(folder, { recursive: true });
+  let html = shell.replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route));
+  if (route.id) {
+    const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
+      'root.hash = location.hash || ' + JSON.stringify(route.id) + '; history.replaceState(history.state, "", root);';
+    html = html.replace('<title>', '<base href="../"><script>' + enter + '</script><title>');
+  }
+  await Promise.all([
+    writeFile(join(folder, 'index.html'), html),
+    writeFile(join(dist, 'og', route.image + '.png'), new Resvg(ogImage(route)).render().asPng()),
+  ]);
+}));
+await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+  '<title>Page not found · Assemblies</title><meta name="theme-color" content="' + paper + '">' +
+  '<style>' + tokens + 'body{margin:0;background:var(--paper);color:var(--ink);font:var(--type-body)/1.5 system-ui}' +
+  'main{max-width:var(--container);margin:auto;padding:var(--space-32) var(--space-16)}' +
+  'h1{font-size:var(--type-title);line-height:1.2;margin:0}a{color:var(--ink)}a:focus-visible{outline:var(--focus-ring);outline-offset:var(--space-4)}</style>' +
+  '</head><body><main>' +
+  '<h1>Page not found</h1><p><a href="' + escape(base.pathname) + '">Back to Assemblies</a></p></main></body></html>');
+await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+  [...routes.keys()].map((id) => '<url><loc>' + escape(routeUrl(base, id).href) + '</loc></url>').join('') + '</urlset>\n');
+await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', base) + '\n');
+const icon = await readFile(join(dist, 'favicon.svg'), 'utf8');
+await Promise.all([['favicon-32.png', 32], ['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]
+  .map(([name, size]) => writeFile(join(dist, name), new Resvg(icon, { fitTo: { mode: 'width', value: size } }).render().asPng())));
+await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({
+  name: 'Assemblies', short_name: 'Assemblies', start_url: './', scope: './', display: 'standalone',
+  theme_color: paper, background_color: paper,
+  icons: [192, 512].map((size) => ({ src: 'icon-' + size + '.png', sizes: size + 'x' + size, type: 'image/png' })),
+}, null, 2));

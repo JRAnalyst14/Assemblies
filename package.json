@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && tsc --noEmit && vite build --base=./",
-    "build:preview": "npm run validate:preview && tsc --noEmit && vite build --mode preview --base=./",
+    "build": "npm run validate && tsc --noEmit && vite build --base=./ && node scripts/build-metadata.mjs",
+    "build:preview": "npm run validate:preview && tsc --noEmit && vite build --mode preview --base=./ && node scripts/build-metadata.mjs",
     "test": "vitest run",
     "test:browser": "node scripts/browser-smoke.mjs",
     "test:browser:isl": "node scripts/isl-orientation-browser.mjs && node scripts/isl-orientation-browser.mjs --practice",
@@ -40,6 +40,7 @@
     "pixi.js": "^8.23.0"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "axe-core": "^4.14.1",
     "lighthouse": "^13.8.0",
     "playwright": "^1.58.0",

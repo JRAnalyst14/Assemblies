@@ -3,23 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- route-metadata -->
     <title>Assemblies</title>
     <meta name="description" content="Step-by-step tutorials you build with your hands." />
-    <meta name="theme-color" content="#F7F3EA" />
-    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Assemblies" />
     <meta property="og:description" content="Step-by-step tutorials you build with your hands." />
-    <meta property="og:url" content="%VITE_SHARE_PAGE_URL%" />
-    <meta property="og:image" content="%VITE_SHARE_IMAGE_URL%" />
+    <meta property="og:url" content="https://jranalyst14.github.io/Assemblies/" />
+    <meta property="og:image" content="https://jranalyst14.github.io/Assemblies/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Assemblies on a paper background" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Assemblies" />
     <meta name="twitter:description" content="Step-by-step tutorials you build with your hands." />
-    <meta name="twitter:image" content="%VITE_SHARE_IMAGE_URL%" />
+    <meta name="twitter:image" content="https://jranalyst14.github.io/Assemblies/og/home.png" />
     <meta name="twitter:image:alt" content="Assemblies on a paper background" />
+    <link rel="canonical" href="https://jranalyst14.github.io/Assemblies/">
+    <!-- /route-metadata -->
+    <meta name="theme-color" content="#F7F3EA">
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="%BASE_URL%favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png">
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -38,6 +44,7 @@
     </header>
     <main id="main-content" tabindex="-1">
       <div id="route-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+      <nav id="tutorial-breadcrumb" class="breadcrumbs" aria-label="Breadcrumb" hidden></nav>
       <section id="home" aria-labelledby="home-title" hidden>
         <div class="home-hero">
           <div>
@@ -63,7 +70,6 @@
         </section>
       </section>
       <section id="gallery" aria-labelledby="gallery-title" hidden>
-        <a href="#" class="quiet-back">← All sections</a>
         <header class="section-header">
           <h1 id="gallery-title" tabindex="-1"></h1>
           <p id="gallery-description" hidden></p>
@@ -72,7 +78,6 @@
         <div id="gallery-grid" class="tile-grid"></div>
       </section>
       <section id="roadmap" aria-labelledby="roadmap-title" hidden>
-        <a href="#" id="gallery-back" class="quiet-back">← All assemblies</a>
         <header class="roadmap-header">
           <div id="roadmap-mark" hidden></div>
           <div class="roadmap-intro">
@@ -88,7 +93,6 @@
       </section>
       <section id="assembly-page" aria-labelledby="title" hidden>
         <header id="tutorial-header">
-          <nav id="tutorial-breadcrumb" aria-label="Breadcrumb" hidden></nav>
           <h1 id="title" tabindex="-1">Assemblies</h1>
           <p id="tutorial-summary" hidden></p>
           <div id="tutorial-chips" class="tutorial-chips" aria-label="Tutorial details"></div>
