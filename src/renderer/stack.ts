@@ -28,6 +28,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   layout.classList.toggle('defence-stack', defence);
   layout.classList.toggle('communication-stack', communication);
   layout.classList.toggle('handshape-stack', handshape);
+  layout.classList.toggle('isl-handshape-stack', assembly.handshapeLanguage === 'isl');
   const bench = document.createElement('div');
   bench.className = 'stack-bench';
   bench.setAttribute('role', 'group');
@@ -98,7 +99,7 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
   function showPart(button: HTMLButtonElement, part: Part, placed = false) {
     if (part.handshape) {
       const hand = lessonHands.get(part.handshape)!;
-      button.innerHTML = handSvg(hand, { size: 110 });
+      button.innerHTML = handSvg(hand, { size: assembly.handshapeLanguage === 'isl' ? 140 : 110 });
       if (placed || revealHandshapeLabels) {
         const letter = document.createElement('span');
         letter.className = 'handshape-letter';

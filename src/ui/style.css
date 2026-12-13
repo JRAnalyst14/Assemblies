@@ -1317,6 +1317,7 @@ button:focus-visible {
   .handshape-stack .handshape-svg { width: 120px; height: 120px; }
 }
 
+.isl-handshape-stack .handshape-svg { width: 140px; height: 140px; }
 .handshape-stack:has(.handshape-review-notes) { grid-template-areas: "slots" "bench" "review"; }
 .handshape-stack:has(.handshape-review-notes):has(.stack-bench[hidden]) { grid-template-areas: "slots" "review"; }
 .handshape-review-notes { grid-area: review; color: var(--mutedInk); font-size: 14px; text-align: start; }

@@ -1,4 +1,4 @@
-import type { Handshape } from '../engine/handshapes';
+import type { HandPose, Handshape } from '../engine/handshapes';
 import { naturalDigits, naturalHandProportions as model, type NaturalDigit } from './handshape-natural-proportions';
 
 const paper = 'var(--paper, #F7F3EA)';
@@ -79,7 +79,7 @@ function thumb(pose: Handshape['thumb'], detail: boolean) {
   return edgePath + (detail ? path(`M${crease(1)}Q${joint[0] + .10} ${joint[1] + .07} ${crease(-1)}`) : '');
 }
 
-function contactHand(hand: Handshape) {
+function contactHand(hand: { id: string }) {
   const type = hand.id;
   const inner = { F: .6, O: 1, D: .8 }[type as 'F' | 'O' | 'D']! / 2;
   const outer = model.thumb.width * .8;
@@ -143,7 +143,26 @@ function hookInThreeQuarterView(detailed: boolean) {
   return `<g transform="translate(0 .5) rotate(-19) scale(-1 1) translate(0 -.5)">${fist}${thumb('under', detailed)}${folds}${hook}${knuckle}</g>`;
 }
 
-export function naturalHand(hand: Handshape, detailed: boolean) {
+function roundOpening(detailed: boolean) {
+  const reach = model.fingers.index.length * .72;
+  const tip = model.fingers.index.width * .42;
+  const pad = model.thumb.padWidth;
+  // The fingertips meet outside the palm, on the side of the opening.
+  const contour = `M-1.35 ${wrist}Q-1.5 4.35 -2.07 3.50
+    C-2.80 2.36 -2.60 .10 -1.76 -1.22C-1.51 -1.73 -1.20 -1.68 -.99 -1.60
+    C-.74 -2.18 -.24 -2.26 .06 -2.06C.50 -2.54 1.04 -2.38 1.25 -2.10
+    C1.88 -2.28 2.33 -1.79 2.46 -1.37Q${reach + tip} -.64 ${reach} .34
+    Q${reach + pad * .28} .86 2.39 1.43C1.81 2.21 1.06 2.73 1.11 3.81L1.28 ${wrist}
+    M1.14 -1.09C.33 -1.16 -.10 -.49 .10 .29C.23 .85 .96 1.02 1.53 .64
+    C2.23 .15 2.01 -.99 1.14 -1.09Z`;
+  const seams = `M1.53 .64Q2.11 .51 ${reach} .34M-.99 -1.60q.25 .45 .24 .94
+    M.06 -2.06q.29 .35 .30 .81M1.25 -2.10q.38 .28 .45 .70`;
+  return path(contour, paper) + path(seams) +
+    (detailed ? path('M.13 1.24Q.57 1.45 .96 1.33') : '');
+}
+
+export function naturalHand(hand: HandPose & Pick<Handshape, 'id' | 'profile'>, detailed: boolean, thumbBehind = false) {
+  if (hand.profile === 'round-opening') return roundOpening(detailed);
   if (hand.id === 'X') return hookInThreeQuarterView(detailed);
   const contact = hand.id === 'F' || hand.id === 'D' || hand.id === 'O';
   const foldedOver = hand.thumb === 'between-ring-little' ? 3 : hand.thumb === 'between-middle-ring' ? 2 : 0;
@@ -172,6 +191,9 @@ export function naturalHand(hand: Handshape, detailed: boolean) {
     `<g data-folded-pad>${foldedFinger(digit, center(index), true, detailed)}</g>`).reverse().join('');
   const bentTips = foldedOver ? '' : naturalDigits.map((digit, index) =>
     hand.fingers[index] === 'bent' ? foldedFinger(digit, center(index), true, detailed) : '').reverse().join('');
+  if (thumbBehind && hand.thumb === 'under') {
+    return thumb(hand.thumb, false) + extended + closed + palm(handTop) + bentTips + folds;
+  }
   return extended + closed + palm(handTop) + (hand.thumb === 'under'
     ? thumb(hand.thumb, detailed) + bentTips
     : bentTips + thumb(hand.thumb, detailed)) + folds;

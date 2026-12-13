@@ -6,14 +6,32 @@ const fingers = ['extended', 'curled', 'bent', 'closed', 'crossed', 'touching-th
 const thumbs = ['side', 'across', 'out', 'under', 'between-index-middle', 'between-middle-ring',
   'between-ring-little', 'contact', 'curve', 'middle', 'parallel', 'over-little'] as const;
 const faces = ['front', 'side', 'edge', 'down', 'back'] as const;
-export interface Handshape {
-  id: string;
-  description: string;
+export interface HandPose {
   fingers: (typeof fingers[number])[];
   thumb: typeof thumbs[number];
   facing: typeof faces[number];
   tilt: number;
   spread: number;
+}
+
+type Role = 'producing' | 'supporting';
+type Vector = [number, number, number];
+type Landmark = 'palm' | 'wrist' | 'thumb-tip' | 'index-pad' | 'middle-pad' | 'ring-pad' | 'little-pad';
+export interface TwoHandPose {
+  hands: [HandPose & { role: Role; palmNormal: Vector; fingertipDirection: Vector },
+    HandPose & { role: Role; palmNormal: Vector; fingertipDirection: Vector }];
+  producingTransform: { x: number; y: number; rotation: number };
+  contacts: { producing: Landmark; supporting: Landmark; kind: 'touch' | 'cross' | 'stack' | 'gap' }[];
+  depthOrder: [Role, Role];
+  camera: 'reader-front' | 'reader-oblique';
+  mirrorLeft: boolean;
+}
+
+export interface Handshape extends HandPose {
+  id: string;
+  description: string;
+  twoHand?: TwoHandPose;
+  profile?: 'round-opening';
   status: 'draft' | 'approved';
   lessonUse?: boolean;
   sources: { name: string; url: string }[];
@@ -21,6 +39,32 @@ export interface Handshape {
   reviewedBy?: string;
   reviewedOn?: string;
   method?: string;
+}
+
+function validPose(hand: HandPose) {
+  return Array.isArray(hand.fingers) && hand.fingers.length === 4 &&
+    hand.fingers.every((finger) => fingers.includes(finger)) &&
+    thumbs.includes(hand.thumb) && faces.includes(hand.facing) &&
+    Number.isFinite(hand.tilt) && Math.abs(hand.tilt) <= 180 &&
+    Number.isFinite(hand.spread) && hand.spread >= 0 && hand.spread <= 1;
+}
+
+function validTwoHand(pose: TwoHandPose) {
+  const roles = ['producing', 'supporting'];
+  const validRoles = (values: unknown) => Array.isArray(values) && values.length === 2 &&
+    roles.every((role) => values.includes(role));
+  const vector = (value: unknown) => Array.isArray(value) && value.length === 3 &&
+    value.every(Number.isFinite) && Math.hypot(...value) > 0;
+  const landmarks = ['palm', 'wrist', 'thumb-tip', 'index-pad', 'middle-pad', 'ring-pad', 'little-pad'];
+  return !!pose && Array.isArray(pose.hands) && validRoles(pose.hands.map((hand) => hand?.role)) &&
+    pose.hands.every((hand) => !!hand && validPose(hand) && vector(hand.palmNormal) && vector(hand.fingertipDirection)) &&
+    !!pose.producingTransform && [pose.producingTransform.x, pose.producingTransform.y,
+      pose.producingTransform.rotation].every(Number.isFinite) &&
+    Array.isArray(pose.contacts) && pose.contacts.length > 0 && pose.contacts.every((contact) =>
+      !!contact && landmarks.includes(contact.producing) && landmarks.includes(contact.supporting) &&
+      ['touch', 'cross', 'stack', 'gap'].includes(contact.kind)) &&
+    validRoles(pose.depthOrder) && ['reader-front', 'reader-oblique'].includes(pose.camera) &&
+    typeof pose.mirrorLeft === 'boolean';
 }
 
 function validateApproval(hand: Handshape) {
@@ -41,16 +85,18 @@ export function validateHandshapeCatalog(value: unknown): Map<string, Handshape>
   for (const hand of value) {
     if (!hand || typeof hand.id !== 'string' || !/^[A-Z]$/.test(hand.id) || entries.has(hand.id) ||
         typeof hand.description !== 'string' || !hand.description.trim() ||
-        !Array.isArray(hand.fingers) || hand.fingers.length !== 4 ||
-        !hand.fingers.every((finger: typeof fingers[number]) => fingers.includes(finger)) ||
-        !thumbs.includes(hand.thumb) || !faces.includes(hand.facing) ||
-        !Number.isFinite(hand.tilt) || Math.abs(hand.tilt) > 180 ||
-        !Number.isFinite(hand.spread) || hand.spread < 0 || hand.spread > 1 ||
+        !validPose(hand) ||
         (hand.lessonUse !== undefined && typeof hand.lessonUse !== 'boolean') ||
         !['draft', 'approved'].includes(hand.status) || !Array.isArray(hand.sources) ||
         hand.sources.length < 2 || hand.sources.some((item: Handshape['sources'][number]) =>
           !item?.name || typeof item.url !== 'string' || !item.url.startsWith('https://') || !URL.canParse(item.url))) {
       throw new Error('Invalid or duplicated handshape: ' + hand?.id);
+    }
+    if (hand.twoHand !== undefined && !validTwoHand(hand.twoHand)) {
+      throw new Error('Invalid two-hand descriptor: ' + hand.id);
+    }
+    if (hand.profile !== undefined && (hand.profile !== 'round-opening' || hand.id !== 'O' || hand.twoHand)) {
+      throw new Error('Invalid handshape profile: ' + hand.id);
     }
     validateApproval(hand);
     entries.set(hand.id, hand);
