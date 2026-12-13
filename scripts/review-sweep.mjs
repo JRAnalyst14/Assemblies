@@ -43,7 +43,22 @@ try {
           targets.every((target) => target.getBoundingClientRect().height >= 44)), lesson.title + ' targets');
         const checkOverflow = async () => assert.equal(await page.evaluate(() =>
           document.documentElement.scrollWidth), width, lesson.title + ' horizontal overflow');
+        const checkMachineLayout = async (assembled) => {
+          const drawing = await stage.boundingBox();
+          const card = await page.locator('.stage-card').boundingBox();
+          const details = await page.locator(assembled ? '.stroke-controls' : '.exploded-tray').boundingBox();
+          assert.ok(drawing && card && details);
+          const center = ({ x, width }) => x + width / 2;
+          assert.ok(Math.abs(center(drawing) - center(card)) <= 1, lesson.title + ' drawing center');
+          assert.ok(Math.abs(center(details) - center(drawing)) <= 1, lesson.title + ' controls center');
+          assert.ok(details.y >= drawing.y + drawing.height, lesson.title + ' tray or controls position');
+          if (width >= 768) {
+            assert.ok(drawing.width >= (width === 768 ? 389 : 459), lesson.title + ' drawing width');
+            assert.ok(card.width - drawing.width <= 34, lesson.title + ' stage gutter');
+          }
+        };
         await checkOverflow();
+        if (machine) await checkMachineLayout(false);
         await page.screenshot({ path: join(folder, 'step-1.png'), fullPage: true });
         const activate = (button) => touch ? button.tap() : button.click();
         for (const slot of lesson.slots.toSorted((a, b) => a.order - b.order)) {
@@ -54,6 +69,7 @@ try {
         await page.locator('#completion-panel').waitFor();
         if (!machine) await notice.waitFor();
         await checkOverflow();
+        if (machine) await checkMachineLayout(true);
         await page.screenshot({ path: join(folder, 'completed.png'), fullPage: true });
         console.log(`${width}px ${lesson.title}: checked and captured`);
       }
