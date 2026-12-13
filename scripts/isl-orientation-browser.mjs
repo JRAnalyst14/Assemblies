@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import orientation from '../content/assemblies/indian-sign-language-what-to-know-first.json' with { type: 'json' };
 import lookup from '../content/assemblies/indian-sign-language-try-a-lookup.json' with { type: 'json' };
-import cool from '../content/assemblies/isl-fingerspelling-cool.json' with { type: 'json' };
+import moon from '../content/assemblies/isl-fingerspelling-moon.json' with { type: 'json' };
 
 const practice = process.argv.includes('--practice');
 const lesson = practice ? lookup : orientation;
@@ -26,19 +26,21 @@ try {
     assert.equal(await page.locator(`#gallery-grid a[href="#${lesson.series.id}"] .gallery-category`).textContent(),
       '3 lessons');
     await page.getByRole('button', { name: 'Search', exact: true }).tap();
+    await page.getByRole('combobox').fill('ISL Fingerspelling: COOL');
+    assert.equal(await page.getByRole('option').count(), 0);
     await page.getByRole('combobox').fill(lesson.title);
     await page.getByRole('option', { name: new RegExp(lesson.title) }).waitFor();
     await page.keyboard.press('Escape');
     await page.goto(url + '#' + lesson.series.id);
     await page.getByRole('heading', { name: lesson.series.title, exact: true }).waitFor();
     assert.deepEqual(await page.locator('#roadmap-lessons a').evaluateAll((links) => links.map((link) => link.hash)),
-      ['#' + orientation.id, '#' + cool.id, '#' + lookup.id]);
-    for (const entry of [orientation, cool, lookup]) {
+      ['#' + orientation.id, '#' + moon.id, '#' + lookup.id]);
+    for (const entry of [orientation, moon, lookup]) {
       assert.deepEqual(await page.locator(`#roadmap-lessons a[href="#${entry.id}"] .tutorial-chips span`)
         .allTextContents(), [entry.level, entry.minutes + ' min']);
     }
     await page.evaluate((ids) => localStorage.setItem('assemblies.completed', JSON.stringify(ids)),
-      ['how-sign-languages-work', 'asl-fingerspelling-flow', ...(practice ? [orientation.id, cool.id] : [])]);
+      ['how-sign-languages-work', 'asl-fingerspelling-flow', ...(practice ? [orientation.id, moon.id] : [])]);
     await page.goto(url);
     await page.reload();
     await page.getByRole('link', { name: new RegExp('Continue: ' + lesson.title) }).tap();
@@ -167,7 +169,7 @@ try {
       await sheet.screenshot({ path: output + '/contact-sheet.png', fullPage: true });
     }
     await page.locator('#completion-next').tap();
-    await page.getByRole('heading', { name: practice ? 'Communication' : cool.title, exact: true }).waitFor();
+    await page.getByRole('heading', { name: practice ? 'Communication' : moon.title, exact: true }).waitFor();
     assert.equal(await page.getByRole('region', { name: 'Try it' }).count(), 0);
     console.log(lesson.title + ' passed at 390 × 844.');
   } finally {

@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
-import lesson from '../content/assemblies/isl-fingerspelling-cool.json' with { type: 'json' };
-import hands from '../content/handshapes/isl.json' with { type: 'json' };
+import lesson from '../content/assemblies/isl-fingerspelling-moon.json' with { type: 'json' };
+import catalog from '../content/handshapes/isl.json' with { type: 'json' };
+import asl from '../content/handshapes/asl.json' with { type: 'json' };
+const hands = ['M', 'N', 'O'].map((id) => catalog.find((hand) => hand.id === id));
 
-const output = process.argv.includes('--review') ? 'docs/review/isl-cool' : undefined;
+const output = process.argv.includes('--review') ? 'docs/review/isl-two-hand' : undefined;
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
   await server.listen();
@@ -20,7 +22,7 @@ try {
     const slots = stage.locator('.stack-slots');
     await page.goto(url + '?reveal=1#' + lesson.id);
     await tray.getByRole('button').last().waitFor();
-    assert.deepEqual(await tray.locator('.handshape-letter').allTextContents(), ['C', 'O', 'O', 'L']);
+    assert.deepEqual(await tray.locator('.handshape-letter').allTextContents(), ['M', 'O', 'O', 'N']);
     await page.goto(url + '#' + lesson.id);
     await tray.getByRole('button').last().waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -29,6 +31,8 @@ try {
     const artwork = await tray.locator('svg').evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
     assert.equal(new Set(artwork).size, 3);
     assert.equal(artwork[1], artwork[2]);
+    assert.equal(await tray.locator('svg[data-handshape-hands="2"]').count(), 2);
+    assert.ok(!artwork[0].includes(artwork[3]));
     assert.equal(await page.locator('iframe, object, embed, video').count(), 0);
 
     const aid = page.getByRole('complementary', { name: 'Learning aid' });
@@ -39,8 +43,8 @@ try {
     const sources = page.getByRole('button', { name: 'Learning sources' });
     await sources.tap();
     const dialog = page.getByRole('dialog', { name: 'Learning sources' });
-    assert.equal(await dialog.getByRole('link').count(), 4);
-    assert.equal(await dialog.getByText('link only', { exact: false }).count(), 4);
+    assert.equal(await dialog.getByRole('link').count(), lesson.sources.length);
+    assert.equal(await dialog.getByText('link only', { exact: false }).count(), lesson.sources.length);
     for (const link of [...await dialog.getByRole('link').all(), ...await aid.getByRole('link').all()]) {
       assert.equal(await link.getAttribute('target'), '_blank');
       assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
@@ -52,7 +56,7 @@ try {
     // An interchangeable O still cannot skip the preceding slots.
     await oTiles.last().tap();
     await slots.getByRole('button', { name: 'Step 3 slot for O' }).tap();
-    await page.locator('#reason').getByText('Match C next.', { exact: true }).waitFor();
+    await page.locator('#reason').getByText('Match M next.', { exact: true }).waitFor();
     assert.equal(await oTiles.count(), 2);
 
     const frames = [];
@@ -76,7 +80,7 @@ try {
       assert.equal(dimensions.slots.length, 4, title);
       assert.ok(dimensions.slots.every((height) => height >= 44), title);
       assert.equal(dimensions.drawings.length, 4, title);
-      assert.ok(dimensions.drawings.every((height) => height >= 110), title);
+      assert.ok(dimensions.drawings.every((height) => height >= 140), title);
       if (output) {
         const file = title.toLowerCase().replace(' ', '-') + '.png';
         frames.push({ title, bytes: await page.screenshot({ path: output + '/' + file, fullPage: true }) });
@@ -105,11 +109,11 @@ try {
       const specimens = await sheet.evaluate(async (entries) => {
         const renderer = '/src/renderer/handshape.ts';
         const { handSvg } = await import(renderer);
-        return entries.map((hand) => `<article><h2>${hand.id} · Draft</h2><p>${hand.description}</p>` +
-          [110, 220].map((size) => `<figure style="--size:${size}px">${handSvg(hand, { size })}` +
-            `<figcaption>${size === 110 ? '110px' : '2× · 220px'}</figcaption></figure>`).join('') + '</article>');
+        return entries.map((hand) => `<article><h2>${hand.id} · Draft</h2><p>${hand.description}</p><p>${hand.review}</p>` +
+          [140, 280].map((size) => `<figure style="--size:${size}px">${handSvg(hand, { size })}` +
+            `<figcaption>${size === 140 ? '140px' : '2× · 280px'}</figcaption></figure>`).join('') + '</article>');
       }, hands);
-      await sheet.setViewportSize({ width: 900, height: 730 });
+      await sheet.setViewportSize({ width: 990, height: 790 });
       await sheet.setContent(`<meta charset="utf-8"><style>
         body{margin:24px;background:#F7F3EA;color:#1F1E24;font:16px system-ui}
         main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -117,10 +121,27 @@ try {
         article h2{margin:0} article p{min-height:4.5em}
         figure{margin:0 0 12px;text-align:center}
         svg{display:block;width:var(--size);height:var(--size);margin:auto}
-      </style><h1>ISL Fingerspelling: COOL</h1><p>Draft drawings for review</p><main>${specimens.join('')}</main>`);
+      </style><h1>ISL Fingerspelling: MOON</h1><p>Draft drawings for review</p><main>${specimens.join('')}</main>`);
       await sheet.screenshot({ path: output + '/handshape-review.png', fullPage: true });
+      await sheet.goto(url);
+      const comparisons = await sheet.evaluate(async ({ entries, american }) => {
+        const renderer = '/src/renderer/handshape.ts';
+        const { handSvg } = await import(renderer);
+        return entries.map((hand) => {
+          const other = american.find(({ id }) => id === hand.id);
+          return '<section><h2>' + hand.id + '</h2><div class="pair"><figure>' +
+            handSvg(hand, { size: 140 }) + '<figcaption>ISL · Draft</figcaption></figure><figure>' +
+            handSvg(other, { size: 140 }) + '<figcaption>ASL</figcaption></figure></div></section>';
+        }).join('');
+      }, { entries: hands, american: asl });
+      await sheet.setViewportSize({ width: 1040, height: 440 });
+      await sheet.setContent('<meta charset="utf-8"><style>body{margin:24px;background:#F7F3EA;color:#1F1E24;font:16px system-ui}' +
+        'main{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}section{border:1px solid #776d62;padding:8px}' +
+        '.pair{display:flex;justify-content:space-around}figure{margin:0;text-align:center}svg{width:140px;height:140px}' +
+        '</style><h1>ISL and ASL handshape comparison</h1><main>' + comparisons + '</main>');
+      await sheet.screenshot({ path: output + '/isl-asl-comparison.png', fullPage: true });
     }
-    console.log('Draft COOL passed at 390 × 844, including repeat O, 110px artwork and review-only tray labels.');
+    console.log('Draft MOON passed at 390 × 844, including repeat O, 140px artwork and review-only tray labels.');
   } finally {
     await browser.close();
   }
