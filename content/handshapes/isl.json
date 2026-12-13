@@ -31,7 +31,7 @@
       }
     ],
     "status": "draft",
-    "lessonUse": true,
+    "lessonUse": false,
     "reviewedBy": "",
     "reviewedOn": "",
     "method": ""
@@ -68,14 +68,233 @@
       }
     ],
     "status": "draft",
-    "lessonUse": true,
+    "lessonUse": false,
     "reviewedBy": "",
     "reviewedOn": "",
     "method": ""
   },
   {
+    "id": "M",
+    "description": "Lay the index, middle and ring fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+    "fingers": [
+      "extended",
+      "extended",
+      "extended",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "back",
+    "tilt": 0,
+    "spread": 0,
+    "twoHand": {
+      "hands": [
+        {
+          "role": "supporting",
+          "fingers": [
+            "extended",
+            "extended",
+            "extended",
+            "extended"
+          ],
+          "thumb": "out",
+          "facing": "front",
+          "tilt": 11,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "producing",
+          "fingers": [
+            "extended",
+            "extended",
+            "extended",
+            "closed"
+          ],
+          "thumb": "under",
+          "facing": "back",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            -1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ],
+      "producingTransform": {
+        "x": 3,
+        "y": 4.1,
+        "rotation": -64
+      },
+      "contacts": [
+        {
+          "producing": "index-pad",
+          "supporting": "palm",
+          "kind": "touch"
+        },
+        {
+          "producing": "middle-pad",
+          "supporting": "palm",
+          "kind": "touch"
+        },
+        {
+          "producing": "ring-pad",
+          "supporting": "palm",
+          "kind": "touch"
+        }
+      ],
+      "depthOrder": [
+        "supporting",
+        "producing"
+      ],
+      "camera": "reader-front",
+      "mirrorLeft": true
+    },
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": "",
+    "sources": [
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+        "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+      },
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      }
+    ],
+    "review": "Check precisely which pads touch the supporting palm, where the thumb folds, and the angle of the producing wrist. Those details are provisional."
+  },
+  {
+    "id": "N",
+    "description": "Lay the index and middle fingers across the open supporting palm. Fold the remaining fingers and thumb away.",
+    "fingers": [
+      "extended",
+      "extended",
+      "closed",
+      "closed"
+    ],
+    "thumb": "under",
+    "facing": "back",
+    "tilt": 0,
+    "spread": 0,
+    "twoHand": {
+      "hands": [
+        {
+          "role": "supporting",
+          "fingers": [
+            "extended",
+            "extended",
+            "extended",
+            "extended"
+          ],
+          "thumb": "out",
+          "facing": "front",
+          "tilt": 11,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "producing",
+          "fingers": [
+            "extended",
+            "extended",
+            "closed",
+            "closed"
+          ],
+          "thumb": "under",
+          "facing": "back",
+          "tilt": 0,
+          "spread": 0,
+          "palmNormal": [
+            0,
+            0,
+            -1
+          ],
+          "fingertipDirection": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ],
+      "producingTransform": {
+        "x": 3,
+        "y": 4.1,
+        "rotation": -64
+      },
+      "contacts": [
+        {
+          "producing": "index-pad",
+          "supporting": "palm",
+          "kind": "touch"
+        },
+        {
+          "producing": "middle-pad",
+          "supporting": "palm",
+          "kind": "touch"
+        }
+      ],
+      "depthOrder": [
+        "supporting",
+        "producing"
+      ],
+      "camera": "reader-front",
+      "mirrorLeft": true
+    },
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": "",
+    "sources": [
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+        "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+      },
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      }
+    ],
+    "review": "Check precisely which pads touch the supporting palm, where the thumb folds, and the angle of the producing wrist. Those details are provisional."
+  },
+  {
     "id": "O",
-    "description": "Curve the gathered fingertips towards the thumb so they enclose a visible opening.",
+    "description": "From the side, curve the gathered fingertips to meet the thumb, leaving a round opening between them.",
     "fingers": [
       "touching-thumb",
       "touching-thumb",
@@ -88,12 +307,16 @@
     "spread": 0,
     "sources": [
       {
-        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
-        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
-      },
-      {
         "name": "ISLRTC Awareness Material (5)",
         "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+        "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+      },
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
       },
       {
         "name": "SASTRA School of Computing: ISLAN (25)",
@@ -108,6 +331,8 @@
     "lessonUse": true,
     "reviewedBy": "",
     "reviewedOn": "",
-    "method": ""
+    "method": "",
+    "profile": "round-opening",
+    "review": "Check the exact fingertip pads that meet the thumb and where the thumb sits. The drawn contact is provisional."
   }
 ]

@@ -1,4 +1,4 @@
-import { islCoolId, islPracticeId, isIslLesson } from '../engine/isl-orientation';
+import { islMoonId, islPracticeId, isIslLesson } from '../engine/isl-orientation';
 import { createPracticeChecklist } from './practice-checklist';
 import { addSources } from './sources';
 import '@fontsource/manrope/latin-400.css';
@@ -178,7 +178,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   share.addEventListener('click', handleShare);
   if (assembly.sources?.length) addSources(sourcesHost, assembly.sources,
     assembly.language || assembly.learningAid || assembly.section === 'systems' || assembly.layout === 'exploded' ? 'Learning sources' :
-      assembly.layout === 'timeline' ? 'Training sources' : undefined, assembly.id === islCoolId);
+      assembly.layout === 'timeline' ? 'Training sources' : undefined, assembly.id === islMoonId);
   if (assembly.learningAid) mountLearningAid(sourcesHost, assembly);
   const engine = createEngine(assembly);
   let state = drafts?.get(assembly.id) ?? resetState();

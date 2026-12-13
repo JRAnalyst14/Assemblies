@@ -4,32 +4,33 @@ export const islOrientationId = 'indian-sign-language-what-to-know-first';
 
 export const islPracticeId = 'indian-sign-language-try-a-lookup';
 
-export const islCoolId = 'isl-fingerspelling-cool';
+export const islMoonId = 'isl-fingerspelling-moon';
 
 export function isIslLesson(id: string) {
-  return id === islOrientationId || id === islPracticeId || id === islCoolId;
+  return id === islOrientationId || id === islPracticeId || id === islMoonId;
 }
 
 export function validateIslOrientation(lesson: Assembly) {
   if (!isIslLesson(lesson.id)) return;
   const practice = lesson.id === islPracticeId;
-  const cool = lesson.id === islCoolId;
+  const moon = lesson.id === islMoonId;
   const notice = 'This lesson has not yet been reviewed by a Deaf ISL signer.';
   const claims = [
     lesson.title, lesson.summary, lesson.keyIdea, lesson.completionText, lesson.methodTitle,
-    lesson.learningAidNote === notice ? undefined : lesson.learningAidNote,
+    lesson.learningAidNote === notice || (moon && lesson.learningAidNote ===
+      'Drawn from written descriptions; not yet reviewed by a Deaf ISL signer.') ? undefined : lesson.learningAidNote,
     ...lesson.parts.flatMap(({ label, info, tagline, quantity }) => [label, info, tagline, quantity]),
     ...lesson.slots.flatMap(({ label, whyHere, recipe }) => [label, whyHere, recipe?.instruction, recipe?.safety]),
   ];
   const banned = /\b(?:universal|official language|eighth schedule|all isl|always two[- ]handed|approved by|reviewed by)\b/i;
   const practiceBanned = /\b(?:approved|the correct sign|official sign|one sign for)\b/i;
-  const coolBanned = /\b(?:official|used everywhere|spell cool naturally|how signers spell cool)\b/i;
+  const moonBanned = /\b(?:official|used everywhere|spell moon naturally|how signers spell moon)\b/i;
   const nationalForm = /\b(?:one|single|same|only|uniform|standard)\b[^.!?]*\b(?:national|nationwide|pan[- ]indian|across india|throughout india|every sign|all regions)\b|\b(?:national|nationwide|pan[- ]indian)\s+(?:form|version|standard|sign)\b/i;
   if (claims.some((claim) => claim && (banned.test(claim) || nationalForm.test(claim) ||
-      ((practice || cool) && practiceBanned.test(claim)) || (cool && coolBanned.test(claim))))) {
+      ((practice || moon) && practiceBanned.test(claim)) || (moon && moonBanned.test(claim))))) {
     throw new Error('ISL lesson contains a prohibited claim.');
   }
-  if (cool) return;
+  if (moon) return;
   if (practice) {
     const advice = new Set(lesson.slots.filter(({ order }) => order === 1 || order === 5).map(({ accepts }) => accepts));
     for (const { id, sources } of lesson.parts) {

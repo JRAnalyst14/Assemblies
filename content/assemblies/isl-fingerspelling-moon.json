@@ -1,7 +1,7 @@
 {
   "schemaVersion": 26,
-  "id": "isl-fingerspelling-cool",
-  "title": "ISL Fingerspelling: COOL",
+  "id": "isl-fingerspelling-moon",
+  "title": "ISL Fingerspelling: MOON",
   "section": "communication",
   "category": "Sign languages",
   "level": "Beginner",
@@ -21,9 +21,9 @@
   },
   "nextLesson": "indian-sign-language-try-a-lookup",
   "methodTitle": "Letters",
-  "summary": "A widely described ISL alphabet uses two hands for most letters. Start with the one-hand forms C, O and L. Here you match one letter at a time. Ask a Deaf ISL teacher to show how the letters flow together.",
-  "completionText": "You matched the individual letters in COOL.",
-  "keyIdea": "This activity matches still handshapes. Ask a Deaf ISL teacher to show you the transitions between letters.",
+  "summary": "Most letters in the widely described ISL alphabet use two hands. M and N look alike, so count the fingers on the open palm. This activity matches single letters. Ask a Deaf ISL teacher to show you how to move between them.",
+  "completionText": "You matched the four individual letter tiles in MOON.",
+  "keyIdea": "Count three fingers on the palm for M and two for N. Look for the round opening in O.",
   "learningAid": [
     {
       "name": "ISLRTC dictionary",
@@ -38,15 +38,19 @@
       "url": "https://islrtc.nic.in/dtisl/"
     }
   ],
-  "learningAidNote": "This lesson has not yet been reviewed by a Deaf ISL signer.",
+  "learningAidNote": "Drawn from written descriptions; not yet reviewed by a Deaf ISL signer.",
   "sources": [
-    {
-      "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
-      "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
-    },
     {
       "name": "ISLRTC Awareness Material (5)",
       "url": "https://islrtc.nic.in/document-category/awareness-material/"
+    },
+    {
+      "name": "Vikaspedia: English alphabets in Indian Sign Language (same ISLRTC origin)",
+      "url": "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/indian-sign-language/english-alphabets-in-indian-sign-language"
+    },
+    {
+      "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+      "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
     },
     {
       "name": "SASTRA School of Computing: ISLAN (25)",
@@ -59,38 +63,38 @@
   ],
   "parts": [
     {
-      "id": "part-c",
-      "label": "C",
+      "id": "part-m",
+      "label": "M",
       "kit": "Communication",
-      "info": "Match the handshape to a slot marked C.",
-      "handshape": "C"
+      "handshape": "M",
+      "info": "Match the handshape to a slot marked M."
     },
     {
       "id": "part-o",
       "label": "O",
       "kit": "Communication",
-      "info": "Match the handshape to a slot marked O.",
       "handshape": "O",
+      "info": "Match the handshape to a slot marked O.",
       "copies": 2
     },
     {
-      "id": "part-l",
-      "label": "L",
+      "id": "part-n",
+      "label": "N",
       "kit": "Communication",
-      "info": "Match the handshape to a slot marked L.",
-      "handshape": "L"
+      "handshape": "N",
+      "info": "Match the handshape to a slot marked N."
     }
   ],
   "slots": [
     {
       "id": "slot-1",
-      "accepts": "part-c",
+      "accepts": "part-m",
       "order": 1,
       "x": 140,
       "y": 205,
-      "whyHere": "Match C next.",
+      "whyHere": "Match M next.",
       "recipe": {
-        "instruction": "Match the handshape to C."
+        "instruction": "Match the handshape to M."
       }
     },
     {
@@ -117,13 +121,13 @@
     },
     {
       "id": "slot-4",
-      "accepts": "part-l",
+      "accepts": "part-n",
       "order": 4,
       "x": 665,
       "y": 205,
-      "whyHere": "Match L next.",
+      "whyHere": "Match N next.",
       "recipe": {
-        "instruction": "Match the handshape to L."
+        "instruction": "Match the handshape to N."
       }
     }
   ]

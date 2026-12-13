@@ -7,3 +7,5 @@ The [alphabet audit](research/isl-alphabet.md) verified only the documented one-
 The proposed descriptor has two hands with signer-relative roles, contact as pairs of anatomical landmarks, depth order and a reader-facing camera view. A left-handed view mirrors the full pose while preserving the roles and contacts. Timing belongs in a separate sequence.
 
 The draft COOL activity matches isolated letters. It does not teach how signers spell the word in conversation. The recording of C, O, L and COOL at natural and slow speeds and a Deaf ISL signer's review of the actual 110px artwork are still needed.
+
+The draft MOON activity replaces COOL in the roadmap and matches isolated letters. T, X, G, W and the other unbuilt letters still need corroborated descriptions and artwork review. J and Z need movement research and rendering. Repeated letters need signed examples that show the timing and transitions. A Deaf ISL signer must review the actual MOON drawings before any draft entry is approved.
