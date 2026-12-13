@@ -1747,7 +1747,7 @@ try {
         }
         if (lesson === refrigerator) {
           const tubing = tray.getByRole('button', { name: 'Refrigerant tubing' }).locator('.tubing-preview');
-          assert.match(await tubing.getAttribute('d'), /Z$/);
+          assert.match(await tubing.getAttribute('d'), /Q.*M-68 24l8 6-8 6$/);
           assert.equal(await stage.locator('.engine-ghost.tubing-preview').getAttribute('d'), await tubing.getAttribute('d'));
         }
         const last = lesson.parts.at(-1);
@@ -1760,6 +1760,10 @@ try {
           await stage.getByRole('button', { name: 'Step ' + (position + 1) + ' slot for ' + part.label }).tap();
         }
         await page.locator('#completion-finale').getByText(lesson.completionText, { exact: true }).waitFor();
+        if (lesson === refrigerator) {
+          assert.equal(await stage.locator('[data-exploded-part="tubing"] path').getAttribute('d'),
+            lesson.exploded.parts.tubing.shape);
+        }
         await controls.waitFor();
         if (reducedMotion === 'reduce') assert.equal(await controls.getByRole('button', { name: /Play|Pause/ }).count(), 0);
         else {

@@ -2,6 +2,13 @@ import { expect, it } from 'vitest';
 import jet from '../../content/assemblies/turbojet-engine.json';
 import fridge from '../../content/assemblies/refrigerator-cycle.json';
 import motor from '../../content/assemblies/dc-electric-motor.json';
+import engine from '../../content/assemblies/four-stroke-engine.json';
+import brake from '../../content/assemblies/hydraulic-disc-brake.json';
+
+it.each([engine, brake, jet, fridge, motor])('keeps disclaimers out of $title completion text', (lesson) => {
+  expect(lesson.completionText).toMatch(/^[A-Z].+[.!?]$/);
+  expect(lesson.completionText).not.toMatch(/simplified model|not a maintenance/i);
+});
 import { validateAssembly } from './validate';
 
 it.each([jet, fridge, motor])('validates the $title machine cycle', (lesson) => {

@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -23,9 +24,20 @@ try {
       const tray = layout.locator('.exploded-tray');
       await tray.getByRole('button').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
+      const targets = await layout.locator('.exploded-target').evaluateAll((buttons) =>
+        buttons.map((button) => button.getBoundingClientRect().toJSON()));
+      assert.equal(targets.length, lesson.slots.length);
+      for (const [index, target] of targets.entries()) {
+        assert.ok(target.height >= 44, lesson.title + ' has a short target');
+        for (const other of targets.slice(index + 1)) {
+          assert.ok(other.left >= target.right || target.left >= other.right ||
+            other.top >= target.bottom || target.top >= other.bottom, lesson.title + ' has overlapping targets');
+        }
+      }
       const panels = [];
-      const capture = async (label) => {
-        panels.push({ label, image: (await layout.screenshot()).toString('base64') });
+      const capture = async (label, completion) => {
+        panels.push({ label, image: (await layout.screenshot()).toString('base64'),
+          completion: completion && (await completion.screenshot()).toString('base64') });
       };
       await capture('Step 1 · Empty');
       const slots = lesson.slots.toSorted((a, b) => a.order - b.order);
@@ -37,10 +49,18 @@ try {
       }
       const controls = layout.locator('.stroke-controls');
       await controls.waitFor();
-      await capture('Completed');
+      const completion = page.locator('#completion-panel');
+      await completion.waitFor();
+      const sentence = completion.locator('#completion-finale');
+      await sentence.waitFor();
+      assert.equal(await sentence.textContent(), lesson.completionText);
+      assert.doesNotMatch(await sentence.textContent(), /simplified model|not a maintenance/i);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+      await capture('Completed', completion);
       for (const button of await controls.getByRole('button').all()) {
         if (!await button.isVisible()) continue;
         await button.tap();
+        assert.equal(await button.getAttribute('aria-pressed'), 'true');
         await capture((await button.textContent()).trim());
       }
       await page.close();
@@ -56,7 +76,7 @@ try {
       await sheet.evaluate(({ title, panels }) => {
         document.querySelector('h1').textContent = title + ' · 390px';
         const grid = document.querySelector('main');
-        for (const { label, image } of panels) {
+        for (const { label, image, completion } of panels) {
           const figure = document.createElement('figure');
           const caption = document.createElement('figcaption');
           caption.textContent = label;
@@ -64,6 +84,12 @@ try {
           picture.alt = label;
           picture.src = 'data:image/png;base64,' + image;
           figure.append(caption, picture);
+          if (completion) {
+            const panel = document.createElement('img');
+            panel.alt = 'Assembly complete and Key idea';
+            panel.src = 'data:image/png;base64,' + completion;
+            figure.append(panel);
+          }
           grid.append(figure);
         }
       }, { title: lesson.title, panels });

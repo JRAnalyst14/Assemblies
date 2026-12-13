@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 26,
   "id": "four-stroke-engine",
   "title": "Four-Stroke Engine",
   "order": 21,
@@ -8,6 +8,7 @@
   "level": "Beginner",
   "summary": "Build a simplified single-cylinder petrol engine and follow its four strokes.",
   "keyIdea": "In a simplified four-stroke engine, the piston makes four strokes (intake, compression, power, exhaust) for every power stroke, which takes two turns of the crankshaft.",
+  "completionText": "You assembled an engine that turns the piston's motion into crankshaft rotation.",
   "accent": "#795714",
   "layout": "exploded",
   "methodTitle": "Parts",
