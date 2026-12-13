@@ -14,6 +14,7 @@
     "test:browser": "node scripts/browser-smoke.mjs",
     "test:browser:isl": "node scripts/isl-orientation-browser.mjs",
     "review:isl": "node scripts/isl-orientation-browser.mjs --review",
+    "review:sweep": "node scripts/review-sweep.mjs",
     "check:snippets": "node scripts/check-snippets.ts",
     "check:data-pictures": "node scripts/check-snippets.ts --data-pictures",
     "check:git": "node scripts/check-git.ts",
