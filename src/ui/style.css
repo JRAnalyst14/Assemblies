@@ -1377,3 +1377,64 @@ canvas {
 .tutorial-card { box-shadow: var(--elevation-flat); }
 #search-dialog { box-shadow: var(--elevation-overlay); }
 #search-dialog::backdrop { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); }
+.hero-actions a, .home-catalogue a, .home-trust a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+.hero-actions .home-primary {
+  padding-inline: var(--space-16);
+  border: var(--border-thin) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--accent-cook-text);
+  color: var(--paper);
+  box-shadow: var(--elevation-raised);
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-process, .home-catalogue, #home-featured, #continue-strip { margin-block: var(--space-32); }
+.home-process h2, .home-catalogue h2, #continue-strip h2 {
+  font-size: var(--type-subtitle);
+  margin: 0 0 var(--space-12);
+}
+.home-process ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: 0;
+  margin: 0;
+}
+.home-process li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12);
+  border: var(--border-thin) solid var(--hairline);
+  border-radius: var(--radius-round);
+  background: var(--paper-2);
+  font-size: var(--type-caption);
+}
+.home-process svg { fill: none; stroke: currentColor; stroke-width: var(--stroke-width); stroke-linejoin: round; }
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-48);
+  height: var(--space-48);
+  margin: var(--space-16) var(--space-16) 0;
+  border: var(--border-thin) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.section-icon svg { width: var(--space-32); height: var(--space-32); }
+.home-catalogue ul { list-style: none; padding: 0; margin: 0; columns: 16rem; }
+.home-catalogue li { break-inside: avoid; }
+.home-trust { padding-block: var(--space-8); border-block-start: var(--border-thin) solid var(--hairline); }
+@media (prefers-reduced-motion: no-preference) {
+  .home-primary { transition: transform var(--motion-fast) var(--motion-ease); }
+  .home-primary:hover { transform: translateY(-2px); }
+  :is(.home-primary, .section-card):active { transform: translateY(1px); }
+}

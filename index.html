@@ -50,17 +50,24 @@
           <div>
             <h1 id="home-title" tabindex="-1">Learn by assembling.</h1>
             <p>Step-by-step tutorials you build with your hands.</p>
+            <div class="hero-actions">
+              <a id="hero-starter" class="home-primary" href="#all">Start with Masala Chai</a>
+              <a href="#all">Browse all assemblies</a>
+            </div>
           </div>
           <div id="hero-preview" hidden></div>
         </div>
-        <section id="continue-strip" aria-labelledby="continue-title" hidden>
-          <h2 id="continue-title" class="sr-only">Continue learning</h2>
-          <div class="continue-cards"></div>
+        <section class="home-process" aria-labelledby="process-title">
+          <h2 id="process-title">How it works</h2>
+          <ol>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Pick an assembly</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5m5-6h6v6H9z"/></svg>Place the parts</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>Watch it work</li>
+          </ol>
         </section>
         <section aria-labelledby="sections-title">
           <div class="sections-heading">
             <h2 id="sections-title">Sections</h2>
-            <a href="#all">All assemblies</a>
           </div>
           <div id="section-cards" class="tile-grid"></div>
         </section>
@@ -68,6 +75,15 @@
           <h2 id="featured-title">Featured</h2>
           <div class="featured-tile"></div>
         </section>
+        <section id="continue-strip" aria-labelledby="continue-title" hidden>
+          <h2 id="continue-title">Continue learning</h2>
+          <div class="continue-cards"></div>
+        </section>
+        <section class="home-catalogue" aria-labelledby="home-catalogue-title">
+          <h2 id="home-catalogue-title">All assemblies</h2>
+          <ul id="home-assembly-links"></ul>
+        </section>
+        <p class="home-trust">Free, no sign-up, open source (MIT). <a href="https://github.com/JRAnalyst14/Assemblies">GitHub repository</a></p>
       </section>
       <section id="gallery" aria-labelledby="gallery-title" hidden>
         <header class="section-header">

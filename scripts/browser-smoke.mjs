@@ -266,7 +266,7 @@ try {
       await checkRoute(page, web.title, `${web.title} · Assemblies`);
       await page.getByRole('link', { name: 'Assemblies', exact: true }).click();
       await checkRoute(page, hero, 'Assemblies');
-      await page.getByRole('link', { name: 'All assemblies', exact: true }).click();
+      await page.getByRole('link', { name: 'Browse all assemblies', exact: true }).click();
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
@@ -746,7 +746,7 @@ try {
     await desktop.reload();
     await desktop.getByRole('link', { name: /Masala Chai.*Completed/ }).waitFor();
     await desktop.getByRole('link', { name: '← All sections' }).click();
-    await desktop.getByRole('link', { name: 'All assemblies', exact: true }).click();
+    await desktop.getByRole('link', { name: 'Browse all assemblies', exact: true }).click();
     await desktop.getByRole('link', { name: web.title, exact: false }).click();
     await desktop.waitForURL('**/#web-page-loads');
     await exerciseWeb(desktop, false);

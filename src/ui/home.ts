@@ -2,8 +2,18 @@ import type { Assembly } from '../engine/snap';
 import { sections } from '../engine/sections';
 import { selectContinuations } from './discovery';
 import { createPreview, mountGallery } from './gallery';
-import { createWeave } from './marks/weave';
 import type { LessonSeries } from './series';
+import cookIcon from '../assets/icons/kettle.svg?raw';
+import moveIcon from '../assets/icons/move-run.svg?raw';
+import codeIcon from '../assets/icons/system-browser.svg?raw';
+import systemsIcon from '../assets/icons/system-server.svg?raw';
+import machinesIcon from '../assets/icons/gear.svg?raw';
+import communicationIcon from '../assets/icons/sign-face.svg?raw';
+
+const sectionIcons: Partial<Record<string, string>> = {
+  cook: cookIcon, move: moveIcon, code: codeIcon, systems: systemsIcon,
+  machines: machinesIcon, communication: communicationIcon,
+};
 
 export function lessonCount(count: number) {
   return `${count} ${count === 1 ? 'lesson' : 'lessons'}`;
@@ -63,6 +73,21 @@ export function mountHome(
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
   const featured = assemblies.find(({ featured }) => featured);
+  const starter = home.querySelector<HTMLAnchorElement>('#hero-starter')!;
+  starter.hidden = !featured;
+  if (featured) {
+    starter.href = '#' + featured.id;
+    starter.textContent = 'Start with ' + featured.title;
+  }
+  const catalogue = home.querySelector('#home-assembly-links')!;
+  for (const lesson of assemblies) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + lesson.id;
+    link.textContent = lesson.title;
+    item.append(link);
+    catalogue.append(item);
+  }
   const nextLessons = selectContinuations(groups.values(), completed,
     assemblies.filter(({ section }) => ['systems', 'machines', 'communication'].includes(section)));
   for (const next of assemblies) {
@@ -81,11 +106,6 @@ export function mountHome(
     continueCards.append(link);
   }
 
-  const markDisposers: (() => void)[] = [];
-  const layouts = new Map<Element, () => void>();
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) layouts.get(target)?.();
-  });
   for (const section of sections) {
     const lessons = assemblies.filter((assembly) => assembly.section === section.id);
     if (!lessons.length) continue;
@@ -94,17 +114,10 @@ export function mountHome(
     link.className = 'section-card';
     link.style.setProperty('--tile-accent', `var(--accent-${section.id})`);
     link.style.setProperty('--tile-accent-text', `var(--accent-${section.id}-text)`);
-    const first = lessons[0];
-    const series = first.series && groups.get(first.series.id);
-    const asset = series?.mark === 'weave'
-      ? createWeave(series.lessons[0].accent, link)
-      : createPreview(series?.lessons[0] ?? first, `section-${section.id}`);
-    if ('dispose' in asset) markDisposers.push(asset.dispose);
-    else {
-      layouts.set(asset.svg, asset.fitLabels);
-      observer.observe(asset.svg);
-    }
-    asset.svg.classList.add('gallery-preview');
+    const icon = document.createElement('span');
+    icon.className = 'section-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = sectionIcons[section.id] ?? systemsIcon;
     const title = document.createElement('h3');
     title.textContent = section.title;
     const description = document.createElement('p');
@@ -115,13 +128,9 @@ export function mountHome(
     const details = document.createElement('div');
     details.className = 'section-card-details';
     details.append(title, description, count);
-    link.append(asset.svg, details);
+    link.append(icon, details);
     sectionCards.append(link);
   }
-  void document.fonts.ready.then(() => {
-    for (const fit of layouts.values()) fit();
-  });
-
   hero.hidden = featuredSection.hidden = !featured;
   const stopHero = featured && mountHero(hero, featured);
   const stopFeature = featured && mountGallery(featuredSection.querySelector('.featured-tile')!, [featured],
@@ -129,9 +138,7 @@ export function mountHome(
   return () => {
     stopHero?.();
     stopFeature?.();
-    observer.disconnect();
-    layouts.clear();
-    for (const dispose of markDisposers) dispose();
+    catalogue.replaceChildren();
     continueCards.replaceChildren();
     sectionCards.replaceChildren();
   };
