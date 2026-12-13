@@ -1,0 +1,113 @@
+[
+  {
+    "id": "C",
+    "description": "Curve the gathered fingers and thumb towards each other, leaving an open gap at the side.",
+    "fingers": [
+      "curled",
+      "curled",
+      "curled",
+      "curled"
+    ],
+    "thumb": "curve",
+    "facing": "side",
+    "tilt": 0,
+    "spread": 0,
+    "sources": [
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      },
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "SASTRA School of Computing: ISLAN (25)",
+        "url": "https://data.mendeley.com/datasets/rc349j45m5/1"
+      },
+      {
+        "name": "Kakoty and Sharma: Hand kinematics study (27)",
+        "url": "https://doi.org/10.1016/j.procs.2018.07.008"
+      }
+    ],
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": ""
+  },
+  {
+    "id": "L",
+    "description": "Point the index finger up and extend the thumb sideways, with the other fingers curled.",
+    "fingers": [
+      "extended",
+      "curled",
+      "curled",
+      "curled"
+    ],
+    "thumb": "out",
+    "facing": "front",
+    "tilt": 0,
+    "spread": 0,
+    "sources": [
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      },
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "SASTRA School of Computing: ISLAN (25)",
+        "url": "https://data.mendeley.com/datasets/rc349j45m5/1"
+      },
+      {
+        "name": "Kakoty and Sharma: Hand kinematics study (27)",
+        "url": "https://doi.org/10.1016/j.procs.2018.07.008"
+      }
+    ],
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": ""
+  },
+  {
+    "id": "O",
+    "description": "Curve the gathered fingertips towards the thumb so they enclose a visible opening.",
+    "fingers": [
+      "touching-thumb",
+      "touching-thumb",
+      "touching-thumb",
+      "touching-thumb"
+    ],
+    "thumb": "contact",
+    "facing": "side",
+    "tilt": 0,
+    "spread": 0,
+    "sources": [
+      {
+        "name": "Rehabilitation Council of India: Indian Deaf Community and Culture (4)",
+        "url": "https://rehabcouncil.nic.in/sites/default/files/2023-05/DISLI%20T2.pdf#page=83"
+      },
+      {
+        "name": "ISLRTC Awareness Material (5)",
+        "url": "https://islrtc.nic.in/document-category/awareness-material/"
+      },
+      {
+        "name": "SASTRA School of Computing: ISLAN (25)",
+        "url": "https://data.mendeley.com/datasets/rc349j45m5/1"
+      },
+      {
+        "name": "Kakoty and Sharma: Hand kinematics study (27)",
+        "url": "https://doi.org/10.1016/j.procs.2018.07.008"
+      }
+    ],
+    "status": "draft",
+    "lessonUse": true,
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "method": ""
+  }
+]

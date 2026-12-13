@@ -168,6 +168,12 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   if (value.layout === 'handshape' ? value.schemaVersion < 25 ||
       value.parts.some(({ handshape, label }) => !handshape || handshape !== label) :
       value.parts.some(({ handshape }) => !!handshape)) throw new Error('Handshape parts require the handshape layout.');
+  if (value.handshapeLanguage !== undefined && value.layout !== 'handshape') {
+    throw new Error('A handshape language requires the handshape layout.');
+  }
+  if (value.layout === 'handshape' && value.series?.id === 'indian-sign-language' && value.handshapeLanguage !== 'isl') {
+    throw new Error('ISL series handshapes must use the ISL catalog.');
+  }
   if (value.diagram && (!value.links?.length || value.layout || value.silhouette)) {
     throw new Error('A diagram requires the connector layout.');
   }

@@ -1,4 +1,5 @@
-import catalog from '../../content/handshapes/asl.json' with { type: 'json' };
+import aslCatalog from '../../content/handshapes/asl.json' with { type: 'json' };
+import islCatalog from '../../content/handshapes/isl.json' with { type: 'json' };
 import type { Assembly } from './snap.ts';
 
 const fingers = ['extended', 'curled', 'bent', 'closed', 'crossed', 'touching-thumb'] as const;
@@ -57,11 +58,17 @@ export function validateHandshapeCatalog(value: unknown): Map<string, Handshape>
   return entries;
 }
 
-export const aslHandshapes = validateHandshapeCatalog(catalog);
+export const aslHandshapes = validateHandshapeCatalog(aslCatalog);
+export const islHandshapes = validateHandshapeCatalog(islCatalog);
+
+export function handshapesFor(lesson: Pick<Assembly, 'handshapeLanguage'>): ReadonlyMap<string, Handshape> {
+  return lesson.handshapeLanguage === 'isl' ? islHandshapes : aslHandshapes;
+}
 
 export function validateHandshapeLessons(assemblies: readonly Assembly[], allowDraft = false,
-  entries: ReadonlyMap<string, Handshape> = aslHandshapes) {
+  aslEntries: ReadonlyMap<string, Handshape> = aslHandshapes) {
   for (const lesson of assemblies) {
+    const entries = lesson.handshapeLanguage === 'isl' ? handshapesFor(lesson) : aslEntries;
     for (const part of lesson.parts) {
       if (!part.handshape) continue;
       const hand = entries.get(part.handshape);

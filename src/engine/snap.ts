@@ -117,6 +117,7 @@ export interface Assembly {
   accent: string;
   canvas: { width: 1000; height: 600 };
   layout?: 'timeline' | 'stack' | 'exploded' | 'handshape';
+  handshapeLanguage?: 'asl' | 'isl';
   learningAidNote?: string;
   learningAid?: { name: string; url: string }[];
   exploded?: Exploded;
