@@ -74,7 +74,8 @@ export interface Part {
     | 'system-browser' | 'system-server' | 'system-lock' | 'system-certificate'
     | 'system-folder' | 'system-stage' | 'system-repo' | 'system-remote' | 'system-shield'
     | 'sign-hand' | 'sign-location' | 'sign-movement' | 'sign-orientation' | 'sign-face'
-    | 'isl-community' | 'isl-grammar' | 'isl-dictionary' | 'isl-regions' | 'isl-spelling' | 'isl-teacher';
+    | 'isl-community' | 'isl-grammar' | 'isl-dictionary' | 'isl-regions' | 'isl-spelling' | 'isl-teacher'
+    | 'isl-pick-word' | 'isl-lookup' | 'isl-watch' | 'isl-compare' | 'isl-practise' | 'isl-ask-teacher';
   command?: string;
   color?: string;
   quantity?: string;

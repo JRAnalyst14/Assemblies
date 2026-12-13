@@ -1,4 +1,5 @@
-import { islOrientationId } from '../engine/isl-orientation';
+import { islPracticeId, isIslLesson } from '../engine/isl-orientation';
+import { createPracticeChecklist } from './practice-checklist';
 import { addSources } from './sources';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-700.css';
@@ -144,6 +145,8 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
   const idea = document.querySelector<HTMLElement>('#completion-idea')!;
   idea.hidden = !assembly.keyIdea;
   idea.querySelector('span')!.textContent = assembly.keyIdea ?? '';
+  const practice = assembly.id === islPracticeId ? createPracticeChecklist(assembly) : undefined;
+  if (practice) completionPanel.after(practice);
   const completionMessage = document.querySelector<HTMLElement>('#completion-finale')!;
   const share = document.querySelector<HTMLButtonElement>('#share-page')!;
   const shareStatus = document.querySelector<HTMLElement>('#share-status')!;
@@ -286,6 +289,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     setProgress(step === null ? engine.totalSteps : step - 1);
     progress.hidden = step === null;
     completionPanel.hidden = step !== null;
+    if (practice) practice.hidden = step !== null;
     variantPanel.show(step === null);
     if (step === null) {
       completionMessage.textContent = assembly.completionText ?? placementInfo;
@@ -311,7 +315,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
       : undefined;
     const hint = matching?.whyHere;
     const pendingOrder = engine.currentStep(state);
-    const nextAssemblyHint = (assembly.exploded?.machineCycle || assembly.id === islOrientationId) &&
+    const nextAssemblyHint = (assembly.exploded?.machineCycle || isIslLesson(assembly.id)) &&
       slot && pendingOrder !== null && slot.order !== pendingOrder
       ? assembly.slots.find(({ order }) => order === pendingOrder)?.whyHere : undefined;
     reason.textContent = result.ok ? '' : nextAssemblyHint ?? hint ?? result.reason;
@@ -515,6 +519,7 @@ async function start(assembly: Assembly, complete: () => void, series?: LessonSe
     unbindCanvas?.();
     host.classList.remove('cook-scene', 'diagram-scene');
     variantPanel.destroy();
+    practice?.remove();
     stopFittingStage?.();
     reset.removeEventListener('click', restart);
     share.removeEventListener('click', handleShare);

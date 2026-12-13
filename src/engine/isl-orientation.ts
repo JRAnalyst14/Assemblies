@@ -2,6 +2,12 @@ import type { Assembly } from './snap';
 
 export const islOrientationId = 'indian-sign-language-what-to-know-first';
 
+export const islPracticeId = 'indian-sign-language-try-a-lookup';
+
+export function isIslLesson(id: string) {
+  return id === islOrientationId || id === islPracticeId;
+}
+
 export function validateIslOrientation(lesson: Assembly) {
   if (lesson.id !== islOrientationId) return;
   const notice = 'This lesson has not yet been reviewed by a Deaf ISL signer.';

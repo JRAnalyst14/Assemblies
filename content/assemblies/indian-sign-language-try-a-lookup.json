@@ -47,7 +47,8 @@
       "id": "part-1",
       "label": "Pick a word",
       "kit": "Communication",
-      "info": "Start with something you would like to use."
+      "info": "Start with something you would like to use.",
+      "icon": "isl-pick-word"
     },
     {
       "id": "part-2",
@@ -67,7 +68,8 @@
           "name": "CIET/NCERT basic ISL course",
           "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
         }
-      ]
+      ],
+      "icon": "isl-lookup"
     },
     {
       "id": "part-3",
@@ -87,7 +89,8 @@
           "name": "CIET/NCERT basic ISL course",
           "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
         }
-      ]
+      ],
+      "icon": "isl-watch"
     },
     {
       "id": "part-4",
@@ -107,13 +110,15 @@
           "name": "World Federation of the Deaf: Deaf leadership in teaching sign languages",
           "url": "https://wfdeaf.org/wp-content/uploads/2023/03/Position-Paper-on-the-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages.pdf"
         }
-      ]
+      ],
+      "icon": "isl-compare"
     },
     {
       "id": "part-5",
       "label": "Practise slowly",
       "kit": "Communication",
-      "info": "Give yourself time to get comfortable with what you saw."
+      "info": "Give yourself time to get comfortable with what you saw.",
+      "icon": "isl-practise"
     },
     {
       "id": "part-6",
@@ -133,7 +138,8 @@
           "name": "Smile Foundation: Conversation with Sibaji Panda",
           "url": "https://www.smilefoundationindia.org/blog/in-conversation-with-dr-sibaji-panda-advocate-and-educator-for-indias-deaf-students/"
         }
-      ]
+      ],
+      "icon": "isl-ask-teacher"
     }
   ],
   "slots": [

@@ -1,5 +1,6 @@
 import type { Handshape } from '../engine/handshapes';
 import type { Assembly } from '../engine/snap';
+import { createSourceLink } from './sources';
 
 export function signIssueUrl(title: string) {
   const url = new URL('https://github.com/JRAnalyst14/Assemblies/issues/new');
@@ -56,12 +57,7 @@ export function mountLearningAid(host: Element, assembly: Assembly) {
   const resources = document.createElement('ul');
   for (const source of assembly.learningAid ?? []) {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = source.name;
-    item.append(link);
+    item.append(createSourceLink(source));
     resources.append(item);
   }
   note.append(heading, text, resources, signErrorLink(assembly.title,

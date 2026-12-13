@@ -1342,3 +1342,12 @@ button:focus-visible {
   margin-inline: auto;
 }
 .recipe-step .sources-button { min-height: 32px; font-size: 12px; }
+.practice-checklist { margin-top: var(--space-16); }
+.practice-checklist h2 { margin: 0; font-size: var(--type-heading); }
+.practice-checklist label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+}
+.practice-checklist a { color: var(--accent); }

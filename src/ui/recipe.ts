@@ -1,3 +1,4 @@
+import { islPracticeId } from '../engine/isl-orientation';
 import { addSources } from './sources';
 import { aslHandshapes } from '../engine/handshapes';
 import type { Assembly, SnapState } from '../engine/snap';
@@ -129,6 +130,12 @@ export function createRecipePanel(container: HTMLElement, assembly: Assembly) {
       const descriptor = hand ? `${part.label}: ${hand.description}` : instruction;
       text.textContent = instruction;
       details.append(text);
+      if (assembly.id === islPracticeId) {
+        const why = document.createElement('p');
+        why.className = 'recipe-hint';
+        why.textContent = part.info;
+        details.append(why);
+      }
       if (part.sources) addSources(details, part.sources, 'Sources for ' + part.label, true);
       if (part.command) {
         const command = document.createElement('code');

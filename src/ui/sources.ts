@@ -1,5 +1,14 @@
 import type { Assembly } from '../engine/snap';
 
+export function createSourceLink(source: { name: string; url: string }) {
+  const link = document.createElement('a');
+  link.href = source.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = source.name;
+  return link;
+}
+
 export function addSources(host: Element, sources: NonNullable<Assembly['sources']>, title = 'Recipe sources', linkOnly = false) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -8,7 +17,6 @@ export function addSources(host: Element, sources: NonNullable<Assembly['sources
   button.setAttribute('aria-haspopup', 'dialog');
   const dialog = document.createElement('dialog');
   dialog.className = 'sources-dialog';
-  dialog.setAttribute('aria-labelledby', 'sources-title');
   const heading = document.createElement('h2');
   dialog.setAttribute('aria-label', title);
   if (linkOnly) button.setAttribute('aria-label', title);
@@ -16,12 +24,7 @@ export function addSources(host: Element, sources: NonNullable<Assembly['sources
   const list = document.createElement('ul');
   for (const source of sources) {
     const entry = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = source.name;
-    entry.append(link);
+    entry.append(createSourceLink(source));
     if (linkOnly) entry.append(' (link only)');
     list.append(entry);
   }
