@@ -5,6 +5,7 @@ export type LessonListing = Pick<Assembly,
   'accent' | 'layout' | 'language' | 'nextLesson' | 'relatedLesson' | 'timelineStyle' | 'handshapeLanguage'>;
 
 export type IndexedLesson = LessonListing & { partCount: number; stepCount: number };
+export type PosterLesson = IndexedLesson & { poster: string };
 
 export type PreviewAssembly = LessonListing & Pick<Assembly,
   'canvas' | 'artworkRef' | 'dataPicture' | 'silhouette' | 'silhouetteDetails' | 'links' | 'finale' | 'diagram'> & {

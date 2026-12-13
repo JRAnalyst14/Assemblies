@@ -51,7 +51,6 @@
             <h1 id="home-title" tabindex="-1">Learn by assembling.</h1>
             <p>Step-by-step tutorials you build with your hands.</p>
             <div class="hero-actions">
-              <a id="hero-starter" class="home-primary" href="#all">Start with Masala Chai</a>
               <a href="#all">Browse all assemblies</a>
             </div>
           </div>
@@ -79,10 +78,14 @@
           <h2 id="continue-title">Continue learning</h2>
           <div class="continue-cards"></div>
         </section>
-        <section class="home-catalogue" aria-labelledby="home-catalogue-title">
-          <h2 id="home-catalogue-title">All assemblies</h2>
-          <ul id="home-assembly-links"></ul>
-        </section>
+      </section>
+      <section id="all-assemblies" aria-labelledby="catalogue-title" hidden>
+        <header class="section-header">
+          <h1 id="catalogue-title" tabindex="-1">All assemblies</h1>
+          <p id="catalogue-description"></p>
+        </header>
+        <nav class="catalogue-jumps" aria-label="Jump to section"></nav>
+        <div id="catalogue-groups"></div>
       </section>
       <section id="gallery" aria-labelledby="gallery-title" hidden>
         <header class="section-header">

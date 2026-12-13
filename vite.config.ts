@@ -10,6 +10,14 @@ function catalogue(): Plugin {
   const previews = 'virtual:lesson-previews';
   return {
     name: 'assemblies-discovery',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const url = new URL(request.url ?? '/', 'http://localhost');
+        if (!/^\/move\/?$/.test(url.pathname)) return next();
+        response.writeHead(302, { Location: '/fitness/' + url.search });
+        response.end();
+      });
+    },
     resolveId(id) {
       if (id === listing || id === previews) return '\0' + id;
     },
@@ -25,10 +33,18 @@ function catalogue(): Plugin {
       const lessons = entries.map(({ lesson }) => lesson);
       if (id === '\0' + previews) return 'export default ' + JSON.stringify(lessons.map(lessonPreview));
       const featured = lessons.find((lesson) => lesson.featured);
-      return 'export const lessons = ' + JSON.stringify(entries.map(({ file, lesson }) => ({ file, ...lessonListing(lesson) }))) +
+      const images = new Set(await readdir(new URL('./public/posters/', import.meta.url)));
+      const poster = (id: string) => images.has(id + '.png') ? 'posters/' + id + '.png' : undefined;
+      const listingData = entries.map(({ file, lesson }) => ({ file, ...lessonListing(lesson),
+        poster: poster(lesson.id) ?? poster('section-' + lesson.section) ?? '' }));
+      const sectionPosters = Object.fromEntries(lessons.map(({ section }) => [section, poster('section-' + section)]));
+      const seriesPosters = Object.fromEntries(lessons.flatMap(({ series }) => series ? [[series.id, poster(series.id)]] : []));
+      return 'export const lessons = ' + JSON.stringify(listingData) +
+        '; export const sectionPosters = ' + JSON.stringify(sectionPosters) +
+        '; export const seriesPosters = ' + JSON.stringify(seriesPosters) +
         '; export const starter = ' + JSON.stringify(featured ? lessonPreview(featured) : null);
     },
   };
 }
 
-export default defineConfig({ plugins: [catalogue()] });
+export default defineConfig({ plugins: [catalogue()], server: { watch: { ignored: ['**/docs/**', '**/public/posters/**'] } } });

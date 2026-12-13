@@ -32,7 +32,11 @@
     "check:generated": "node scripts/generate-kolam.ts --check",
     "test:browser:labels": "node scripts/test-recipe-labels.mjs",
     "test:browser:foundation": "node scripts/test-design-foundation.mjs",
-    "review:design-highlights": "node scripts/review-design-highlights.mjs"
+    "review:design-highlights": "node scripts/review-design-highlights.mjs",
+    "export:posters": "node scripts/export-posters.mjs",
+    "test:dev": "node scripts/test-home-polish.mjs --dev",
+    "test:browser:home-polish": "node scripts/test-home-polish.mjs",
+    "review:home-polish": "node scripts/test-home-polish.mjs --review"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

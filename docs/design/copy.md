@@ -9,3 +9,9 @@
 | Trust line | “Free, no sign-up, open source (MIT).” |
 
 “Learn by assembling.” and its supporting sentence are retained. “Continue learning” becomes visible when there are suggestions. “All assemblies” is reused as the directory heading and “GitHub repository” as the trust link. Section descriptions, lesson counts and lesson titles come from existing content.
+
+## Home polish
+
+- Removed the Run B “Start with Masala Chai” link and the home text directory. The hero keeps “Browse all assemblies”, the original headline and support line, and the chai preview. The three How it works labels are unchanged.
+- All assemblies description: “Browse every hands-on lesson in Assemblies, grouped by section.” The breadcrumb uses “Home” and “All assemblies”. The section navigation is labelled “Jump to section”.
+- Renamed the section label “Move” to “Fitness”. Historical Run A and Run B captures retain the names they recorded.

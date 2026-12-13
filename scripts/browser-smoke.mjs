@@ -192,8 +192,8 @@ try {
       const suffix = touch ? '390' : 'desktop';
       const sections = page.locator('#section-cards');
       assert.deepEqual(await sections.getByRole('link').evaluateAll((links) => links.map(({ hash }) => hash)),
-        ['#cook', '#move', '#code', '#systems', '#machines', '#communication']);
-      assert.equal(await sections.locator('a[href="#code"] .section-icon svg').count(), 1);
+        ['#cook', '#fitness', '#code', '#systems', '#machines', '#communication']);
+      assert.equal(await sections.locator('a[href="#code"] img.card-poster').count(), 1);
       assert.equal(await page.locator('#continue-strip').isVisible(), false);
       assert.equal(await sections.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
         touch ? 1 : 3);
@@ -227,8 +227,8 @@ try {
       await checkRoute(page, 'Cook', 'Cook · Assemblies');
       await page.getByRole('link', { name: '← All sections' }).click();
       await checkRoute(page, hero, 'Assemblies');
-      await sections.getByRole('link', { name: /^Move/ }).click();
-      await checkRoute(page, 'Move', 'Move · Assemblies');
+      await sections.getByRole('link', { name: /^Fitness/ }).click();
+      await checkRoute(page, 'Fitness', 'Fitness · Assemblies');
       for (const session of sessions) {
         await page.locator('#gallery-grid').getByRole('link', { name: new RegExp(session.title) }).waitFor();
       }
@@ -271,25 +271,19 @@ try {
       await checkRoute(page, 'All assemblies', 'All assemblies · Assemblies');
       const grid = page.locator('#gallery-grid');
       const tile = grid.getByRole('link', { name: /^Masala Chai/ });
-      const galleryOrder = [
-        '#masala-chai', '#web-page-loads', '#push-pull-legs', '#full-body-alternate-days', '#bro-split', '#python-fundamentals',
-        ...drinks.map(({ id }) => `#${id}`),
-        ...sessions.map(({ id }) => `#${id}`),
-        ...systems.map(({ id }) => `#${id}`),
-        `#${engine.id}`,
-        '#python-data',
-        `#${brake.id}`, `#${signBasics.id}`, `#${flow.id}`, `#${isl.series.id}`,
-        `#${turbojet.id}`, `#${refrigerator.id}`, `#${motor.id}`,
-      ];
-      assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), galleryOrder);
-      assert.equal(await grid.locator('svg').count(), galleryOrder.length);
-      const heights = await grid.locator('svg').evaluateAll((previews) =>
-        previews.map((svg) => getComputedStyle(svg).height));
-      assert.equal(new Set(heights).size, 1);
+      const catalogue = page.locator('#all-assemblies');
+      const jumpLinks = catalogue.getByRole('navigation', { name: 'Jump to section' });
+      assert.deepEqual(await jumpLinks.getByRole('link').allTextContents(), ['Cook', 'Fitness', 'Code', 'Systems', 'Machines', 'Communication']);
+      const cards = catalogue.locator('.catalogue-grid a');
+      assert.equal(await cards.count(), 25);
+      assert.equal(await catalogue.locator('img').count(), await cards.count());
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Sound and haptics' }).isVisible(), true);
-      const columns = () => grid.evaluate((element) =>
-        getComputedStyle(element).gridTemplateColumns.split(' ').length);
+      await jumpLinks.getByRole('link', { name: 'Fitness', exact: true }).click();
+      await page.waitForURL('**/#all/fitness');
+      await page.goto(url + '#fitness');
+      await checkRoute(page, 'Fitness', 'Fitness · Assemblies');
+      const columns = () => grid.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length);
       assert.equal(await columns(), touch ? 1 : 3);
       await page.evaluate(() => document.fonts.ready);
       const fitnessPreviews = await grid.locator('a').evaluateAll((cards) => cards
@@ -321,6 +315,8 @@ try {
         }
       }
       assert.ok(smallLabels > 0);
+      await page.goto(url + '#systems');
+      await checkRoute(page, 'Systems', 'Systems · Assemblies');
       const labelMargins = await grid.getByRole('link', { name: /^How a Web Page Loads/ }).locator('svg').evaluate((svg) =>
         [...svg.querySelectorAll('g text')].map((label) => {
           const glyphs = label.getBBox();
@@ -337,6 +333,8 @@ try {
         });
       }));
       assert.ok(previewMargins.length && previewMargins.every((margin) => margin >= 12));
+      await page.goto(url + '#cook');
+      await checkRoute(page, 'Cook', 'Cook · Assemblies');
       if (touch) {
         await tile.tap();
         await page.waitForFunction(() => document.querySelector('#gallery-grid a:not([hidden]) svg')
@@ -859,7 +857,7 @@ try {
       const suffix = touch ? '390' : 'desktop';
       const page = await open({
         viewport, hasTouch: touch, isMobile: touch, reducedMotion: touch ? 'reduce' : 'no-preference',
-      }, '#all', () => {
+      }, '#code', () => {
         const animate = Element.prototype.animate;
         Element.prototype.animate = function (...args) {
           if (this.matches('.weave-mark path')) this.setAttribute('data-weave-played', 'true');
@@ -1508,7 +1506,7 @@ try {
       }, `#${lesson.id}`);
       await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
       const stage = page.locator('#scene');
-      await stage.getByRole('button', { name: lesson.parts[0].label, exact: true }).waitFor();
+      await stage.getByRole('button', { name: partName(lesson.parts[0].label) }).waitFor();
       const slotBounds = await stage.getByRole('button', { name: /Step \d+ slot for/ }).evaluateAll((buttons) =>
         buttons.map((button) => button.getBoundingClientRect().toJSON()));
       for (const [index, slot] of slotBounds.entries()) {
@@ -1575,7 +1573,7 @@ try {
       }
       await page.goto(url + `#${lesson.id}`);
       await checkRoute(page, lesson.title, `${lesson.title} · Assemblies`);
-      const first = stage.getByRole('button', { name: lesson.parts[0].label, exact: true });
+      const first = stage.getByRole('button', { name: partName(lesson.parts[0].label) });
       const firstSlot = stage.getByRole('button', { name: `Step 1 slot for ${lesson.parts[0].label}` });
       await first.scrollIntoViewIfNeeded();
       const from = await center(first);

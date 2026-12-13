@@ -12,10 +12,11 @@ try {
     const resources = [];
     page.on('request', (request) => resources.push(new URL(request.url()).pathname));
     await page.goto(url);
-    const starter = page.getByRole('link', { name: 'Start with Masala Chai', exact: true });
-    await starter.waitFor();
-    assert.ok((await starter.boundingBox()).height >= 44);
-    assert.ok((await starter.boundingBox()).y < 844);
+    const browse = page.getByRole('link', { name: 'Browse all assemblies', exact: true });
+    assert.equal(await page.locator('#hero-starter').count(), 0);
+    await browse.waitFor();
+    assert.ok((await browse.boundingBox()).height >= 44);
+    assert.ok((await browse.boundingBox()).y < 844);
     assert.ok(await page.locator('.page-header a, .page-header button, #home a, footer a').evaluateAll((targets) =>
       targets.filter((target) => target.getClientRects().length).every((target) => target.getBoundingClientRect().height >= 44)));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
@@ -47,7 +48,11 @@ try {
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'open-search');
 
-    await tabTo(starter);
+    await tabTo(browse);
+    await page.keyboard.press('Enter');
+    const lesson = page.locator('#all-assemblies').getByRole('link', { name: /^Masala Chai/ });
+    await lesson.waitFor();
+    await tabTo(lesson);
     await page.keyboard.press('Enter');
     const heading = page.getByRole('heading', { name: 'Masala Chai', exact: true });
     await heading.waitFor();

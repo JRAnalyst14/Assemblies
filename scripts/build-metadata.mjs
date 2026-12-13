@@ -81,6 +81,15 @@ await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
   [...routes.keys()].map((id) => '<url><loc>' + escape(routeUrl(base, id).href) + '</loc></url>').join('') + '</urlset>\n');
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', base) + '\n');
+if (routes.has('fitness')) {
+  const legacy = join(dist, 'move');
+  await mkdir(legacy, { recursive: true });
+  await writeFile(join(legacy, 'index.html'), '<!doctype html><html lang="en"><meta charset="utf-8">' +
+    '<title>Fitness · Assemblies</title><meta name="robots" content="noindex">' +
+    '<link rel="canonical" href="' + escape(routeUrl(base, 'fitness').href) + '">' +
+    '<script>const target = new URL("../fitness/", location.href); target.search = location.search;' +
+    'target.hash = location.hash; location.replace(target);</script><a href="../fitness/">Fitness</a></html>');
+}
 const icon = await readFile(join(dist, 'favicon.svg'), 'utf8');
 await Promise.all([['favicon-32.png', 32], ['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]
   .map(([name, size]) => writeFile(join(dist, name), new Resvg(icon, { fitTo: { mode: 'width', value: size } }).render().asPng())));

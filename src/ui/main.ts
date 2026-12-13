@@ -87,6 +87,8 @@ function mountRouter() {
   });
   const home = document.querySelector<HTMLElement>('#home')!;
   const homeTitle = document.querySelector<HTMLHeadingElement>('#home-title')!;
+  const catalogue = document.querySelector<HTMLElement>('#all-assemblies')!;
+  const catalogueTitle = document.querySelector<HTMLHeadingElement>('#catalogue-title')!;
   const gallery = document.querySelector<HTMLElement>('#gallery')!;
   const galleryTitle = document.querySelector<HTMLHeadingElement>('#gallery-title')!;
   const galleryDescription = document.querySelector<HTMLElement>('#gallery-description')!;
@@ -112,15 +114,26 @@ function mountRouter() {
   let pending = Promise.resolve();
   function navigate() {
     pending = pending.then(async () => {
-      const requestedId = location.hash.slice(1);
-      const id = canonicalAssemblyId(requestedId);
+      const [requestedId, jump] = location.hash.slice(1).split('/');
+      const id = requestedId === 'move' ? 'fitness' : canonicalAssemblyId(requestedId);
       if (id !== requestedId) history.replaceState(history.state, '', '#' + id);
       const assembly = byId.get(id);
       const series = groups.get(id);
       const section = metadata.has(id) ? findSection(id) : undefined;
       const all = id === 'all';
       const route = assembly || series || section || all ? id : '';
-      if (route === current) return;
+      function focusCatalogue() {
+        const target = jump && document.getElementById('catalogue-' + jump);
+        if (target && catalogue.contains(target)) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView();
+          announcement.textContent = target.textContent;
+        } else focusHeading(catalogueTitle);
+      }
+      if (route === current) {
+        if (all) focusCatalogue();
+        return;
+      }
       closeSearch();
       dispose?.();
       dispose = undefined;
@@ -131,6 +144,7 @@ function mountRouter() {
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';
       home.hidden = !!route;
+      catalogue.hidden = true;
       gallery.hidden = true;
       assemblyPage.hidden = !assembly;
       roadmap.hidden = true;
@@ -169,8 +183,22 @@ function mountRouter() {
         roadmap.hidden = false;
         dispose = mountRoadmap(roadmap, previewSeries, completed);
         focusHeading(roadmapTitle);
-      } else if (section || all) {
-        const contents = section ? assemblies.filter(({ section: id }) => id === section.id) : assemblies;
+      } else if (all) {
+        renderBreadcrumbs([['', 'Home']]);
+        const currentPage = document.createElement('span');
+        currentPage.textContent = 'All assemblies';
+        currentPage.setAttribute('aria-current', 'page');
+        const separator = document.createElement('span');
+        separator.textContent = '›';
+        separator.setAttribute('aria-hidden', 'true');
+        breadcrumb.append(separator, currentPage);
+        catalogue.querySelector('#catalogue-description')!.textContent = metadata.get('all')!.description;
+        const { mountCatalogue } = await import('./catalogue');
+        dispose = mountCatalogue(catalogue, assemblies, groups, completed);
+        catalogue.hidden = false;
+        focusCatalogue();
+      } else if (section) {
+        const contents = assemblies.filter(({ section: id }) => id === section.id);
         galleryTitle.textContent = routeTitle;
         galleryDescription.textContent = section?.description ?? '';
         galleryDescription.hidden = !section;
@@ -178,7 +206,7 @@ function mountRouter() {
         gallery.style.setProperty('--section-accent', section ? `var(--accent-${section.id})` : 'var(--ink)');
         const [{ default: previews }, { mountGallery }] = await Promise.all([import('virtual:lesson-previews'), import('./gallery')]);
         gallery.hidden = false;
-        dispose = mountGallery(grid, previews.filter(({ section: id }) => !section || id === section.id), completed, groupSeries(previews));
+        dispose = mountGallery(grid, previews.filter(({ section: id }) => id === section.id), completed, groupSeries(previews));
         focusHeading(galleryTitle);
       } else {
         focusHeading(homeTitle);
@@ -186,6 +214,10 @@ function mountRouter() {
       }
       current = route;
     }).catch(showLoadError);
+  }
+  if (import.meta.env.DEV && /^\/(?:fitness|all)\/?$/.test(location.pathname)) {
+    const route = location.pathname.split('/')[1];
+    history.replaceState(history.state, '', '/' + location.search + (location.hash || '#' + route));
   }
   window.addEventListener('hashchange', navigate);
   navigate();

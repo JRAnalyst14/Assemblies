@@ -1,20 +1,11 @@
-import type { LessonListing, PreviewAssembly } from './catalogue-data';
+import type { PosterLesson, PreviewAssembly } from './catalogue-data';
 import { sections } from '../engine/sections';
 import { selectContinuations } from './discovery';
 import { addSilhouette, svgElement } from './preview-svg';
 import { lessonMeta } from './lesson-meta';
 import type { LessonSeries } from './series-grouping';
-import moveIcon from '../assets/icons/move-run.svg?raw';
-import codeIcon from '../assets/icons/system-browser.svg?raw';
-import systemsIcon from '../assets/icons/system-server.svg?raw';
-import communicationIcon from '../assets/icons/sign-face.svg?raw';
-
-const sectionIcons: Partial<Record<string, string>> = {
-  cook: '<svg viewBox="0 0 32 32"><path d="M8 12h16l-2 13H10zm-3 3h3m16 0h3M7 9h18m-12 0a3 3 0 0 1 6 0"/></svg>',
-  move: moveIcon, code: codeIcon, systems: systemsIcon,
-  machines: '<svg viewBox="0 0 32 32"><path d="M13 4h6l1 4 4-1 3 5-3 3v2l3 3-3 5-4-1-1 4h-6l-1-4-4 1-3-5 3-3v-2l-3-3 3-5 4 1z"/><circle cx="16" cy="16" r="4"/></svg>',
-  communication: communicationIcon,
-};
+import { posterImage } from './poster';
+import { sectionPosters } from 'virtual:lesson-listing';
 
 export function lessonCount(count: number) {
   return `${count} ${count === 1 ? 'lesson' : 'lessons'}`;
@@ -89,7 +80,7 @@ function mountHero(host: HTMLElement, assembly: PreviewAssembly) {
 }
 
 export function mountHome(
-  home: HTMLElement, assemblies: LessonListing[], groups: ReadonlyMap<string, LessonSeries>, completed: ReadonlySet<string>,
+  home: HTMLElement, assemblies: PosterLesson[], groups: ReadonlyMap<string, LessonSeries>, completed: ReadonlySet<string>,
   drafts: ReadonlySet<string>, featured: PreviewAssembly | null,
 ) {
   const continuations = home.querySelector<HTMLElement>('#continue-strip')!;
@@ -97,21 +88,6 @@ export function mountHome(
   const sectionCards = home.querySelector('#section-cards')!;
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
-  const starter = home.querySelector<HTMLAnchorElement>('#hero-starter')!;
-  starter.hidden = !featured;
-  if (featured) {
-    starter.href = '#' + featured.id;
-    starter.textContent = 'Start with ' + featured.title;
-  }
-  const catalogue = home.querySelector('#home-assembly-links')!;
-  for (const lesson of assemblies) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#' + lesson.id;
-    link.textContent = lesson.title;
-    item.append(link);
-    catalogue.append(item);
-  }
   const nextLessons = selectContinuations(groups.values(), completed,
     assemblies.filter(({ section }) => ['systems', 'machines', 'communication'].includes(section)));
   for (const next of assemblies) {
@@ -138,10 +114,8 @@ export function mountHome(
     link.className = 'section-card';
     link.style.setProperty('--tile-accent', `var(--accent-${section.id})`);
     link.style.setProperty('--tile-accent-text', `var(--accent-${section.id}-text)`);
-    const icon = document.createElement('span');
-    icon.className = 'section-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = sectionIcons[section.id] ?? systemsIcon;
+    const poster = sectionPosters[section.id] ?? lessons[0].poster;
+    if (poster) link.append(posterImage(poster));
     const title = document.createElement('h3');
     title.textContent = section.title;
     const description = document.createElement('p');
@@ -152,7 +126,7 @@ export function mountHome(
     const details = document.createElement('div');
     details.className = 'section-card-details';
     details.append(title, description, count);
-    link.append(icon, details);
+    link.append(details);
     sectionCards.append(link);
   }
   hero.hidden = featuredSection.hidden = !featured;
@@ -185,7 +159,6 @@ export function mountHome(
   return () => {
     stopHero?.();
     featureHost.replaceChildren();
-    catalogue.replaceChildren();
     continueCards.replaceChildren();
     sectionCards.replaceChildren();
   };

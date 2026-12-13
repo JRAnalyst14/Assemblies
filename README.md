@@ -4,6 +4,8 @@ Use Node.js 24 and run `npm ci`, then `npm run dev`. The test suite and snippet 
 
 Home opens by default. Browse a section, follow **All assemblies**, or press the slash key to search. In an assembly, drag a part from the bench to a slot, or tap the part and then its slot. With a keyboard, press Tab to focus a part and Enter to select it, then Tab to a slot and Enter to place it. **Start over** appears after completion and resets the assembly and timers.
 
+**All assemblies** groups poster cards by section and lists a multi-lesson series as one card. The Fitness section uses `#fitness` and has its own canonical page. Older `#move` and `/move/` bookmarks still open Fitness. Completion memory uses lesson IDs, which are independent of section names.
+
 Assembly JSON lives in `content/assemblies/`. Valid files appear automatically in their section and at `#all`. Sections, series, and assemblies open at the hash for their JSON ID, such as `#web-page-loads`. An assembly can set `featured` to `true` to supply the Home preview and featured tile. Only one assembly can be featured.
 
 ## Checks
@@ -15,6 +17,7 @@ Assembly JSON lives in `content/assemblies/`. Valid files appear automatically i
 - `npm run check:snippets` runs the repository's Python lessons in step order, preserving JSON order for parallel slots. It compares their output with the lesson JSON and reports any mismatch. The checker tries `python3`, `python`, then `py -3`, with a five-second limit per snippet. Run it only on lesson code you trust.
 - `npm run build` type-checks and builds the static site to `dist/`.
 - Run `npx playwright install chromium` once, then `npm run test:browser` for the browser smoke test.
+- `npm run test:dev` checks the homepage, catalogue and legacy routes on Vite’s dev server. Run `npm run build` and `npm run review:home-polish` for the production screenshots, axe results and Lighthouse samples. `npm run export:posters` regenerates static posters from the existing gallery drawings.
 
 ## Deploy on GitHub Pages
 

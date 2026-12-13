@@ -15,7 +15,7 @@ export function routeMetadata(assemblies: readonly LessonListing[]) {
   const routes = new Map<string, RouteMetadata>([
     ['', { id: '', title: 'Assemblies', description: homeDescription, image: 'home', accent: '#AD4938' }],
     ['all', { id: 'all', title: 'All assemblies · Assemblies',
-      description: 'Browse all of Assemblies’ visual, hands-on lessons.', image: 'all', accent: '#403586' }],
+      description: 'Browse every hands-on lesson in Assemblies, grouped by section.', image: 'all', accent: '#403586' }],
   ]);
   for (const section of sections) {
     if (!assemblies.some(({ section: id }) => id === section.id)) continue;
