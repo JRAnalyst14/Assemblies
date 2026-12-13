@@ -389,8 +389,8 @@
                 },
                 "frames": {
                   "type": "array",
-                  "minItems": 4,
-                  "maxItems": 4,
+                  "minItems": 5,
+                  "maxItems": 5,
                   "items": {
                     "type": "object",
                     "required": [
@@ -426,7 +426,7 @@
                       "angle": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 359
+                        "maximum": 360
                       },
                       "force": {
                         "enum": [

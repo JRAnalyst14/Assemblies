@@ -270,16 +270,18 @@ export function createExploded(host: HTMLElement, assembly: Assembly,
         (heat === 'none' ? '' : ' · Heat ' + (heat === 'in' ? 'enters' : 'leaves'));
     }
     const { angle, current: currentDirection, force, rotation } = machine.frames[index];
+    const neutral = force === 'none';
     if (current !== index && motorCurrent) {
-      // The force frames retain a current-direction cue beside the contact leads.
-      motorCurrent.setAttribute('d', index % 2 === 0 ? ''
-        : currentDirection === 'forward' ? 'M134 372v-44m-6 9 6-9 6 9M226 328v44m-6-9 6 9 6-9'
-          : 'M134 328v44m-6-9 6 9 6-9M226 372v-44m-6 9 6-9 6 9');
+      // With the field pointing right, out-of-page current pushes the left wire up.
+      motorCurrent.setAttribute('d', neutral ? '' :
+        'M125 196a5 5 0 1 0 10 0a5 5 0 1 0-10 0m5 0h.1M226 192l8 8m0-8-8 8');
     }
-    const degrees = (angle + (still ? 0 : progress * 90)) * (rotation === 'clockwise' ? 1 : -1);
-    for (const id of ['coil', 'commutator']) transform(id, model.parts[id].assembled, 'rotate(' + degrees + ')');
-    return 'Coil current ' + currentDirection + ' · Angle ' + angle + '° · ' + rotation +
-      (force === 'none' ? ' · At the flip point' : ' · Opposing forces');
+    const degrees = angle * (rotation === 'clockwise' ? 1 : -1);
+    transform('coil', model.parts.coil.assembled, 'rotate(' + degrees + ') scale(1 ' + (neutral ? '.18' : '1') + ')');
+    transform('commutator', model.parts.commutator.assembled, 'rotate(' + degrees + ')');
+    return 'Angle ' + angle + '° · ' + (neutral
+      ? 'Brush gap · Then ' + currentDirection + ' coil current'
+      : 'Coil current ' + currentDirection + ' · ' + rotation + ' torque');
   }
 
   function draw(index: number, progress: number, still: boolean) {

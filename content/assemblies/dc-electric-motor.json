@@ -9,7 +9,7 @@
   "layout": "exploded",
   "level": "Beginner",
   "summary": "Build a simplified brushed DC motor and see how a coil keeps turning.",
-  "keyIdea": "In this simplified brushed motor, the commutator reverses the coil current every half turn so the turning force keeps the same direction. This is a simplified model, not a maintenance or repair guide.",
+  "keyIdea": "In this simplified brushed motor, the commutator reverses the coil current at each neutral position so the driving torque stays clockwise. The snapshots skip the motion between positions and show the brief contact gap as a single frame. This is a simplified model, not a maintenance or repair guide.",
   "completionText": "You assembled a motor that keeps turning as the current in its coil reverses.",
   "methodTitle": "Parts",
   "canvas": {
@@ -28,6 +28,14 @@
     {
       "name": "Georgia State University HyperPhysics: Commutator and brushes",
       "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/magnetic/comtat.html"
+    },
+    {
+      "name": "University of Reading PPLATO: Electromagnetic forces",
+      "url": "https://www.met.reading.ac.uk/pplato2/h-flap/phys4_3.html"
+    },
+    {
+      "name": "OpenStax Physics: Motors, generators and transformers",
+      "url": "https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers"
     }
   ],
   "parts": [
@@ -268,19 +276,9 @@
         {
           "label": "Current flows",
           "active": "brushes",
-          "indicator": "M134 367v-39m-7 10 7-10 7 10M226 328v39m-7-10 7 10 7-10",
-          "caption": "Current travels through the brushes and commutator into the coil.",
+          "indicator": "M137 188v-33m-7 10 7-10 7 10M223 204v33m-7-10 7 10 7-10",
+          "caption": "Current enters the broad coil. The forces lift its left side and push its right side down.",
           "angle": 0,
-          "current": "forward",
-          "force": "opposed",
-          "rotation": "clockwise"
-        },
-        {
-          "label": "Coil turns",
-          "active": "coil",
-          "indicator": "M127 173v-32m-7 10 7-10 7 10M233 219v32m-7-10 7 10 7-10",
-          "caption": "Opposing forces in the magnetic field turn the coil.",
-          "angle": 90,
           "current": "forward",
           "force": "opposed",
           "rotation": "clockwise"
@@ -288,20 +286,40 @@
         {
           "label": "Commutator flips",
           "active": "commutator",
-          "indicator": "M134 328v39m-7-10 7 10 7-10M226 367v-39m-7 10 7-10 7 10",
-          "caption": "At the half turn, the commutator reverses current through the coil.",
+          "indicator": "M154 278v16M206 278v16",
+          "caption": "At the neutral position, the coil is edge-on and the brush gap briefly interrupts current. The coil moves through the gap and the current reverses.",
+          "angle": 90,
+          "current": "reverse",
+          "force": "none",
+          "rotation": "clockwise"
+        },
+        {
+          "label": "Coil turns",
+          "active": "coil",
+          "indicator": "M137 188v-33m-7 10 7-10 7 10M223 204v33m-7-10 7 10 7-10",
+          "caption": "The coil is broad again. Its two sides have swapped places, but the forces still drive it clockwise.",
           "angle": 180,
           "current": "reverse",
+          "force": "opposed",
+          "rotation": "clockwise"
+        },
+        {
+          "label": "Commutator flips again",
+          "active": "commutator",
+          "indicator": "M154 278v16M206 278v16",
+          "caption": "At the next edge-on position, the brush gap briefly interrupts current again. The next contact restores the starting current direction.",
+          "angle": 270,
+          "current": "forward",
           "force": "none",
           "rotation": "clockwise"
         },
         {
           "label": "Keeps spinning",
           "active": "shaft",
-          "indicator": "M127 219v32m-7-10 7 10 7-10M233 173v-32m-7 10 7-10 7 10",
-          "caption": "The reversed current lets the coil keep turning the same way.",
-          "angle": 270,
-          "current": "reverse",
+          "indicator": "M137 188v-33m-7 10 7-10 7 10M223 204v33m-7-10 7 10 7-10",
+          "caption": "The coil has made a full turn. The forces drive it clockwise again.",
+          "angle": 360,
+          "current": "forward",
           "force": "opposed",
           "rotation": "clockwise"
         }

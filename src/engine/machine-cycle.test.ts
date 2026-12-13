@@ -21,7 +21,7 @@ const invalid = [
   [fridge, 3, { heat: 'out' }, /heat/],
   [fridge, 2, { phase: 'liquid' }, /phase/],
   [fridge, 3, { pressure: 'high' }, /inlet state/],
-  [motor, 1, { current: 'reverse' }, /half turn/],
+  [motor, 1, { current: 'forward' }, /half turn/],
   [motor, 2, { current: 'forward' }, /half turn/],
   [motor, 2, { rotation: 'counterclockwise' }, /rotation/],
   [motor, 3, { angle: 275 }, /90 degrees/],
@@ -33,4 +33,22 @@ it.each(invalid)('rejects invalid machine data in frame %s/%i', (lesson, frame, 
   const modified = structuredClone(lesson);
   Object.assign(modified.exploded.machineCycle.frames[frame], change);
   expect(() => validateAssembly(modified)).toThrow(error);
+});
+
+it('switches current only at the neutral poses and draws clockwise force arrows when powered', () => {
+  const { frames } = motor.exploded.machineCycle;
+  expect(frames.filter((frame, i) => i > 0 && frame.current !== frames[i - 1].current)
+    .map(({ angle }) => angle)).toEqual([90, 270]);
+  for (const frame of frames) {
+    const strokes = [...frame.indicator.matchAll(/M(\d+) (\d+)v(-?\d+)/g)];
+    expect(strokes).toHaveLength(2);
+    if (frame.force === 'none') {
+      expect(frame.angle % 180).toBe(90);
+      expect(frame.indicator).not.toContain('m');
+      continue;
+    }
+    expect(frame.angle % 180).toBe(0);
+    expect(frame.rotation).toBe('clockwise');
+    for (const [, x, , dy] of strokes) expect((Number(x) - 180) * Number(dy)).toBeGreaterThan(0);
+  }
 });

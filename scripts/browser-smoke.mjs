@@ -1778,8 +1778,9 @@ try {
           await controls.getByText(frame.caption, { exact: true }).waitFor();
           if (lesson === motor) {
             const transform = await stage.locator('[data-exploded-part="coil"]').getAttribute('transform');
-            assert.ok(transform.endsWith('rotate(' + frame.angle + ')'));
-            if (frame.angle % 180 === 90) assert.ok(await stage.locator('.motor-current').getAttribute('d'));
+            assert.ok(transform.includes('rotate(' + frame.angle + ')'));
+            assert.equal(!!await stage.locator('.motor-current').getAttribute('d'), frame.force !== 'none');
+            assert.equal(transform.endsWith('scale(1 .18)'), frame.force === 'none');
           }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);

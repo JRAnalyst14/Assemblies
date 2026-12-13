@@ -74,7 +74,7 @@ function validateMachineCycle(cycle: MachineCycle, parts: ReadonlySet<string>, v
   const labels = {
     turbojet: 'Intake,Compress,Burn,Expand,Exhaust',
     refrigerator: 'Compress,Condense,Expand,Evaporate',
-    motor: 'Current flows,Coil turns,Commutator flips,Keeps spinning',
+    motor: 'Current flows,Commutator flips,Coil turns,Commutator flips again,Keeps spinning',
   } as const;
   if (cycle.frames.map(({ label }) => label).join(',') !== labels[cycle.kind]) throw new Error('Machine frames are out of order.');
   if (cycle.kind === 'turbojet') {
@@ -104,7 +104,10 @@ function validateMachineCycle(cycle: MachineCycle, parts: ReadonlySet<string>, v
     for (const [index, frame] of cycle.frames.entries()) {
       if (frame.angle !== index * 90) throw new Error('Coil angles must advance by 90 degrees.');
       if (frame.rotation !== first.rotation) throw new Error('Motor rotation cannot reverse.');
-      if ((frame.current === first.current) !== (index < 2)) throw new Error('Current must reverse only at the half turn.');
+      const neutral = frame.angle % 180 === 90;
+      if ((frame.force === 'none') !== neutral) throw new Error('Motor force must disappear at the neutral contact gap.');
+      const changed = index > 0 && frame.current !== cycle.frames[index - 1].current;
+      if (changed !== neutral) throw new Error('Current must reverse only at each neutral position, a half turn apart.');
     }
   }
 }
