@@ -6,6 +6,7 @@
   "section": "machines",
   "order": 27,
   "level": "Beginner",
+  "minutes": 5,
   "summary": "Build a simplified bicycle disc brake and see how a pull at the lever slows the wheel.",
   "keyIdea": "Hydraulic pressure carries the lever’s force to the pads, and friction at the rotor slows the wheel.",
   "accent": "#795714",

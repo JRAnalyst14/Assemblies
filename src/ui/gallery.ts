@@ -240,14 +240,14 @@ export function mountGallery(
   });
   const seen = new Set<string>();
   const previews = assemblies.flatMap((lesson, index) => {
-    const group = lesson.series ? series.get(lesson.series.id) : undefined;
+    const membership = lesson.series ? series.get(lesson.series.id) : undefined;
+    const group = membership && membership.lessons.length > 1 ? membership : undefined;
     if (group && seen.has(group.id)) return [];
     if (group) seen.add(group.id);
     const assembly = group?.lessons[0] ?? lesson;
     const link = document.createElement('a');
     link.className = 'gallery-tile';
-    const directLesson = assembly.id === islOrientationId && group?.lessons.length === 1;
-    link.href = `#${encodeURIComponent(directLesson ? assembly.id : group?.id ?? assembly.id)}`;
+    link.href = `#${encodeURIComponent(group?.id ?? assembly.id)}`;
     link.style.setProperty('--tile-accent', assembly.accent);
     const mark = createSeriesMark(group?.mark, assembly.accent, link);
     const preview = mark ? undefined : createPreview(assembly, `gallery-${index}`);
@@ -256,7 +256,7 @@ export function mountGallery(
     const details = document.createElement('div');
     details.className = 'gallery-tile-details';
     const title = document.createElement(heading);
-    title.textContent = directLesson ? assembly.title : group?.title ?? assembly.title;
+    title.textContent = group?.title ?? assembly.title;
     const category = document.createElement('span');
     category.className = 'gallery-category';
     category.textContent = group

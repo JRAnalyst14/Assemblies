@@ -18,6 +18,8 @@ try {
     await page.getByRole('heading', { name: 'Communication', exact: true }).waitFor();
     assert.deepEqual(await page.locator('#gallery-grid a').evaluateAll((links) => links.map((link) => link.hash)),
       ['#how-sign-languages-work', '#asl-fingerspelling-flow', '#' + lesson.id]);
+    assert.equal(await page.locator(`#gallery-grid a[href="#${lesson.id}"] .gallery-category`).textContent(),
+      `${lesson.level} - ${lesson.minutes} min`);
     await page.getByRole('button', { name: 'Search', exact: true }).tap();
     await page.getByRole('combobox').fill(lesson.title);
     await page.getByRole('option', { name: new RegExp(lesson.title) }).waitFor();

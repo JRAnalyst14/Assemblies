@@ -6,6 +6,7 @@
   "section": "machines",
   "category": "Machines",
   "level": "Beginner",
+  "minutes": 6,
   "summary": "Build a simplified single-cylinder petrol engine and follow its four strokes.",
   "keyIdea": "In a simplified four-stroke engine, the piston makes four strokes (intake, compression, power, exhaust) for every power stroke, which takes two turns of the crankshaft.",
   "accent": "#795714",

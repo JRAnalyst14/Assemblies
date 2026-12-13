@@ -8,6 +8,7 @@
   "accent": "#795714",
   "layout": "exploded",
   "level": "Beginner",
+  "minutes": 6,
   "summary": "Build a simplified turbojet and follow the air through it.",
   "keyIdea": "In this simplified turbojet, the turbine turns the compressor and fast exhaust produces thrust. A turbofan adds a large fan that moves some air around the engine core. This is a simplified model, not a maintenance or repair guide.",
   "completionText": "You assembled a turbojet and can now follow its airflow from inlet to nozzle.",

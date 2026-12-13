@@ -8,6 +8,7 @@
   "accent": "#795714",
   "layout": "exploded",
   "level": "Beginner",
+  "minutes": 6,
   "summary": "Build a simplified brushed DC motor and see how a coil keeps turning.",
   "keyIdea": "In this simplified brushed motor, the commutator reverses the coil current every half turn so the turning force keeps the same direction. This is a simplified model, not a maintenance or repair guide.",
   "completionText": "You assembled a motor that keeps turning as the current in its coil reverses.",
