@@ -125,7 +125,8 @@ export function createStack(host: HTMLElement, assembly: Assembly, artwork: Artw
       name.append(formal);
     }
     button.replaceChildren(name);
-    if (communication && placed) {
+    if (orientation && placed) button.classList.add('sign-recipe-row');
+    if (communication && placed && !orientation) {
       const explanation = document.createElement('span');
       explanation.className = 'sign-recipe-explanation';
       explanation.textContent = part.info;

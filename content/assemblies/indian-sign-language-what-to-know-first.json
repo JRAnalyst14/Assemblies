@@ -32,6 +32,11 @@
     }
   ],
   "id": "indian-sign-language-what-to-know-first",
+  "series": {
+    "id": "indian-sign-language",
+    "title": "Indian Sign Language",
+    "position": 1
+  },
   "title": "Indian Sign Language: What to Know First",
   "summary": "Build a map of what ISL is and where to learn more.",
   "keyIdea": "Start with Deaf ISL teachers and expect to encounter more than one way to sign some things.",

@@ -246,7 +246,8 @@ export function mountGallery(
     const assembly = group?.lessons[0] ?? lesson;
     const link = document.createElement('a');
     link.className = 'gallery-tile';
-    link.href = `#${encodeURIComponent(group?.id ?? assembly.id)}`;
+    const directLesson = assembly.id === islOrientationId && group?.lessons.length === 1;
+    link.href = `#${encodeURIComponent(directLesson ? assembly.id : group?.id ?? assembly.id)}`;
     link.style.setProperty('--tile-accent', assembly.accent);
     const mark = createSeriesMark(group?.mark, assembly.accent, link);
     const preview = mark ? undefined : createPreview(assembly, `gallery-${index}`);
@@ -255,7 +256,7 @@ export function mountGallery(
     const details = document.createElement('div');
     details.className = 'gallery-tile-details';
     const title = document.createElement(heading);
-    title.textContent = group?.title ?? assembly.title;
+    title.textContent = directLesson ? assembly.title : group?.title ?? assembly.title;
     const category = document.createElement('span');
     category.className = 'gallery-category';
     category.textContent = group
