@@ -32,6 +32,7 @@ import motor from '../content/assemblies/dc-electric-motor.json' with { type: 'j
 import signBasics from '../content/assemblies/how-sign-languages-work.json' with { type: 'json' };
 import flow from '../content/assemblies/asl-fingerspelling-flow.json' with { type: 'json' };
 import isl from '../content/assemblies/indian-sign-language-what-to-know-first.json' with { type: 'json' };
+import islPractice from '../content/assemblies/indian-sign-language-try-a-lookup.json' with { type: 'json' };
 import hands from '../content/handshapes/asl.json' with { type: 'json' };
 import strings from '../content/assemblies/python-strings.json' with { type: 'json' };
 import lists from '../content/assemblies/python-lists.json' with { type: 'json' };
@@ -248,7 +249,7 @@ try {
       await dialog.getByRole('option', { name: /Python Fundamentals/ }).waitFor();
       assert.match(await dialog.getByRole('option').first().textContent(), /^Python Fundamentals/);
       if (!touch && screenshotDirectory) await page.screenshot({ path: join(screenshotDirectory, 'search-dialog.png') });
-      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, turbojet, refrigerator, motor, signBasics, flow, isl, ...dataLessons]) {
+      for (const { title } of [...drinks, ...sessions, ...systems, engine, brake, turbojet, refrigerator, motor, signBasics, flow, isl, islPractice, ...dataLessons]) {
         await input.fill(title);
         await dialog.getByRole('option', { name: new RegExp(title) }).waitFor();
       }
@@ -275,7 +276,7 @@ try {
         ...systems.map(({ id }) => `#${id}`),
         `#${engine.id}`,
         '#python-data',
-        `#${brake.id}`, `#${signBasics.id}`, `#${flow.id}`, `#${isl.id}`,
+        `#${brake.id}`, `#${signBasics.id}`, `#${flow.id}`, `#${isl.series.id}`,
         `#${turbojet.id}`, `#${refrigerator.id}`, `#${motor.id}`,
       ];
       assert.deepEqual(await grid.getByRole('link').evaluateAll((links) => links.map((link) => link.hash)), galleryOrder);
