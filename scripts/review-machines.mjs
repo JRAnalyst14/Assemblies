@@ -6,9 +6,11 @@ import { createServer } from 'vite';
 
 const output = 'docs/review/machines';
 const directory = 'content/assemblies';
+const requestedLesson = process.argv[2];
 const lessons = (await Promise.all((await readdir(directory)).filter((file) => file.endsWith('.json'))
   .map(async (file) => JSON.parse(await readFile(join(directory, file), 'utf8')))))
-  .filter(({ section, exploded }) => section === 'machines' && exploded);
+  .filter(({ id, section, exploded }) => section === 'machines' && exploded && (!requestedLesson || id === requestedLesson));
+if (requestedLesson) assert.ok(lessons.length, 'Unknown Machines lesson: ' + requestedLesson);
 const viewport = { width: 390, height: 844 };
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
@@ -36,6 +38,11 @@ try {
       }
       const panels = [];
       const capture = async (label, completion) => {
+        if (lesson.id === 'hydraulic-disc-brake') {
+          for (const cue of await layout.locator('.brake-speed, .brake-heat').all()) {
+            assert.equal(await cue.isVisible(), false, label + ' shows a removed brake cue');
+          }
+        }
         panels.push({ label, image: (await layout.screenshot()).toString('base64'),
           completion: completion && (await completion.screenshot()).toString('base64') });
       };

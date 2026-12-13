@@ -1083,6 +1083,8 @@ canvas {
   font-size: 12px;
 }
 .brake-frame-outline { stroke-width: 1; opacity: .54; }
+.brake-speed,
+.brake-heat { display: none; }
 .exploded-target[hidden], .exploded-tray[hidden], .stroke-controls[hidden], .stroke-buttons button[hidden] { display: none; }
 .exploded-tray {
   width: min(100%, 360px);
