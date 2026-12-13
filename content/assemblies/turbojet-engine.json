@@ -202,7 +202,7 @@
       "shaft": {
         "exploded": {
           "x": 304,
-          "y": 245
+          "y": 295
         },
         "assembled": {
           "x": 180,
@@ -266,7 +266,7 @@
         {
           "label": "Expand",
           "active": "turbine",
-          "indicator": "M217 307v65m-8-10 8 10 8-10",
+          "indicator": "M233 309v60m-5-8 5 8 5-8",
           "caption": "The expanding gas turns the turbine, and the shaft drives the compressor.",
           "pressure": "medium",
           "temperature": "high",
