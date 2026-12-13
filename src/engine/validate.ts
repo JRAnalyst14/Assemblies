@@ -1,3 +1,4 @@
+import { validateIslOrientation } from './isl-orientation.ts';
 import Ajv from 'ajv';
 import parsePath from 'parse-svg-path';
 import schema from '../../schema/assembly.schema.json' with { type: 'json' };
@@ -189,6 +190,13 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
   } else if (value.slots.some(({ code }) => code !== undefined)) {
     throw new Error('Slot code requires an assembly language.');
   }
+  for (const part of value.parts) {
+    if (!part.sources) continue;
+    if (new Set(part.sources.map(({ url }) => url)).size !== part.sources.length ||
+        part.sources.some(({ url }) => !url.startsWith('https://') || !URL.canParse(url))) {
+      throw new Error('Part sources need distinct HTTPS URLs: ' + part.id);
+    }
+  }
   for (const source of value.sources ?? []) {
     if (!URL.canParse(source.url)) throw new Error(`Invalid recipe source URL for "${source.name}".`);
   }
@@ -271,6 +279,7 @@ export function validateAssembly(value: unknown, artworks?: ReadonlyMap<string, 
     }
   }
   validateConnections(value);
+  validateIslOrientation(value);
   return value;
 }
 

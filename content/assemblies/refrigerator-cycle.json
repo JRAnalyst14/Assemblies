@@ -8,6 +8,7 @@
   "accent": "#795714",
   "layout": "exploded",
   "level": "Beginner",
+  "minutes": 5,
   "summary": "Build a simplified refrigerator circuit and see how it moves heat.",
   "keyIdea": "In this simplified cycle, the refrigerant absorbs heat inside the fridge and releases it to the room. This is a simplified model, not a maintenance or repair guide.",
   "completionText": "You assembled a closed loop that moves heat from the fridge to the room.",

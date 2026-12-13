@@ -4,6 +4,7 @@
   "section": "systems",
   "category": "technology",
   "level": "Beginner",
+  "minutes": 5,
   "canvas": {
     "width": 1000,
     "height": 600

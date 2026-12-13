@@ -6,6 +6,7 @@
   "category": "Fitness",
   "section": "move",
   "level": "Beginner",
+  "minutes": 6,
   "summary": "A beginner run-walk session based on the NHS Couch to 5K plan.",
   "keyIdea": "Alternate one-minute runs with longer walking breaks.",
   "accent": "#236053",

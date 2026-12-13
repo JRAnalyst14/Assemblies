@@ -7,12 +7,12 @@ export function signIssueUrl(title: string) {
   return url.href;
 }
 
-function signErrorLink(title: string) {
+function signErrorLink(title: string, label = 'Report a sign error') {
   const link = document.createElement('a');
   link.href = signIssueUrl(title);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = 'Report a sign error';
+  link.textContent = label;
   return link;
 }
 
@@ -52,7 +52,7 @@ export function mountLearningAid(host: Element, assembly: Assembly) {
   const heading = document.createElement('strong');
   heading.textContent = 'Learning aid';
   const text = document.createElement('p');
-  text.textContent = 'Sign languages are full languages with their own grammar. These original drawings are a learning aid. For authoritative instruction, use Deaf-led resources.';
+  text.textContent = assembly.learningAidNote ?? 'Sign languages are full languages with their own grammar. These original drawings are a learning aid. For authoritative instruction, use Deaf-led resources.';
   const resources = document.createElement('ul');
   for (const source of assembly.learningAid ?? []) {
     const item = document.createElement('li');
@@ -64,7 +64,8 @@ export function mountLearningAid(host: Element, assembly: Assembly) {
     item.append(link);
     resources.append(item);
   }
-  note.append(heading, text, resources, signErrorLink(assembly.title));
+  note.append(heading, text, resources, signErrorLink(assembly.title,
+    assembly.learningAidNote ? 'Report an error' : undefined));
   if (assembly.layout === 'handshape') {
     const handedness = document.createElement('p');
     handedness.textContent = 'Either hand can be used. Use your dominant hand for ordinary fingerspelling. Drawn as the viewer sees the hand.';

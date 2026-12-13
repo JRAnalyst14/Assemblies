@@ -1042,7 +1042,7 @@ button:focus-visible {
   display: grid;
   justify-items: center;
   gap: var(--space-8);
-  width: min(100%, 48rem);
+  width: 100%;
   margin-inline: auto;
 }
 .exploded-stage { width: min(100%, 360px); position: relative; }
@@ -1124,8 +1124,15 @@ button:focus-visible {
 .stroke-controls { width: min(100%, 360px); }
 .stroke-buttons { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .stroke-controls p { font-size: 14px; }
-@media (min-width: 62rem) {
-  .exploded-layout { grid-template-columns: minmax(0, 360px) minmax(0, 360px); align-items: center; gap: var(--space-24); }
+@media (min-width: 48rem) {
+  main[data-layout="exploded"] .stage-card {
+    --machine-stage-width: clamp(390px, 36vw, 460px);
+    width: min(100%, calc(var(--machine-stage-width) + 2 * var(--space-16) + 2px));
+  }
+  .exploded-layout { gap: var(--space-16); }
+  .exploded-stage, .exploded-tray, .exploded-layout .stroke-controls {
+    width: min(100%, var(--machine-stage-width));
+  }
 }
 
 .data-picture {
@@ -1323,3 +1330,15 @@ button:focus-visible {
 .motor-current { stroke: var(--accent); }
 .engine-part.refrigerant-line { stroke: var(--ink); }
 .tubing-preview { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+
+.isl-orientation .stack-bench button {
+  justify-content: flex-start;
+  text-align: start;
+}
+.isl-orientation .session-part-name { font-size: 14px; }
+.isl-orientation .method-badge { flex: 0 0 auto; }
+.isl-orientation .stack-bench[hidden] + .stack-slots {
+  width: min(100%, max(320px, 80%));
+  margin-inline: auto;
+}
+.recipe-step .sources-button { min-height: 32px; font-size: 12px; }

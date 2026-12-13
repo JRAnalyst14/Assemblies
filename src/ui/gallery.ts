@@ -1,3 +1,4 @@
+import { islOrientationId } from '../engine/isl-orientation';
 import type { Assembly } from '../engine/snap';
 import { layerRegions } from '../renderer/layers';
 import type { LessonSeries } from './series';
@@ -35,6 +36,18 @@ export function createPreview(assembly: Assembly, key: string) {
       label.textContent = assembly.parts.find(({ id }) => id === slot.accepts)!.label;
       svg.append(svgElement('rect', { x, y: 87, width: 54, height: 54, rx: 8, fill: 'var(--paper)',
         stroke: assembly.accent, 'stroke-width': 2, 'stroke-dasharray': '5 4' }), label);
+    }
+    return { svg, stop() {}, replay() {}, fitLabels() {} };
+  }
+  if (assembly.id === islOrientationId) {
+    const svg = svgElement('svg', { viewBox: '0 0 320 170', 'aria-hidden': 'true' });
+    for (const [index, part] of assembly.parts.entries()) {
+      const x = 63 + index % 3 * 68;
+      const y = 24 + Math.floor(index / 3) * 68;
+      svg.append(svgElement('rect', { x, y, width: 58, height: 54, rx: 8,
+        fill: 'var(--paper)', stroke: assembly.accent, 'stroke-width': 2 }));
+      if (part.icon) svg.append(svgElement('image', { x: x + 14, y: y + 12, width: 30, height: 30,
+        href: icons['../assets/icons/' + part.icon + '.svg'] }));
     }
     return { svg, stop() {}, replay() {}, fitLabels() {} };
   }
@@ -230,7 +243,8 @@ export function mountGallery(
   });
   const seen = new Set<string>();
   const previews = assemblies.flatMap((lesson, index) => {
-    const group = lesson.series ? series.get(lesson.series.id) : undefined;
+    const membership = lesson.series ? series.get(lesson.series.id) : undefined;
+    const group = membership && membership.lessons.length > 1 ? membership : undefined;
     if (group && seen.has(group.id)) return [];
     if (group) seen.add(group.id);
     const assembly = group?.lessons[0] ?? lesson;

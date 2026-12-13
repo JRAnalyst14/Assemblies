@@ -581,7 +581,8 @@
       "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*[Zz]\\s*$"
     },
     "silhouetteDetails": { "type": "string", "pattern": "^\\s*[Mm]\\s*[-+.0-9][MmZzLlHhVvCcSsQqTtAa0-9eE+.,\\s-]*$" },
-    "learningAid": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "object", "required": ["name", "url"], "additionalProperties": false, "properties": { "name": { "$ref": "#/definitions/text" }, "url": { "$ref": "#/definitions/text" } } } },
+    "learningAidNote": { "$ref": "#/definitions/text" },
+    "learningAid": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "object", "required": ["name", "url"], "additionalProperties": false, "properties": { "name": { "$ref": "#/definitions/text" }, "url": { "$ref": "#/definitions/text" } } } },
     "sources": {
       "type": "array",
       "items": {
@@ -711,6 +712,7 @@
           "info": {
             "$ref": "#/definitions/text"
           },
+          "sources": { "type": "array", "allOf": [{ "$ref": "#/properties/sources" }], "minItems": 2, "uniqueItems": true },
           "handshape": { "type": "string", "pattern": "^[A-Z]$" },
           "command": { "$ref": "#/definitions/text" },
           "icon": {
@@ -725,7 +727,8 @@
               "move-mini-squat", "move-wall-press", "move-side-lift", "move-calf-raise",
               "system-browser", "system-server", "system-lock", "system-certificate", "system-folder",
               "system-stage", "system-repo", "system-remote", "system-shield",
-              "sign-hand", "sign-location", "sign-movement", "sign-orientation", "sign-face"]
+              "sign-hand", "sign-location", "sign-movement", "sign-orientation", "sign-face",
+              "isl-community", "isl-grammar", "isl-dictionary", "isl-regions", "isl-spelling", "isl-teacher"]
           },
           "color": {
             "$ref": "#/definitions/hexColor"
