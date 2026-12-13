@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 26,
+  "id": "indian-sign-language-try-a-lookup",
+  "title": "Indian Sign Language: Try a Lookup",
+  "section": "communication",
+  "category": "Sign languages",
+  "level": "Beginner",
+  "minutes": 5,
+  "order": 31,
+  "layout": "stack",
+  "accent": "#874432",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "series": {
+    "id": "indian-sign-language",
+    "title": "Indian Sign Language",
+    "position": 2
+  },
+  "nextLesson": "indian-sign-language-what-to-know-first",
+  "summary": "Assemble a practice routine for looking up a word in Indian Sign Language.",
+  "methodTitle": "Practice steps",
+  "completionText": "You put together a routine for looking up and practising an ISL example.",
+  "keyIdea": "Start with one word, make time to watch and practise, and bring your questions to a Deaf ISL teacher.",
+  "learningAid": [
+    {
+      "name": "ISLRTC dictionary",
+      "url": "https://islrtc.nic.in/"
+    },
+    {
+      "name": "ISLRTC Awareness Material",
+      "url": "https://islrtc.nic.in/document-category/awareness-material/"
+    },
+    {
+      "name": "ISLRTC Deaf teacher diploma",
+      "url": "https://islrtc.nic.in/dtisl/"
+    },
+    {
+      "name": "NAD India",
+      "url": "https://www.nadindia.org/"
+    }
+  ],
+  "learningAidNote": "This lesson has not yet been reviewed by a Deaf ISL signer.",
+  "parts": [
+    {
+      "id": "part-1",
+      "label": "Pick a word",
+      "kit": "Communication",
+      "info": "Start with something you would like to use."
+    },
+    {
+      "id": "part-2",
+      "label": "Search the dictionary",
+      "kit": "Communication",
+      "info": "A second search gives you another way to look.",
+      "sources": [
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "People’s Linguistic Survey of India: Sign-language volume",
+          "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+        },
+        {
+          "name": "CIET/NCERT basic ISL course",
+          "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "label": "Watch the video",
+      "kit": "Communication",
+      "info": "Use the second viewing to notice details you missed.",
+      "sources": [
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "Smile Foundation: Conversation with Sibaji Panda",
+          "url": "https://www.smilefoundationindia.org/blog/in-conversation-with-dr-sibaji-panda-advocate-and-educator-for-indias-deaf-students/"
+        },
+        {
+          "name": "CIET/NCERT basic ISL course",
+          "url": "https://www.ciet.ncert.gov.in/activity/isl2026?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "label": "Compare variants",
+      "kit": "Communication",
+      "info": "Look for what changes from one example to the next.",
+      "sources": [
+        {
+          "name": "ISLRTC: Dictionary FAQ",
+          "url": "https://islrtc.nic.in/faq/"
+        },
+        {
+          "name": "People’s Linguistic Survey of India: Sign-language volume",
+          "url": "https://lms.jamdeaf.org.jm/pluginfile.php/1489/mod_resource/content/1/The_Peoples_Linguistic_Survey_of_India_S.pdf"
+        },
+        {
+          "name": "World Federation of the Deaf: Deaf leadership in teaching sign languages",
+          "url": "https://wfdeaf.org/wp-content/uploads/2023/03/Position-Paper-on-the-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages.pdf"
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "label": "Practise slowly",
+      "kit": "Communication",
+      "info": "Give yourself time to get comfortable with what you saw."
+    },
+    {
+      "id": "part-6",
+      "label": "Check with a Deaf teacher",
+      "kit": "Communication",
+      "info": "Bring a specific example so you can ask about what you noticed.",
+      "sources": [
+        {
+          "name": "ISLRTC Deaf teacher diploma",
+          "url": "https://islrtc.nic.in/dtisl/"
+        },
+        {
+          "name": "World Federation of the Deaf: Deaf leadership in teaching sign languages",
+          "url": "https://wfdeaf.org/wp-content/uploads/2023/03/Position-Paper-on-the-the-primacy-of-deaf-people-in-the-development-and-teaching-of-national-sign-languages.pdf"
+        },
+        {
+          "name": "Smile Foundation: Conversation with Sibaji Panda",
+          "url": "https://www.smilefoundationindia.org/blog/in-conversation-with-dr-sibaji-panda-advocate-and-educator-for-indias-deaf-students/"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-1",
+      "accepts": "part-1",
+      "order": 1,
+      "x": 100,
+      "y": 205,
+      "whyHere": "Next: Pick a word.",
+      "recipe": {
+        "instruction": "Choose an everyday word in English or Hindi."
+      }
+    },
+    {
+      "id": "slot-2",
+      "accepts": "part-2",
+      "order": 2,
+      "x": 260,
+      "y": 205,
+      "whyHere": "Next: Search the dictionary.",
+      "recipe": {
+        "instruction": "Search the ISLRTC dictionary using the English or Hindi term. If it does not come up, try a related word."
+      }
+    },
+    {
+      "id": "slot-3",
+      "accepts": "part-3",
+      "order": 3,
+      "x": 420,
+      "y": 205,
+      "whyHere": "Next: Watch the video.",
+      "recipe": {
+        "instruction": "Watch the Deaf signer in the entry video, then watch it again."
+      }
+    },
+    {
+      "id": "slot-4",
+      "accepts": "part-4",
+      "order": 4,
+      "x": 580,
+      "y": 205,
+      "whyHere": "Next: Compare variants.",
+      "recipe": {
+        "instruction": "If the entry shows regional alternatives, compare what you see. Keep both forms in mind."
+      }
+    },
+    {
+      "id": "slot-5",
+      "accepts": "part-5",
+      "order": 5,
+      "x": 740,
+      "y": 205,
+      "whyHere": "Next: Practise slowly.",
+      "recipe": {
+        "instruction": "Try what you saw at your own pace, then try it at the speed of the example."
+      }
+    },
+    {
+      "id": "slot-6",
+      "accepts": "part-6",
+      "order": 6,
+      "x": 900,
+      "y": 205,
+      "whyHere": "Next: Check with a Deaf teacher.",
+      "recipe": {
+        "instruction": "Ask a Deaf ISL teacher or local Deaf association about the form used in your area."
+      }
+    }
+  ]
+}
