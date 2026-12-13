@@ -29,7 +29,10 @@ try {
       await tray.getByRole('button').last().waitFor();
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await tray.locator('.handshape-letter').count(), 0);
-      assert.equal(await tray.getByText('Draft, not reviewed', { exact: true }).count(), 4);
+      assert.equal(await tray.getByText('Draft, not reviewed', { exact: true }).count(), 0);
+      const reviewNote = stage.locator('.handshape-review-notes');
+      assert.equal(await reviewNote.textContent(),
+        'Checked against the ISLRTC chart. Not reviewed by a Deaf signer. Report a sign error');
       const artwork = await tray.locator('svg').evaluateAll((nodes) => nodes.map((node) => node.innerHTML));
       assert.equal(new Set(artwork).size, 4);
       assert.equal(await tray.locator('svg[data-handshape-hands="2"]').count(), 3);
@@ -47,6 +50,7 @@ try {
       }
 
       const aid = page.getByRole('complementary', { name: 'Learning aid' });
+      assert.ok(await aid.getByText(lesson.learningAidNote, { exact: true }).isVisible());
       const report = aid.getByRole('link', { name: 'Report a sign error' });
       assert.equal(new URL(await report.getAttribute('href')).searchParams.get('template'), 'sign-accuracy.yml');
       const rest = aid.getByRole('link', { name: /See the rest of the alphabet/ });
@@ -117,7 +121,7 @@ try {
         const specimens = await sheet.evaluate(async (entries) => {
           const renderer = '/src/renderer/handshape.ts';
           const { handSvg } = await import(renderer);
-          return entries.map((hand) => `<article><h2>${hand.id} · Draft</h2><p>${hand.description}</p><p>${hand.review}</p>` +
+          return entries.map((hand) => `<article><h2>${hand.id} · ${hand.status === 'approved' ? 'Approved' : 'Draft'}</h2><p>${hand.description}</p><p>${hand.review}</p>` +
             [140, 280].map((size) => `<figure style="--size:${size}px">${handSvg(hand, { size })}` +
               `<figcaption>${size === 140 ? '140px' : '2× · 280px'}</figcaption></figure>`).join('') + '</article>');
         }, [hands[3]]);
@@ -129,14 +133,14 @@ try {
           article h2{margin:0} article p{min-height:4.5em}
           figure{margin:0 0 12px;text-align:center}
           svg{display:block;width:var(--size);height:var(--size);margin:auto}
-        </style><h1>ISL Fingerspelling: NOTE</h1><p>Draft drawings for review</p><main>${specimens.join('')}</main>`);
+        </style><h1>ISL Fingerspelling: NOTE</h1><main>${specimens.join('')}</main>`);
         await sheet.screenshot({ path: output + '/e-review.png', fullPage: true });
 
         }
         await sheet.close();
       }
       await page.close();
-      console.log('Draft NOTE passed at ' + width + 'px.');
+      console.log('NOTE passed at ' + width + 'px.');
     }
   } finally {
     await browser.close();

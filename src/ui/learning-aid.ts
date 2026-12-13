@@ -19,6 +19,8 @@ function signErrorLink(title: string, label = 'Report a sign error') {
 
 export function handshapeReviewText(hand: Handshape) {
   if (hand.status !== 'approved' || !hand.reviewedBy || !hand.method) return undefined;
+  if (hand.reviewerKind === 'author-chart-check') return 'Checked against the ISLRTC chart. Not reviewed by a Deaf signer.';
+  if (hand.reviewerKind === 'deaf-signer-review') return 'Reviewed by a Deaf ISL signer.';
   const method = hand.method.trim();
   const comparison = /^Compared with ([^;]+)(?:;\s*(.*))?$/i.exec(method);
   const reviewer = 'Reviewed by ' + hand.reviewedBy;

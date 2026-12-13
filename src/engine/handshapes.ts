@@ -40,6 +40,18 @@ export interface Handshape extends HandPose {
   reviewedBy?: string;
   reviewedOn?: string;
   method?: string;
+  reviewerKind?: 'author-chart-check' | 'deaf-signer-review';
+}
+
+export const deafReviewPhrase = /\breviewed\s+by\s+a\s+Deaf(?:\s+ISL)?\s+signer\b/gi;
+
+function claimsDeafReview(value: unknown): boolean {
+  if (typeof value === 'string') {
+    const phrase = new RegExp(deafReviewPhrase);
+    return [...value.matchAll(phrase)].some(({ index }) =>
+      !/\b(?:not|never)(?:\s+yet)?(?:\s+been)?\s*$/i.test(value.slice(0, index)));
+  }
+  return value !== null && typeof value === 'object' && Object.values(value).some(claimsDeafReview);
 }
 
 function validPose(hand: HandPose) {
@@ -82,7 +94,7 @@ function validateApproval(hand: Handshape) {
   }
 }
 
-export function validateHandshapeCatalog(value: unknown): Map<string, Handshape> {
+export function validateHandshapeCatalog(value: unknown, language: 'asl' | 'isl' = 'asl'): Map<string, Handshape> {
   if (!Array.isArray(value)) throw new Error('Expected a handshape catalog.');
   const entries = new Map<string, Handshape>();
   for (const hand of value) {
@@ -102,13 +114,20 @@ export function validateHandshapeCatalog(value: unknown): Map<string, Handshape>
       throw new Error('Invalid handshape profile: ' + hand.id);
     }
     validateApproval(hand);
+    if ((hand.reviewerKind !== undefined || (language === 'isl' && hand.status === 'approved')) &&
+        !['author-chart-check', 'deaf-signer-review'].includes(hand.reviewerKind)) {
+      throw new Error('Invalid or missing reviewerKind for handshape ' + hand.id);
+    }
+    if (claimsDeafReview(hand) && (hand.status !== 'approved' || hand.reviewerKind !== 'deaf-signer-review')) {
+      throw new Error('Handshape ' + hand.id + ' claims Deaf signer review without a deaf-signer-review approval.');
+    }
     entries.set(hand.id, hand);
   }
   return entries;
 }
 
 export const aslHandshapes = validateHandshapeCatalog(aslCatalog);
-export const islHandshapes = validateHandshapeCatalog(islCatalog);
+export const islHandshapes = validateHandshapeCatalog(islCatalog, 'isl');
 
 export function handshapesFor(lesson: Pick<Assembly, 'handshapeLanguage'>): ReadonlyMap<string, Handshape> {
   return lesson.handshapeLanguage === 'isl' ? islHandshapes : aslHandshapes;
@@ -118,6 +137,13 @@ export function validateHandshapeLessons(assemblies: readonly Assembly[], allowD
   aslEntries: ReadonlyMap<string, Handshape> = aslHandshapes) {
   for (const lesson of assemblies) {
     const entries = lesson.handshapeLanguage === 'isl' ? handshapesFor(lesson) : aslEntries;
+    const letters = lesson.parts.flatMap(({ handshape }) => handshape ? [handshape] : []);
+    if (claimsDeafReview(lesson) && (!letters.length || letters.some((id) => {
+      const hand = entries.get(id);
+      return hand?.status !== 'approved' || hand.reviewerKind !== 'deaf-signer-review';
+    }))) {
+      throw new Error(lesson.id + ': Deaf signer review claims require deaf-signer-review approvals for every letter.');
+    }
     for (const part of lesson.parts) {
       if (!part.handshape) continue;
       const hand = entries.get(part.handshape);

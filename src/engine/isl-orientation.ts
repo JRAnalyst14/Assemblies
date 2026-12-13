@@ -1,4 +1,5 @@
 import type { Assembly } from './snap';
+import { deafReviewPhrase } from './handshapes.ts';
 
 export const islOrientationId = 'indian-sign-language-what-to-know-first';
 
@@ -26,7 +27,7 @@ export function validateIslOrientation(lesson: Assembly) {
   const practiceBanned = /\b(?:approved|the correct sign|official sign|one sign for)\b/i;
   const noteBanned = /\b(?:official|used everywhere|spell note naturally|how signers spell note)\b/i;
   const nationalForm = /\b(?:one|single|same|only|uniform|standard)\b[^.!?]*\b(?:national|nationwide|pan[- ]indian|across india|throughout india|every sign|all regions)\b|\b(?:national|nationwide|pan[- ]indian)\s+(?:form|version|standard|sign)\b/i;
-  if (claims.some((claim) => claim && (banned.test(claim) || nationalForm.test(claim) ||
+  if (claims.some((claim) => claim && (banned.test(noteLesson ? claim.replace(deafReviewPhrase, '') : claim) || nationalForm.test(claim) ||
       ((practice || noteLesson) && practiceBanned.test(claim)) || (noteLesson && noteBanned.test(claim))))) {
     throw new Error('ISL lesson contains a prohibited claim.');
   }

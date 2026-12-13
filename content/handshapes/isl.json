@@ -123,11 +123,12 @@
       ],
       "mirrorLeft": true
     },
-    "status": "draft",
+    "status": "approved",
     "lessonUse": true,
-    "reviewedBy": "",
-    "reviewedOn": "",
-    "method": "",
+    "reviewedBy": "Jayanth (project author, not a Deaf signer)",
+    "reviewedOn": "2026-12-13",
+    "reviewerKind": "author-chart-check",
+    "method": "Compared the lesson-size drawings with the ISLRTC alphabet chart. Not a Deaf signer review.",
     "sources": [
       {
         "name": "ISLRTC Awareness Material (5)",
@@ -379,11 +380,12 @@
       "camera": "reader-front",
       "mirrorLeft": true
     },
-    "status": "draft",
+    "status": "approved",
     "lessonUse": true,
-    "reviewedBy": "",
-    "reviewedOn": "",
-    "method": "",
+    "reviewedBy": "Jayanth (project author, not a Deaf signer)",
+    "reviewedOn": "2026-12-13",
+    "reviewerKind": "author-chart-check",
+    "method": "Compared the lesson-size drawings with the ISLRTC alphabet chart. Not a Deaf signer review.",
     "sources": [
       {
         "name": "ISLRTC Awareness Material (5)",
@@ -435,11 +437,12 @@
         "url": "https://doi.org/10.1016/j.procs.2018.07.008"
       }
     ],
-    "status": "draft",
+    "status": "approved",
     "lessonUse": true,
-    "reviewedBy": "",
-    "reviewedOn": "",
-    "method": "",
+    "reviewedBy": "Jayanth (project author, not a Deaf signer)",
+    "reviewedOn": "2026-12-13",
+    "reviewerKind": "author-chart-check",
+    "method": "Compared the lesson-size drawings with the ISLRTC alphabet chart. Not a Deaf signer review.",
     "profile": "round-opening",
     "review": "Check the exact fingertip pads that meet the thumb and where the thumb sits. The drawn contact is provisional."
   },
@@ -530,11 +533,12 @@
       ],
       "mirrorLeft": true
     },
-    "status": "draft",
+    "status": "approved",
     "lessonUse": true,
-    "reviewedBy": "",
-    "reviewedOn": "",
-    "method": "",
+    "reviewedBy": "Jayanth (project author, not a Deaf signer)",
+    "reviewedOn": "2026-12-13",
+    "reviewerKind": "author-chart-check",
+    "method": "Compared the lesson-size drawings with the ISLRTC alphabet chart. Not a Deaf signer review.",
     "sources": [
       {
         "name": "ISLRTC Awareness Material (5)",

@@ -17,12 +17,32 @@ it('resolves the shared letters in the lesson language and never falls back acro
   expect(() => validateHandshapeLessons([unknown], true)).toThrow(/unknown handshape W/);
 });
 
-it('allows draft NOTE in preview and blocks it in production', () => {
+it('permits exactly the four author-checked NOTE letters in production', () => {
   const lesson = validateAssembly(noteLesson);
-  expect([...islHandshapes.values()].every((hand) => hand.status === 'draft' &&
-    hand.reviewedBy === '' && hand.reviewedOn === '' && hand.method === '')).toBe(true);
-  expect(() => validateHandshapeLessons([lesson], true)).not.toThrow();
-  expect(() => validateHandshapeLessons([lesson])).toThrow(/N is draft/);
+  const approved = [...islHandshapes.values()].filter(({ status }) => status === 'approved');
+  expect(approved.map(({ id }) => id)).toEqual(['E', 'N', 'O', 'T']);
+  for (const hand of approved) {
+    expect(hand.reviewerKind).toBe('author-chart-check');
+    expect(handshapeReviewText(hand)).toBe('Checked against the ISLRTC chart. Not reviewed by a Deaf signer.');
+  }
+  expect(() => validateHandshapeLessons([lesson])).not.toThrow();
+});
+
+it('requires a valid reviewer kind and rejects false claims in approval text', () => {
+  const hand = islHandshapes.get('N')!;
+  for (const reviewerKind of [undefined, 'unknown']) {
+    expect(() => validateHandshapeCatalog([{ ...hand, reviewerKind }], 'isl')).toThrow(/reviewerKind/);
+  }
+  const method = 'Reviewed by a Deaf ISL signer.';
+  expect(() => validateHandshapeCatalog([{ ...hand, method }], 'isl')).toThrow(/claims Deaf signer review/);
+  const reviewed = { ...hand, method, reviewerKind: 'deaf-signer-review' as const };
+  expect(() => validateHandshapeCatalog([reviewed], 'isl')).not.toThrow();
+  expect(handshapeReviewText(reviewed)).toBe(method);
+});
+
+it.each(['Reviewed by a Deaf signer.', 'Reviewed by a Deaf ISL signer.'])('rejects a false lesson claim (%s)', (summary) => {
+  const lesson = validateAssembly({ ...noteLesson, summary });
+  expect(() => validateHandshapeLessons([lesson])).toThrow(/review claims require/);
 });
 
 it.each(['M', 'N'])('validates %s roles and contact landmarks', (id) => {
