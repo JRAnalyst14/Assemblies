@@ -676,6 +676,8 @@ function showLoadError(error: unknown) {
 try {
   if (import.meta.env.DEV && location.pathname === '/dev/handshapes') {
     void import('./handshape-review').then(({ mountHandshapeReview }) => mountHandshapeReview()).catch(showLoadError);
+  } else if (import.meta.env.DEV && location.pathname === '/dev/alphabets') {
+    void import('./alphabet-handout').then(({ mountAlphabetHandout }) => mountAlphabetHandout()).catch(showLoadError);
   } else if (import.meta.env.DEV && location.pathname === '/dev/handshape-styles') {
     void import('./handshape-styles').then(({ mountHandshapeStyles }) => mountHandshapeStyles()).catch(showLoadError);
   } else mountRouter();

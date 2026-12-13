@@ -1,0 +1,37 @@
+.alphabet-handout {
+  box-sizing: border-box;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 20px;
+  font-size: 14px;
+}
+.alphabet-sheet + .alphabet-sheet { margin-top: 40px; }
+.alphabet-sheet h1 { margin: 0 0 12px; font-size: 28px; }
+.alphabet-sheet table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+.alphabet-sheet caption { text-align: left; font-weight: 700; }
+.alphabet-sheet :is(th, td) { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+.alphabet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; }
+.alphabet-tile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+.alphabet-tile :is(h2, h3, p, ul) { margin: 0 0 5px; }
+.alphabet-tile ul { padding-inline-start: 17px; }
+.alphabet-tile a { color: var(--ink); }
+.alphabet-tile .handshape-svg { width: 140px; height: 140px; }
+.alphabet-missing { background: #e7e5e1; }
+.alphabet-comparison-grid, .alphabet-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  gap: 12px;
+}
+.alphabet-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; break-inside: avoid; }
+.alphabet-pair > h2 { grid-column: 1 / -1; margin: 0; }
+
+@media print {
+  @page { size: 594mm 841mm; margin: 12mm; }
+  .alphabet-handout { padding: 0; print-color-adjust: exact; }
+}
