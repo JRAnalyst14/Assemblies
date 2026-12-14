@@ -36,7 +36,9 @@
     "export:posters": "node scripts/export-posters.mjs",
     "test:dev": "node scripts/test-home-polish.mjs --dev",
     "test:browser:home-polish": "node scripts/test-home-polish.mjs",
-    "review:home-polish": "node scripts/test-home-polish.mjs --review"
+    "review:home-polish": "node scripts/test-home-polish.mjs --review",
+    "preview": "vite preview",
+    "perf:cold": "node scripts/perf-cold.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

@@ -1,0 +1,1222 @@
+{
+  "home": {
+    "cls": 0.00375,
+    "lcp": 3080,
+    "fcp": 2296,
+    "inp": null,
+    "title": "Assemblies",
+    "requests": 11,
+    "bytes": {
+      "Script": 12505,
+      "Stylesheet": 8532,
+      "Font": 28832,
+      "Image": 46862,
+      "Other": 3319
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/section-code.png",
+        "start": 1171.153507,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 20195,
+        "type": "Image",
+        "status": 200,
+        "end": 1171.841145
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1170.791945,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14581,
+        "type": "Font",
+        "status": 200,
+        "end": 1171.390369
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1170.791622,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14251,
+        "type": "Font",
+        "status": 200,
+        "end": 1171.41831
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1169.973633,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12505,
+        "type": "Script",
+        "status": 200,
+        "end": 1170.75646
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/section-fitness.png",
+        "start": 1171.153008,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 9568,
+        "type": "Image",
+        "status": 200,
+        "end": 1171.773403
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1169.974217,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8532,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1170.773631
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/section-systems.png",
+        "start": 1171.153825,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8334,
+        "type": "Image",
+        "status": 200,
+        "end": 1171.682939
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/section-machines.png",
+        "start": 1171.154007,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 4390,
+        "type": "Image",
+        "status": 200,
+        "end": 1171.758718
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/section-cook.png",
+        "start": 1171.152181,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 4375,
+        "type": "Image",
+        "status": 200,
+        "end": 1171.724204
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1168.682879,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1169.96032
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/favicon.svg",
+        "start": 1171.43523,
+        "bytes": 355,
+        "type": "Other",
+        "status": 200,
+        "end": 1171.973812
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "all": {
+    "cls": 0.00375,
+    "lcp": 2680,
+    "fcp": 1348,
+    "inp": null,
+    "title": "All assemblies · Assemblies",
+    "requests": 13,
+    "bytes": {
+      "Script": 13486,
+      "Stylesheet": 8530,
+      "Font": 28821,
+      "Image": 31556,
+      "Other": 3415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1174.270301,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14481,
+        "type": "Font",
+        "status": 200,
+        "end": 1174.672149
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1174.270074,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14340,
+        "type": "Font",
+        "status": 200,
+        "end": 1174.639351
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1173.893417,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12481,
+        "type": "Script",
+        "status": 200,
+        "end": 1174.240727
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/push-pull-legs.png",
+        "start": 1175.143014,
+        "bytes": 9720,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.779557
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1173.894019,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8530,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1174.257416
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/south-indian-filter-coffee.png",
+        "start": 1175.142634,
+        "bytes": 5104,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.79847
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/haldi-doodh.png",
+        "start": 1175.14233,
+        "bytes": 4812,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.798655
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/masala-chai.png",
+        "start": 1175.141963,
+        "bytes": 4188,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.763338
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/mango-lassi.png",
+        "start": 1175.142466,
+        "bytes": 4014,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.739012
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/posters/nimbu-pani.png",
+        "start": 1175.142794,
+        "bytes": 3718,
+        "type": "Image",
+        "status": 200,
+        "end": 1175.779346
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1173.113345,
+        "bytes": 2962,
+        "type": "Document",
+        "status": 200,
+        "end": 1173.882911
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/catalogue-D165sLD7.js",
+        "start": 1174.44203,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 1005,
+        "type": "Script",
+        "status": 200,
+        "end": 1174.926805
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/favicon.svg",
+        "start": 1174.678679,
+        "bytes": 453,
+        "type": "Other",
+        "status": 200,
+        "end": 1174.926986
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "cook": {
+    "cls": 0.018028662109375003,
+    "lcp": 1352,
+    "fcp": 1252,
+    "inp": null,
+    "title": "Masala Chai · Assemblies",
+    "requests": 18,
+    "bytes": {
+      "Script": 293981,
+      "Stylesheet": 8530,
+      "Font": 28806,
+      "Image": 26950,
+      "Other": 3376
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/scene-CF3zsOd8.js",
+        "start": 1181.730225,
+        "parent": "about:client",
+        "bytes": 103624,
+        "type": "Script",
+        "status": 200,
+        "end": 1182.709743
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1180.501341,
+        "parent": "about:client",
+        "bytes": 75802,
+        "type": "Script",
+        "status": 200,
+        "end": 1181.529952
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1180.503772,
+        "parent": "about:client",
+        "bytes": 42513,
+        "type": "Script",
+        "status": 200,
+        "end": 1181.576818
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/milk-3d-COzU0vQy.png",
+        "start": 1185.026172,
+        "bytes": 26950,
+        "type": "Image",
+        "status": 200,
+        "end": 1185.406673
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/WebGLRenderer-CPUFsMOC.js",
+        "start": 1183.497401,
+        "parent": "about:client",
+        "bytes": 20877,
+        "type": "Script",
+        "status": 200,
+        "end": 1184.179811
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/RenderTargetSystem-CHUZJd2F.js",
+        "start": 1183.499089,
+        "parent": "about:client",
+        "bytes": 15125,
+        "type": "Script",
+        "status": 200,
+        "end": 1184.163898
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1180.344472,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14490,
+        "type": "Font",
+        "status": 200,
+        "end": 1180.729035
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1180.344292,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14316,
+        "type": "Font",
+        "status": 200,
+        "end": 1180.712034
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1180.031514,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12503,
+        "type": "Script",
+        "status": 200,
+        "end": 1180.381038
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/browserAll-D7itrfCP.js",
+        "start": 1184.202364,
+        "parent": "about:client",
+        "bytes": 11530,
+        "type": "Script",
+        "status": 200,
+        "end": 1184.74645
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1180.032031,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8530,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1180.334144
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/init-Dc2oZDEW.js",
+        "start": 1184.204862,
+        "parent": "about:client",
+        "bytes": 4951,
+        "type": "Script",
+        "status": 200,
+        "end": 1184.714411
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/getTexelRangeRects-tximH8SU.js",
+        "start": 1183.498864,
+        "parent": "about:client",
+        "bytes": 3213,
+        "type": "Script",
+        "status": 200,
+        "end": 1184.037179
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1179.191239,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1180.020318
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1180.504193,
+        "parent": "about:client",
+        "bytes": 1909,
+        "type": "Script",
+        "status": 200,
+        "end": 1181.243563
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "systems": {
+    "cls": 0.0080341796875,
+    "lcp": 5424,
+    "fcp": 1740,
+    "inp": null,
+    "title": "How a Web Page Loads · Assemblies",
+    "requests": 17,
+    "bytes": {
+      "Script": 293740,
+      "Stylesheet": 8529,
+      "Font": 28819,
+      "Image": 0,
+      "Other": 3341
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/scene-CF3zsOd8.js",
+        "start": 1195.860795,
+        "parent": "about:client",
+        "bytes": 103746,
+        "type": "Script",
+        "status": 200,
+        "end": 1196.6395
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1194.307464,
+        "parent": "about:client",
+        "bytes": 75810,
+        "type": "Script",
+        "status": 200,
+        "end": 1195.368985
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1194.309206,
+        "parent": "about:client",
+        "bytes": 42388,
+        "type": "Script",
+        "status": 200,
+        "end": 1195.401528
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/WebGLRenderer-CPUFsMOC.js",
+        "start": 1196.870232,
+        "parent": "about:client",
+        "bytes": 20898,
+        "type": "Script",
+        "status": 200,
+        "end": 1197.346087
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/RenderTargetSystem-CHUZJd2F.js",
+        "start": 1196.879335,
+        "parent": "about:client",
+        "bytes": 15047,
+        "type": "Script",
+        "status": 200,
+        "end": 1197.327417
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1194.210289,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14569,
+        "type": "Font",
+        "status": 200,
+        "end": 1194.818355
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1194.209176,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14250,
+        "type": "Font",
+        "status": 200,
+        "end": 1194.769283
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1193.656504,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12486,
+        "type": "Script",
+        "status": 200,
+        "end": 1194.18228
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/browserAll-D7itrfCP.js",
+        "start": 1197.372303,
+        "parent": "about:client",
+        "bytes": 11528,
+        "type": "Script",
+        "status": 200,
+        "end": 1197.697668
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1193.656944,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8529,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1194.184076
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/init-Dc2oZDEW.js",
+        "start": 1197.373869,
+        "parent": "about:client",
+        "bytes": 4869,
+        "type": "Script",
+        "status": 200,
+        "end": 1197.666309
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/getTexelRangeRects-tximH8SU.js",
+        "start": 1196.878219,
+        "parent": "about:client",
+        "bytes": 3132,
+        "type": "Script",
+        "status": 200,
+        "end": 1197.185437
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1192.647994,
+        "bytes": 2963,
+        "type": "Document",
+        "status": 200,
+        "end": 1193.613911
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1194.310012,
+        "parent": "about:client",
+        "bytes": 2064,
+        "type": "Script",
+        "status": 200,
+        "end": 1195.004028
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/web-page-loads-BLj6ztOw.js",
+        "start": 1194.310834,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 1009,
+        "type": "Script",
+        "status": 200,
+        "end": 1194.983668
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "machines": {
+    "cls": 0.02375,
+    "lcp": 1232,
+    "fcp": 1184,
+    "inp": null,
+    "title": "DC Electric Motor · Assemblies",
+    "requests": 10,
+    "bytes": {
+      "Script": 135039,
+      "Stylesheet": 8529,
+      "Font": 28828,
+      "Image": 0,
+      "Other": 3355
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1200.270757,
+        "parent": "about:client",
+        "bytes": 75784,
+        "type": "Script",
+        "status": 200,
+        "end": 1201.157299
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1200.272501,
+        "parent": "about:client",
+        "bytes": 42538,
+        "type": "Script",
+        "status": 200,
+        "end": 1201.157567
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1200.143296,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14515,
+        "type": "Font",
+        "status": 200,
+        "end": 1200.48372
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1200.142612,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14313,
+        "type": "Font",
+        "status": 200,
+        "end": 1200.531702
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1199.793931,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12483,
+        "type": "Script",
+        "status": 200,
+        "end": 1200.15256
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1199.795182,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8529,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1200.131023
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1199.071743,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1199.775397
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/dc-electric-motor-Djg1wT5q.js",
+        "start": 1200.273545,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 2383,
+        "type": "Script",
+        "status": 200,
+        "end": 1200.867943
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1200.272842,
+        "parent": "about:client",
+        "bytes": 1851,
+        "type": "Script",
+        "status": 200,
+        "end": 1200.761453
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/favicon.svg",
+        "start": 1200.541709,
+        "bytes": 391,
+        "type": "Other",
+        "status": 200,
+        "end": 1200.852488
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "code": {
+    "cls": 0.0172001953125,
+    "lcp": 1548,
+    "fcp": 1548,
+    "inp": null,
+    "title": "Strings · Assemblies",
+    "requests": 11,
+    "bytes": {
+      "Script": 134220,
+      "Stylesheet": 8529,
+      "Font": 50238,
+      "Image": 0,
+      "Other": 3494
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1203.752758,
+        "parent": "about:client",
+        "bytes": 75736,
+        "type": "Script",
+        "status": 200,
+        "end": 1204.620568
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1203.75787,
+        "parent": "about:client",
+        "bytes": 42434,
+        "type": "Script",
+        "status": 200,
+        "end": 1204.670161
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+        "start": 1204.932696,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 21432,
+        "type": "Font",
+        "status": 200,
+        "end": 1205.515212
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1203.543499,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14492,
+        "type": "Font",
+        "status": 200,
+        "end": 1203.950934
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1203.541476,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14314,
+        "type": "Font",
+        "status": 200,
+        "end": 1203.907692
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1203.140574,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12502,
+        "type": "Script",
+        "status": 200,
+        "end": 1203.500557
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1203.142962,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8529,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1203.51829
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1202.306061,
+        "bytes": 2963,
+        "type": "Document",
+        "status": 200,
+        "end": 1203.114866
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1203.758311,
+        "parent": "about:client",
+        "bytes": 1931,
+        "type": "Script",
+        "status": 200,
+        "end": 1204.047467
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/python-strings-BJcwVaoc.js",
+        "start": 1203.75963,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 1617,
+        "type": "Script",
+        "status": 200,
+        "end": 1204.361381
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/favicon.svg",
+        "start": 1203.959046,
+        "bytes": 531,
+        "type": "Other",
+        "status": 200,
+        "end": 1204.331365
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "communication": {
+    "cls": 0.02375,
+    "lcp": 1320,
+    "fcp": 1172,
+    "inp": null,
+    "title": "ISL Fingerspelling: NOTE · Assemblies",
+    "requests": 10,
+    "bytes": {
+      "Script": 134071,
+      "Stylesheet": 8553,
+      "Font": 28831,
+      "Image": 0,
+      "Other": 3370
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1207.795672,
+        "parent": "about:client",
+        "bytes": 75791,
+        "type": "Script",
+        "status": 200,
+        "end": 1208.713647
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1207.800972,
+        "parent": "about:client",
+        "bytes": 42395,
+        "type": "Script",
+        "status": 200,
+        "end": 1208.666441
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1207.642381,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14436,
+        "type": "Font",
+        "status": 200,
+        "end": 1208.04018
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1207.642174,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14395,
+        "type": "Font",
+        "status": 200,
+        "end": 1208.006927
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1207.33108,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12457,
+        "type": "Script",
+        "status": 200,
+        "end": 1207.696991
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1207.332977,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8553,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1207.634177
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1206.565991,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1207.308369
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1207.80187,
+        "parent": "about:client",
+        "bytes": 1900,
+        "type": "Script",
+        "status": 200,
+        "end": 1208.487058
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/isl-fingerspelling-note-DCOq11P4.js",
+        "start": 1207.802786,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 1528,
+        "type": "Script",
+        "status": 200,
+        "end": 1208.534287
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/favicon.svg",
+        "start": 1208.052885,
+        "bytes": 406,
+        "type": "Other",
+        "status": 200,
+        "end": 1208.501658
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "fitness": {
+    "cls": 0.02375,
+    "lcp": 4808,
+    "fcp": 1228,
+    "inp": null,
+    "title": "Push, Pull, Legs · Assemblies",
+    "requests": 17,
+    "bytes": {
+      "Script": 294156,
+      "Stylesheet": 8553,
+      "Font": 28831,
+      "Image": 0,
+      "Other": 3402
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/scene-CF3zsOd8.js",
+        "start": 1212.164883,
+        "parent": "about:client",
+        "bytes": 103691,
+        "type": "Script",
+        "status": 200,
+        "end": 1212.948671
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1210.94018,
+        "parent": "about:client",
+        "bytes": 75783,
+        "type": "Script",
+        "status": 200,
+        "end": 1211.784929
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1210.947257,
+        "parent": "about:client",
+        "bytes": 42426,
+        "type": "Script",
+        "status": 200,
+        "end": 1211.831729
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/WebGLRenderer-CPUFsMOC.js",
+        "start": 1213.131428,
+        "parent": "about:client",
+        "bytes": 20994,
+        "type": "Script",
+        "status": 200,
+        "end": 1213.635098
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/RenderTargetSystem-CHUZJd2F.js",
+        "start": 1213.140711,
+        "parent": "about:client",
+        "bytes": 14983,
+        "type": "Script",
+        "status": 200,
+        "end": 1213.603874
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1210.761207,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14436,
+        "type": "Font",
+        "status": 200,
+        "end": 1211.099694
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1210.760347,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14395,
+        "type": "Font",
+        "status": 200,
+        "end": 1211.147739
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1210.426091,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12457,
+        "type": "Script",
+        "status": 200,
+        "end": 1210.783649
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/browserAll-D7itrfCP.js",
+        "start": 1213.656328,
+        "parent": "about:client",
+        "bytes": 11591,
+        "type": "Script",
+        "status": 200,
+        "end": 1213.995552
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1210.428429,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8553,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1210.734228
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/init-Dc2oZDEW.js",
+        "start": 1213.658403,
+        "parent": "about:client",
+        "bytes": 4867,
+        "type": "Script",
+        "status": 200,
+        "end": 1213.964358
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/getTexelRangeRects-tximH8SU.js",
+        "start": 1213.138652,
+        "parent": "about:client",
+        "bytes": 3229,
+        "type": "Script",
+        "status": 200,
+        "end": 1213.478891
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1209.675363,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1210.408783
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1210.94894,
+        "parent": "about:client",
+        "bytes": 1972,
+        "type": "Script",
+        "status": 200,
+        "end": 1211.48292
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/push-pull-legs-DuUqTfj6.js",
+        "start": 1210.950203,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "bytes": 1541,
+        "type": "Script",
+        "status": 200,
+        "end": 1211.516294
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "hashCook": {
+    "cls": 0.019110400390625,
+    "lcp": 1412,
+    "fcp": 1280,
+    "inp": null,
+    "title": "South Indian Filter Coffee · Assemblies",
+    "requests": 18,
+    "bytes": {
+      "Script": 293892,
+      "Stylesheet": 8576,
+      "Font": 28806,
+      "Image": 26822,
+      "Other": 3472
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/scene-CF3zsOd8.js",
+        "start": 1217.727776,
+        "parent": "about:client",
+        "bytes": 103621,
+        "type": "Script",
+        "status": 200,
+        "end": 1218.575646
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/lesson-BM0uO7BO.js",
+        "start": 1216.548852,
+        "parent": "about:client",
+        "bytes": 75780,
+        "type": "Script",
+        "status": 200,
+        "end": 1217.279633
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 1216.553817,
+        "parent": "about:client",
+        "bytes": 42443,
+        "type": "Script",
+        "status": 200,
+        "end": 1217.43584
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/milk-3d-COzU0vQy.png",
+        "start": 1220.321033,
+        "bytes": 26822,
+        "type": "Image",
+        "status": 200,
+        "end": 1220.730799
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/WebGLRenderer-CPUFsMOC.js",
+        "start": 1219.232942,
+        "parent": "about:client",
+        "bytes": 20848,
+        "type": "Script",
+        "status": 200,
+        "end": 1219.702717
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/RenderTargetSystem-CHUZJd2F.js",
+        "start": 1219.24023,
+        "parent": "about:client",
+        "bytes": 15060,
+        "type": "Script",
+        "status": 200,
+        "end": 1219.669335
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 1216.263281,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14489,
+        "type": "Font",
+        "status": 200,
+        "end": 1216.649065
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 1216.262681,
+        "parent": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "bytes": 14317,
+        "type": "Font",
+        "status": 200,
+        "end": 1216.623463
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-UyirMhkP.js",
+        "start": 1215.946829,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 12456,
+        "type": "Script",
+        "status": 200,
+        "end": 1216.313111
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/browserAll-D7itrfCP.js",
+        "start": 1219.720461,
+        "parent": "about:client",
+        "bytes": 11562,
+        "type": "Script",
+        "status": 200,
+        "end": 1220.060767
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+        "start": 1215.948508,
+        "parent": "https://jranalyst14.github.io/Assemblies/",
+        "bytes": 8576,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 1216.249265
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/init-Dc2oZDEW.js",
+        "start": 1219.722283,
+        "parent": "about:client",
+        "bytes": 4916,
+        "type": "Script",
+        "status": 200,
+        "end": 1220.013904
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/getTexelRangeRects-tximH8SU.js",
+        "start": 1219.238966,
+        "parent": "about:client",
+        "bytes": 3261,
+        "type": "Script",
+        "status": 200,
+        "end": 1219.593276
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/",
+        "start": 1215.189161,
+        "bytes": 2964,
+        "type": "Document",
+        "status": 200,
+        "end": 1215.924028
+      },
+      {
+        "url": "https://jranalyst14.github.io/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 1216.555054,
+        "parent": "about:client",
+        "bytes": 1878,
+        "type": "Script",
+        "status": 200,
+        "end": 1217.184642
+      }
+    ],
+    "longestChain": [
+      "https://jranalyst14.github.io/Assemblies/",
+      "https://jranalyst14.github.io/Assemblies/assets/index-CDvbdWmu.css",
+      "https://jranalyst14.github.io/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  }
+}
