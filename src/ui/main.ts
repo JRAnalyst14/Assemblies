@@ -7,7 +7,6 @@ import { lessonCount, mountHome } from './home';
 import { mountSearch } from './search';
 import { lessonMeta } from './lesson-meta';
 import { applyMetadata, routeMetadata } from './metadata';
-import './style.css';
 import type { Assembly, SnapState } from '../engine/snap';
 import { groupSeries, type LessonSeries } from './series-grouping';
 import { lessons as assemblies, starter } from 'virtual:lesson-listing';
@@ -151,6 +150,7 @@ function mountRouter() {
       main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : 'home';
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';
+      if (!firstNavigation || assembly !== initialAssembly) delete main.dataset.stageShape;
       home.hidden = !!route;
       catalogue.hidden = true;
       gallery.hidden = true;

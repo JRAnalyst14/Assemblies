@@ -86,16 +86,23 @@ for (const [name, path] of Object.entries({
 }
 const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const readManifest = (name) => readFile(join(dist, '.vite', name), 'utf8').then(JSON.parse);
-const paint = firstPaint(assemblies, await readManifest('posters.json'), await readManifest('manifest.json'), escape, json);
+const paint = firstPaint(assemblies, await readManifest('posters.json'), escape, json);
 const fonts = (await readdir(join(dist, 'assets'))).filter((file) => /^manrope-latin-(400|700)-normal-.*\.woff2$/.test(file));
 const fontPreloads = fonts.map((font) => '<link rel="preload" href="./assets/' + font +
-  '" as="font" type="font/woff2" crossorigin>').join('');
+  '" as="font" type="font/woff2" crossorigin fetchpriority="low">').join('');
+// The shell CSS is small once compressed. Inline it so the route bootstrap can
+// paint without waiting for a separate render-blocking transfer.
+const stylesheet = shell.match(/<link rel="stylesheet"[^>]* href="\.\/(assets\/[^"]+\.css)">/);
+if (!stylesheet) throw new Error('Built shell stylesheet is missing');
+const css = await readFile(join(dist, stylesheet[1]), 'utf8');
+shell = shell.replace(stylesheet[0], () => '<style>' + css.replace(/url\((["']?)\.\//g, 'url($1./assets/') + '</style>');
+shell = shell.replace('<script type="module" crossorigin ', '<script type="module" crossorigin fetchpriority="low" ');
 shell = paint.prepare(shell).replace('<!-- first-paint -->', () => paint.script);
 const socialIndex = '<script type="application/json" id="social-images">' + json(socialImages) + '</script>';
 await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
-  let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.preloadScript);
+  let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.catalogue);
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
       'document.querySelector("base").href = root.href;' +

@@ -4,16 +4,15 @@ import { groupSeries } from '../src/ui/series-grouping.ts';
 import { lessonMeta } from '../src/ui/lesson-meta.ts';
 import { layerRegions } from '../src/renderer/layers.ts';
 
-export function firstPaint(assemblies, posters, manifest, escape, json) {
+export function firstPaint(assemblies, posters, escape, json) {
   const sorted = [...assemblies].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title));
   const entries = Object.fromEntries(sorted.map((lesson) => {
     const { id, title, summary, layout, language, slots, section } = lesson;
     const chips = [...lessonMeta(lesson), slots.length + (slots.length === 1 ? ' part' : ' parts')];
-    const chunks = [manifest['content/assemblies/' + id + '.json']?.file, manifest['src/ui/lesson.ts']?.file].filter(Boolean);
     const crumbs = [['', '← All sections'], [section, sections.find(({ id }) => id === section).title]];
     if (lesson.series) crumbs.push([lesson.series.id, lesson.series.title]);
     const steps = new Set(slots.map(({ order }) => order)).size;
-    return [id, { title, summary, layout, language, chips, chunks, crumbs, steps, poster: posters[id]?.variants[1].path }];
+    return [id, { title, summary, layout, language, chips, crumbs, steps, cook: section === 'cook' && !!lesson.silhouette, tiles: lesson.parts.length, picture: !!lesson.dataPicture, poster: posters[id]?.variants[1].path }];
   }));
   const project = ({ id, title }) => ({ id, title });
   const series = [...groupSeries(sorted).values()].map(({ title, lessons }) => [title, lessons.map(project)]);
@@ -29,9 +28,11 @@ export function firstPaint(assemblies, posters, manifest, escape, json) {
   const cards = sections.map(({ id, title, description }) => {
     const built = sorted.filter(({ section }) => section === id);
     if (!built.length) return '';
+    const poster = (posters['section-' + id] ?? posters[built[0].id])?.variants[1].path;
     return '<a class="section-card" href="#' + escape(id) + '" style="--tile-accent:var(--accent-' + escape(id) +
       ');--tile-accent-text:var(--accent-' + escape(id) + '-text)"><img class="card-poster" alt="" width="480" height="260" ' +
-      'loading="lazy" decoding="async"><div class="section-card-details"><h3>' + escape(title) +
+      'loading="lazy" decoding="async"' + (poster ? ' data-poster="' + escape(poster) + '"' : '') +
+      '><div class="section-card-details"><h3>' + escape(title) +
       '</h3><p>' + escape(description) + '</p><p class="gallery-category">' + built.length +
       (built.length === 1 ? ' lesson' : ' lessons') + '</p></div></a>';
   }).join('');
@@ -69,23 +70,8 @@ export function firstPaint(assemblies, posters, manifest, escape, json) {
           (lesson.summary ? '' : ' hidden') + '>' + escape(lesson.summary ?? '') + '</p>');
     },
     script: '<script>(' + boot.toString() + ')()</script>',
-    preloadScript: '<script id="entry-catalogue" type="application/json">' + data +
-      '</script><script>(' + preload.toString() + ')()</script>',
+    catalogue: '<script id="entry-catalogue" type="application/json">' + data + '</script>',
   };
-}
-
-function preload() {
-  const data = JSON.parse(document.getElementById('entry-catalogue').textContent);
-  const hash = location.hash.slice(1).split('/')[0];
-  const id = Object.hasOwn(data.aliases, hash) ? data.aliases[hash] : hash;
-  if (!Object.hasOwn(data.entries, id)) return;
-  const lesson = data.entries[id];
-  for (const chunk of lesson.chunks) {
-    const link = document.createElement('link');
-    link.rel = 'modulepreload';
-    link.href = chunk;
-    document.head.append(link);
-  }
 }
 
 function boot() {
@@ -102,6 +88,8 @@ function boot() {
     main.dataset.route = 'assembly';
     main.dataset.layout = lesson.layout ?? '';
     main.dataset.language = lesson.language ?? '';
+    main.dataset.stageShape = lesson.cook ? 'cook' : lesson.picture ? 'picture' : lesson.layout ?? '';
+    main.style.setProperty('--stage-rows', Math.ceil(lesson.tiles / 2));
     document.getElementById('title').textContent = lesson.title;
     const summary = document.getElementById('tutorial-summary');
     summary.hidden = !lesson.summary;
@@ -136,6 +124,7 @@ function boot() {
       const image = new Image(480, 260);
       image.alt = '';
       image.decoding = 'async';
+      image.fetchPriority = 'low';
       image.src = lesson.poster;
       document.getElementById('stage-placeholder').replaceChildren(image);
     }
@@ -180,4 +169,17 @@ function boot() {
   }
   strip.hidden = !next.length;
   document.getElementById('home').hidden = false;
+  const firstPoster = document.querySelector('#section-cards img[data-poster]');
+  if (firstPoster && typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!firstPoster.isConnected || firstPoster.closest('[hidden]')) {
+        observer.disconnect();
+      } else if (entry.isIntersecting) {
+        firstPoster.fetchPriority = 'low';
+        firstPoster.src = firstPoster.dataset.poster;
+        observer.disconnect();
+      }
+    });
+    observer.observe(firstPoster);
+  }
 }

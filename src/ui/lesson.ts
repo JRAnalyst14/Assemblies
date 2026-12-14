@@ -295,7 +295,10 @@ export async function start(assembly: Assembly, complete: () => void, setProgres
     reason.textContent = result.ok ? '' : nextAssemblyHint ?? hint ?? result.reason;
     if (!result.ok) feedback.placement(false);
     settling = true;
-    if (result.ok) setSelected();
+    if (result.ok) {
+      delete document.querySelector('main')!.dataset.stageShape;
+      setSelected();
+    }
     function settled() {
       settling = false;
       if (externalTray) scene!.parts.get(partId)!.view.visible = false;

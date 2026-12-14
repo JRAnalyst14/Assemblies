@@ -46,7 +46,7 @@ try {
         await page.locator('main[data-route="home"]').waitFor();
         await page.waitForLoadState('networkidle');
         await checkOrder();
-        assert.ok(await page.evaluate(() => window.testCLS <= .1), 'home CLS exceeded .1 at ' + width + ', saved=' + saved);
+        assert.ok(await page.evaluate(() => window.testCLS <= .02), 'home CLS exceeded .02 at ' + width + ', saved=' + saved);
       } finally {
         await context.close();
       }
@@ -63,8 +63,34 @@ try {
       await page.getByText('Loading assembly…').waitFor();
       assert.equal(await page.locator('#stage-placeholder img').evaluate((image) => image.naturalWidth > 0), true);
       assert.equal(requests.some((url) => /\/assets\/section-.*\.webp$/.test(url)), false);
-      assert.equal(requests.filter((url) => /\/assets\/(lesson|south-indian-filter-coffee)-.*\.js$/.test(url)).length, 2);
+      assert.equal(requests.filter((url) => /\/assets\/(lesson|south-indian-filter-coffee)-.*\.js$/.test(url)).length, 0);
     } finally {
+      await page.close();
+    }
+  }
+  for (const path of ['#masala-chai', '#isl-fingerspelling-note', '#python-strings',
+    '#dc-electric-motor', '#south-indian-filter-coffee', 'south-indian-filter-coffee/']) {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    try {
+      await page.route(/\/assets\/index-[^/]+\.js$/, async (route) => {
+        await gate;
+        await route.continue();
+      });
+      await page.goto(root + path, { waitUntil: 'commit' });
+      const stage = page.locator('.stage-card');
+      await page.getByText('Loading assembly…').waitFor();
+      const first = await stage.boundingBox();
+      release();
+      await page.locator('#assembly-page:not([data-loading]) #progress').getByText(/^Step 1 of/).waitFor();
+      const ready = await stage.boundingBox();
+      for (const dimension of ['width', 'height']) {
+        assert.ok(Math.abs(first[dimension] - ready[dimension]) <= 4,
+          path + ' ' + dimension + ' changed from ' + first[dimension] + ' to ' + ready[dimension]);
+      }
+    } finally {
+      release();
       await page.close();
     }
   }

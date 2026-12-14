@@ -11,8 +11,15 @@ export function posterImage(poster: string) {
   image.height = 260;
   image.loading = 'lazy';
   image.decoding = 'async';
+  observePoster(image, poster);
+  return image;
+}
+
+export function observePoster(image: HTMLImageElement, poster: string) {
+  if (image.hasAttribute('src')) return;
   // Native lazy loading can fetch images more than a viewport below the fold.
   const load = () => {
+    if (image.hasAttribute('src')) return;
     if (sizes[poster]) {
       image.sizes = '(max-width: 480px) calc(100vw - 32px), 360px';
       image.srcset = import.meta.env.BASE_URL + sizes[poster] + ' 320w, ' + import.meta.env.BASE_URL + poster + ' 480w';
@@ -29,9 +36,8 @@ export function posterImage(poster: string) {
         pending.delete(target);
         observer?.unobserve(target);
       }
-    }, { rootMargin: '160px' });
+    }, { rootMargin: '0px' });
     pending.set(image, load);
     observer.observe(image);
   }
-  return image;
 }

@@ -4,7 +4,7 @@ import { selectContinuations } from './discovery';
 import { addSilhouette, svgElement } from './preview-svg';
 import { lessonMeta } from './lesson-meta';
 import type { LessonSeries } from './series-grouping';
-import { posterImage } from './poster';
+import { observePoster, posterImage } from './poster';
 import { sectionPosters } from 'virtual:lesson-listing';
 
 export function lessonCount(count: number) {
@@ -89,7 +89,6 @@ export function mountHome(
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
   continueCards.replaceChildren();
-  sectionCards.replaceChildren();
   hero.replaceChildren();
   const nextLessons = selectContinuations(groups.values(), completed,
     assemblies.filter(({ section }) => ['systems', 'machines', 'communication'].includes(section)));
@@ -109,28 +108,34 @@ export function mountHome(
     continueCards.append(link);
   }
 
-  for (const section of sections) {
-    const lessons = assemblies.filter((assembly) => assembly.section === section.id);
-    if (!lessons.length) continue;
-    const link = document.createElement('a');
-    link.href = `#${section.id}`;
-    link.className = 'section-card';
-    link.style.setProperty('--tile-accent', `var(--accent-${section.id})`);
-    link.style.setProperty('--tile-accent-text', `var(--accent-${section.id}-text)`);
-    const poster = sectionPosters[section.id] ?? lessons[0].poster;
-    if (poster) link.append(posterImage(poster));
-    const title = document.createElement('h3');
-    title.textContent = section.title;
-    const description = document.createElement('p');
-    description.textContent = section.description;
-    const count = document.createElement('p');
-    count.className = 'gallery-category';
-    count.textContent = lessonCount(lessons.length);
-    const details = document.createElement('div');
-    details.className = 'section-card-details';
-    details.append(title, description, count);
-    link.append(details);
-    sectionCards.append(link);
+  if (sectionCards.childElementCount) {
+    for (const image of sectionCards.querySelectorAll<HTMLImageElement>('img[data-poster]')) {
+      observePoster(image, image.dataset.poster!);
+    }
+  } else {
+    for (const section of sections) {
+      const lessons = assemblies.filter((assembly) => assembly.section === section.id);
+      if (!lessons.length) continue;
+      const link = document.createElement('a');
+      link.href = `#${section.id}`;
+      link.className = 'section-card';
+      link.style.setProperty('--tile-accent', `var(--accent-${section.id})`);
+      link.style.setProperty('--tile-accent-text', `var(--accent-${section.id}-text)`);
+      const poster = sectionPosters[section.id] ?? lessons[0].poster;
+      if (poster) link.append(posterImage(poster));
+      const title = document.createElement('h3');
+      title.textContent = section.title;
+      const description = document.createElement('p');
+      description.textContent = section.description;
+      const count = document.createElement('p');
+      count.className = 'gallery-category';
+      count.textContent = lessonCount(lessons.length);
+      const details = document.createElement('div');
+      details.className = 'section-card-details';
+      details.append(title, description, count);
+      link.append(details);
+      sectionCards.append(link);
+    }
   }
   hero.hidden = featuredSection.hidden = !featured;
   const stopHero = featured && mountHero(hero, featured);

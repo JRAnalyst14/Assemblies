@@ -16,7 +16,7 @@ const pages = {
 };
 const report = {};
 const failures = [];
-if (check) pages.canonicalCook = 'south-indian-filter-coffee/';
+pages.canonicalCook = 'south-indian-filter-coffee/';
 const selected = process.env.PERF_PAGE;
 if (selected && !Object.hasOwn(pages, selected)) throw new Error('Unknown PERF_PAGE: ' + selected);
 const output = process.env.PERF_OUTPUT ?? 'test-results/perf';
@@ -29,6 +29,12 @@ try {
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
       const requests = new Map();
+      const trace = [];
+      const tracing = process.env.PERF_TRACE === '1';
+      if (tracing) {
+        cdp.on('Tracing.dataCollected', ({ value }) => trace.push(...value));
+        await cdp.send('Tracing.start', { categories: 'devtools.timeline,blink.user_timing,loading' });
+      }
       await cdp.send('Network.enable');
       await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
       await cdp.send('Network.emulateNetworkConditions', {
@@ -52,11 +58,22 @@ try {
         if (item) Object.assign(item, { bytes: encodedDataLength, end: timestamp });
       });
       await page.addInitScript(() => {
-        window.perf = { cls: 0, lcp: 0, fcp: 0, inp: null, images: [], interactions: [] };
+        window.perf = { cls: 0, lcp: 0, fcp: 0, inp: null, images: [], interactions: [], shifts: [], geometry: [] };
         document.addEventListener('load', ({ target }) => {
           if (target instanceof HTMLImageElement && target.getClientRects().length &&
               getComputedStyle(target).visibility !== 'hidden') window.perf.images.push(target.currentSrc);
         }, true);
+        const selector = (node) => node?.id ? '#' + node.id :
+          node instanceof Element && node.classList.length ? node.localName + '.' + node.classList[0] : node?.nodeName;
+        document.addEventListener('DOMContentLoaded', () => {
+          const stage = document.querySelector('.stage-card');
+          new ResizeObserver(([entry]) => {
+            if (entry.contentRect.width) window.perf.geometry.push({
+              at: performance.now(), width: stage.offsetWidth, height: stage.offsetHeight,
+              top: stage.getBoundingClientRect().top, loading: stage.closest('[data-loading]') !== null,
+            });
+          }).observe(stage);
+        });
         let session = 0;
         let start = 0;
         let last = 0;
@@ -70,6 +87,8 @@ try {
                 }
                 last = entry.startTime;
                 session += entry.value;
+                window.perf.shifts.push({ at: entry.startTime, value: entry.value, sources: entry.sources.map(({ node, previousRect, currentRect }) =>
+                  ({ selector: selector(node), from: previousRect.toJSON(), to: currentRect.toJSON() })) });
                 window.perf.cls = Math.max(window.perf.cls, session);
               }
               if (type === 'event' && entry.interactionId && window.placement &&
@@ -96,6 +115,12 @@ try {
       const imageUrls = await page.evaluate(() => [...window.perf.images, ...[...document.images]
         .filter((image) => image.getClientRects().length && getComputedStyle(image).visibility !== 'hidden')
         .map((image) => image.currentSrc || image.src)]);
+      if (tracing) {
+        const complete = new Promise((resolve) => cdp.once('Tracing.tracingComplete', resolve));
+        await cdp.send('Tracing.end');
+        await complete;
+        await writeFile(output + '/' + name + '-trace.json', JSON.stringify({ traceEvents: trace }));
+      }
       const data = [...requests.values()].map((item) => ({ ...item }));
       const timing = await page.evaluate(() => {
         const { images, ...metrics } = window.perf;
@@ -139,8 +164,8 @@ try {
         longestChain: data.map((item) => chain(item)).sort((a, b) => b.length - a.length)[0],
       };
       const total = Object.values(bytes).reduce((sum, count) => sum + count, 0);
-      const limits = lesson ? { bytes: 450_000, fcp: 3000, lcp: 3500, cls: .1, requests: 30, inp: 200 } :
-        { bytes: 250_000, fcp: 2000, lcp: 2500, cls: .1 };
+      const limits = lesson ? { bytes: 450_000, fcp: 1300, lcp: 3500, cls: .05, requests: 30, inp: 200 } :
+        { bytes: 250_000, fcp: 1000, lcp: 2500, cls: .05 };
       if (check) {
         for (const [metric, limit] of Object.entries(limits)) {
           const value = metric === 'bytes' ? total : result[metric];
@@ -151,7 +176,7 @@ try {
         if (result.unusedImages.length) failures.push(name + ': images not displayed: ' + result.unusedImages.join(', '));
       }
       report[name] = result;
-      if (['home', 'cook', 'systems', 'machines'].includes(name)) {
+      if (['home', 'communication', 'cook', 'systems', 'machines'].includes(name)) {
         const start = data[0].start;
         const duration = Math.max(1, ...(data.map((item) => (item.end ?? item.start) - start)));
         const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
