@@ -21,3 +21,5 @@ Measured the production preview under /Assemblies/ in fresh Chromium contexts at
 5. Section PNGs contribute much of the home image transfer. The preview did not reproduce six home image requests on lesson routes or 64–83 requests per lesson.
 
 [Full measurements](before/results.json) include bytes by request type, the largest requests and the longest chain observed through CDP initiators. The four baseline waterfalls are alongside the JSON. Timings are individual lab samples.
+
+The [live baseline](live-before/results.json) also completed. The deployed home reached FCP in 2,296 ms and LCP in 3,080 ms. Web Page reached LCP in 5,424 ms and Push, Pull, Legs in 4,808 ms. Counts stayed at 10–18 requests for the sampled lessons. Local preview results and live measurements use the same throttling settings, but the live run includes the actual GitHub Pages connection.

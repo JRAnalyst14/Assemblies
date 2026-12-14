@@ -1,0 +1,1498 @@
+{
+  "home": {
+    "cls": 0,
+    "lcp": 1604,
+    "fcp": 1368,
+    "inp": null,
+    "interactions": [],
+    "title": "Assemblies",
+    "ready": 1984,
+    "requests": 7,
+    "bytes": {
+      "Script": 14293,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 1460,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2356.890754,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2357.312678
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2356.890098,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2357.294385
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2356.890928,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2357.317698
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2356.529893,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2356.875781
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2356.891159,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2357.227669
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/section-cook-480-13fa4712afee.webp",
+        "start": 2357.615864,
+        "bytes": 1460,
+        "type": "Image",
+        "status": 200,
+        "end": 2357.787712
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/favicon-0e45e317d45e.svg",
+        "start": 2357.612537,
+        "bytes": 794,
+        "type": "Other",
+        "status": 200,
+        "end": 2357.787882
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "all": {
+    "cls": 0.00375,
+    "lcp": 1148,
+    "fcp": 732,
+    "inp": null,
+    "interactions": [],
+    "title": "All assemblies · Assemblies",
+    "ready": 1757.7000000001863,
+    "requests": 9,
+    "bytes": {
+      "Script": 15465,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 3052,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2359.169032,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2359.595524
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2359.168288,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2359.477195
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2359.242233,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2359.613121
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2358.948701,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2359.194568
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2359.242619,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2359.562263
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/haldi-doodh-480-4a121b18c81f.webp",
+        "start": 2359.905586,
+        "bytes": 1592,
+        "type": "Image",
+        "status": 200,
+        "end": 2360.082362
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/masala-chai-480-13fa4712afee.webp",
+        "start": 2359.904662,
+        "bytes": 1460,
+        "type": "Image",
+        "status": 200,
+        "end": 2360.075793
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/catalogue-C-FsOxia.js",
+        "start": 2359.64566,
+        "parent": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "bytes": 1172,
+        "type": "Script",
+        "status": 200,
+        "end": 2359.82737
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/favicon-0e45e317d45e.svg",
+        "start": 2359.657194,
+        "bytes": 794,
+        "type": "Other",
+        "status": 200,
+        "end": 2359.827137
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+      "http://127.0.0.1:55392/Assemblies/assets/catalogue-C-FsOxia.js"
+    ]
+  },
+  "cook": {
+    "cls": 0.059526214192708336,
+    "lcp": 904,
+    "fcp": 888,
+    "inp": 40,
+    "interactions": [
+      {
+        "name": "keydown",
+        "duration": 40,
+        "delay": 0.39999999990686774,
+        "handler": 0.5
+      },
+      {
+        "name": "keypress",
+        "duration": 40,
+        "delay": 0.8999999999068677,
+        "handler": 1.5
+      },
+      {
+        "name": "click",
+        "duration": 40,
+        "delay": 1,
+        "handler": 1.3999999999068677
+      },
+      {
+        "name": "keyup",
+        "duration": 40,
+        "delay": 1.1000000000931323,
+        "handler": 0
+      }
+    ],
+    "title": "Masala Chai · Assemblies",
+    "ready": 4007.399999999907,
+    "inpBelowObserverThreshold": false,
+    "requests": 18,
+    "bytes": {
+      "Script": 299224,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 1460,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/scene-uK91aBhA.js",
+        "start": 2362.583321,
+        "parent": "about:client",
+        "bytes": 103396,
+        "type": "Script",
+        "status": 200,
+        "end": 2363.257269
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2361.277953,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2362.196178
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2361.907444,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2362.372276
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/WebGLRenderer-CFY7TEnU.js",
+        "start": 2363.49759,
+        "parent": "about:client",
+        "bytes": 20950,
+        "type": "Script",
+        "status": 200,
+        "end": 2363.88828
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/RenderTargetSystem-CG2KEgMx.js",
+        "start": 2363.50562,
+        "parent": "about:client",
+        "bytes": 15118,
+        "type": "Script",
+        "status": 200,
+        "end": 2363.872606
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2361.27242,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2361.779741
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2361.271612,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2361.77949
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2361.278374,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2361.796632
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/browserAll-BcpPDiJH.js",
+        "start": 2363.907227,
+        "parent": "about:client",
+        "bytes": 11581,
+        "type": "Script",
+        "status": 200,
+        "end": 2364.163134
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2361.044378,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2361.281841
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2361.278587,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2361.660977
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/init-B_rqfVVy.js",
+        "start": 2363.909527,
+        "parent": "about:client",
+        "bytes": 5054,
+        "type": "Script",
+        "status": 200,
+        "end": 2364.131813
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/getTexelRangeRects-Dfgj1t42.js",
+        "start": 2363.505163,
+        "parent": "about:client",
+        "bytes": 3348,
+        "type": "Script",
+        "status": 200,
+        "end": 2363.732113
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2361.911338,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2362.124949
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/masala-chai-C1JS_RVe.js",
+        "start": 2361.277452,
+        "parent": "about:client",
+        "bytes": 1521,
+        "type": "Script",
+        "status": 200,
+        "end": 2361.512576
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "systems": {
+    "cls": 0.0080341796875,
+    "lcp": 1084,
+    "fcp": 1068,
+    "inp": 40,
+    "interactions": [
+      {
+        "name": "keydown",
+        "duration": 40,
+        "delay": 0.39999999990686774,
+        "handler": 0.10000000009313226
+      },
+      {
+        "name": "keypress",
+        "duration": 40,
+        "delay": 0.5,
+        "handler": 4.399999999906868
+      },
+      {
+        "name": "click",
+        "duration": 40,
+        "delay": 0.5,
+        "handler": 4.399999999906868
+      },
+      {
+        "name": "keyup",
+        "duration": 32,
+        "delay": 5.2000000001862645,
+        "handler": 0.10000000009313226
+      }
+    ],
+    "title": "How a Web Page Loads · Assemblies",
+    "ready": 3983.3000000002794,
+    "inpBelowObserverThreshold": false,
+    "requests": 18,
+    "bytes": {
+      "Script": 298909,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 3106,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/scene-uK91aBhA.js",
+        "start": 2368.728513,
+        "parent": "about:client",
+        "bytes": 103396,
+        "type": "Script",
+        "status": 200,
+        "end": 2369.427931
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2367.440703,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2368.300057
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2368.132331,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2368.545569
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/WebGLRenderer-CFY7TEnU.js",
+        "start": 2369.547517,
+        "parent": "about:client",
+        "bytes": 20950,
+        "type": "Script",
+        "status": 200,
+        "end": 2369.94518
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/RenderTargetSystem-CG2KEgMx.js",
+        "start": 2369.550151,
+        "parent": "about:client",
+        "bytes": 15118,
+        "type": "Script",
+        "status": 200,
+        "end": 2369.903103
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2367.433145,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2367.95012
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2367.432286,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2367.932171
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2367.433852,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2367.932972
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/browserAll-BcpPDiJH.js",
+        "start": 2369.962507,
+        "parent": "about:client",
+        "bytes": 11581,
+        "type": "Script",
+        "status": 200,
+        "end": 2370.212413
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2367.047109,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2367.403292
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2367.434058,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2367.818512
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/init-B_rqfVVy.js",
+        "start": 2369.963284,
+        "parent": "about:client",
+        "bytes": 5054,
+        "type": "Script",
+        "status": 200,
+        "end": 2370.175659
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/getTexelRangeRects-Dfgj1t42.js",
+        "start": 2369.54978,
+        "parent": "about:client",
+        "bytes": 3348,
+        "type": "Script",
+        "status": 200,
+        "end": 2369.777658
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/web-page-loads-480-6a5a27708f1f.webp",
+        "start": 2367.831664,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 3106,
+        "type": "Image",
+        "status": 200,
+        "end": 2368.028298
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2368.141772,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2368.336903
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "machines": {
+    "cls": 0.051083333333333335,
+    "lcp": 976,
+    "fcp": 960,
+    "inp": 88,
+    "interactions": [
+      {
+        "name": "click",
+        "duration": 88,
+        "delay": 8.799999999813735,
+        "handler": 18.600000000093132
+      }
+    ],
+    "title": "DC Electric Motor · Assemblies",
+    "ready": 2122.6999999997206,
+    "inpBelowObserverThreshold": false,
+    "requests": 11,
+    "bytes": {
+      "Script": 139578,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 2364,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2373.036047,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2373.893711
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2373.75764,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2374.218469
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2373.025639,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2373.541427
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2373.023892,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2373.541123
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2373.025984,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2373.543946
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2372.787296,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2373.024897
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2373.026187,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2373.426624
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/dc-electric-motor-Djg1wT5q.js",
+        "start": 2373.03547,
+        "parent": "about:client",
+        "bytes": 2524,
+        "type": "Script",
+        "status": 200,
+        "end": 2373.275703
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/dc-electric-motor-480-6b2e023c63de.webp",
+        "start": 2373.437794,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 2364,
+        "type": "Image",
+        "status": 200,
+        "end": 2373.623108
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2373.765001,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2374.000021
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/favicon-0e45e317d45e.svg",
+        "start": 2373.793889,
+        "bytes": 794,
+        "type": "Other",
+        "status": 200,
+        "end": 2373.999145
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "code": {
+    "cls": 0.0544337255859375,
+    "lcp": 844,
+    "fcp": 812,
+    "inp": 104,
+    "interactions": [
+      {
+        "name": "click",
+        "duration": 104,
+        "delay": 4.2000000001862645,
+        "handler": 10.100000000093132
+      }
+    ],
+    "title": "Strings · Assemblies",
+    "ready": 2566.6999999997206,
+    "inpBelowObserverThreshold": false,
+    "requests": 12,
+    "bytes": {
+      "Script": 138820,
+      "Stylesheet": 8648,
+      "Font": 50451,
+      "Image": 2016,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2376.287152,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2377.271522
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2376.871032,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2377.387254
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+        "start": 2377.550705,
+        "parent": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "bytes": 21489,
+        "type": "Font",
+        "status": 200,
+        "end": 2377.82472
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2376.281534,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2376.792878
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2376.279824,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2376.776508
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2376.281732,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2376.784308
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2376.068413,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2376.276373
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2376.282154,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2376.676312
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2376.875376,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2377.07681
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/python-strings-480-f27c097d86fa.webp",
+        "start": 2376.68986,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 2016,
+        "type": "Image",
+        "status": 200,
+        "end": 2376.876357
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/python-strings-BJcwVaoc.js",
+        "start": 2376.286529,
+        "parent": "about:client",
+        "bytes": 1766,
+        "type": "Script",
+        "status": 200,
+        "end": 2376.523852
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/favicon-0e45e317d45e.svg",
+        "start": 2376.891733,
+        "bytes": 794,
+        "type": "Other",
+        "status": 200,
+        "end": 2377.061353
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+      "http://127.0.0.1:55392/Assemblies/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+    ]
+  },
+  "communication": {
+    "cls": 0.051083333333333335,
+    "lcp": 1048,
+    "fcp": 1048,
+    "inp": 16,
+    "interactions": [],
+    "title": "ISL Fingerspelling: NOTE · Assemblies",
+    "ready": 2103.7000000001863,
+    "inpBelowObserverThreshold": true,
+    "requests": 11,
+    "bytes": {
+      "Script": 138633,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 4340,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2380.147742,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2381.040871
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2380.92875,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2381.32271
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2380.142212,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2380.671771
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2380.139437,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2380.656275
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2380.14245,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2380.65666
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2379.9113,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2380.131539
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2380.142641,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2380.541181
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/isl-fingerspelling-note-480-f44d21c9c1ce.webp",
+        "start": 2380.556521,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 4340,
+        "type": "Image",
+        "status": 200,
+        "end": 2380.758168
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2380.93237,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2381.103883
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/isl-fingerspelling-note-DCOq11P4.js",
+        "start": 2380.147208,
+        "parent": "about:client",
+        "bytes": 1579,
+        "type": "Script",
+        "status": 200,
+        "end": 2380.390767
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/favicon-0e45e317d45e.svg",
+        "start": 2380.945892,
+        "bytes": 794,
+        "type": "Other",
+        "status": 200,
+        "end": 2381.119067
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "fitness": {
+    "cls": 0.02375,
+    "lcp": 908,
+    "fcp": 892,
+    "inp": 48,
+    "interactions": [
+      {
+        "name": "keydown",
+        "duration": 48,
+        "delay": 6.899999999906868,
+        "handler": 0.6999999997206032
+      },
+      {
+        "name": "keypress",
+        "duration": 48,
+        "delay": 7.599999999627471,
+        "handler": 14.100000000093132
+      },
+      {
+        "name": "click",
+        "duration": 48,
+        "delay": 8,
+        "handler": 13.699999999720603
+      },
+      {
+        "name": "keyup",
+        "duration": 24,
+        "delay": 0.5,
+        "handler": 0.20000000018626451
+      }
+    ],
+    "title": "Push, Pull, Legs · Assemblies",
+    "ready": 3931.100000000093,
+    "inpBelowObserverThreshold": false,
+    "requests": 18,
+    "bytes": {
+      "Script": 299408,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 5642,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/scene-uK91aBhA.js",
+        "start": 2384.715408,
+        "parent": "about:client",
+        "bytes": 103396,
+        "type": "Script",
+        "status": 200,
+        "end": 2385.40137
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2383.319135,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2384.248935
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2383.969559,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2384.431535
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/WebGLRenderer-CFY7TEnU.js",
+        "start": 2385.536801,
+        "parent": "about:client",
+        "bytes": 20950,
+        "type": "Script",
+        "status": 200,
+        "end": 2385.91846
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/RenderTargetSystem-CG2KEgMx.js",
+        "start": 2385.538859,
+        "parent": "about:client",
+        "bytes": 15118,
+        "type": "Script",
+        "status": 200,
+        "end": 2385.887304
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2383.313653,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2383.814104
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2383.310617,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2383.781278
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2383.314096,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2383.820577
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/browserAll-BcpPDiJH.js",
+        "start": 2385.947844,
+        "parent": "about:client",
+        "bytes": 11581,
+        "type": "Script",
+        "status": 200,
+        "end": 2386.203649
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2383.077794,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2383.285154
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2383.314365,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2383.715753
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/push-pull-legs-480-4ecf360908dc.webp",
+        "start": 2383.727514,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 5642,
+        "type": "Image",
+        "status": 200,
+        "end": 2383.930196
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/init-B_rqfVVy.js",
+        "start": 2385.952725,
+        "parent": "about:client",
+        "bytes": 5054,
+        "type": "Script",
+        "status": 200,
+        "end": 2386.172456
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/getTexelRangeRects-Dfgj1t42.js",
+        "start": 2385.538547,
+        "parent": "about:client",
+        "bytes": 3348,
+        "type": "Script",
+        "status": 200,
+        "end": 2385.771418
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2383.986934,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2384.182348
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "hashCook": {
+    "cls": 0.085091572265625,
+    "lcp": 924,
+    "fcp": 908,
+    "inp": 48,
+    "interactions": [
+      {
+        "name": "keydown",
+        "duration": 48,
+        "delay": 0.7000000001862645,
+        "handler": 0.7999999998137355
+      },
+      {
+        "name": "keypress",
+        "duration": 48,
+        "delay": 1.5,
+        "handler": 7.5
+      },
+      {
+        "name": "click",
+        "duration": 48,
+        "delay": 1.5,
+        "handler": 7.5
+      },
+      {
+        "name": "keyup",
+        "duration": 40,
+        "delay": 1.1000000000931323,
+        "handler": 0
+      }
+    ],
+    "title": "South Indian Filter Coffee · Assemblies",
+    "ready": 4147.5,
+    "inpBelowObserverThreshold": false,
+    "requests": 18,
+    "bytes": {
+      "Script": 299270,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 1796,
+      "Other": 10415
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/scene-uK91aBhA.js",
+        "start": 2389.786478,
+        "parent": "about:client",
+        "bytes": 103396,
+        "type": "Script",
+        "status": 200,
+        "end": 2390.469646
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2388.254043,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2389.149053
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2388.95372,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2389.378969
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/WebGLRenderer-CFY7TEnU.js",
+        "start": 2390.713423,
+        "parent": "about:client",
+        "bytes": 20950,
+        "type": "Script",
+        "status": 200,
+        "end": 2391.109156
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/RenderTargetSystem-CG2KEgMx.js",
+        "start": 2390.720336,
+        "parent": "about:client",
+        "bytes": 15118,
+        "type": "Script",
+        "status": 200,
+        "end": 2391.077906
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2388.24977,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2388.763812
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2388.248707,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2388.763491
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2388.254458,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2388.778948
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/browserAll-BcpPDiJH.js",
+        "start": 2391.123794,
+        "parent": "about:client",
+        "bytes": 11581,
+        "type": "Script",
+        "status": 200,
+        "end": 2391.383018
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/",
+        "start": 2388.060004,
+        "bytes": 9621,
+        "type": "Document",
+        "status": 200,
+        "end": 2388.261796
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2388.254642,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2388.630101
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/init-B_rqfVVy.js",
+        "start": 2391.125732,
+        "parent": "about:client",
+        "bytes": 5054,
+        "type": "Script",
+        "status": 200,
+        "end": 2391.351737
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/getTexelRangeRects-Dfgj1t42.js",
+        "start": 2390.719434,
+        "parent": "about:client",
+        "bytes": 3348,
+        "type": "Script",
+        "status": 200,
+        "end": 2390.952875
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2388.961187,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2389.164797
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/south-indian-filter-coffee-480-62e1709581ad.webp",
+        "start": 2388.642686,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 1796,
+        "type": "Image",
+        "status": 200,
+        "end": 2388.830209
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  },
+  "canonicalCook": {
+    "cls": 0.085091572265625,
+    "lcp": 1068,
+    "fcp": 1052,
+    "inp": 48,
+    "interactions": [
+      {
+        "name": "keydown",
+        "duration": 48,
+        "delay": 1.2000000001862645,
+        "handler": 0.5
+      },
+      {
+        "name": "keypress",
+        "duration": 48,
+        "delay": 1.7000000001862645,
+        "handler": 7.7000000001862645
+      },
+      {
+        "name": "click",
+        "duration": 48,
+        "delay": 1.900000000372529,
+        "handler": 7.5
+      },
+      {
+        "name": "keyup",
+        "duration": 40,
+        "delay": 1.2000000001862645,
+        "handler": 0.19999999972060323
+      }
+    ],
+    "title": "South Indian Filter Coffee · Assemblies",
+    "ready": 4094.8000000002794,
+    "inpBelowObserverThreshold": false,
+    "requests": 18,
+    "bytes": {
+      "Script": 299270,
+      "Stylesheet": 8648,
+      "Font": 28962,
+      "Image": 1796,
+      "Other": 10603
+    },
+    "unusedImages": [],
+    "largest": [
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/scene-uK91aBhA.js",
+        "start": 2395.126578,
+        "parent": "about:client",
+        "bytes": 103396,
+        "type": "Script",
+        "status": 200,
+        "end": 2395.838093
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/lesson-BCuVlRc7.js",
+        "start": 2393.579522,
+        "parent": "about:client",
+        "bytes": 78507,
+        "type": "Script",
+        "status": 200,
+        "end": 2394.430642
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/artwork-BeTD98S5.js",
+        "start": 2394.384226,
+        "parent": "about:client",
+        "bytes": 42179,
+        "type": "Script",
+        "status": 200,
+        "end": 2394.796611
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/WebGLRenderer-CFY7TEnU.js",
+        "start": 2396.026387,
+        "parent": "about:client",
+        "bytes": 20950,
+        "type": "Script",
+        "status": 200,
+        "end": 2396.401649
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/RenderTargetSystem-CG2KEgMx.js",
+        "start": 2396.036476,
+        "parent": "about:client",
+        "bytes": 15118,
+        "type": "Script",
+        "status": 200,
+        "end": 2396.401433
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-700-normal-BZp_XxE4.woff2",
+        "start": 2393.572397,
+        "parent": "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+        "bytes": 14533,
+        "type": "Font",
+        "status": 200,
+        "end": 2394.077877
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+        "start": 2393.570119,
+        "parent": "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+        "bytes": 14429,
+        "type": "Font",
+        "status": 200,
+        "end": 2394.078049
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-Cc-4qMnt.js",
+        "start": 2393.573114,
+        "parent": "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+        "bytes": 14293,
+        "type": "Script",
+        "status": 200,
+        "end": 2394.080527
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/browserAll-BcpPDiJH.js",
+        "start": 2396.426381,
+        "parent": "about:client",
+        "bytes": 11581,
+        "type": "Script",
+        "status": 200,
+        "end": 2396.686576
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+        "start": 2393.329685,
+        "bytes": 9809,
+        "type": "Document",
+        "status": 200,
+        "end": 2393.547119
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/index-CBx5NxQW.css",
+        "start": 2393.573305,
+        "parent": "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+        "bytes": 8648,
+        "type": "Stylesheet",
+        "status": 200,
+        "end": 2393.962926
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/init-B_rqfVVy.js",
+        "start": 2396.428686,
+        "parent": "about:client",
+        "bytes": 5054,
+        "type": "Script",
+        "status": 200,
+        "end": 2396.639744
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/getTexelRangeRects-Dfgj1t42.js",
+        "start": 2396.03505,
+        "parent": "about:client",
+        "bytes": 3348,
+        "type": "Script",
+        "status": 200,
+        "end": 2396.254293
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/data-picture-DQm19jnn.js",
+        "start": 2394.396339,
+        "parent": "about:client",
+        "bytes": 2075,
+        "type": "Script",
+        "status": 200,
+        "end": 2394.584075
+      },
+      {
+        "url": "http://127.0.0.1:55392/Assemblies/assets/south-indian-filter-coffee-480-62e1709581ad.webp",
+        "start": 2393.983241,
+        "parent": "http://127.0.0.1:55392/Assemblies/",
+        "bytes": 1796,
+        "type": "Image",
+        "status": 200,
+        "end": 2394.163167
+      }
+    ],
+    "longestChain": [
+      "http://127.0.0.1:55392/Assemblies/south-indian-filter-coffee/",
+      "http://127.0.0.1:55392/Assemblies/assets/manrope-latin-400-normal-PaqtzbVb.woff2"
+    ]
+  }
+}

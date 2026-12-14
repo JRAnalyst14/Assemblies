@@ -79,4 +79,9 @@ function catalogue(): Plugin {
   };
 }
 
-export default defineConfig({ build: { manifest: true }, plugins: [catalogue()], server: { watch: { ignored: ['**/docs/**', '**/public/posters/**'] } } });
+export default defineConfig(({ isPreview }) => ({
+  base: isPreview ? process.env.ASSEMBLIES_BASE_PATH ?? '/Assemblies/' : '/',
+  build: { manifest: true },
+  plugins: [catalogue()],
+  server: { watch: { ignored: ['**/docs/**', '**/public/posters/**'] } },
+}));

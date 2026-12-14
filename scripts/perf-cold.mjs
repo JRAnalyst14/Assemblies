@@ -1,10 +1,12 @@
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const base = process.env.ASSEMBLIES_BASE_PATH ?? '/Assemblies/';
-const remote = process.env.PERF_URL;
-const server = remote ? undefined : await preview({ base, preview: { host: '127.0.0.1', port: 4178, strictPort: true } });
+const check = process.argv.includes('--check');
+const live = process.argv.includes('--live');
+const remote = process.env.PERF_URL ?? (live ? 'https://jranalyst14.github.io/Assemblies/' : undefined);
+const server = remote ? undefined : await preview({ base, preview: { host: '127.0.0.1', port: 0 } });
 const root = new URL(remote ?? server.resolvedUrls.local[0]);
 const browser = await chromium.launch({ channel: process.env.ASSEMBLIES_BROWSER_CHANNEL });
 const pages = {
@@ -13,11 +15,16 @@ const pages = {
   communication: '#isl-fingerspelling-note', fitness: '#push-pull-legs', hashCook: '#south-indian-filter-coffee',
 };
 const report = {};
+const failures = [];
+if (check) pages.canonicalCook = 'south-indian-filter-coffee/';
+const selected = process.env.PERF_PAGE;
+if (selected && !Object.hasOwn(pages, selected)) throw new Error('Unknown PERF_PAGE: ' + selected);
 const output = process.env.PERF_OUTPUT ?? 'test-results/perf';
 await mkdir(output, { recursive: true });
 try {
   for (const [name, path] of Object.entries(pages)) {
-    const context = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
+    if (selected && name !== selected) continue;
+    const context = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block', hasTouch: true });
     try {
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
@@ -45,7 +52,11 @@ try {
         if (item) Object.assign(item, { bytes: encodedDataLength, end: timestamp });
       });
       await page.addInitScript(() => {
-        window.perf = { cls: 0, lcp: 0, fcp: 0, inp: null };
+        window.perf = { cls: 0, lcp: 0, fcp: 0, inp: null, images: [], interactions: [] };
+        document.addEventListener('load', ({ target }) => {
+          if (target instanceof HTMLImageElement && target.getClientRects().length &&
+              getComputedStyle(target).visibility !== 'hidden') window.perf.images.push(target.currentSrc);
+        }, true);
         let session = 0;
         let start = 0;
         let last = 0;
@@ -61,7 +72,12 @@ try {
                 session += entry.value;
                 window.perf.cls = Math.max(window.perf.cls, session);
               }
-              if (type === 'event' && entry.interactionId) window.perf.inp = Math.max(window.perf.inp ?? 0, entry.duration);
+              if (type === 'event' && entry.interactionId && window.placement &&
+                  entry.startTime >= window.placement.start && window.placement.target.contains(entry.target)) {
+                window.perf.inp = Math.max(window.perf.inp ?? 0, entry.duration);
+                window.perf.interactions.push({ name: entry.name, duration: entry.duration,
+                  delay: entry.processingStart - entry.startTime, handler: entry.processingEnd - entry.processingStart });
+              }
               if (type === 'largest-contentful-paint') window.perf.lcp = entry.startTime;
               if (entry.name === 'first-contentful-paint') window.perf.fcp = entry.startTime;
             }
@@ -73,20 +89,41 @@ try {
       const main = page.locator('main');
       await main.getByRole('heading', { level: 1 }).waitFor();
       await page.waitForLoadState('networkidle');
-      const imageUrls = await page.evaluate(() => [...document.images]
+      const lessonId = path.replace(/^#|\/$/g, '');
+      const lesson = name !== 'home' && name !== 'all';
+      if (lesson) await page.locator('#assembly-page:not([data-loading]) #progress').getByText(/^Step 1 of/).waitFor();
+      await page.waitForLoadState('networkidle');
+      const imageUrls = await page.evaluate(() => [...window.perf.images, ...[...document.images]
         .filter((image) => image.getClientRects().length && getComputedStyle(image).visibility !== 'hidden')
-        .map((image) => image.currentSrc || image.src));
-      const data = [...requests.values()];
-      const timing = await page.evaluate(() => ({ ...window.perf, title: document.title }));
-      if (!['home', 'all'].includes(name)) {
-        const part = page.getByRole('button', { name: /^Select / }).first();
-        const slot = page.getByRole('button', { name: /^Step 1 slot/ }).first();
-        if (await part.count() && await slot.count()) {
-          await part.click();
-          await slot.click();
-          await page.waitForTimeout(150);
-          timing.inp = await page.evaluate(() => window.perf.inp);
-        }
+        .map((image) => image.currentSrc || image.src)]);
+      const data = [...requests.values()].map((item) => ({ ...item }));
+      const timing = await page.evaluate(() => {
+        const { images, ...metrics } = window.perf;
+        return { ...metrics, title: document.title, ready: performance.now() };
+      });
+      if (lesson) {
+        const model = JSON.parse(await readFile('content/assemblies/' + lessonId + '.json', 'utf8'));
+        const firstSlot = model.slots.find(({ order }) => order === 1);
+        const partIndex = model.parts.findIndex(({ id }) => id === firstSlot.accepts);
+        const label = model.parts[partIndex].label;
+        const parts = page.locator('#scene button[aria-pressed]');
+        const part = parts.nth(partIndex);
+        const slot = page.getByRole('button', { name: 'Step 1 slot for ' + label, exact: false }).first();
+        const activate = async (target) => {
+          if (await target.evaluate((element) => getComputedStyle(element).pointerEvents === 'none')) {
+            await target.press('Enter');
+          } else await target.tap();
+        };
+        await activate(part);
+        await slot.scrollIntoViewIfNeeded();
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await slot.evaluate((target) => { window.placement = { target, start: performance.now() }; });
+        await activate(slot);
+        await page.waitForTimeout(250);
+        await page.waitForFunction(() => Number(document.querySelector('#tutorial-progress').getAttribute('aria-valuenow')) > 0);
+        Object.assign(timing, await page.evaluate(() => ({
+          inp: window.perf.inp ?? 16, inpBelowObserverThreshold: window.perf.inp === null, interactions: window.perf.interactions,
+        })));
       }
       const chain = (item, previous = new Set()) => {
         if (previous.has(item)) return [];
@@ -101,15 +138,42 @@ try {
         largest: [...data].sort((a, b) => b.bytes - a.bytes).slice(0, 15),
         longestChain: data.map((item) => chain(item)).sort((a, b) => b.length - a.length)[0],
       };
+      const total = Object.values(bytes).reduce((sum, count) => sum + count, 0);
+      const limits = lesson ? { bytes: 450_000, fcp: 3000, lcp: 3500, cls: .1, requests: 30, inp: 200 } :
+        { bytes: 250_000, fcp: 2000, lcp: 2500, cls: .1 };
+      if (check) {
+        for (const [metric, limit] of Object.entries(limits)) {
+          const value = metric === 'bytes' ? total : result[metric];
+          if (value == null || value > limit || ((metric === 'lcp' || metric === 'fcp') && !value)) {
+            failures.push(name + ': ' + metric + ' ' + value + ' exceeds or is missing for budget ' + limit);
+          }
+        }
+        if (result.unusedImages.length) failures.push(name + ': images not displayed: ' + result.unusedImages.join(', '));
+      }
       report[name] = result;
       if (['home', 'cook', 'systems', 'machines'].includes(name)) {
         const start = data[0].start;
+        const duration = Math.max(1, ...(data.map((item) => (item.end ?? item.start) - start)));
         const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-        await writeFile(output + '/' + name + '-waterfall.html', '<!doctype html><meta charset="utf-8"><title>' + name +
-          '</title><h1>' + name + ' cold load</h1><p>Milliseconds from navigation</p>' +
-          data.map((item) => '<p><b>' + Math.round((item.start - start) * 1000) + '–' +
-            Math.round(((item.end ?? item.start) - start) * 1000) + '</b> ' + escape(item.url) + ' (' + item.bytes + ' B)</p>').join(''));
+        const rows = data.map((item) => {
+          const from = item.start - start;
+          const to = (item.end ?? item.start) - start;
+          return '<tr><td>' + escape(item.url) + '</td><td>' + item.bytes + '</td><td>' +
+            Math.round(from * 1000) + '–' + Math.round(to * 1000) + '</td><td><span style="margin-left:' +
+            (from / duration * 100).toFixed(2) + '%;width:' + ((to - from) / duration * 100).toFixed(2) + '%"></span></td></tr>';
+        });
+        await writeFile(output + '/' + name + '-waterfall.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>' +
+          name + ' cold load</title><style>body{font:14px system-ui;margin:2rem;background:#f7f3ea;color:#1f1e24}' +
+          'table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.4rem;border-bottom:1px solid #827a74}' +
+          'td:first-child{overflow-wrap:anywhere}td:last-child{width:30%;background:#eee8db}' +
+          'span{display:block;min-width:2px;height:8px;background:#403586}</style><h1>' + name +
+          ' cold load</h1><table><thead><tr><th>Request</th><th>Bytes</th><th>Time (ms)</th><th>Waterfall</th></tr></thead>' +
+          '<tbody>' + rows.join('') + '</tbody></table></html>');
+
       }
+      if (check && lesson && ['stack', 'exploded', 'handshape'].includes(
+        JSON.parse(await readFile('content/assemblies/' + lessonId + '.json', 'utf8')).layout) &&
+        data.some(({ url }) => /\/assets\/scene-.*\.js$/.test(url))) failures.push(name + ': requested Pixi on a DOM-only lesson');
       console.log(name, result.title, result.requests, Object.values(bytes).reduce((a, b) => a + b, 0), result.fcp, result.lcp, result.cls, result.inp);
     } finally {
       await context.close();
@@ -119,5 +183,11 @@ try {
   await browser.close();
   await server?.close();
   await writeFile(output + '/results.json', JSON.stringify(report, null, 2));
+}
+
+
+if (failures.length) {
+  console.error(failures.join('\n'));
+  process.exitCode = 1;
 }
 

@@ -24,3 +24,12 @@ jobs:
       - run: npm run check:git
       - run: npm run check:generated
       - run: npm run check:contrast
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run perf:budget
+      - run: npm run test:perf-shell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cold-load-profile
+          path: test-results/perf/

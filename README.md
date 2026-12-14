@@ -36,3 +36,9 @@ To reproduce the design audit, run `npm run build` followed by `npm run review:s
 Run `npm run dev` and open `/dev/handshapes` to check the diagrams, source references, and review notes. Run `npm run review:handshapes` to regenerate `docs/review/handshapes-asl.png`. The review route is only available on the development server.
 
 Use `npm run validate:preview` for draft lessons. Production validation and `npm run build` require every handshape used in a lesson to have `approved` status in `content/handshapes/asl.json`.
+
+## Cold-load performance
+
+Run `npm run build` and `npm run perf:cold` for a fresh 360 × 800 Chromium profile on Slow 4G and 4× CPU throttling. Run `npm run perf:budget` to enforce the preview budgets, or `npm run perf:live` after a GitHub Pages deploy to check the public URL. Install the browser with `npx playwright install chromium`. Set `PERF_URL` to profile a different deployment and `PERF_OUTPUT` to change where the JSON and waterfalls are saved.
+
+The preview profile uses `/Assemblies/` by default. See [hosting](docs/HOSTING.md) for the base path setting and [performance budgets](docs/perf/budget.md) for methodology and results.

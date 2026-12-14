@@ -38,7 +38,10 @@
     "test:browser:home-polish": "node scripts/test-home-polish.mjs",
     "review:home-polish": "node scripts/test-home-polish.mjs --review",
     "preview": "vite preview",
-    "perf:cold": "node scripts/perf-cold.mjs"
+    "perf:cold": "node scripts/perf-cold.mjs",
+    "perf:live": "node scripts/perf-cold.mjs --live --check",
+    "perf:budget": "node scripts/perf-cold.mjs --check",
+    "test:perf-shell": "node scripts/test-perf-shell.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

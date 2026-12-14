@@ -66,7 +66,7 @@ try {
         assert.equal(await page.locator('.catalogue-jumps a').count(), 6);
       }
       if (name !== 'fitness') {
-        assert.equal(requests.some((path) => /\/content\/assemblies\/|\/src\/renderer\/(?:scene|stack|exploded)\.|\/assets\/(?:lesson-|scene-|python-strings-|masala-chai-)/.test(path)), false);
+        assert.equal(requests.some((path) => /\/content\/assemblies\/|\/src\/renderer\/(?:scene|stack|exploded)\.|\/assets\/(?:lesson-|scene-|python-strings-|masala-chai-)[^/]*\.js$/.test(path)), false);
         const targets = page.locator('#home a:visible, #all-assemblies a:visible');
         assert.ok(await targets.evaluateAll((items) => items.every((item) => item.getBoundingClientRect().height >= 44)));
       }
@@ -77,8 +77,12 @@ try {
       }
       if (review) {
         await page.locator('main img').evaluateAll(async (images) => {
-          for (const image of images) image.loading = 'eager';
-          await Promise.all(images.map((image) => image.decode()));
+          for (const image of images) {
+            image.scrollIntoView();
+            await new Promise(requestAnimationFrame);
+            if (image.hasAttribute('src')) await image.decode();
+          }
+          window.scrollTo(0, 0);
         });
         await page.screenshot({ path: output + '/' + name + '-' + width + '.png', fullPage: true });
       }

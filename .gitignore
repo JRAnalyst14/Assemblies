@@ -2,3 +2,4 @@ node_modules/
 dist/
 spike/
 test-results/review-sweep/
+test-results/perf*/

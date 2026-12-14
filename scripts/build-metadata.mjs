@@ -7,6 +7,7 @@ import { routeMetadata, routeUrl } from '../src/ui/metadata.ts';
 
 const dist = resolve(process.argv[2] ?? 'dist');
 const base = new URL(process.env.VITE_SHARE_PAGE_URL ?? 'https://jranalyst14.github.io/Assemblies/');
+if (process.env.ASSEMBLIES_BASE_PATH) base.pathname = process.env.ASSEMBLIES_BASE_PATH;
 if (!base.pathname.endsWith('/')) base.pathname += '/';
 const content = 'content/assemblies';
 const assemblies = await Promise.all((await readdir(content)).filter((path) => path.endsWith('.json'))
@@ -89,12 +90,12 @@ const paint = firstPaint(assemblies, await readManifest('posters.json'), await r
 const fonts = (await readdir(join(dist, 'assets'))).filter((file) => /^manrope-latin-(400|700)-normal-.*\.woff2$/.test(file));
 const fontPreloads = fonts.map((font) => '<link rel="preload" href="./assets/' + font +
   '" as="font" type="font/woff2" crossorigin>').join('');
-shell = paint.prepare(shell).replace('<!-- first-paint -->', paint.script);
+shell = paint.prepare(shell).replace('<!-- first-paint -->', () => paint.script);
 const socialIndex = '<script type="application/json" id="social-images">' + json(socialImages) + '</script>';
 await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
-  let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route) + socialIndex + fontPreloads + paint.preloadScript);
+  let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.preloadScript);
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
       'document.querySelector("base").href = root.href;' +
@@ -127,3 +128,12 @@ if (routes.has('fitness')) {
 // Development originals are copied by Vite and replaced by hashed production assets.
 await Promise.all(['posters', 'favicon.svg', 'og-image.png'].map((path) =>
   rm(join(dist, path), { recursive: true, force: true })));
+
+const roots = [...new Set(['/', base.pathname])];
+const cacheRules = roots.flatMap((root) => [
+  [root + 'assets/*', 'public, max-age=31536000, immutable'],
+  ...['', '*.html', '*/index.html', 'sitemap.xml', 'robots.txt', ...[...routes.keys()].filter(Boolean).map((id) => id + '/')]
+    .map((path) => [root + path, 'no-cache']),
+]);
+await writeFile(join(dist, '_headers'), cacheRules.map(([path, value]) => path + '\n  Cache-Control: ' + value).join('\n\n') + '\n');
+await rm(join(dist, '.vite'), { recursive: true, force: true });

@@ -57,8 +57,13 @@ export function firstPaint(assemblies, posters, manifest, escape, json) {
     },
     forRoute(shell, id) {
       const lesson = entries[id];
+      if (!id) return shell.replace('id="home" aria-labelledby="home-title" hidden', 'id="home" aria-labelledby="home-title"');
       if (!lesson) return shell;
-      return shell.replace('<h1 id="title" tabindex="-1">Assemblies</h1>',
+      return shell.replace('id="assembly-page" aria-labelledby="title" hidden', 'id="assembly-page" aria-labelledby="title" data-loading')
+        .replace('<div id="stage-placeholder" aria-hidden="true"></div>', '<div id="stage-placeholder" aria-hidden="true">' +
+          (lesson.poster ? '<noscript><img alt="" width="480" height="260" src="./' + escape(lesson.poster) + '"></noscript>' : '') +
+          '</div>')
+        .replace('<h1 id="title" tabindex="-1">Assemblies</h1>',
         '<h1 id="title" tabindex="-1">' + escape(lesson.title) + '</h1>')
         .replace('<p id="tutorial-summary" hidden></p>', '<p id="tutorial-summary"' +
           (lesson.summary ? '' : ' hidden') + '>' + escape(lesson.summary ?? '') + '</p>');
@@ -90,6 +95,8 @@ function boot() {
   const hash = location.hash.slice(1).split('/')[0];
   const id = Object.hasOwn(data.aliases, hash) ? data.aliases[hash] : hash;
   const lesson = Object.hasOwn(data.entries, id) ? data.entries[id] : undefined;
+  document.getElementById('home').hidden = !!id;
+  document.getElementById('assembly-page').hidden = !lesson;
   if (lesson) {
     const main = document.querySelector('main');
     main.dataset.route = 'assembly';
@@ -130,7 +137,7 @@ function boot() {
       image.alt = '';
       image.decoding = 'async';
       image.src = lesson.poster;
-      document.getElementById('stage-placeholder').append(image);
+      document.getElementById('stage-placeholder').replaceChildren(image);
     }
     const assembly = document.getElementById('assembly-page');
     assembly.dataset.loading = '';
