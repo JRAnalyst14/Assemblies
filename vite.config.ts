@@ -79,4 +79,4 @@ function catalogue(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [catalogue()], server: { watch: { ignored: ['**/docs/**', '**/public/posters/**'] } } });
+export default defineConfig({ build: { manifest: true }, plugins: [catalogue()], server: { watch: { ignored: ['**/docs/**', '**/public/posters/**'] } } });

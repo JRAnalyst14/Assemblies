@@ -62,7 +62,17 @@ export async function start(assembly: Assembly, complete: () => void, setProgres
     assembly.layout === 'stack' || assembly.layout === 'handshape' || assembly.timelineStyle ? createStack(host, assembly,
     assembly.artworkRef ? validateArtwork(await loadLessonArtwork(assembly.artworkRef)) : undefined,
     select, placeSelection, attempt) : undefined;
-  const renderer = stack ? undefined : (await Promise.all([import('../renderer/scene'), document.fonts.load('1rem Manrope')]))[0];
+  // Two frames give the title and static poster a paint opportunity before canvas work.
+  if (!stack && document.visibilityState === 'visible') {
+    await new Promise<void>((resolve) => {
+      const timeout = window.setTimeout(resolve, 100);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        clearTimeout(timeout);
+        resolve();
+      }));
+    });
+  }
+  const renderer = stack ? undefined : await import('../renderer/scene');
   if (renderer) host.style.setProperty('--bench-height', `${100 * (1 - renderer.stageRatio) * height / width}%`);
   const surface = assembly.diagram ? document.createElement('div') : host;
   if (assembly.diagram) {

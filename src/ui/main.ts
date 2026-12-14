@@ -110,6 +110,13 @@ function mountRouter() {
     announcement.textContent = heading.textContent;
   }
 
+  const placeholder = document.querySelector('#stage-placeholder')!;
+  const initialId = canonicalAssemblyId(location.hash.slice(1).split('/')[0]);
+  const initialAssembly = byId.get(initialId);
+  const loadLesson = (assembly: (typeof assemblies)[number]) =>
+    Promise.all([modules['../../content/assemblies/' + assembly.file](), import('./lesson')]);
+  const initialLoad = initialAssembly && loadLesson(initialAssembly);
+  let firstNavigation = true;
   let current: string | undefined;
   let dispose: (() => void) | undefined;
   let pending = Promise.resolve();
@@ -150,6 +157,8 @@ function mountRouter() {
       assemblyPage.hidden = !assembly;
       roadmap.hidden = true;
       renderBreadcrumbs(route ? [['', '← All sections']] : []);
+      if (!firstNavigation || assembly !== initialAssembly) placeholder.replaceChildren();
+      firstNavigation = false;
       if (assembly) {
         const lessonSeries = assembly.series ? groups.get(assembly.series.id) : undefined;
         const setProgress = populateHeader(assembly, lessonSeries);
@@ -159,7 +168,7 @@ function mountRouter() {
         title.textContent = assembly.title;
         focusHeading(title);
         assemblyPage.dataset.loading = '';
-        const [lesson, { start }] = await Promise.all([modules['../../content/assemblies/' + assembly.file](), import('./lesson')]);
+        const [lesson, { start }] = await (assembly === initialAssembly && initialLoad ? initialLoad : loadLesson(assembly));
         if (import.meta.env.DEV || import.meta.env.MODE === 'preview') {
           const [{ validateAssembly }, { validateHandshapeLessons }, { artworkId }, { loadLessonArtwork }] = await Promise.all([
             import('../engine/validate'), import('../engine/handshapes'), import('../engine/artwork'), import('./lesson-artwork'),
@@ -174,6 +183,7 @@ function mountRouter() {
           rememberCompletion(storage, assembly.id);
         }, setProgress, feedback, lessonSeries, byId.get(lesson.nextLesson ?? ''),
           lesson.layout === 'exploded' ? drafts : undefined, byId.get(lesson.relatedLesson ?? ''));
+        placeholder.replaceChildren();
         delete assemblyPage.dataset.loading;
       } else if (series) {
         const parent = findSection(series.lessons[0].section)!;

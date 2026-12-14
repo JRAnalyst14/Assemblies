@@ -88,6 +88,9 @@ export function mountHome(
   const sectionCards = home.querySelector('#section-cards')!;
   const hero = home.querySelector<HTMLElement>('#hero-preview')!;
   const featuredSection = home.querySelector<HTMLElement>('#home-featured')!;
+  continueCards.replaceChildren();
+  sectionCards.replaceChildren();
+  hero.replaceChildren();
   const nextLessons = selectContinuations(groups.values(), completed,
     assemblies.filter(({ section }) => ['systems', 'machines', 'communication'].includes(section)));
   for (const next of assemblies) {

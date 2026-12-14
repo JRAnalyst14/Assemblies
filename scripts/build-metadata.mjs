@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
+import { firstPaint } from './first-paint.mjs';
 import { hashedAsset } from './build-images.mjs';
 import { routeMetadata, routeUrl } from '../src/ui/metadata.ts';
 
@@ -83,11 +84,17 @@ for (const [name, path] of Object.entries({
   shell = shell.replace('./' + name, './' + path);
 }
 const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
+const readManifest = (name) => readFile(join(dist, '.vite', name), 'utf8').then(JSON.parse);
+const paint = firstPaint(assemblies, await readManifest('posters.json'), await readManifest('manifest.json'), escape, json);
+const fonts = (await readdir(join(dist, 'assets'))).filter((file) => /^manrope-latin-(400|700)-normal-.*\.woff2$/.test(file));
+const fontPreloads = fonts.map((font) => '<link rel="preload" href="./assets/' + font +
+  '" as="font" type="font/woff2" crossorigin>').join('');
+shell = paint.prepare(shell).replace('<!-- first-paint -->', paint.script);
 const socialIndex = '<script type="application/json" id="social-images">' + json(socialImages) + '</script>';
 await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
-  let html = shell.replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route) + socialIndex);
+  let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route) + socialIndex + fontPreloads + paint.preloadScript);
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
       'document.querySelector("base").href = root.href;' +
