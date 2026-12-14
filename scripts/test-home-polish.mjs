@@ -29,8 +29,9 @@ try {
     for (const id of ['all', 'fitness']) {
       const html = await fetch(root + id + '/').then((response) => response.text());
       assert.match(html, new RegExp('<link rel="canonical" href="[^\"]+/' + id + '/"'));
-      assert.match(html, new RegExp('<meta property="og:image" content="[^\"]+/og/' + id + '\\.png"'));
-      assert.equal((await fetch(root + 'og/' + id + '.png')).status, 200);
+      const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+      assert.match(new URL(image).pathname, new RegExp('/assets/og-' + id + '-[a-f0-9]{12}\\.png$'));
+      assert.equal((await fetch(root + 'assets/' + new URL(image).pathname.split('/').at(-1))).status, 200);
     }
   }
   for (const width of [390, 768, 1280, 1536]) {

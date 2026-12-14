@@ -1,7 +1,8 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
-import { routeMetadata, routeImage, routeUrl } from '../src/ui/metadata.ts';
+import { hashedAsset } from './build-images.mjs';
+import { routeMetadata, routeUrl } from '../src/ui/metadata.ts';
 
 const dist = resolve(process.argv[2] ?? 'dist');
 const base = new URL(process.env.VITE_SHARE_PAGE_URL ?? 'https://jranalyst14.github.io/Assemblies/');
@@ -10,7 +11,7 @@ const content = 'content/assemblies';
 const assemblies = await Promise.all((await readdir(content)).filter((path) => path.endsWith('.json'))
   .map(async (path) => JSON.parse(await readFile(join(content, path), 'utf8'))));
 const routes = routeMetadata(assemblies);
-const shell = await readFile(join(dist, 'index.html'), 'utf8');
+let shell = await readFile(join(dist, 'index.html'), 'utf8');
 const tokens = await readFile('src/ui/design-tokens.css', 'utf8');
 const color = (name) => tokens.match(new RegExp('--' + name + ':\\s*(#[\\da-f]{6})', 'i'))?.[1];
 const paper = color('paper');
@@ -20,7 +21,7 @@ const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<',
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 function metadata(route) {
-  const image = routeImage(base, route.image).href;
+  const image = new URL(socialImages[route.image], base).href;
   const canonical = routeUrl(base, route.id).href;
   const social = { title: route.title, description: route.description, image, 'image:alt': route.title };
   return '<title>' + escape(route.title) + '</title>\n' +
@@ -54,20 +55,46 @@ function ogImage(route) {
       '" font-family="sans-serif" font-weight="bold" font-size="' + size + '">' + escape(line) + '</text>').join('') + '</svg>';
 }
 
-await mkdir(join(dist, 'og'), { recursive: true });
+async function emit(name, extension, bytes) {
+  const path = hashedAsset(name, extension, bytes);
+  await writeFile(join(dist, path), bytes);
+  return path;
+}
+
+const socialImages = Object.fromEntries(await Promise.all([...routes.values()].map(async (route) => [
+  route.image, await emit('og-' + route.image, 'png', new Resvg(ogImage(route)).render().asPng()),
+])));
+const icon = await readFile(join(dist, 'favicon.svg'), 'utf8');
+const icons = Object.fromEntries(await Promise.all([['favicon-32', 32], ['apple-touch-icon', 180],
+  ['icon-192', 192], ['icon-512', 512]].map(async ([name, size]) => [name,
+  await emit(name, 'png', new Resvg(icon, { fitTo: { mode: 'width', value: size } }).render().asPng()),
+])));
+icons.favicon = await emit('favicon', 'svg', icon);
+const manifest = await emit('manifest', 'webmanifest', JSON.stringify({
+  name: 'Assemblies', short_name: 'Assemblies', start_url: '../', scope: '../', display: 'standalone',
+  theme_color: paper, background_color: paper,
+  icons: [192, 512].map((size) => ({ src: icons['icon-' + size].split('/').at(-1),
+    sizes: size + 'x' + size, type: 'image/png' })),
+}));
+for (const [name, path] of Object.entries({
+  'favicon.svg': icons.favicon, 'favicon-32.png': icons['favicon-32'],
+  'apple-touch-icon.png': icons['apple-touch-icon'], 'manifest.webmanifest': manifest,
+})) {
+  shell = shell.replace('./' + name, './' + path);
+}
+const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
+const socialIndex = '<script type="application/json" id="social-images">' + json(socialImages) + '</script>';
 await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
-  let html = shell.replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route));
+  let html = shell.replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, metadata(route) + socialIndex);
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
-      'root.hash = location.hash || ' + JSON.stringify(route.id) + '; history.replaceState(history.state, "", root);';
+      'document.querySelector("base").href = root.href;' +
+      'root.hash = location.hash || ' + json(route.id) + '; history.replaceState(history.state, "", root);';
     html = html.replace('<title>', '<base href="../"><script>' + enter + '</script><title>');
   }
-  await Promise.all([
-    writeFile(join(folder, 'index.html'), html),
-    writeFile(join(dist, 'og', route.image + '.png'), new Resvg(ogImage(route)).render().asPng()),
-  ]);
+  await writeFile(join(folder, 'index.html'), html);
 }));
 await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
@@ -90,11 +117,6 @@ if (routes.has('fitness')) {
     '<script>const target = new URL("../fitness/", location.href); target.search = location.search;' +
     'target.hash = location.hash; location.replace(target);</script><a href="../fitness/">Fitness</a></html>');
 }
-const icon = await readFile(join(dist, 'favicon.svg'), 'utf8');
-await Promise.all([['favicon-32.png', 32], ['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]]
-  .map(([name, size]) => writeFile(join(dist, name), new Resvg(icon, { fitTo: { mode: 'width', value: size } }).render().asPng())));
-await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({
-  name: 'Assemblies', short_name: 'Assemblies', start_url: './', scope: './', display: 'standalone',
-  theme_color: paper, background_color: paper,
-  icons: [192, 512].map((size) => ({ src: 'icon-' + size + '.png', sizes: size + 'x' + size, type: 'image/png' })),
-}, null, 2));
+// Development originals are copied by Vite and replaced by hashed production assets.
+await Promise.all(['posters', 'favicon.svg', 'og-image.png'].map((path) =>
+  rm(join(dist, path), { recursive: true, force: true })));

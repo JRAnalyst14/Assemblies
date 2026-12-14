@@ -40,10 +40,10 @@ export function routeImage(base: URL, image: string) {
   return new URL('og/' + encodeURIComponent(image) + '.png', base);
 }
 
-export function applyMetadata(route: RouteMetadata, base: URL) {
+export function applyMetadata(route: RouteMetadata, base: URL, images: Readonly<Record<string, string>>) {
   document.title = route.title;
   const url = routeUrl(base, route.id).href;
-  const image = routeImage(base, route.image).href;
+  const image = images[route.image] ? new URL(images[route.image], base).href : routeImage(base, route.image).href;
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', url);
   for (const [key, value] of Object.entries({
     description: route.description, 'og:title': route.title, 'og:description': route.description,

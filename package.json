@@ -53,6 +53,7 @@
     "axe-core": "^4.14.1",
     "lighthouse": "^13.8.0",
     "playwright": "^1.58.0",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vite": "^8.0.0",
     "vitest": "^4.0.0"

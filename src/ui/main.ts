@@ -63,6 +63,7 @@ function mountRouter() {
   const modules = import.meta.glob<Assembly>('../../content/assemblies/*.json', { import: 'default' });
   const groups = groupSeries(assemblies);
   const metadata = routeMetadata(assemblies);
+  const images: Record<string, string> = JSON.parse(document.querySelector('#social-images')?.textContent ?? '{}');
   const site = new URL(publishedSite ?? './', location.href);
   const byId = new Map(assemblies.map((assembly) => [assembly.id, assembly]));
   const closeSearch = mountSearch([
@@ -139,7 +140,7 @@ function mountRouter() {
       dispose = undefined;
       current = undefined;
       const routeTitle = (assembly ?? series ?? section)?.title ?? (all ? 'All assemblies' : '');
-      applyMetadata(metadata.get(route)!, site);
+      applyMetadata(metadata.get(route)!, site, images);
       main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : 'home';
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';

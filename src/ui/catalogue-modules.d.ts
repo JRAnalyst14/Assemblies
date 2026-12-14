@@ -8,3 +8,8 @@ declare module 'virtual:lesson-previews' {
   const previews: import('./catalogue-data').PreviewAssembly[];
   export default previews;
 }
+
+declare module 'virtual:poster-sizes' {
+  const sizes: Readonly<Record<string, string>>;
+  export default sizes;
+}
