@@ -103,6 +103,8 @@ await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
   let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.catalogue);
+  if (route.id === 'profile') html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
+    .replace('id="profile-page" class="site-page" hidden', 'id="profile-page" class="site-page"');
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
       'document.querySelector("base").href = root.href;' +
@@ -121,7 +123,7 @@ await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><head><m
   '<h1>Page not found</h1><p><a href="' + escape(base.pathname) + '">Back to Assemblies</a></p></main></body></html>');
 await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  [...routes.keys()].map((id) => '<url><loc>' + escape(routeUrl(base, id).href) + '</loc></url>').join('') + '</urlset>\n');
+  [...routes.keys()].filter((id) => id !== 'profile').map((id) => '<url><loc>' + escape(routeUrl(base, id).href) + '</loc></url>').join('') + '</urlset>\n');
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', base) + '\n');
 if (routes.has('fitness')) {
   const legacy = join(dist, 'move');

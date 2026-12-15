@@ -14,6 +14,7 @@ interface RouteMetadata {
 export function routeMetadata(assemblies: readonly LessonListing[]) {
   const routes = new Map<string, RouteMetadata>([
     ['', { id: '', title: 'Assemblies', description: homeDescription, image: 'home', accent: '#AD4938' }],
+    ['profile', { id: 'profile', title: 'Profile · Assemblies', description: 'Manage your local profile and lesson progress.', image: 'profile', accent: '#403586' }],
     ['all', { id: 'all', title: 'All assemblies · Assemblies',
       description: 'Browse every hands-on lesson in Assemblies, grouped by section.', image: 'all', accent: '#403586' }],
   ]);

@@ -1,7 +1,7 @@
 import { findSection, sections } from '../engine/sections';
 import { mountProgressBar } from './progress';
 import { assemblyAliases, canonicalAssemblyId } from './assembly-aliases';
-import { readCompleted, rememberCompletion } from './completion';
+import { createProgressStore } from './profile-store';
 import { connectFeedback } from './feedback';
 import { lessonCount, mountHome } from './home';
 import { mountSearch } from './search';
@@ -79,7 +79,8 @@ function mountRouter() {
   } catch {
     // Completion memory still works for the current visit.
   }
-  const completed = readCompleted(storage);
+  const profile = createProgressStore(storage);
+  const completed = profile.completed;
   const main = document.querySelector('main')!;
   document.querySelector('.skip-link')!.addEventListener('click', (event) => {
     event.preventDefault();
@@ -87,6 +88,7 @@ function mountRouter() {
   });
   const home = document.querySelector<HTMLElement>('#home')!;
   const homeTitle = document.querySelector<HTMLHeadingElement>('#home-title')!;
+  const profilePage = document.querySelector<HTMLElement>('#profile-page')!;
   const catalogue = document.querySelector<HTMLElement>('#all-assemblies')!;
   const catalogueTitle = document.querySelector<HTMLHeadingElement>('#catalogue-title')!;
   const gallery = document.querySelector<HTMLElement>('#gallery')!;
@@ -128,7 +130,7 @@ function mountRouter() {
       const series = groups.get(id);
       const section = metadata.has(id) ? findSection(id) : undefined;
       const all = id === 'all';
-      const route = assembly || series || section || all ? id : '';
+      const route = assembly || series || section || all || id === 'profile' ? id : '';
       function focusCatalogue() {
         const target = jump && document.getElementById('catalogue-' + jump);
         if (target && catalogue.contains(target)) {
@@ -152,6 +154,7 @@ function mountRouter() {
       main.dataset.language = assembly?.language ?? '';
       if (!firstNavigation || assembly !== initialAssembly) delete main.dataset.stageShape;
       home.hidden = !!route;
+      profilePage.hidden = id !== 'profile';
       catalogue.hidden = true;
       gallery.hidden = true;
       assemblyPage.hidden = !assembly;
@@ -159,7 +162,11 @@ function mountRouter() {
       renderBreadcrumbs(route ? [['', '← All sections']] : []);
       if (!firstNavigation || assembly !== initialAssembly) placeholder.replaceChildren();
       firstNavigation = false;
-      if (assembly) {
+      if (id === 'profile') {
+        const { mountProfile } = await import('./profile');
+        dispose = mountProfile(profilePage.querySelector('div')!, profile, assemblies);
+        focusHeading(profilePage.querySelector('h1')!);
+      } else if (assembly) {
         const lessonSeries = assembly.series ? groups.get(assembly.series.id) : undefined;
         const setProgress = populateHeader(assembly, lessonSeries);
         setProgress(0);
@@ -179,8 +186,7 @@ function mountRouter() {
           validateHandshapeLessons([lesson], true);
         }
         dispose = await start(lesson, () => {
-          completed.add(assembly.id);
-          rememberCompletion(storage, assembly.id);
+          profile.complete(assembly.id);
         }, setProgress, feedback, lessonSeries, byId.get(lesson.nextLesson ?? ''),
           lesson.layout === 'exploded' ? drafts : undefined, byId.get(lesson.relatedLesson ?? ''));
         placeholder.replaceChildren();
@@ -226,7 +232,7 @@ function mountRouter() {
       current = route;
     }).catch(showLoadError);
   }
-  if (import.meta.env.DEV && /^\/(?:fitness|all)\/?$/.test(location.pathname)) {
+  if (import.meta.env.DEV && /^\/(?:fitness|all|profile)\/?$/.test(location.pathname)) {
     const route = location.pathname.split('/')[1];
     history.replaceState(history.state, '', '/' + location.search + (location.hash || '#' + route));
   }

@@ -1,3 +1,4 @@
+import { storageKeys } from '../src/ui/storage-keys.ts';
 import { sections } from '../src/engine/sections.ts';
 import { assemblyAliases } from '../src/ui/assembly-aliases.ts';
 import { groupSeries } from '../src/ui/series-grouping.ts';
@@ -23,7 +24,7 @@ export function firstPaint(assemblies, posters, escape, json) {
         !['systems', 'machines', 'communication'].includes(lesson.section)) return [];
     return [[sections.find(({ id }) => id === lesson.section).title, lesson.id, project(next)]];
   });
-  const data = json({ entries, series, chains, aliases: Object.fromEntries(assemblyAliases) });
+  const data = json({ storageKeys, entries, series, chains, aliases: Object.fromEntries(assemblyAliases) });
   const featured = sorted.find(({ featured }) => featured);
   const cards = sections.map(({ id, title, description }) => {
     const built = sorted.filter(({ section }) => section === id);
@@ -82,6 +83,7 @@ function boot() {
   const id = Object.hasOwn(data.aliases, hash) ? data.aliases[hash] : hash;
   const lesson = Object.hasOwn(data.entries, id) ? data.entries[id] : undefined;
   document.getElementById('home').hidden = !!id;
+  document.getElementById('profile-page').hidden = id !== 'profile';
   document.getElementById('assembly-page').hidden = !lesson;
   if (lesson) {
     const main = document.querySelector('main');
@@ -136,7 +138,9 @@ function boot() {
   if (id) return;
   let saved = [];
   try {
-    const value = JSON.parse(localStorage.getItem('assemblies.completed'));
+    const profile = JSON.parse(localStorage.getItem(data.storageKeys.progress));
+    const value = profile?.version === 1 && profile.completed && typeof profile.completed === 'object'
+      ? Object.keys(profile.completed) : JSON.parse(localStorage.getItem(data.storageKeys.legacyProgress));
     if (Array.isArray(value)) saved = value.filter((id) => typeof id === 'string')
       .map((id) => Object.hasOwn(data.aliases, id) ? data.aliases[id] : id);
   } catch {

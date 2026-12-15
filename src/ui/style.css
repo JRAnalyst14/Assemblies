@@ -1571,3 +1571,14 @@ main[data-route="assembly"], main[data-route="all"] {
     --initial-stage-height: calc(min(100vw - 50px, 360px) * 520 / 360 + 252px);
   }
 }
+@media (max-width: 40rem) {
+  .page-header nav { gap: var(--space-8); }
+}
+.site-page { max-width: 54rem; margin-inline: auto; }
+.site-page > :is(p,div) { margin-block: var(--space-16); }
+.profile-controls :is(input,button), .site-page :is(button,input) { font: inherit; min-block-size: 44px; max-width: 100%; }
+.profile-controls fieldset { margin-block: var(--space-16); border: var(--border-thin) solid var(--line); }
+.profile-controls fieldset label { display: inline-flex; gap: var(--space-4); align-items: center; padding-inline-end: var(--space-8); }
+.profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+.profile-actions label { display: grid; }
+.profile-controls dialog { max-width: min(28rem, 90vw); background: var(--paper); color: var(--ink); border-radius: var(--radius); }

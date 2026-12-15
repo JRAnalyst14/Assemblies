@@ -1,4 +1,5 @@
-const storageKey = 'assemblies.feedback';
+import { storageKeys } from './storage-keys';
+const storageKey = storageKeys.feedback;
 
 export function connectFeedback(button: HTMLButtonElement) {
   let enabled = true;

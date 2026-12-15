@@ -1,6 +1,7 @@
 import { canonicalAssemblyId } from './assembly-aliases';
 
-export const completionKey = 'assemblies.completed';
+import { storageKeys } from './storage-keys';
+export const completionKey: string = storageKeys.legacyProgress;
 
 type CompletionStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
