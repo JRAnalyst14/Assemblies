@@ -1,3 +1,4 @@
+import about from '../../content/about.json' with { type: 'json' };
 import { storedData } from './storage-keys.ts';
 
 const repo = 'https://github.com/JRAnalyst14/Assemblies';
@@ -37,7 +38,21 @@ export const sitePages: Record<string, { title: string; description: string; bod
       '.</p><h2>Make a change</h2><p>Read the ' + link('contributor guide', repo + '/blob/main/CONTRIBUTING.md') + ' to get started.</p>',
   },
 };
+const escape = (text: string) => text.replace(/[&<>"']/g, (character) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
+const links = about.links as { name: string; url: string }[];
+function validLink(url: string) {
+  try { return ['https:', 'http:'].includes(new URL(url).protocol); } catch { return false; }
+}
+export const aboutReady = [about.name, about.role, about.bio, about.whyIBuiltIt, about.howIUsedCodex]
+  .every((value) => typeof value === 'string' && value.trim()) && links.length > 0 &&
+  links.every(({ name, url }) => typeof name === 'string' && name.trim() && validLink(url));
+if (aboutReady) sitePages.about = {
+  title: 'About', description: about.bio,
+  body: [about.name, about.role, about.whyIBuiltIt, about.howIUsedCodex].map((value) => '<p>' + escape(value) + '</p>').join('') +
+    '<ul>' + links.map(({ name, url }) => '<li>' + link(escape(name), escape(url)) + '</li>').join('') + '</ul>',
+};
 export function sitePageMarkup(id: string) {
   const page = sitePages[id];
-  return page ? '<h1 tabindex="-1">' + page.title + '</h1><p>' + page.description + '</p><div>' + page.body + '</div>' : '';
+  return page ? '<h1 tabindex="-1">' + page.title + '</h1><p>' + escape(page.description) + '</p><div>' + page.body + '</div>' : '';
 }

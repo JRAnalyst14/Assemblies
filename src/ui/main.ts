@@ -240,7 +240,7 @@ function mountRouter() {
       current = route;
     }).catch(showLoadError);
   }
-  if (import.meta.env.DEV && /^\/(?:fitness|all|profile|faq|privacy|contribute)\/?$/.test(location.pathname)) {
+  if (import.meta.env.DEV && /^\/(?:fitness|all|profile|faq|privacy|contribute|about)\/?$/.test(location.pathname)) {
     const route = location.pathname.split('/')[1];
     history.replaceState(history.state, '', '/' + location.search + (location.hash || '#' + route));
   }

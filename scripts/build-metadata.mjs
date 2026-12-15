@@ -1,4 +1,4 @@
-import { sitePageMarkup, sitePages } from '../src/ui/site-pages.ts';
+import { aboutReady, sitePageMarkup, sitePages } from '../src/ui/site-pages.ts';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
@@ -14,6 +14,7 @@ const content = 'content/assemblies';
 const assemblies = await Promise.all((await readdir(content)).filter((path) => path.endsWith('.json'))
   .map(async (path) => JSON.parse(await readFile(join(content, path), 'utf8'))));
 const routes = routeMetadata(assemblies);
+if (!aboutReady) console.warn('About is unpublished until content/about.json is complete.');
 let shell = await readFile(join(dist, 'index.html'), 'utf8');
 const tokens = await readFile('src/ui/design-tokens.css', 'utf8');
 const color = (name) => tokens.match(new RegExp('--' + name + ':\\s*(#[\\da-f]{6})', 'i'))?.[1];
