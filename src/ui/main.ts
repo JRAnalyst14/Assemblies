@@ -1,3 +1,4 @@
+import { sitePages, sitePageMarkup } from './site-pages';
 import { findSection, sections } from '../engine/sections';
 import { mountProgressBar } from './progress';
 import { assemblyAliases, canonicalAssemblyId } from './assembly-aliases';
@@ -88,6 +89,7 @@ function mountRouter() {
   });
   const home = document.querySelector<HTMLElement>('#home')!;
   const homeTitle = document.querySelector<HTMLHeadingElement>('#home-title')!;
+  const sitePage = document.querySelector<HTMLElement>('#site-page')!;
   const profilePage = document.querySelector<HTMLElement>('#profile-page')!;
   const catalogue = document.querySelector<HTMLElement>('#all-assemblies')!;
   const catalogueTitle = document.querySelector<HTMLHeadingElement>('#catalogue-title')!;
@@ -129,8 +131,9 @@ function mountRouter() {
       const assembly = byId.get(id);
       const series = groups.get(id);
       const section = metadata.has(id) ? findSection(id) : undefined;
+      const info = Object.hasOwn(sitePages, id);
       const all = id === 'all';
-      const route = assembly || series || section || all || id === 'profile' ? id : '';
+      const route = assembly || series || section || all || info || id === 'profile' ? id : '';
       function focusCatalogue() {
         const target = jump && document.getElementById('catalogue-' + jump);
         if (target && catalogue.contains(target)) {
@@ -149,11 +152,12 @@ function mountRouter() {
       current = undefined;
       const routeTitle = (assembly ?? series ?? section)?.title ?? (all ? 'All assemblies' : '');
       applyMetadata(metadata.get(route)!, site, images);
-      main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : 'home';
+      main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : info || id === 'profile' ? 'info' : 'home';
       main.dataset.layout = assembly?.layout ?? '';
       main.dataset.language = assembly?.language ?? '';
       if (!firstNavigation || assembly !== initialAssembly) delete main.dataset.stageShape;
       home.hidden = !!route;
+      sitePage.hidden = !info;
       profilePage.hidden = id !== 'profile';
       catalogue.hidden = true;
       gallery.hidden = true;
@@ -162,7 +166,11 @@ function mountRouter() {
       renderBreadcrumbs(route ? [['', '← All sections']] : []);
       if (!firstNavigation || assembly !== initialAssembly) placeholder.replaceChildren();
       firstNavigation = false;
-      if (id === 'profile') {
+      if (info) {
+        if (sitePage.dataset.page !== id) sitePage.innerHTML = sitePageMarkup(id);
+        sitePage.dataset.page = id;
+        focusHeading(sitePage.querySelector('h1')!);
+      } else if (id === 'profile') {
         const { mountProfile } = await import('./profile');
         dispose = mountProfile(profilePage.querySelector('div')!, profile, assemblies);
         focusHeading(profilePage.querySelector('h1')!);
@@ -232,7 +240,7 @@ function mountRouter() {
       current = route;
     }).catch(showLoadError);
   }
-  if (import.meta.env.DEV && /^\/(?:fitness|all|profile)\/?$/.test(location.pathname)) {
+  if (import.meta.env.DEV && /^\/(?:fitness|all|profile|faq|privacy|contribute)\/?$/.test(location.pathname)) {
     const route = location.pathname.split('/')[1];
     history.replaceState(history.state, '', '/' + location.search + (location.hash || '#' + route));
   }

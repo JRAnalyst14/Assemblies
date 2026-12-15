@@ -1582,3 +1582,8 @@ main[data-route="assembly"], main[data-route="all"] {
 .profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
 .profile-actions label { display: grid; }
 .profile-controls dialog { max-width: min(28rem, 90vw); background: var(--paper); color: var(--ink); border-radius: var(--radius); }
+
+.site-page details { margin-block: var(--space-8); }
+.site-page summary { cursor: pointer; min-block-size: 44px; align-content: center; }
+.site-page dd { margin: 0 0 var(--space-16); }
+main[data-route="info"] { min-block-size: 100svh; }

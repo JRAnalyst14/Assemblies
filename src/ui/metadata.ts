@@ -1,3 +1,4 @@
+import { sitePages } from './site-pages.ts';
 import type { LessonListing } from './catalogue-data.ts';
 import { sections } from '../engine/sections.ts';
 
@@ -18,6 +19,9 @@ export function routeMetadata(assemblies: readonly LessonListing[]) {
     ['all', { id: 'all', title: 'All assemblies · Assemblies',
       description: 'Browse every hands-on lesson in Assemblies, grouped by section.', image: 'all', accent: '#403586' }],
   ]);
+  for (const [id, page] of Object.entries(sitePages)) {
+    routes.set(id, { id, title: page.title + ' · Assemblies', description: page.description, image: id, accent: '#403586' });
+  }
   for (const section of sections) {
     if (!assemblies.some(({ section: id }) => id === section.id)) continue;
     routes.set(section.id, { ...section, title: section.title + ' · Assemblies', image: section.id });

@@ -1,3 +1,4 @@
+import { sitePageMarkup, sitePages } from '../src/ui/site-pages.ts';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
@@ -103,6 +104,8 @@ await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
   let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.catalogue);
+  if (Object.hasOwn(sitePages, route.id)) html = html.replace('<section id="site-page" class="site-page" hidden></section>',
+    () => '<section id="site-page" class="site-page" data-page="' + route.id + '">' + sitePageMarkup(route.id) + '</section>');
   if (route.id === 'profile') html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
     .replace('id="profile-page" class="site-page" hidden', 'id="profile-page" class="site-page"');
   if (route.id) {
