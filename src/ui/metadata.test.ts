@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import type { Assembly } from '../engine/snap';
+import { sitePages } from './site-pages';
 import { routeImage, routeMetadata, routeUrl } from './metadata';
 
 const content = import.meta.glob<Assembly>('../../content/assemblies/*.json', { eager: true, import: 'default' });
@@ -7,7 +8,7 @@ const base = new URL('https://example.com/Assemblies/');
 
 it('includes each built route and gives it a unique title, description and social card', () => {
   const lessons = Object.values(content);
-  const expected = new Set(['', 'all', ...lessons.flatMap(({ id, section, series }) =>
+  const expected = new Set(['', 'all', 'profile', ...Object.keys(sitePages), ...lessons.flatMap(({ id, section, series }) =>
     series ? [id, section, series.id] : [id, section])]);
   const routes = routeMetadata(lessons);
   expect(new Set(routes.keys())).toEqual(expected);

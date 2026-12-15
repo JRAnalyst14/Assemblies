@@ -161,8 +161,17 @@ function mountRouter() {
       dispose = undefined;
       current = undefined;
       const routeTitle = (assembly ?? series ?? section)?.title ?? (all ? 'All assemblies' : '');
-      if (missing) {
-        document.title = 'Page not found · Assemblies';
+      let robots = document.querySelector<HTMLMetaElement>('meta[name=robots]');
+      if (missing || id === 'profile') {
+        if (!robots) {
+          robots = document.createElement('meta');
+          robots.name = 'robots';
+          document.head.append(robots);
+        }
+        robots.content = 'noindex';
+      } else robots?.remove();
+      if (missing || id === 'profile') {
+        document.title = missing ? 'Page not found · Assemblies' : 'Profile · Assemblies';
         document.querySelector('link[rel=canonical]')?.removeAttribute('href');
       } else applyMetadata(metadata.get(route)!, site, images);
       main.dataset.route = assembly ? 'assembly' : series ? 'series' : section ? 'section' : all ? 'all' : info || missing || id === 'profile' ? 'info' : 'home';
@@ -177,7 +186,7 @@ function mountRouter() {
       gallery.hidden = true;
       assemblyPage.hidden = !assembly;
       roadmap.hidden = true;
-      renderBreadcrumbs(route ? [['', '← All sections']] : []);
+      renderBreadcrumbs(route && !missing && !info && id !== 'profile' ? [['', '← All sections']] : []);
       if (!firstNavigation || assembly !== initialAssembly) placeholder.replaceChildren();
       firstNavigation = false;
       if (missing) focusHeading(notFoundPage.querySelector('h1')!);

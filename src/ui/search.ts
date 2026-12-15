@@ -25,7 +25,8 @@ export function mountSearch(entries: readonly SearchEntry[]) {
 
   function choose(entry: SearchEntry) {
     dialog.close();
-    location.hash = entry.id;
+    if (document.documentElement.hasAttribute('data-not-found')) location.assign(new URL('#' + entry.id, document.baseURI));
+    else location.hash = entry.id;
   }
 
   function render() {

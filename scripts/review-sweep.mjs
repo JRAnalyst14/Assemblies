@@ -1,3 +1,4 @@
+import { aboutReady } from '../src/ui/site-pages.ts';
 import { partName } from './part-name.mjs';
 import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -24,6 +25,8 @@ const routes = [
   ...sections.filter(({ id }) => lessons.some(({ section }) => section === id)),
   ...series,
   ...lessons.map((lesson) => ({ ...lesson, lesson: true })),
+  ...['profile', 'faq', 'privacy', 'contribute'].map((id) => ({ id, title: id === 'faq' ? 'FAQ' : id[0].toUpperCase() + id.slice(1) })),
+  ...(aboutReady ? [{ id: 'about', title: 'About' }] : []),
   { id: 'unknown-route-for-review', title: null },
 ];
 const selectedRoutes = process.env.ASSEMBLIES_REVIEW_ROUTES?.split(',');

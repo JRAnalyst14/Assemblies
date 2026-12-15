@@ -41,7 +41,9 @@
     "perf:cold": "node scripts/perf-cold.mjs",
     "perf:live": "node scripts/perf-cold.mjs --live --check",
     "perf:budget": "node scripts/perf-cold.mjs --check",
-    "test:perf-shell": "node scripts/test-perf-shell.mjs"
+    "test:perf-shell": "node scripts/test-perf-shell.mjs",
+    "test:site-pages": "node scripts/test-site-pages.mjs",
+    "review:site-pages": "node scripts/test-site-pages.mjs --review"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

@@ -88,6 +88,7 @@ function boot() {
       !data.series.some(([, lessons]) => lessons.some(({series}) => series === id)));
   document.getElementById('home').hidden = !!id || missing;
   document.getElementById('not-found-page').hidden = !missing;
+  if (missing || id === 'profile' || data.info.includes(id)) document.querySelector('main').dataset.route = 'info';
   document.getElementById('profile-page').hidden = id !== 'profile';
   document.getElementById('assembly-page').hidden = !lesson;
   if (lesson) {

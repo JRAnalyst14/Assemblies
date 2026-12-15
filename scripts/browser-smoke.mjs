@@ -369,9 +369,9 @@ try {
       assert.equal(await page.locator('canvas').count(), 0);
       assert.equal(await grid.getByRole('link').count(), 5);
       await page.goto(url + '#unknown-assembly');
-      await checkRoute(page, hero, 'Assemblies');
+      await checkRoute(page, 'Page not found', 'Page not found · Assemblies');
       await page.reload();
-      await checkRoute(page, hero, 'Assemblies');
+      await checkRoute(page, 'Page not found', 'Page not found · Assemblies');
       await page.goto(url + '#masala-chai');
       await page.reload();
       await checkRoute(page, 'Masala Chai', 'Masala Chai · Assemblies');

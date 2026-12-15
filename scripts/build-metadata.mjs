@@ -25,6 +25,10 @@ const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<',
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 function metadata(route) {
+  if (route.id === 'profile') return '<title>' + escape(route.title) + '</title>' +
+    '<meta name="description" content="' + escape(route.description) + '">' +
+    '<meta name="robots" content="noindex"><meta name="assemblies:site-url" content="' + escape(base.href) + '">';
+
   const image = new URL(socialImages[route.image], base).href;
   const canonical = routeUrl(base, route.id).href;
   const social = { title: route.title, description: route.description, image, 'image:alt': route.title };
@@ -65,7 +69,7 @@ async function emit(name, extension, bytes) {
   return path;
 }
 
-const socialImages = Object.fromEntries(await Promise.all([...routes.values()].map(async (route) => [
+const socialImages = Object.fromEntries(await Promise.all([...routes.values()].filter(({ id }) => id !== 'profile').map(async (route) => [
   route.image, await emit('og-' + route.image, 'png', new Resvg(ogImage(route)).render().asPng()),
 ])));
 const icon = await readFile(join(dist, 'favicon.svg'), 'utf8');
@@ -106,10 +110,12 @@ await Promise.all([...routes.values()].map(async (route) => {
   const folder = join(dist, route.id);
   await mkdir(folder, { recursive: true });
   let html = paint.forRoute(shell, route.id).replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () => metadata(route) + socialIndex + fontPreloads + paint.catalogue);
+  if (Object.hasOwn(sitePages, route.id) || route.id === 'profile') {
+    html = html.replace('<main id="main-content"', '<main data-route="info" id="main-content"');
+  }
   if (Object.hasOwn(sitePages, route.id)) html = html.replace('<section id="site-page" class="site-page" hidden></section>',
     () => '<section id="site-page" class="site-page" data-page="' + route.id + '">' + sitePageMarkup(route.id) + '</section>');
-  if (route.id === 'profile') html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
-    .replace('id="profile-page" class="site-page" hidden', 'id="profile-page" class="site-page"');
+  if (route.id === 'profile') html = html.replace('id="profile-page" class="site-page" hidden', 'id="profile-page" class="site-page"');
   if (route.id) {
     const enter = 'const root = new URL("../", location.href); root.search = location.search;' +
       'document.querySelector("base").href = root.href;' +
@@ -120,6 +126,7 @@ await Promise.all([...routes.values()].map(async (route) => {
 }));
 const missingHtml = shell
   .replace('<html lang="en">', '<html lang="en" data-not-found>')
+  .replace('<main id="main-content"', '<main data-route="info" id="main-content"')
   .replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () =>
     '<base href="' + escape(base.pathname) + '"><meta name="robots" content="noindex">' +
     '<title>Page not found · Assemblies</title><meta name="description" content="Find another Assemblies lesson.">' +

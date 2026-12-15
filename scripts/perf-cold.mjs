@@ -1,3 +1,4 @@
+import { aboutReady } from '../src/ui/site-pages.ts';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -10,10 +11,11 @@ const server = remote ? undefined : await preview({ base, preview: { host: '127.
 const root = new URL(remote ?? server.resolvedUrls.local[0]);
 const browser = await chromium.launch({ channel: process.env.ASSEMBLIES_BROWSER_CHANNEL });
 const pages = {
-  home: '', all: '#all', cook: '#masala-chai',
+  home: '', all: '#all', profile: 'profile/', faq: 'faq/', privacy: 'privacy/', contribute: 'contribute/', missing: '404.html', cook: '#masala-chai',
   systems: '#web-page-loads', machines: '#dc-electric-motor', code: '#python-strings',
   communication: '#isl-fingerspelling-note', fitness: '#push-pull-legs', hashCook: '#south-indian-filter-coffee',
 };
+if (aboutReady) pages.about = 'about/';
 const report = {};
 const failures = [];
 pages.canonicalCook = 'south-indian-filter-coffee/';
@@ -109,7 +111,7 @@ try {
       await main.getByRole('heading', { level: 1 }).waitFor();
       await page.waitForLoadState('networkidle');
       const lessonId = path.replace(/^#|\/$/g, '');
-      const lesson = name !== 'home' && name !== 'all';
+      const lesson = !['home', 'all', 'profile', 'faq', 'privacy', 'contribute', 'missing', 'about'].includes(name);
       if (lesson) await page.locator('#assembly-page:not([data-loading]) #progress').getByText(/^Step 1 of/).waitFor();
       await page.waitForLoadState('networkidle');
       const imageUrls = await page.evaluate(() => [...window.perf.images, ...[...document.images]
@@ -174,6 +176,9 @@ try {
           }
         }
         if (result.unusedImages.length) failures.push(name + ': images not displayed: ' + result.unusedImages.join(', '));
+      }
+      if (check && data.some(({ url }) => new URL(url).origin !== root.origin)) {
+        failures.push(name + ': requested a third-party resource');
       }
       report[name] = result;
       if (['home', 'communication', 'cook', 'systems', 'machines'].includes(name)) {

@@ -82,7 +82,7 @@ export function createProgressStore(storage?: Store) {
     },
     replace(next: Profile) { profile = next; save(); },
     reset() { profile = blank(); save(); },
-    export() { return JSON.stringify(profile, null, 2); },
+    export() { return JSON.stringify(profile); },
   };
 }
 export type ProgressStore = ReturnType<typeof createProgressStore>;
