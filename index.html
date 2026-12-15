@@ -81,6 +81,16 @@
           <div class="featured-tile"></div>
         </section>
       </section>
+      <section id="not-found-page" class="site-page" hidden>
+        <h1 tabindex="-1">Page not found</h1>
+        <p>We couldn’t find that page. Search for a lesson or head back to the collection.</p>
+        <form id="missing-search" role="search" aria-label="Find a lesson">
+          <label for="missing-query">Search assemblies</label>
+          <input id="missing-query" type="search">
+          <button type="submit">Search</button>
+        </form>
+        <p><a href="./">Home</a> · <a href="#all">All assemblies</a></p>
+      </section>
       <section id="site-page" class="site-page" hidden></section>
       <section id="profile-page" class="site-page" hidden>
         <h1 tabindex="-1">Profile</h1>
@@ -163,6 +173,10 @@
     </main>
     <footer class="gallery-footer">
       <span class="footer-license">Open source (MIT)</span><span class="footer-trust">Free, no sign-up, open source (MIT).</span>
+      <a href="./faq/">FAQ</a>
+      <a href="./privacy/">Privacy</a>
+      <a href="./contribute/">Contribute</a>
+      <!-- about-link -->
       <a href="https://github.com/JRAnalyst14/Assemblies" rel="noopener noreferrer">GitHub repository</a>
     </footer>
     <dialog id="search-dialog" aria-labelledby="search-title">

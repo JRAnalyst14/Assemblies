@@ -99,6 +99,7 @@ if (!stylesheet) throw new Error('Built shell stylesheet is missing');
 const css = await readFile(join(dist, stylesheet[1]), 'utf8');
 shell = shell.replace(stylesheet[0], () => '<style>' + css.replace(/url\((["']?)\.\//g, 'url($1./assets/') + '</style>');
 shell = shell.replace('<script type="module" crossorigin ', '<script type="module" crossorigin fetchpriority="low" ');
+shell = shell.replace('<!-- about-link -->', aboutReady ? '<a href="./about/" data-about>About</a>' : '');
 shell = paint.prepare(shell).replace('<!-- first-paint -->', () => paint.script);
 const socialIndex = '<script type="application/json" id="social-images">' + json(socialImages) + '</script>';
 await Promise.all([...routes.values()].map(async (route) => {
@@ -117,14 +118,14 @@ await Promise.all([...routes.values()].map(async (route) => {
   }
   await writeFile(join(folder, 'index.html'), html);
 }));
-await writeFile(join(dist, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-  '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
-  '<title>Page not found · Assemblies</title><meta name="theme-color" content="' + paper + '">' +
-  '<style>' + tokens + 'body{margin:0;background:var(--paper);color:var(--ink);font:var(--type-body)/1.5 system-ui}' +
-  'main{max-width:var(--container);margin:auto;padding:var(--space-32) var(--space-16)}' +
-  'h1{font-size:var(--type-title);line-height:1.2;margin:0}a{color:var(--ink)}a:focus-visible{outline:var(--focus-ring);outline-offset:var(--space-4)}</style>' +
-  '</head><body><main>' +
-  '<h1>Page not found</h1><p><a href="' + escape(base.pathname) + '">Back to Assemblies</a></p></main></body></html>');
+const missingHtml = shell
+  .replace('<html lang="en">', '<html lang="en" data-not-found>')
+  .replace(/<!-- route-metadata -->[\s\S]*?<!-- \/route-metadata -->/, () =>
+    '<base href="' + escape(base.pathname) + '"><meta name="robots" content="noindex">' +
+    '<title>Page not found · Assemblies</title><meta name="description" content="Find another Assemblies lesson.">' +
+    socialIndex + fontPreloads + paint.catalogue)
+  .replace('id="not-found-page" class="site-page" hidden', 'id="not-found-page" class="site-page"');
+await writeFile(join(dist, '404.html'), missingHtml);
 await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
   [...routes.keys()].filter((id) => id !== 'profile').map((id) => '<url><loc>' + escape(routeUrl(base, id).href) + '</loc></url>').join('') + '</urlset>\n');

@@ -58,6 +58,12 @@ export function mountSearch(entries: readonly SearchEntry[]) {
     input.focus();
   }
   button.addEventListener('click', open);
+  document.querySelector('#missing-search')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    open();
+    input.value = document.querySelector<HTMLInputElement>('#missing-query')!.value;
+    render();
+  });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (dialog.contains(document.activeElement) || document.activeElement === document.body) button.focus();

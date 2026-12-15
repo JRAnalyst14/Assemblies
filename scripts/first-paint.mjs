@@ -1,3 +1,4 @@
+import { sitePages } from '../src/ui/site-pages.ts';
 import { storageKeys } from '../src/ui/storage-keys.ts';
 import { sections } from '../src/engine/sections.ts';
 import { assemblyAliases } from '../src/ui/assembly-aliases.ts';
@@ -15,7 +16,7 @@ export function firstPaint(assemblies, posters, escape, json) {
     const steps = new Set(slots.map(({ order }) => order)).size;
     return [id, { title, summary, layout, language, chips, crumbs, steps, cook: section === 'cook' && !!lesson.silhouette, tiles: lesson.parts.length, picture: !!lesson.dataPicture, poster: posters[id]?.variants[1].path }];
   }));
-  const project = ({ id, title }) => ({ id, title });
+  const project = ({ id, title, series }) => ({ id, title, series: series?.id });
   const series = [...groupSeries(sorted).values()].map(({ title, lessons }) => [title, lessons.map(project)]);
   const byId = new Map(sorted.map((lesson) => [lesson.id, lesson]));
   const chains = sorted.flatMap((lesson) => {
@@ -24,7 +25,7 @@ export function firstPaint(assemblies, posters, escape, json) {
         !['systems', 'machines', 'communication'].includes(lesson.section)) return [];
     return [[sections.find(({ id }) => id === lesson.section).title, lesson.id, project(next)]];
   });
-  const data = json({ storageKeys, entries, series, chains, aliases: Object.fromEntries(assemblyAliases) });
+  const data = json({ storageKeys, sections: sections.map(({id}) => id), info: Object.keys(sitePages), entries, series, chains, aliases: Object.fromEntries(assemblyAliases) });
   const featured = sorted.find(({ featured }) => featured);
   const cards = sections.map(({ id, title, description }) => {
     const built = sorted.filter(({ section }) => section === id);
@@ -82,7 +83,11 @@ function boot() {
   const hash = location.hash.slice(1).split('/')[0];
   const id = Object.hasOwn(data.aliases, hash) ? data.aliases[hash] : hash;
   const lesson = Object.hasOwn(data.entries, id) ? data.entries[id] : undefined;
-  document.getElementById('home').hidden = !!id;
+  const missing = document.documentElement.hasAttribute('data-not-found') ||
+    (!!id && !lesson && !['all', 'profile', 'move', ...data.sections, ...data.info].includes(id) &&
+      !data.series.some(([, lessons]) => lessons.some(({series}) => series === id)));
+  document.getElementById('home').hidden = !!id || missing;
+  document.getElementById('not-found-page').hidden = !missing;
   document.getElementById('profile-page').hidden = id !== 'profile';
   document.getElementById('assembly-page').hidden = !lesson;
   if (lesson) {
@@ -135,7 +140,7 @@ function boot() {
     assembly.hidden = false;
     return;
   }
-  if (id) return;
+  if (id || missing) return;
   let saved = [];
   try {
     const profile = JSON.parse(localStorage.getItem(data.storageKeys.progress));

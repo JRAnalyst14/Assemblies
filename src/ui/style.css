@@ -1587,3 +1587,7 @@ main[data-route="assembly"], main[data-route="all"] {
 .site-page summary { cursor: pointer; min-block-size: 44px; align-content: center; }
 .site-page dd { margin: 0 0 var(--space-16); }
 main[data-route="info"] { min-block-size: 100svh; }
+
+.gallery-footer { flex-wrap: wrap; }
+#missing-search { display: flex; gap: var(--space-8); flex-wrap: wrap; align-items: center; }
+#missing-search label { width: 100%; }
